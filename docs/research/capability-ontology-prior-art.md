@@ -252,7 +252,7 @@ These are recorded for the owner; research does not answer them.
 | S37 | IEC 62541 (OPC UA) | ongoing | Medium | Edition |
 | S38 | HL7 FHIR | R4 (2019); R5 (2023) | High | Edition/date |
 
-**Verification gap (honest disclosure).** Dates and editions marked "(verify)" were not independently re-fetched from primary sources in this run. They reflect stable, widely known publication facts but MUST be confirmed by APOLLO before #11 is accepted. No claim here should be treated as a verified citation until that check is recorded.
+**Verification gap (honest disclosure).** Dates and editions marked "(verify)" were not independently re-fetched from primary sources in this run. They reflect stable, widely known publication facts but must be confirmed by APOLLO before #11 is accepted. No claim here should be treated as a verified citation until that check is recorded.
 
 ## 13. Non-transfer statement
 
