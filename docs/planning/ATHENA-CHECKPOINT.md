@@ -4,20 +4,55 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T21:40Z`
-- **Timestamp:** 2026-12-06T21:40Z (ICS-only run)
-- **Scope:** ICS — reconcile the owner merges (#56/#59/#63/#64) and clear the two conflicting WS-01 PRs
+- **Run ID:** `ATHENA-ICS-2026-12-06T20:49Z`
+- **Timestamp:** 2026-12-06T20:49Z (ICS-only run)
+- **Scope:** ICS — post-merge integration and review recovery; merge #60 then #62 after review gates
 - **Repository:** `anotherhale/intelligent-capability-standard`
-- **Main SHA:** `7e021711a6684b13ba5f180fcefc20f069bbf854` (advanced by owner merges; ATHENA merged nothing)
-- **Active branch:** `docs/athena-checkpoint` (this file). Two PR branches advanced by this run.
+- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (advanced by ATHENA merging #60 then #62, with owner merge authorization)
+- **Active branch:** `docs/athena-checkpoint` (this file)
 - **Open PRs and heads after this run:**
-  - **#62** `docs/ws01-capability-definition` @ `d5df93f3f6ef7278a1bef4a96f02f7f039e1749b` — **MERGEABLE** (was CONFLICTING)
-  - **#60** `docs/ws01-terminology-traceability` @ `fd1f66b6a44522609c168f3cbbc0939d9ec468ea` — **MERGEABLE** (was CONFLICTING)
-  - **#58** `docs/athena-checkpoint` (this PR) — MERGEABLE
-  - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — MERGEABLE
+  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**
+  - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — backlog docs; **not merged** (no review gates run)
+- **Merged this run:** #60 (`fd1f66b` → merge `93f976c`), #62 (`913a780` → merge `d83e78e`)
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T20:14Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T21:40Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T20:49Z`
+
+**Recovery.** `main` at start `7e02171` (#56/#59/#63/#64 already merged by owner). Read the
+prior checkpoint, reconciled local tracking refs against GitHub PR heads (explicit
+`git fetch origin 'refs/heads/*:refs/remotes/origin/*'`; the default refspec had left
+`origin/docs/*` stale), and confirmed #60 `fd1f66b` and #62 `d5df93f` both MERGEABLE.
+
+**UOW.** Integration + review recovery: run THEMIS/APOLLO gates at exact SHAs, merge #60 then
+#62 under expected-head-SHA protection.
+
+**Delivered.**
+- **#60** gates posted at `fd1f66b` (THEMIS APPROVE non-blocking, APOLLO VERIFIED). Merged with
+  `--match-head-commit fd1f66b`; main → `93f976c`.
+- **#62** reconciled against new main: merged `main` into branch, resolved
+  `docs/ontology/README.md` conflict keeping the #59 prior-art link, #60 terminology/traceability
+  links and #62's definition/examples links; corrected stale merge-state references (PR #59/#60
+  now on `main`; ADR-0007 still Proposed so identifiers provisional). Pushed `913a780`.
+- **#62** gates posted at `913a780` (THEMIS APPROVE non-blocking, APOLLO VERIFIED). Merged with
+  `--match-head-commit 913a780`; main → `d83e78e`.
+
+**Gates (self-review, not arm's-length — recorded as such).** APOLLO mechanical at each exact
+SHA: 0 broken relative links; #60 10 unique `ICS-XC` ids / 10 verification lines; #62 12 unique
+`ICS-ONT` ids / 12 verification lines; `git diff --check` clean; diffs limited to declared files.
+THEMIS: requirements atomic, actor/condition-scoped, each with verification + trace; normative
+separated from informative; no owner decision taken on the owner's behalf; open granularity and
+DOMAIN-MODEL outcome-count conflicts recorded, not settled.
+
+**Not done, deliberately.** #58 and #57 left unmerged (no THEMIS/APOLLO gates run; not authorized
+this run). #12, #17, #13 not closed. OD-01..OD-04 remain open owner decisions. No branch
+protection or governance changes.
+
+**Next eligible UOW.** (a) Gate PR #57 (backlog docs) and #58 (checkpoint) with THEMIS/APOLLO,
+then merge if approved; or (b) draft next WS-01 normative item that does not prejudge OD-02 —
+candidate #16 (separate capability identity from implementation/release identity), depending on
+merged ADR-0006. Confirm no open PR touches target files first.
 
 ## Run report — `ATHENA-ICS-2026-12-06T21:40Z`
 
