@@ -100,7 +100,10 @@ state unambiguously that the readable segment is advisory.
 
 If Q1-B is chosen, the following still need to be fixed in the normative identity deliverable:
 token format and generation method, character set, length, case-normalization, prohibition on
-percent-encoding, and whether the version path nests under the capability path (see Q2).
+percent-encoding, and whether the version path nests under the capability path (see Q2). The
+generation method must also avoid leaking sensitive metadata: a time-ordered token such as UUIDv7
+reveals creation time, so the normative deliverable must either accept that by policy or use a
+non-time-ordered token.
 
 ## 4. Q2 — Capability-version identity, immutability and compatibility
 
@@ -206,8 +209,9 @@ relations that are inseparable from identity, to avoid two competing relationshi
 **Q4-A.** Define only the identity-coupled relations and explicitly defer hierarchy, dependency,
 decomposition and composition to #15. Rationale: it prevents the three most likely conflations
 (rename mistaken for a new identity, version mistaken for a new capability, supersession mistaken
-for identity inheritance) without duplicating #15. The chosen relation names must be reconciled
-with #15's vocabulary before either document is finalized.
+for identity inheritance) without duplicating #15. Supersession *timing* and lifecycle remain #14's
+concern; Q4 fixes only that supersession does not inherit identity. The chosen relation names must
+be reconciled with #15's vocabulary before either document is finalized.
 
 ## 7. Recommendation summary
 
