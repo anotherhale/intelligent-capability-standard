@@ -1,15 +1,15 @@
 # Capability Definition, Boundary and Granularity
 
 - **Status:** Proposed normative. Every requirement in this document is `proposed`. The
-  requirement-identifier convention is still in review (ADR-0007, issue #17, PR #60) and is not
-  on `main`, so identifiers here are provisional. Nothing here is accepted normative text until
-  the review gates, the identifier convention and the owner decisions in Section 4.1 exist.
+  requirement-identifier convention (ADR-0007, issue #17) is on `main` but remains **Proposed**
+  pending owner approval, so identifiers here are provisional. Nothing here is accepted
+  normative text until the review gates, owner ratification of the identifier convention and
+  the owner decisions in Section 4.1 exist.
 - **Workstream:** WS-01 — Capability Ontology and Identity (#5)
 - **Issue:** #12 — Define capability, boundary, and granularity normatively
 - **Author role:** HEPHAESTUS (drafting) with METIS (decomposition); ATHENA coordinating.
-- **Evidence base:** the prior-art research for #11 is still in review (PR #59) and is **not on
-  `main`**. When it lands it is informative input only; no finding in it is imported as an ICS
-  requirement.
+- **Evidence base:** the prior-art research for #11 is on `main` (merged via PR #59). It is
+  informative input only; no finding in it is imported as an ICS requirement.
 
 ## 1. Scope and reading conventions
 
@@ -237,17 +237,19 @@ The rules above leave one question open that this document does not decide.
 | ICS-ONT-012 | #12 | this document §2 | proposed |
 
 Identifiers use the `ICS-<AREA>-<NNN>` form proposed in #17, with `ONT` proposed as the WS-01
-area code. The scheme is **not yet ratified**: `docs/TRACEABILITY.md` and ADR-0007 are drafted
-in PR #60 and are not on `main`. Every identifier here is therefore provisional and may be
-renumbered if #17 changes the scheme. All requirements are `proposed`.
+area code. The scheme is **not yet owner-ratified**: `docs/TRACEABILITY.md` and ADR-0007 are on
+`main` (merged via PR #60) but ADR-0007 remains **Proposed**. Every identifier here is therefore
+provisional and may be renumbered if #17 changes the scheme. All requirements are `proposed`.
 
 ## 6. Open questions and next steps
 
 1. Owner decision on canonical granularity level (Section 4.1).
 2. Independent THEMIS review and APOLLO verification of this document at its exact commit.
-3. Terminology reconciliation is **not complete**. #17 is still in review (PR #60), so no
-   published register exists to reconcile against. `offering`, `deployment` and `delivery form`
-   have no definition in `docs/DOMAIN-MODEL.md` or ADR-0002 and are working terms only.
+3. Terminology reconciliation is **not complete**. The candidate register
+   `docs/ontology/TERMINOLOGY.md` is on `main` (merged via PR #60) but remains an unratified
+   candidate register, so there is no owner-approved vocabulary to reconcile against yet.
+   `offering`, `deployment` and `delivery form` have no definition in `docs/DOMAIN-MODEL.md` or
+   ADR-0002 and are working terms only.
 4. `docs/DOMAIN-MODEL.md` describes a capability by "observable outcome**s**" (plural), while
    ICS-ONT-009 requires exactly one outcome. The conflict is unresolved and must be settled in
    #17 or by a domain-model change before either text is treated as agreed vocabulary.

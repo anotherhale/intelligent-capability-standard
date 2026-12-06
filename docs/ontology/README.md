@@ -4,5 +4,7 @@ Normative capability concepts, identity, relationships, composition and lifecycl
 
 Informative prior-art research informing these concepts is in [Capability Ontology Prior Art](../research/capability-ontology-prior-art.md).
 
+- [Terminology register](TERMINOLOGY.md) — living cross-workstream register of terms (issue #17).
+- [Requirement identifiers and traceability](../TRACEABILITY.md) — identifier convention and traceability check (issue #17, ADR-0007).
 - [Capability Definition, Boundary and Granularity](capability-definition.md) — proposed normative definition, boundary tests and granularity rules (#12).
 - [Capability Boundary Examples](examples/capability-boundaries.md) — informative positive, negative and counterexamples (#12).
