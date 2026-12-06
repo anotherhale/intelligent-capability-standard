@@ -1,10 +1,10 @@
 # ATHENA Coordination Report — ICS v0.1 Backlog Establishment
 
-**Date:** 2026-12-05  
-**Repository:** `anotherhale/intelligent-capability-standard`  
-**Branch:** `docs/ics-v0.1-backlog`  
-**Milestone:** [#1 — ICS v0.1 — Normative Semantic Foundation](https://github.com/anotherhale/intelligent-capability-standard/milestone/1)  
-**Backlog snapshot:** `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`  
+**Date:** 2026-12-05
+**Repository:** `anotherhale/intelligent-capability-standard`
+**Branch:** `docs/ics-v0.1-backlog`
+**Milestone:** [#1 — ICS v0.1 — Normative Semantic Foundation](https://github.com/anotherhale/intelligent-capability-standard/milestone/1)
+**Backlog snapshot:** `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`
 **Coordinator:** ATHENA · **Planning owner:** METIS · **Independent reviewer:** THEMIS · **Verification owner:** APOLLO
 
 ## 1. Task and scope
@@ -92,8 +92,8 @@ No owner decision was approved in this run.
 
 ## 10. THEMIS independent review record
 
-**Artifacts reviewed:** milestone #1 and issues #5–#54, bound to backlog snapshot `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`.  
-**Scope:** proposed semantic architecture, workstream boundaries, dependency coherence, governance controls and traceability.  
+**Artifacts reviewed:** milestone #1 and issues #5–#54, bound to backlog snapshot `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`.
+**Scope:** proposed semantic architecture, workstream boundaries, dependency coherence, governance controls and traceability.
 **Verdict:** **APPROVE_WITH_NOTES**
 
 **Findings:**
@@ -111,7 +111,7 @@ No owner decision was approved in this run.
 
 ## 11. APOLLO verification record
 
-**Target:** milestone #1, 50 backlog issues (the coordination record is excluded from the snapshot), snapshot `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`.  
+**Target:** milestone #1, 50 backlog issues (the coordination record is excluded from the snapshot), snapshot `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`.
 **Verdict:** **VERIFIED_WITH_GAPS**
 
 **Checks actually run:**
