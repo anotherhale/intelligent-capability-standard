@@ -34,4 +34,4 @@ A publisher authors a capability specification under ICS. An implementation prov
 - Runtime extensions are namespaced and cannot redefine core semantics.
 
 ## Open design
-Identifier strategy, semantic versioning, profile inheritance, composite semantics, evidence envelopes, conformance vocabulary and certification governance.
+Capability identifier strategy (direction accepted in D-013; normative grammar, alias resolution and namespace-authority formalization pending); capability version identity syntax, immutability and compatibility; profile inheritance, composite semantics, evidence envelopes, conformance vocabulary and certification governance.
