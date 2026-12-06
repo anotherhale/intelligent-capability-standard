@@ -4,15 +4,59 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T11:10Z`
-- **Timestamp:** 2026-12-06T11:10Z (ICS-only run; no other repository touched)
-- **Scope:** ICS — WS-01 capability identity (PR #56 remediation and re-review)
+- **Run ID:** `ATHENA-ICS-2026-12-06T18:41Z`
+- **Timestamp:** 2026-12-06T18:41Z (ICS-only run)
+- **Scope:** ICS — WS-01 issue #12 (capability definition, boundary, granularity)
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; nothing merged)
-- **Active branch:** `docs/accept-capability-identity-namespace` @ `2e01f3964d35870df5029dc8c006900b0e755b08` (pushed)
+- **Active branch:** `docs/ws01-capability-definition` @ `a5d09548eecb46b4dd1fed8cf74ebe2848a58f6d` (PR #62, pushed)
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; not on `main`
-- **Previous run:** `ATHENA-IEC-ORYNTH-2026-12-06T17:45Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T11:10Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T18:41Z`
+
+Executed the next eligible WS-01 UOW identified by the prior run: issue **#12**. Opened one PR;
+merged nothing; closed nothing.
+
+- **Work completed:**
+  - PR **#62** (`docs/ws01-capability-definition`, head `a5d0954`, base `main` @ `f97917e`):
+    - `docs/ontology/capability-definition.md` — proposed normative definition, boundary test
+      against tool/product/service/workflow/implementation/release/offering/deployment, and
+      granularity rules. 12 requirements `ICS-ONT-001`..`ICS-ONT-012`, each with level, actor,
+      condition, verification strategy, trace and status `proposed`.
+    - `docs/ontology/examples/capability-boundaries.md` — informative positive, negative and
+      counterexamples plus one capability with multiple realizations.
+    - `docs/ontology/README.md` — links both documents.
+  - **Owner decision brief** for the canonical granularity level (options a/b/c) is embedded in
+    §4.1 of the definition; no option selected.
+  - Issue **#12** and parent **#5** commented with the deliverable path and gate status.
+- **Verification actually run (exact SHA `a5d0954`):**
+  - APOLLO-equivalent mechanical: `git diff --check` clean; 12/12 requirement headings match
+    `^ICS-ONT-[0-9]{3}$` and are unique; 12/12 carry one RFC 2119 level, actor, condition,
+    verification and status `proposed`; relative-link check 0 broken.
+  - THEMIS self-review (authoring agent — **not independent**): found and fixed two findings in
+    the same commit — an ONT-002 ("at least one outcome") vs ONT-009 ("exactly one outcome")
+    tension, and a sentence that could appear to prejudge the granularity decision. No blocking
+    findings remain, but arm's-length review is still required.
+- **Work left unfinished:** independent THEMIS and APOLLO review of PR #62 at `a5d0954`; owner
+  decision on the canonical granularity level. Issue #12 stays open.
+- **Blockers:** canonical granularity is an owner decision (blocks finalization, not drafting).
+  #13 remains gated on #12 acceptance and the granularity decision. #61 administrative
+  prerequisites remain owner-blocked.
+- **Owner decisions requested:** canonical granularity level (a/b/c) — see PR #62 §4.1.
+  Still open: #61 namespace authority/domain/legal, #21, #31, #45, #52, and F1 (conformance
+  authority).
+- **Next eligible task:** arm's-length THEMIS then APOLLO review of PR #62; then #16 (identity
+  separation) or #13 identity drafting using the #12 definition, provided the granularity
+  decision or a clearly scoped draft is acceptable. Research issues #19/#25/#32/#39/#46 remain
+  dependency-free.
+- **Restart point:** `git checkout docs/ws01-capability-definition` and confirm `HEAD` is
+  `a5d0954`; read the PR #62 description and this report before any further change. Worktree is
+  clean.
+- **Risks:** six documentation PRs are now open (#56, #57, #58, #59, #60, #62), accumulating
+  review debt; #60 and #62 both edit `docs/ontology/README.md`, so a trivial conflict is likely
+  at merge time. Nothing may be merged without owner authorization.
 
 ## Run report — `ATHENA-ICS-2026-12-06T11:10Z`
 
