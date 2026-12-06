@@ -1,0 +1,273 @@
+# ICS Owner Decision Register
+
+Operational coordination artifact maintained by ATHENA. **This register is informative. It
+records decisions that are requested from the project owner; it does not take them.** No entry
+here is an accepted requirement, and no default is treated as accepted.
+
+The authoritative record of a decision is the owner's written approval on the linked GitHub
+issue, followed by a dated entry in `docs/DECISIONS.md` (`D-nnn`). This register is the index
+that makes the outstanding set visible in one place and keeps deferral from becoming silent.
+
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Milestone:** ICS v0.1 — Normative Semantic Foundation
+- **Maintained by:** ATHENA (METIS prepares decision briefs; PROMETHEUS supplies evidence)
+- **Status values:** `OPEN` (no brief yet) · `OPTIONS PREPARED` (brief exists, awaiting owner)
+  · `DECIDED` (owner approval recorded and linked) · `DEFERRED` (owner chose to defer, with a
+  recorded date and rationale)
+
+## Register
+
+| ID | Decision area | Issue | Status | Blocks |
+|---|---|---|---|---|
+| OD-01 | Canonical capability granularity level | #12, #13 | OPTIONS PREPARED | #13, #15, WS-02, WS-05 |
+| OD-02 | Remaining capability identity semantics | #13 | OPEN | #13, #16, #33 |
+| OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
+| OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
+| OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
+| OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
+| OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
+| OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
+| OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | OPTIONS PREPARED | #46–#54 |
+| OD-10 | Merge authorization for open pull requests | #55 | OPEN | integration of #56, #57, #59, #60, #62 |
+
+## OD-01 — Canonical capability granularity level
+
+- **Decision question:** Should ICS mandate a single canonical granularity level for the
+  catalog, or permit context-relative granularity bounded by `ICS-ONT-009` and `ICS-ONT-010`?
+- **Context and constraints:** `ICS-ONT-009` fixes the unit at one externally meaningful
+  outcome and `ICS-ONT-010` fixes when a sub-ability may be split out, so the rules bound
+  granularity without fixing a level. A fixed level makes counting and comparison predictable;
+  a relative level fits domains of very different scale.
+- **Options:**
+  - (a) Canonical level — define one required granularity and require all entries to match it.
+  - (b) Context-relative — permit authors to place the boundary within the ONT-009/010
+    constraints and record the chosen boundary with each definition.
+  - (c) No additional rule — keep only `ICS-ONT-009`/`ICS-ONT-010`.
+- **Recorded recommendation:** (b), from §4.1 of `docs/ontology/capability-definition.md`
+  (PR #62). Recorded by HEPHAESTUS/METIS; not selected.
+- **Rationale (as recorded):** preserves domain fitness while the recorded boundary keeps
+  entries comparable; it can be tightened to (a) later without invalidating conforming
+  definitions.
+- **Interoperability impact:** (a) gives the strongest cross-domain comparability but risks
+  rejecting legitimate entries; (b) accepts variation but requires the boundary to be recorded;
+  (c) leaves comparability undefined.
+- **Reversibility and migration:** (b) → (a) is a tightening that can grandfather existing
+  entries; (a) → (b) is a relaxation and is harder to apply retroactively.
+- **Downstream work affected:** #13 identity, #15 relationships and decomposition, WS-02
+  taxonomy, WS-05 composition.
+- **Consequence of deferral:** catalog-wide capability counting and comparison stay
+  provisional; #13 can proceed but cannot promise cross-catalog comparability.
+- **Owner approval requested:** choose (a), (b) or (c) on #12 or #13.
+
+## OD-02 — Remaining capability identity semantics
+
+- **Decision question:** Which identity semantics beyond the approved namespace direction
+  become normative: exact identifier grammar, capability version identity syntax and
+  immutability, alias and resolution behavior, and relationship semantics?
+- **Context and constraints:** the owner approved the namespace direction on 2026-12-06
+  (recorded as D-013 and ADR-0006, PR #56): persistent HTTPS URI identifiers under
+  `https://id.intelligentcapability.org`, stable capability identity separate from immutable
+  version identity, aliases preserve identity across renames, identifiers are never reused.
+  The approval authorizes normative drafting only.
+- **Options:** not yet prepared. A METIS brief is required before this can be decided.
+- **Recorded recommendation:** none.
+- **Rationale:** not yet prepared.
+- **Interoperability impact:** identifier grammar and alias behavior determine whether other
+  parties can mint, resolve and compare identifiers without a shared registry.
+- **Reversibility and migration:** grammar and alias rules are expensive to change after
+  identifiers are published; version-identity immutability is effectively irreversible.
+- **Downstream work affected:** #13, #16, #33, #35, and every later catalog entry.
+- **Consequence of deferral:** `docs/ontology/identity.md` cannot be finalized; #16 may draft
+  but not be accepted.
+- **Owner approval requested:** none yet — a brief must be prepared first.
+
+## OD-03 — Namespace authority and administrative prerequisites
+
+- **Decision question:** Who is the ICS namespace authority, how is that authority succeeded,
+  and how are domain registration, legal ownership and operational resolution arranged?
+- **Context and constraints:** tracked in #61. `intelligentcapability.org` is provisional; the
+  repository contains no evidence of registration, legal control, or a designated authority.
+- **Options:** not yet prepared. The issue lists the questions and dated deferral criteria.
+- **Recorded recommendation:** none.
+- **Rationale:** not yet prepared.
+- **Interoperability impact:** without a designated authority, third parties cannot know who may
+  allocate identifiers, and resolution cannot be depended on.
+- **Reversibility and migration:** a domain transfer or authority change after identifiers are
+  published requires a migration plan; succession must be defined in advance.
+- **Downstream work affected:** #13 acceptance; any future catalog or resolution work.
+- **Consequence of deferral:** identifiers stay provisional and the standard cannot claim a
+  durable identity namespace.
+- **Owner approval requested:** designate the authority and succession, confirm domain
+  registration and legal ownership, approve legal review, choose the resolution arrangement.
+
+## OD-04 — Requirement identifier scheme
+
+- **Decision question:** Approve, amend or reject the `ICS-<AREA>-<NNN>` requirement
+  identifier scheme and the ICS numbering authority proposed in ADR-0007 (PR #60)?
+- **Context and constraints:** #17 requires stable, traceable identifiers before any
+  requirement becomes normative. ADR-0007 and `docs/TRACEABILITY.md` propose the format, record
+  fields and a traceability matrix. The ADR is `Proposed` and does not mark itself accepted.
+- **Options:** (a) approve as proposed; (b) approve with amendments; (c) reject and direct an
+  alternative scheme.
+- **Recorded recommendation:** none beyond the proposal itself; the choice is the owner's.
+- **Rationale:** the scheme is already used provisionally by the open normative drafts
+  (`ICS-ONT-*` in PR #62), which is a bootstrap dependency rather than an endorsement.
+- **Interoperability impact:** a stable identifier scheme is what allows external parties to
+  cite ICS requirements unambiguously.
+- **Reversibility and migration:** renaming identifiers after publication breaks citations;
+  decide before any requirement is published as normative.
+- **Downstream work affected:** every WS-01..WS-06 normative deliverable.
+- **Consequence of deferral:** all requirement identifiers remain provisional and no
+  requirement can be declared stable.
+- **Owner approval requested:** approve, amend or reject on #17.
+
+## OD-05 — Controlled-vocabulary governance and extension
+
+- **Decision question:** Are ICS vocabularies open or closed, who may extend them, how are
+  extension namespaces governed, and what deprecation and replacement semantics apply?
+- **Context and constraints:** tracked in #21 (WS-02). Without governance, values are added ad
+  hoc, vendor extensions collide, and deprecated terms persist.
+- **Options:** not yet prepared. The issue names the sub-questions: open vs closed vocabularies,
+  extension authority, namespace governance, deprecation and replacement, external mappings.
+- **Recorded recommendation:** none.
+- **Rationale:** not yet prepared; #19 research is unstarted.
+- **Interoperability impact:** open vocabularies improve mapping to external taxonomies but
+  weaken comparability; closed vocabularies invert that trade-off.
+- **Reversibility and migration:** closing an open vocabulary requires deprecating values
+  already in use; extension namespaces can be added later more cheaply.
+- **Downstream work affected:** #22, #23, #24 and all classification in the catalog.
+- **Consequence of deferral:** WS-02 normative work cannot start; classification stays
+  illustrative.
+- **Owner approval requested:** none yet — a brief must be prepared first (#19 evidence).
+
+## OD-06 — Normative schema designation and serialization
+
+- **Decision question:** Is a machine-readable schema normative, which schema language and
+  serialization is canonical, and how do normative prose and machine-readable constraints
+  relate?
+- **Context and constraints:** tracked in #31 (WS-03). Draft schemas could otherwise be treated
+  as contracts prematurely.
+- **Options:** not yet prepared. Sub-questions: normative status of schemas, canonical
+  serialization, schema language and version, prose/schema relationship, extension and
+  compatibility behavior.
+- **Recorded recommendation:** none.
+- **Rationale:** not yet prepared; #25 research is unstarted.
+- **Interoperability impact:** determines whether third-party tooling can validate against ICS
+  without reinterpreting prose.
+- **Reversibility and migration:** a canonical serialization change is a breaking change for
+  every consumer; choose before publishing schemas.
+- **Downstream work affected:** #28, #29, #30 and every schema artifact in `schemas/`.
+- **Consequence of deferral:** no schema in `schemas/` may be described as normative.
+- **Owner approval requested:** none yet — a brief must be prepared first.
+
+## OD-07 — Profile inheritance and composition semantics
+
+- **Decision question:** Is profile inheritance permitted, who resolves conflicts, are partial
+  profiles valid, and where does standards authority end and runtime resolution begin?
+- **Context and constraints:** tracked in #45 (WS-05). ADR-0010 is the proposed vehicle.
+- **Options:** not yet prepared. Sub-questions: inheritance, conflict resolution, partial
+  profile validity, composition semantics, runtime vs standards boundary.
+- **Recorded recommendation:** none.
+- **Rationale:** not yet prepared; #39 research is unstarted.
+- **Interoperability impact:** conflict-resolution authority decides whether two conforming
+  implementations can disagree about a composed profile and both be right.
+- **Reversibility and migration:** inheritance rules are hard to withdraw once profiles are
+  published; partial-profile validity is cheaper to relax later than to tighten.
+- **Downstream work affected:** #41, #42, #43, #44 and conformance profiles in WS-06.
+- **Consequence of deferral:** WS-05 normative work cannot start.
+- **Owner approval requested:** none yet — a brief must be prepared first.
+
+## OD-08 — Certification scheme and governance
+
+- **Decision question:** Should ICS pursue a certification or accreditation scheme at all, and
+  if so who operates it, under what impartiality, accreditation, legal and liability terms?
+- **Context and constraints:** tracked in #52 (WS-06). No scheme exists, and the repository
+  does not confer certification. ADR-0003 already separates assurance, conformance and
+  certification.
+- **Options:** not yet prepared. Sub-questions: whether a scheme should exist, scheme
+  ownership, impartiality and independence, accreditation and assessor qualification, legal
+  and liability implications.
+- **Recorded recommendation:** none.
+- **Rationale:** not yet prepared; #46 research is unstarted.
+- **Interoperability impact:** a scheme changes how external claims may reference ICS; its
+  absence means conformance claims stay self-asserted.
+- **Reversibility and migration:** creating a scheme is reversible; withdrawing one after
+  certificates are issued is not.
+- **Downstream work affected:** #53, #54 and all certification wording.
+- **Consequence of deferral:** the standard remains a conformance model with no certification
+  path, which is the current, explicitly stated position.
+- **Owner approval requested:** none yet — a brief must be prepared first.
+
+## OD-09 — Conformance-requirement authority (IEC vs ICS)
+
+- **Decision question:** Which repository holds normative authority for conformance
+  requirements: ICS, IEC, or both with an explicit written boundary?
+- **Context and constraints:** IEC carries a candidate conformance-requirements inventory
+  (IEC PR #29, `a9331cc`, with a preserved A2 increment at `hold/conformance-requirements-a2`
+  @ `24e291b`). ICS #48 proposes an independent inventory in
+  `docs/conformance/conformance-requirements.md`. Two inventories would create competing
+  authority.
+- **Options:**
+  - (a) Port the IEC inventory into ICS as input to #48 and retire IEC PR #29.
+  - (b) Keep IEC as the conformance-requirements authority and scope ICS #48 to reference it.
+  - (c) Keep both deliberately, with an explicit written boundary.
+- **Recorded recommendation:** (a), recorded in the reconciliation findings of run
+  `ATHENA-2026-12-06T17:15Z`. It matches ADR-0001 and avoids two requirement vocabularies.
+- **Rationale (as recorded):** ICS is the independent standard and catalog; one inventory
+  avoids divergent requirement vocabularies.
+- **Interoperability impact:** two inventories would let a conforming party cite two different
+  requirement sets with the same intent.
+- **Reversibility and migration:** (a) requires replaying content between repositories but
+  keeps one authority; (c) is the hardest to unwind later.
+- **Downstream work affected:** #46–#54 (all WS-06 work) and the IEC conformance stream.
+- **Consequence of deferral:** no conformance-requirements document may be created or extended
+  in either repository; WS-06 stays held.
+- **Owner approval requested:** choose (a), (b) or (c).
+
+## OD-10 — Merge authorization for open pull requests
+
+- **Decision question:** Authorize merging the open documentation pull requests, and in what
+  order?
+- **Context and constraints:** six documentation PRs are open against `main` `f97917e`:
+  #56 (identity namespace direction, gated), #57 (backlog and coordination report), #59
+  (prior-art research), #60 (terminology and requirement identifiers), #62 (capability
+  definition), plus the checkpoint PR #58. Review debt is now the main constraint. #60 and #62
+  both edit `docs/ontology/README.md`, so the recommended order is #59 → #60 → #62 → #56.
+- **Options:** (a) authorize the recommended order; (b) authorize a different order;
+  (c) continue holding all merges.
+- **Recorded recommendation:** the order in (a), recorded in the run
+  `ATHENA-ICS-2026-12-06T19:10Z` report.
+- **Rationale:** #60 establishes the identifier convention and terminology that #62 cites;
+  #56 is independent and can land last.
+- **Interoperability impact:** none directly; the effect is on reviewability and traceability.
+- **Reversibility and migration:** merges to `main` are reversible by revert but visible;
+  sequencing cannot be undone.
+- **Downstream work affected:** every later UOW that must cite these documents from `main`.
+- **Consequence of deferral:** new work must continue citing unmerged documents, which prior
+  THEMIS review flagged as a defect in PR #62.
+- **Owner approval requested:** authorize the order, or state a different one.
+
+## How a decision is recorded
+
+1. The owner writes the decision on the linked issue, stating the chosen option and date.
+2. ATHENA updates this register: status `DECIDED`, option chosen, link to the comment.
+3. The decision is recorded in `docs/DECISIONS.md` as a new `D-nnn` entry, or an existing
+   entry is amended if the decision refines it.
+4. Affected issues and pull requests are updated, and any provisional text that depended on the
+   decision is reconciled or reopened.
+
+A deferral is recorded with the same discipline: status `DEFERRED`, the owner's reason, the
+date, and the review trigger that will bring it back.
+
+## What ATHENA must not do
+
+- Select an option, or describe a recommendation as though it were decided.
+- Treat a recommendation, a research finding or a prior-art practice as an ICS requirement.
+- Close an issue whose acceptance criteria include an unresolved owner decision.
+- Merge, release, certify, or change repository protections without explicit authorization.
+
+## Change log
+
+| Date | Change | Run |
+|---|---|---|
+| 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
