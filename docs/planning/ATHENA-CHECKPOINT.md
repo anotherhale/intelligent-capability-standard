@@ -4,21 +4,94 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-2026-12-06T17:11Z`
-- **Timestamp:** 2026-12-06T17:11Z (completed ~17:35Z)
+- **Run ID:** `ATHENA-2026-12-06T17:15Z`
+- **Timestamp:** 2026-12-06T17:15Z
 - **Repository:** `anotherhale/intelligent-capability-standard`
-- **Main SHA at run start:** `f97917e96cad934beaca8a0aca9c21ce011cbabf`
+- **Main SHA at run start:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; no merge performed)
 - **Checkpoint location:** branch `docs/athena-checkpoint` (this file), with the run report mirrored as a comment on issue #55
 - **Checkpoint persistence:** branch + pull request #58; not yet on `main`
+- **Previous run:** `ATHENA-2026-12-06T17:11Z` (see run log below)
+
+## Reconciliation findings (run `ATHENA-2026-12-06T17:15Z`)
+
+This run performed state reconciliation only. It opened no PR, merged nothing and changed
+no normative artifact. It records three findings that change the plan.
+
+### F1 — Dual-track divergence between IEC and ICS (requires owner decision)
+
+`anotherhale/intelligent-evolution-computing` (IEC) and this repository both carry
+candidate normative conformance material:
+
+- **IEC:** `main` @ `4e8ce99`. Open PR #29 (`docs/conformance-requirements-v0.1`,
+  head `a9331cc3fdbb747a4d8980b1955a132e7f595d15`, MERGEABLE, all checks green) adds
+  `docs/standards/IEC-CONFORMANCE-REQUIREMENTS-v0.1.md` — a requirement record model,
+  identifier/versioning scheme, vocabulary, traceability chain and a requirement inventory
+  across ten areas, with 7 requirements fully specified.
+- **ICS:** issue #48 (WS-06) proposes `docs/conformance/conformance-requirements.md` as an
+  independent deliverable. `docs/conformance/` on `main` currently holds only a README.
+
+Two inventories of "conformance requirements" would create competing normative authority.
+**Owner decision required** — pick one:
+
+- **(a)** Port the IEC requirement inventory into ICS as input to #48, and retire IEC PR #29
+  (close without merging) so ICS is the single conformance authority.
+- **(b)** Keep IEC as the conformance-requirements authority and scope ICS #48 to reference
+  it rather than restate it.
+- **(c)** Keep both deliberately, with an explicit written boundary between them.
+
+Recommendation: **(a)**. It matches ADR-0001 (independent standard and catalog) and the
+migration this repository already represents, and it avoids maintaining two requirement
+vocabularies. It is not an agent decision: it moves normative authority between repositories.
+
+### F2 — Unpushed IEC work product (preserved, not lost)
+
+The run that produced this checkpoint also completed an IEC **A2 increment** before the
+repository migration was discovered. It fully specifies the remaining 23 requirements
+(`PS` 3, `AU-003/004`, `EL` 3, `EV` 3, `IV` 3, `DS` 2, `FR` 3, `CD` 2, `IO` 2), bringing
+the inventory to **30 requirements**, each with all twelve record fields, an objective
+acceptance criterion, a technology-neutral test specification (`IEC-TS-*`), and a
+requirement-to-test index. `PS-002` and `AU-002` are marked `provisional` on Q-A5 rather
+than silently settled.
+
+- **Location:** `<automation-workspace>/iec`, branch `docs/conformance-requirements-v0.1`,
+  based on `a9331cc`.
+- **State:** **uncommitted and unpushed.** Deliberately not pushed, because F1 is unresolved
+  and pushing would entrench the dual track.
+- **Validation actually run:** `./scripts/validate.sh` → whitespace clean; lychee 176 links,
+  0 errors; programmatic check confirming 30/30 records carry all twelve fields.
+- **Disposition:** if the owner selects (a), replay this content into
+  `docs/conformance/conformance-requirements.md` under #48. If (b) or (c), commit and push
+  it to IEC PR #29 as the A2 increment.
+
+### F3 — Concurrent invocation overlap (coordination defect, self-fixable)
+
+This invocation started at 17:15Z while run `17:11Z` was still active, because the two runs
+resolve different lock paths: this one used
+`~/.openhands/agent-canvas/maintenance/athena-iec-orynth.lock`; the ICS run used none
+observed in-repo. Overlap is prohibited by the directive.
+
+- **Mitigation taken:** this run touched no file owned by the other run, dispatched no
+  specialist, and produced only this checkpoint update plus a report comment.
+- **Fix:** adopt one canonical lock path for every ATHENA invocation regardless of
+  repository, and record it here so later runs check the same file. Proposed:
+  `~/.openhands/agent-canvas/maintenance/athena-coordination.lock`, containing
+  `<pid> <iso8601> <run-id>`; a run skips if the PID is alive and the timestamp is within
+  30 minutes.
 
 ## Execution state
 
-- **Active UOW at end of run:** #11 prior-art research — deliverable complete and on a reviewable PR; awaiting independent review.
-- **Active branch / worktree:** `docs/research-capability-ontology-prior-art` @ `e0f1390`, pushed to origin (PR #59). Checkpoint worktree at `/tmp/ckpt-wt` on branch `ckpt-run` (this update).
-- **Elapsed:** approximately 24 minutes of the 25-minute budget.
-- **Execution lock:** no other ATHENA invocation observed modifying the worktree.
+- **Active UOW at end of run:** none. Reconciliation-only run; no implementation unit was
+  started, so nothing is left half-finished in a worktree.
+- **Active branches:** unchanged from run `17:11Z` — `docs/research-capability-ontology-prior-art`
+  @ `e0f1390` (PR #59), `docs/ics-v0.1-backlog` @ `4225fd2` (PR #57),
+  `docs/accept-capability-identity-namespace` @ `18ea1c8` (PR #56), and this checkpoint
+  branch (PR #58).
+- **Elapsed:** ~15 minutes; stopped short of the 20-minute UOW because the next cron
+  invocation was due and starting a normative unit could not reach a safe checkpoint.
+- **Execution lock:** held at `~/.openhands/agent-canvas/maintenance/athena-iec-orynth.lock`
+  (PID-scoped). See F3 — the lock path is not shared across runs yet.
 
-## Completed this run
+## Completed by run `ATHENA-2026-12-06T17:11Z` (previous run log)
 
 1. **State recovery.** Confirmed `main` @ `f97917e`; read the checkpoint on `docs/athena-checkpoint`; listed open PRs (#56, #57, #58) and issues (#11, #12, #13, #52, #53, #54, #55).
 2. **Completed the interrupted #11 deliverable.** Prior run left branch `docs/research-capability-ontology-prior-art` pushed with no PR. Wrote `docs/research/capability-ontology-prior-art.md` (259 lines) and linked it from `docs/ontology/README.md`.
@@ -84,20 +157,39 @@ Verdicts are bound to the SHAs shown. Any new commit that changes reviewed files
 
 ## Next eligible task
 
-**UOW: WS-01 #12 — Define capability, boundary and granularity normatively.** Earliest dependency-eligible normative deliverable; prerequisite for #13. Assign METIS (decomposition) then HEPHAESTUS (drafting). Use #11 research as the evidence base. Acceptance requires independent THEMIS review at the exact SHA and APOLLO traceability verification.
+**Blocking decision first: F1.** Until the owner chooses (a), (b) or (c), do not create or
+extend a conformance-requirements document in either repository — that is exactly how the
+dual track gets entrenched.
 
-Secondary eligible work, in order:
+Then, in order:
 
-1. Independent THEMIS + APOLLO review of PR #59; APOLLO confirms `(verify)` dates against primary sources.
-2. Add canonical URLs to the #11 source register.
-3. Add tracked checklist items to #13 for administrative prerequisites.
-4. Add an ADR index to `docs/adr/README.md`.
-5. Start remaining research issues (#19, #25, #32, #39, #46) in parallel.
+1. **Owner decision on F1** (normative authority for conformance requirements).
+2. **UOW: WS-01 #12 — Define capability, boundary and granularity normatively.** Earliest
+   dependency-eligible normative deliverable; prerequisite for #13. Assign METIS
+   (decomposition) then HEPHAESTUS (drafting), using #11 research as the evidence base.
+   Independent THEMIS review at the exact SHA plus APOLLO traceability verification.
+3. Independent THEMIS + APOLLO review of PR #59; APOLLO confirms the `(verify)` citation
+   dates against primary sources.
+4. Adopt the single canonical lock path (F3) so runs cannot overlap again.
+5. Add canonical URLs to the #11 source register; add tracked checklist items to #13 for
+   administrative prerequisites; add an ADR index to `docs/adr/README.md` (main has
+   ADR-0001–0005; ADR-0006 exists only in PR #56).
+6. Start remaining research issues (#19, #25, #32, #39, #46) in parallel.
 
 ## Recovery instructions for the next conversation
 
-1. Read this file from branch `docs/athena-checkpoint`, or the run report comment on #55 if unavailable.
-2. Verify against GitHub: `git fetch`, `git rev-parse origin/main`, `gh pr list --state open`, `gh pr view 59 --json headRefOid,state`.
-3. If PR #59's head is still `e0f1390`, the recorded in-run verdicts remain valid but are NOT independent. Re-run independent THEMIS then APOLLO against that SHA.
-4. Do not merge PRs #56–#59 and do not close #11, #13 or #55 without explicit owner authorization.
-5. Resume at the next eligible task above; update this checkpoint and the #55 report at end of run.
+1. Read this file from branch `docs/athena-checkpoint`, or the run report comment on #55 if
+   unavailable.
+2. Verify against GitHub: `git fetch`, `git rev-parse origin/main`, `gh pr list --state open`,
+   `gh pr view 59 --json headRefOid,state`.
+3. **Check F1 first.** If the owner has not decided, do not write conformance requirements.
+   If decided (a), check out the IEC worktree noted in F2 and replay it into
+   `docs/conformance/conformance-requirements.md` under #48.
+4. If PR #59's head is still `e0f1390`, the recorded in-run verdicts remain valid but are
+   NOT independent. Re-run independent THEMIS then APOLLO against that SHA.
+5. Do not merge PRs #56–#59 and do not close #11, #13 or #55 without explicit owner
+   authorization.
+6. Check the canonical lock path before starting work; skip the run if another invocation
+   is active.
+7. Resume at the next eligible task above; update this checkpoint and the #55 report at end
+   of run.
