@@ -4,6 +4,7 @@
 **Milestone:** [#1 — ICS v0.1 — Normative Semantic Foundation](https://github.com/anotherhale/intelligent-capability-standard/milestone/1)  
 **Backlog snapshot:** `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`  
 **Date:** 2026-12-05  
+**Backlog count:** 50 issues (6 workstreams + 44 subordinate). The milestone also contains a separate coordination record issue (#55), excluded from this count and from the review snapshot.  
 **Coordinator:** ATHENA · **Planning owner:** METIS · **Independent reviewer:** THEMIS · **Verification owner:** APOLLO
 
 > This is a planning and traceability artifact. It is not a normative specification and does not confer conformance or certification. GitHub issue bodies are authoritative for scope, acceptance criteria and dependencies.

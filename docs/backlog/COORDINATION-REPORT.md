@@ -24,7 +24,7 @@ Establish the formal GitHub standards-development backlog for ICS v0.1, covering
 - 1 milestone: ICS v0.1 — Normative Semantic Foundation.
 - 6 workstream parent issues.
 - 44 subordinate issues.
-- 50 issues total, all assigned to the milestone.
+- 50 backlog issues plus 1 coordination record, all assigned to the milestone.
 - 44 native sub-issue links.
 - 73 native blocked-by dependency links.
 - 16 new labels plus 1 reused existing label.
@@ -111,7 +111,7 @@ No owner decision was approved in this run.
 
 ## 11. APOLLO verification record
 
-**Target:** milestone #1, 50 issues, snapshot `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`.  
+**Target:** milestone #1, 50 backlog issues (the coordination record is excluded from the snapshot), snapshot `8a413c9973457e31435ef9249928ff68206f56c7a3ea645610294fb4fa2923f7`.  
 **Verdict:** **VERIFIED_WITH_GAPS**
 
 **Checks actually run:**
@@ -123,9 +123,9 @@ No owner decision was approved in this run.
 
 **Results:**
 
-- 50 of 50 expected issues are in the milestone.
+- 50 of 50 expected backlog issues are in the milestone.
 - 6 parent workstreams and 44 subordinate issues.
-- 0 missing required sections across all 50 issues.
+- 0 missing required sections across all 50 backlog issues.
 - 0 label mismatches; 0 parent-link mismatches; 0 dependency mismatches.
 - 73 of 73 expected dependency edges present; no cycles.
 - All six workstreams have native sub-issue links.
