@@ -95,7 +95,7 @@ verification strategy. All are `proposed`.
 
 ### ICS-ONT-007 — Boundary: workflows and processes
 
-- **Level:** MUST
+- **Level:** MUST NOT
 - **Statement:** A workflow or process MUST NOT be defined as a primitive capability; where a workflow is offered as a capability it is a composite capability under WS-05.
 - **Actor:** capability author
 - **Condition:** whenever a sequence of steps is proposed as a capability
