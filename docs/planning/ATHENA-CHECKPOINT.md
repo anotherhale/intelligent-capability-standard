@@ -66,6 +66,8 @@ Observation and 6/6 Disconfirming-evidence paragraphs; 35 source rows; 31 `(veri
 disclosed; 0 broken relative links in both changed files. No CI exists and `main` has no branch
 protection, so no CI result is claimed.
 
+**Coordination lock (ARGUS finding).** `~/.openhands/agent-canvas/maintenance/athena-coordination.lock` still held the 20:14Z run's entry (PID 66255) when this run started. That PID was dead, and the 21:14Z and 22:00Z runs neither reclaimed nor released it. This run took over the stale lock, recorded itself in it, and released it at end of run. Next invocation must treat a dead-PID lock as stale and take over rather than skip work.
+
 **Not done, deliberately.** Nothing merged (OD-10 owner merge authorization still open). #25 not
 closed (citation-currency pass and arm's-length review outstanding). #7 not closed (child issues
 #26–#31 remain). No schema, serialization policy, dialect or tooling adopted. No owner question in
