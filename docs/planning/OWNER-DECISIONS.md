@@ -26,7 +26,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | OD-02 | Remaining capability identity semantics | #13 | DECIDED — Q1-B, Q2-C, Q3-D, Q4-A | #13 normative identity deliverable, #16, #33 |
 | OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
-| OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
+| OD-05 | Controlled-vocabulary governance and extension | #21 | OPTIONS PREPARED | #22, #23, #24 |
 | OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
 | OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
@@ -142,19 +142,28 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 - **Decision question:** Are ICS vocabularies open or closed, who may extend them, how are
   extension namespaces governed, and what deprecation and replacement semantics apply?
 - **Context and constraints:** tracked in #21 (WS-02). Without governance, values are added ad
-  hoc, vendor extensions collide, and deprecated terms persist.
-- **Options:** not yet prepared. The issue names the sub-questions: open vs closed vocabularies,
-  extension authority, namespace governance, deprecation and replacement, external mappings.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #19 research is unstarted.
+  hoc, vendor extensions collide, and deprecated terms persist. #19 research is now merged and
+  grounds the brief. Six coupled sub-decisions: open/closed, extension namespaces, deprecation,
+  versioning, external mapping, and dimension-set mutability.
+- **Brief:** [`decision-briefs/OD-05-vocabulary-governance.md`](decision-briefs/OD-05-vocabulary-governance.md).
+- **Options:** prepared in the brief, with Q1–Q6 each carrying options and impacts.
+- **Recorded recommendation:** Q1-C (closed authoritative core plus namespaced extension path),
+  Q2-A (reverse-DNS extensions), Q3-A (retain-with-reason-and-replacement), Q4-B (explicit
+  per-release change set), Q5-A (graded mapping by reference), Q6-B (extensible under governance).
+  Recorded by HEPHAESTUS/METIS; not selected.
+- **Rationale (as recorded):** matches the observed failure modes (uncontrolled local extension,
+  deprecation-by-deletion, mapping-precision inflation) with mechanisms ICS can operate without an
+  editorial institution.
 - **Interoperability impact:** open vocabularies improve mapping to external taxonomies but
-  weaken comparability; closed vocabularies invert that trade-off.
+  weaken comparability; closed vocabularies invert that trade-off; graded mapping prevents false
+  `exactMatch` claims.
 - **Reversibility and migration:** closing an open vocabulary requires deprecating values
-  already in use; extension namespaces can be added later more cheaply.
-- **Downstream work affected:** #22, #23, #24 and all classification in the catalog.
+  already in use; extension namespaces can be added later more cheaply; a deleted value cannot be
+  restored without reuse.
+- **Downstream work affected:** #20, #22, #23, #24 and all classification in the catalog.
 - **Consequence of deferral:** WS-02 normative work cannot start; classification stays
   illustrative.
-- **Owner approval requested:** none yet — a brief must be prepared first (#19 evidence).
+- **Owner approval requested:** choose one option per Q1–Q6 on #21.
 
 ## OD-06 — Normative schema designation and serialization
 
@@ -295,3 +304,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-06 | OD-05 prepared: brief added, status OPEN → OPTIONS PREPARED, recommendations recorded. OD-10 context reconciled to merged state (#56/#59/#60/#62/#63/#64 merged; six PRs open). | `ATHENA-ICS-2026-12-06T23:41Z` |
