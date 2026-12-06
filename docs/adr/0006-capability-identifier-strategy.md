@@ -1,8 +1,8 @@
 # ADR-0006: Capability Identifier Strategy
 
-- **Status:** Accepted
+- **Status:** Proposed (owner-selected direction; normative specification pending)
 - **Decision date:** 2026-12-06
-- **Decision authority:** ICS project owner
+- **Decision authority:** ICS project owner (authorization recorded separately in D-013)
 - **Scope:** Capability identity, namespace strategy and capability-version identity
 - **Related work:** WS-01 — Capability Ontology and Identity; issue #13
 
@@ -12,11 +12,11 @@ ICS requires capability identifiers that remain stable across renames, are globa
 
 The namespace must have an accountable allocation authority. A domain name alone does not establish that authority or prove legal control.
 
-## Decision
+## Proposed direction
 
-1. ICS uses persistent HTTPS URIs as the canonical form of capability identifiers.
-2. The provisional namespace domain is **`intelligentcapability.org`**.
-3. The provisional identifier base is **`https://id.intelligentcapability.org`**.
+1. Use persistent HTTPS URIs as the canonical form of capability identifiers.
+2. Use **`intelligentcapability.org`** as the provisional namespace domain.
+3. Use **`https://id.intelligentcapability.org`** as the provisional identifier base.
 4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published semantic version of that capability.
 5. A capability rename MUST NOT change its canonical identifier. Renamed or retired names are represented through governed aliases that resolve to the canonical identifier.
 6. Canonical identifiers MUST NOT be reassigned or recycled, including after deprecation or retirement.
@@ -31,34 +31,35 @@ https://id.intelligentcapability.org/capabilities/{capability-id}/versions/{vers
 https://id.intelligentcapability.org/aliases/{alias}
 ```
 
-These URI shapes illustrate the decision; exact path grammar, identifier syntax, alias resolution behavior and version semantics are specified by the WS-01 normative deliverable.
+These URI shapes illustrate the proposed direction; exact path grammar, identifier syntax, alias resolution behavior and version semantics belong in the WS-01 normative deliverable.
 
 ## Alternatives considered
 
-- **`ics.org`:** concise, but not selected because the short name is ambiguous and the domain is associated with an existing organization.
-- **`ics.ai`:** concise and AI-oriented, but not selected because it is associated with an existing AI business and would overemphasize AI relative to ICS's broader scope.
-- **`ics-standard.org`:** descriptive, but less directly aligned with the standard's full name.
-- **Reverse-DNS identifiers:** rejected as the canonical capability identity because they couple identity allocation to contributor-controlled domains and complicate a single globally governed namespace.
-- **URN or content-addressed identifiers:** not selected as the canonical public identifier form; content addressing identifies content rather than the enduring capability concept, while URN resolution and namespace governance would require a separate operational scheme.
+- **`ics.org`:** not selected; the short name is ambiguous and does not communicate the full standard name.
+- **`ics.ai`:** not selected; it overemphasizes AI even though ICS is intended to cover capabilities beyond AI.
+- **`ics-standard.org`:** not selected; it is descriptive but less directly aligned with the standard's full name.
+- **Reverse-DNS identifiers:** not selected as the canonical capability identity because they couple identity allocation to contributor-controlled domains and complicate a single globally governed namespace.
+- **URN or content-addressed identifiers:** not selected as the canonical public identifier form. Content addressing identifies content rather than the enduring capability concept; URN resolution and namespace governance would require a separate operational scheme.
 
-## Consequences
+## Consequences and follow-up
 
-### Positive
+### Expected benefits
 
-- Capability identity is stable across renames and version evolution.
+- Capability identity remains stable across renames and version evolution.
 - The namespace has one accountable allocation authority.
 - Capability versions can be immutable and independently referenced.
 - Implementations and providers can publish realizations without owning canonical capability identity.
 - HTTPS identifiers are naturally linkable and can support resolution.
 
-### Trade-offs and follow-up
+### Constraints and unresolved work
 
 - The domain is **provisional** until registration and legal review are completed. This ADR does not claim that ICS currently owns or controls it.
 - The project must establish the legal entity or governance body authorized to control the namespace, including authority succession if that body changes or ceases to exist.
 - Resolution, redirects, long-term preservation and migration behavior must be designed so identifiers remain durable if hosting or domain arrangements change.
 - The normative identity specification must define exact identifier grammar, version identity, alias lifecycle, collision handling, deprecation and resolution requirements.
+- Compatibility, conformance and interoperability impacts must be analyzed in the normative deliverable.
 - No catalog, registry, validator or runtime implementation is authorized by this ADR.
 
-## Owner authorization
+## Owner authorization (recorded separately)
 
-The ICS project owner explicitly selected `intelligentcapability.org` as the provisional namespace domain and approved proceeding with this identity strategy on 2026-12-06. The decision is recorded in `docs/DECISIONS.md` as D-013 and in the owner comment on issue #13.
+The ICS project owner selected `intelligentcapability.org` as the provisional namespace domain and authorized proceeding with this identity direction on 2026-12-06. That authorization is recorded separately as **D-013** in `docs/DECISIONS.md` and in the owner comment on issue #13. This ADR remains a proposal record; it does not itself assert acceptance. The normative identity deliverable remains subject to independent THEMIS review and APOLLO verification before finalization.
