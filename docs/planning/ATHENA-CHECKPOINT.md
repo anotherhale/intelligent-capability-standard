@@ -4,15 +4,53 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-IEC-ORYNTH-2026-12-06T17:45Z`
-- **Timestamp:** 2026-12-06T17:45Z (window 17:45–18:05Z)
-- **Scope:** IEC + Orynth (conformance stream held on F1; see below)
-- **Repository:** `anotherhale/intelligent-evolution-computing` (work); `anotherhale/orynth` (sync only)
-- **Main SHAs at run start:** IEC `4e8ce99`; Orynth `a9fd30d` (both unchanged; nothing merged)
-- **Working branch:** IEC `docs/manual-reference-cycle-mrc-001` @ `076d03ca9515171a456fa669f01ef782f87faf2f`
-- **Checkpoint location:** this file; full run checkpoint mirrored as a comment on IEC #26
-- **Checkpoint persistence:** branch + PR #58; not yet on `main`
-- **Previous run:** `ATHENA-2026-12-06T17:41Z` (ICS-only; report below)
+- **Run ID:** `ATHENA-ICS-2026-12-06T11:10Z`
+- **Timestamp:** 2026-12-06T11:10Z (ICS-only run; no other repository touched)
+- **Scope:** ICS — WS-01 capability identity (PR #56 remediation and re-review)
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; nothing merged)
+- **Active branch:** `docs/accept-capability-identity-namespace` @ `2e01f3964d35870df5029dc8c006900b0e755b08` (pushed)
+- **Checkpoint location:** this file; summary mirrored on ICS #55
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; not on `main`
+- **Previous run:** `ATHENA-IEC-ORYNTH-2026-12-06T17:45Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T11:10Z`
+
+Remediated the THEMIS findings on ICS PR #56, created the missing prerequisite tracker, and
+re-ran both gates against one SHA. Merged nothing; closed nothing.
+
+- **Work completed:**
+  - Issue **#61** created — `Governance: designate ICS namespace authority and complete
+    domain and legal prerequisites` (labels `standards-development`, `needs-owner-decision`,
+    `ws-01`). Carries the owner-decision list and acceptance criteria for namespace authority
+    designation and succession, domain registration and legal ownership, legal review, and
+    resolution/preservation arrangements.
+  - ICS PR **#56** commit `2e01f39`:
+    - D-013 heading → `(direction accepted; normative specification pending)`.
+    - D-013 and ADR-0006 now reference #61 as the prerequisite tracker.
+    - New `### Prerequisite tracking` subsection in ADR-0006; adds no RFC 2119 requirement.
+    - Version-identity terminology unified to "capability version identity syntax,
+      immutability and compatibility" in `ARCHITECTURE.md`, D-013 and ADR-0006.
+  - PR #56 description updated; issue #13 commented with gate results and unmet criteria.
+- **Verdicts (both at exact SHA `2e01f39`, base `f97917e`):**
+  - THEMIS: **APPROVE_WITH_NOTES** — no blocking findings; MEDIUM prerequisite-tracking
+    finding remediated; requirement-identifier LOW accepted as deferred to #17/ADR-0007.
+    Independence limitation recorded: reviewer was the coordinating agent, not arm's length.
+  - APOLLO: **VERIFIED_WITH_GAPS** — 13/13 mechanical checks pass (scope, status, links,
+    `git diff --check`, no new normative text, no implementation artifacts).
+- **Unfinished:** `docs/ontology/identity.md` and `docs/ontology/examples/identity.md` are
+  still unwritten. Issue #13 stays open.
+- **Blockers:** #12 (capability granularity, owner decision) is unstarted and gates final
+  identity semantics; #61 owner decisions outstanding. PR #56 must not be merged by the agent.
+- **Owner decisions requested:** #61 — designate the namespace authority and succession,
+  confirm domain registration and legal ownership, approve legal review, and choose the
+  resolution/preservation arrangement.
+- **Next eligible task:** WS-01 identity drafting preparation — METIS/PROMETHEUS decision
+  brief for #12 granularity, which does not prejudge the #61 administrative answers. #17
+  remains dependency-free if drafting work is preferred.
+- **Restart point:** worktree clean; `git checkout docs/accept-capability-identity-namespace`
+  and confirm `git rev-parse HEAD` is `2e01f39`, then read the THEMIS and APOLLO comments on
+  PR #56 before any further change.
 
 ## Run report — `ATHENA-IEC-ORYNTH-2026-12-06T17:45Z`
 
