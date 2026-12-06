@@ -21,6 +21,48 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
 - **Previous run:** `ATHENA-ICS-2026-12-06T22:00Z` (report below)
 
+## Latest run
+
+- **Run ID:** `ATHENA-ICS-2026-12-06T22:40Z`
+- **Timestamp:** 2026-12-06T22:40Z (ICS-only run)
+- **Scope:** ICS — produce the WS-04 realization, declaration and provenance prior-art research (#32)
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
+- **Active branch:** `docs/athena-checkpoint` (this file); work branch `docs/ws04-realization-declaration-prior-art` @ `8613e81`
+- **Open PRs and heads after this run:**
+  - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e813f3e577a2a1ccc9923664f2db95ca0a10` — WS-04 research for #32; THEMIS + APOLLO same-harness passes at that SHA; **not merged** (OD-10 pending)
+  - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2e7cf1a67f1f4c38d303a1b31d573bd50d` — WS-03 research for #25; gated; **not merged**
+  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3cad2b98906fc974396eafc476e74fbc71` — WS-06 research for #46; gated; **not merged**
+  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; gated; **not merged**
+  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**
+  - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — backlog docs; **not merged** (no review gates run)
+- **Merged this run:** none
+- **Checkpoint location:** this file; summary mirrored on ICS #55
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
+- **Previous run:** `ATHENA-ICS-2026-12-06T22:16Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T22:40Z`
+
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` and reconciled against GitHub: #56 MERGED; #57/#58/#65/#66/#67 open and unmerged; #68 did not exist. No coordination lock file was present at start (the prior run released it), so this run created and held the lock. The owner has not yet answered OD-02 (#13) or OD-10 (merge authorization).
+
+**UOW selected and completed.** Issue #32 (WS-04 research, "may start immediately", dependency-free, unstarted). It advances an entirely unstarted workstream and unblocks #33. No open PR touched `docs/research/realization-declaration-prior-art.md` or `docs/implementation-models/README.md`.
+
+**Delivered. PR #68** (`docs/ws04-realization-declaration-prior-art`, head `8613e81`):
+- `docs/research/realization-declaration-prior-art.md` — 206 lines, informative. Six comparison sections (supplier/conformity declarations; attestation and provenance frameworks; SBOM and component identity; model/system/capability documentation; signature/transparency/revocation; agent/tool/skill manifests), each with an Observation and a Disconfirming-evidence paragraph. §7 nine cross-cutting failure modes; §8 implications for #33–#38; §9 six owner questions; §10 a 35-source register; §11 non-transfer statement.
+- `docs/implementation-models/README.md` — "Research inputs" link (+4).
+
+**Gates (same-harness, not arm's-length; both at exact head `8613e81`).**
+- THEMIS: APPROVE_WITH_NOTES, 0 blocking. Conditions: 35 `(verify)` marks must stay until confirmed; source dates/editions need APOLLO confirmation before #32 acceptance; non-transfer statement present.
+- APOLLO: VERIFIED_WITH_GAPS. Mechanical checks all pass (below). Gaps: source dates/editions not re-fetched; no arm's-length review; no CI.
+
+**Validation actually run at `8613e81`.** 206 lines; 12 `##` sections; 6 comparison tables; 6/6 Observation and 6/6 Disconfirming-evidence paragraphs; 35 source rows; 35 `(verify)` marks disclosed; 0 uppercase RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 0 broken relative links; `git diff --check` clean; PR files limited to the two declared paths. No CI exists and `main` has no branch protection.
+
+**Coordination lock.** No lock file existed at start. This run created it (`run_id=ATHENA-ICS-2026-12-06T22:40Z`) and released it at end of run.
+
+**Not done, deliberately.** Nothing merged (OD-10 owner merge authorization still open). #32 not closed (citation-currency pass and arm's-length review outstanding). #8 not closed (child issues #33–#38 remain). No declaration, attestation or BOM format adopted. No owner question in §9 answered. #57 and #58 still ungated.
+
+**Next eligible UOW.** (a) Gate PR #57 (backlog) and #58 (checkpoint) with THEMIS/APOLLO; (b) citation-currency pass on the #25/#32/#46 registers, removing `(verify)` only where confirmed; (c) WS-05 #39 prior-art research (still unstarted, dependency-free); (d) OD-06 (#31) brief assembled from #25 §9; (e) nothing in WS-04 may become normative until #33 prerequisites and owner decisions are recorded.
+
 ## Run report — `ATHENA-ICS-2026-12-06T22:16Z`
 
 **Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch
