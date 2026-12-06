@@ -4,19 +4,62 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T20:49Z`
-- **Timestamp:** 2026-12-06T20:49Z (ICS-only run)
-- **Scope:** ICS — post-merge integration and review recovery; merge #60 then #62 after review gates
+- **Run ID:** `ATHENA-ICS-2026-12-06T21:14Z`
+- **Timestamp:** 2026-12-06T21:14Z (ICS-only run)
+- **Scope:** ICS — prepare the OD-02 capability identity decision brief (critical path for #13)
 - **Repository:** `anotherhale/intelligent-capability-standard`
-- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (advanced by ATHENA merging #60 then #62, with owner merge authorization)
-- **Active branch:** `docs/athena-checkpoint` (this file)
+- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
+- **Active branch:** `docs/athena-checkpoint` (this file); work branch `docs/od02-identity-decision-brief` @ `5ed47be`
 - **Open PRs and heads after this run:**
+  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at that SHA; **not merged** (owner merge authorization pending)
   - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**
   - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — backlog docs; **not merged** (no review gates run)
-- **Merged this run:** #60 (`fd1f66b` → merge `93f976c`), #62 (`913a780` → merge `d83e78e`)
+- **Merged this run:** none
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T21:40Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T20:49Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T21:14Z`
+
+**Recovery.** `main` at `d83e78e`. Owner had merged #56/#59/#60/#62/#63/#64; #57 and #58 remain
+open and ungated. The directive's §8 priority (gate PR #56) is already satisfied by owner action.
+Issue #13 is still open because OD-02 had no decision brief, so the owner had nothing to decide
+against.
+
+**UOW selected.** Prepare the OD-02 decision brief (METIS/PROMETHEUS), which §6 explicitly
+requires for every unresolved decision and which unblocks the foundational #13. Dependency-eligible
+and conflict-free: no open PR touches `docs/planning/decision-briefs/` or `OWNER-DECISIONS.md`.
+
+**Delivered.**
+- **PR #65** (`docs/od02-identity-decision-brief`, head `5ed47be`):
+  - `docs/planning/decision-briefs/OD-02-capability-identity-semantics.md` — informative brief
+    with four sub-decisions (Q1 identifier grammar, Q2 version identity, Q3 alias/resolution, Q4
+    identity-coupled relationships), each with options, a recorded recommendation, rationale,
+    interoperability and reversibility impact; plus downstream work, deferral consequence and an
+    explicit owner-approval request.
+  - `docs/planning/OWNER-DECISIONS.md` — OD-02 `OPEN` → `OPTIONS PREPARED`, brief linked,
+    recommendation recorded, change-log row added.
+- **#13 comment** — owner decision request with the option table and link to the brief.
+
+**Gates (same-harness, not arm's-length — both at exact head `5ed47be`).**
+- THEMIS: APPROVE_WITH_NOTES, 0 blocking. T1 (MEDIUM, time-ordered token metadata leak) and T3
+  (LOW, supersession overlap with #14) remediated in `5ed47be`; T2/T4/T5 non-blocking.
+- APOLLO: VERIFIED_WITH_GAPS, 12/12 mechanical checks pass, 0 fail. Gaps: no arm's-length review,
+  no owner decision, no CI.
+
+**Validation actually run at `5ed47be`.** `git diff --check` clean; diff limited to the two
+declared files (+320/−6); 0 broken relative links (5 brief links + 1 register link); 0 uppercase
+RFC 2119 keywords in the brief; 0 new `ICS-*-NNN` identifiers (only `ICS-ONT-009`/`010`
+references); 14/14 sections and all 9 required brief elements present; PR head re-confirmed equals
+the reviewed SHA after the final push. No CI exists and `main` has no branch protection.
+
+**Not done, deliberately.** Nothing merged (no owner merge authorization for #65; #57/#58 still
+ungated). No owner decision taken. #13, #12, #17 not closed. ADR-0006/ADR-0007 remain Proposed.
+No normative `docs/ontology/identity.md` drafted (gated on the owner's Q1–Q4 choice).
+
+**Next eligible UOW.** (a) Gate PR #57 (backlog) and #58 (checkpoint) with THEMIS/APOLLO and merge
+if owner-authorized; (b) once the owner records Q1–Q4 on #13, draft the normative
+`docs/ontology/identity.md`; (c) #46 WS-06 research is eligible if the identity path stays blocked.
 
 ## Run report — `ATHENA-ICS-2026-12-06T20:49Z`
 
