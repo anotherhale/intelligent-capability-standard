@@ -57,6 +57,15 @@ touched this run; its `3d0b943` verdicts remain valid and unmerged.
 **Elapsed.** ~20 minutes. Stopped at a safe boundary: PR #63 pushed with both verdicts at one
 SHA, nothing dirty in any worktree.
 
+**Correction carried out in-run (MNEMOSYNE duty).** The previous checkpoint said PR #56's
+verdicts were stale at `18ea1c8`. That was wrong: #56 was re-reviewed at `2e01f396` at 18:14Z
+with THEMIS APPROVE_WITH_NOTES and APOLLO VERIFIED_WITH_GAPS (13/13). This run re-checked the
+claim against GitHub, found the stale statement, and corrected it here and in the #55 report.
+A supplementary mechanical pass at `2e01f39` (0 broken relative links across the whole tree,
+clean whitespace, no stale version-identity phrasing, `#61` prerequisite tracking present)
+found no defect. Lesson for the next run: verify each PR's verdict SHA against the PR head
+rather than trusting the previous checkpoint's summary row.
+
 ## Run report — `ATHENA-ICS-2026-12-06T19:10Z`
 
 Ran both gates on PR #62 at `a5d0954`, remediated every blocking finding, and re-ran both gates
@@ -359,9 +368,10 @@ observed in-repo. Overlap is prohibited by the directive.
 
 ## In progress / not finished
 
-- **No independent (arm's-length) review exists for any open PR.** Every verdict on record
+- **No arm's-length review exists for any open PR.** Every verdict on record
   (#56, #59, #60, #62, #63) was produced by the coordinating harness in a separate read-only
-  pass. #56's verdicts are additionally stale: bound to `18ea1c8`, head now `2e01f396`.
+  pass. All five are bound to the current head SHA, so none is stale — the gap is independence,
+  not freshness.
 - **Five owner-decision briefs are still unwritten** (OD-02 #13, OD-05 #21, OD-06 #31,
   OD-07 #45, OD-08 #52). Their prerequisite research (#19, #25, #39, #46) is unstarted, so no
   WS-02..WS-06 normative work is eligible.
@@ -378,7 +388,7 @@ Verified via `gh pr list` at 2026-12-06T19:47Z. Nothing merged; `main` remains `
 
 | PR | Head SHA | State | Notes |
 |---|---|---|---|
-| #56 | `2e01f396` | OPEN, MERGEABLE | Identity namespace direction. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at `18ea1c8`; head has since advanced, so **both verdicts are stale** and must be re-run before merge. |
+| #56 | `2e01f396` | OPEN, MERGEABLE | Identity namespace direction. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS (13/13) **at this exact SHA** (18:14Z re-review). Current and valid; no commits since. |
 | #57 | `4225fd21` | OPEN, MERGEABLE | Backlog + coordination report. Refs #55. |
 | #58 | `0d0f9c65` | OPEN, MERGEABLE | This checkpoint. Advanced again by this run. |
 | #59 | `e0f13900` | OPEN, MERGEABLE | #11 prior-art research. Verdicts at `e0f1390` (in-run, not independent). |
@@ -443,13 +453,15 @@ Then, in order:
 
 1. **Owner decisions** — OD-01, OD-04 and OD-09 already have briefs; the cheapest owner action
    is to answer those three. OD-10 (merge order) unblocks integration of six PRs.
-2. **Re-run gates on PR #56 at `2e01f396`.** Its verdicts are bound to `18ea1c8` and the head
-   has advanced, so they are stale. THEMIS then APOLLO, per the issue #13 order.
+2. **Confirm PR #56 needs no new gate.** Its verdicts are already at the current head
+   `2e01f396` (18:14Z). Re-run only if the head moves. The `19:40Z` run re-checked it
+   mechanically (0 broken links tree-wide, clean whitespace, no stale terminology) and found
+   nothing new.
 3. **Prepare the missing briefs** for OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52) and
    OD-02 (#13), starting the parallel research (#19, #25, #39, #46) each depends on. These are
    the only WS-02..WS-06 work that is dependency-eligible today.
-4. Independent THEMIS + APOLLO review of PR #59, #60, #62 by a party other than the
-   coordinating harness; all three currently carry in-run verdicts only.
+4. Independent THEMIS + APOLLO review of PR #56, #59, #60, #62 and #63 by a party other than
+   the coordinating harness; all five currently carry in-run verdicts only.
 5. Add canonical URLs to the #11 source register and confirm the `(verify)` citation dates.
 6. Add an ADR index to `docs/adr/README.md` (main has ADR-0001–0005; ADR-0006 is in PR #56,
    ADR-0007 in PR #60).
@@ -463,8 +475,8 @@ Then, in order:
 3. Read `docs/planning/OWNER-DECISIONS.md` on branch `docs/owner-decision-register` (PR #63).
    That is the current decision state. Do not re-derive it from issue threads.
 4. **Check OD-09 / F1 first.** If undecided, do not write conformance requirements anywhere.
-5. If PR #56's head is still `2e01f396`, its recorded verdicts are stale — re-run THEMIS then
-   APOLLO before any merge discussion.
+5. PR #56's verdicts are current at `2e01f396`. Do not re-gate unless its head moves; if it
+   does, re-run THEMIS then APOLLO per the issue #13 order.
 6. Do not merge PRs #56–#63 and do not close #11, #12, #13, #17 or #55 without explicit owner
    authorization.
 7. Check `~/.openhands/agent-canvas/maintenance/athena-coordination.lock` before starting; the
