@@ -53,15 +53,18 @@ acceptance criterion, a technology-neutral test specification (`IEC-TS-*`), and 
 requirement-to-test index. `PS-002` and `AU-002` are marked `provisional` on Q-A5 rather
 than silently settled.
 
-- **Location:** `<automation-workspace>/iec`, branch `docs/conformance-requirements-v0.1`,
-  based on `a9331cc`.
-- **State:** **uncommitted and unpushed.** Deliberately not pushed, because F1 is unresolved
-  and pushing would entrench the dual track.
+- **Location:** `anotherhale/intelligent-evolution-computing`, branch
+  **`hold/conformance-requirements-a2` @ `24e291b`** — a preservation branch with **no pull
+  request**, so it cannot be mistaken for an active change proposal. The working copy is also
+  in the automation workspace under `iec/`.
+- **State:** committed and pushed to the hold branch only. Deliberately not pushed to
+  `docs/conformance-requirements-v0.1` (PR #29), because that would entrench the dual track
+  before F1 is decided.
 - **Validation actually run:** `./scripts/validate.sh` → whitespace clean; lychee 176 links,
   0 errors; programmatic check confirming 30/30 records carry all twelve fields.
 - **Disposition:** if the owner selects (a), replay this content into
-  `docs/conformance/conformance-requirements.md` under #48. If (b) or (c), commit and push
-  it to IEC PR #29 as the A2 increment.
+  `docs/conformance/conformance-requirements.md` under #48. If (b) or (c), fast-forward PR #29
+  to `24e291b`. Delete the hold branch once either lands.
 
 ### F3 — Concurrent invocation overlap (coordination defect, self-fixable)
 
