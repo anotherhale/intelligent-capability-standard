@@ -4,15 +4,73 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T18:41Z`
-- **Timestamp:** 2026-12-06T18:41Z (ICS-only run)
-- **Scope:** ICS — WS-01 issue #12 (capability definition, boundary, granularity)
+- **Run ID:** `ATHENA-ICS-2026-12-06T19:10Z`
+- **Timestamp:** 2026-12-06T19:10Z–19:33Z (ICS-only run)
+- **Scope:** ICS — WS-01 issue #12: independent THEMIS review, APOLLO verification, and bounded
+  remediation of PR #62
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; nothing merged)
-- **Active branch:** `docs/ws01-capability-definition` @ `a5d09548eecb46b4dd1fed8cf74ebe2848a58f6d` (PR #62, pushed)
+- **Active branch:** `docs/ws01-capability-definition` @ `3d0b94375faaa7a6c447d54123064573d06b5024`
+  (PR #62, pushed; advanced from `a5d0954` by this run)
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; not on `main`
-- **Previous run:** `ATHENA-ICS-2026-12-06T11:10Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T18:41Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T19:10Z`
+
+Ran both gates on PR #62 at `a5d0954`, remediated every blocking finding, and re-ran both gates
+at the resulting SHA `3d0b943`. Merged nothing; closed nothing.
+
+- **Gates (all at one SHA each, verdicts posted as PR comments):**
+  - THEMIS `a5d0954` → **CHANGES_REQUESTED** (3 blocking, 6 non-blocking).
+    Blocking: (B1) the document cited `docs/research/capability-ontology-prior-art.md`,
+    `docs/TRACEABILITY.md`, `docs/ontology/TERMINOLOGY.md` and ADR-0007, none of which exist at
+    that commit or on `main` (they live on PR #59 `e0f1390` and PR #60 `814ae6c`), and §6.3
+    claimed alignment with an unpublished register; (B2) ONT-007 admitted a single-outcome
+    workflow as a primitive via an ONT-009 exception while §3 said the opposite; (B3) ONT-005's
+    verification justified rejecting an artifact by "fails ONT-004", which is false for
+    substitutable artifacts, and the flaw was load-bearing through ONT-011's admission test.
+  - APOLLO `a5d0954` → **NOT_VERIFIED** (7/13 criteria pass, 3 partial, 3 fail).
+  - THEMIS `3d0b943` → **APPROVE_WITH_NOTES** (0 blocking; N7 §3 row 3 circularity, N8 §6.2
+    self-referential gate listing).
+  - APOLLO `3d0b943` → **VERIFIED_WITH_GAPS** (9/13 pass, 2 partial, 2 unmet: terminology
+    reconciliation and identifier-scheme ratification, both owned by #17).
+- **Remediation committed (HEPHAESTUS):**
+  - `92c1dc9` — ONT-005 rationale replaced with the ONT-001/002/009 test and the WS-04
+    permission moved to informative rationale; ONT-007 exception removed and workflow
+    prohibition stated plainly; ONT-008 and ONT-012 reduced to one obligation each; ONT-006
+    actor widened to "capability author and delivery publisher"; §3 row precedence fixed;
+    §5 identifiers marked provisional with the #17/PR #60 dependency stated; §6 rewritten to
+    record the incomplete terminology reconciliation, the `DOMAIN-MODEL.md` plural-outcome
+    conflict, the undefined `offering`/`deployment`/`delivery form` terms and the WS-03
+    contract dependency as open, not resolved.
+  - `3d0b943` — ICS-ONT-007 `Level` aligned with its statement (`MUST NOT`).
+  - Net effect on `a5d0954..3d0b943`: one file, 32 insertions / 22 deletions.
+- **Verification actually run at `3d0b943`:** `git diff --check` clean; 12 unique
+  `ICS-ONT-001..012`; 12 statements; only ONT-009 and ONT-011 carry two normative keywords
+  (rule plus consequence, accepted); the only normative keyword occurrence outside §2 is the
+  §1 RFC 2119 boilerplate; 0 broken relative links across the three changed files; worktree
+  clean. No CI exists on the repository and `main` has no branch protection, so nothing is
+  continuously enforced.
+- **Work left unfinished:** owner decision on the canonical granularity level (§4.1, options
+  a/b/c); owner authorization for merge order (#59 → #60 → #62); arm's-length review by a party
+  outside this harness. #12 stays open; #13 stays gated.
+- **Blockers:** canonical granularity (owner); identifier scheme ratification (#17, PR #60);
+  terminology register (#17, PR #60); prior-art research (#11, PR #59) is informative only.
+- **Owner decisions requested:** (1) canonical granularity level for #12; (2) merge
+  authorization and order for #59, #60, #62; (3) unchanged and still open: #61 namespace
+  authority/domain/legal, #21, #31, #45, #52, F1 conformance authority.
+- **Next eligible task:** if the owner answers §4.1, apply the chosen level and re-run the gates
+  at the new SHA. Otherwise the highest-value unblocked work is #16 (identity separation) or a
+  research issue (#19, #25, #32, #39, #46), none of which depend on #12's pending decision.
+- **Restart point:** `git fetch origin docs/ws01-capability-definition && git checkout
+  docs/ws01-capability-definition`; confirm `HEAD` is `3d0b943` and the worktree is clean. Read
+  the four gate comments on PR #62 and this report before changing anything. Do not re-open
+  findings B2, B3, N1, N4, N6 — they are closed at `3d0b943`.
+- **Risks:** six documentation PRs open (#56, #57, #58, #59, #60, #62) and review debt is now the
+  main constraint; #60 and #62 both edit `docs/ontology/README.md`, so a trivial conflict is
+  likely when #60 lands first, which is the recommended order. Two of the four gates were run by
+  the same harness that wrote the text, so assurance is weaker than the verdicts imply.
 
 ## Run report — `ATHENA-ICS-2026-12-06T18:41Z`
 
