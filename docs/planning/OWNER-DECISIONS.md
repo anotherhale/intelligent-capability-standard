@@ -14,13 +14,16 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 - **Status values:** `OPEN` (no brief yet) · `OPTIONS PREPARED` (brief exists, awaiting owner)
   · `DECIDED` (owner approval recorded and linked) · `DEFERRED` (owner chose to defer, with a
   recorded date and rationale)
+- **Scope note:** OD-10 is an authorization gate rather than a standards decision. It is
+  included because it is the owner action currently gating integration, and it is labelled as
+  such so it is not mistaken for a normative choice.
 
 ## Register
 
 | ID | Decision area | Issue | Status | Blocks |
 |---|---|---|---|---|
 | OD-01 | Canonical capability granularity level | #12, #13 | OPTIONS PREPARED | #13, #15, WS-02, WS-05 |
-| OD-02 | Remaining capability identity semantics | #13 | OPEN | #13, #16, #33 |
+| OD-02 | Remaining capability identity semantics | #13 | OPEN | #13 acceptance, #16, #33 |
 | OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
 | OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
@@ -251,6 +254,8 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 
 1. The owner writes the decision on the linked issue, stating the chosen option and date.
 2. ATHENA updates this register: status `DECIDED`, option chosen, link to the comment.
+   ARGUS reconciles this register against issue state on each run, and MNEMOSYNE carries the
+   decision into the checkpoint so it survives a conversation boundary.
 3. The decision is recorded in `docs/DECISIONS.md` as a new `D-nnn` entry, or an existing
    entry is amended if the decision refines it.
 4. Affected issues and pull requests are updated, and any provisional text that depended on the
