@@ -4,30 +4,50 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T23:12Z`
-- **Timestamp:** 2026-12-06T23:12Z (ICS-only coordination run)
-- **Scope:** ICS — review and gate the backlog artifact (PR #57) and refresh this checkpoint; no new normative drafting
+- **Run ID:** `ATHENA-ICS-2026-12-06T23:41Z`
+- **Timestamp:** 2026-12-06T23:41Z (ICS-only coordination run)
+- **Scope:** ICS — prepare and gate the OD-05 controlled-vocabulary governance decision brief (#21, WS-02); refresh this checkpoint. No new normative drafting.
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
-- **Active branch:** `docs/athena-checkpoint` (this file); reviewed work branch `docs/ics-v0.1-backlog`
+- **Active branch:** `docs/od05-vocabulary-governance-brief` (work); `docs/athena-checkpoint` (this file)
 - **Open PRs and heads after this run:**
-  - **#57** `docs/ics-v0.1-backlog` @ `2ae769a0c9c6bacce20a39195efff397de6c3ce5` — backlog docs; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at this SHA; **not merged** (OD-10 pending)
-  - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e813f3e577a2a1ccc9923664f2db95ca0a10` — WS-04 research for #32; gated; **not merged**
-  - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2e7cf1a67f1f4c38d303a1b31d573bd50d` — WS-03 research for #25; gated; **not merged**
-  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3cad2b98906fc974396eafc476e74fbc71` — WS-06 research for #46; gated; **not merged**
-  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; gated; **not merged**
-  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**
+  - **#69** `docs/od05-vocabulary-governance-brief` @ `9e5a2731b87a012766c0ce55d2e20ac51e982e2d` — **NEW**; OD-05 brief + register; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at this SHA; **not merged**
+  - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — WS-04 research for #32; gated; not merged
+  - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2` — WS-03 research for #25; gated; not merged
+  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3` — WS-06 research for #46; gated; not merged
+  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be` — OD-02 brief; gated; not merged
+  - **#57** `docs/ics-v0.1-backlog` @ `2ae769a` — backlog docs; gated; not merged
+  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; not merged
 - **Merged this run:** none
-- **Checkpoint location:** this file; summary mirrored on ICS #55
+- **Checkpoint location:** this file; run summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T22:40Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T23:12Z` (snapshot below; full report further down)
 
-## Previous run snapshot — `ATHENA-ICS-2026-12-06T22:40Z`
+## Previous run snapshot — `ATHENA-ICS-2026-12-06T23:12Z`
 
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b`
-- **Work branch:** `docs/ws04-realization-declaration-prior-art` @ `8613e81`
-- **Delivered:** PR #68 (WS-04 research for #32); THEMIS + APOLLO same-harness passes at `8613e81`; **not merged**.
-- **Revision note:** the earlier duplicate `## Latest run` block for the 22:16Z run was removed in this revision; its full record remains under "Run report — 22:16Z" below.
+- **Work branch:** `docs/ics-v0.1-backlog`
+- **Delivered:** PR #57 whitespace remediation (new head `2ae769a`) + same-harness THEMIS/APOLLO gates at that SHA; PR #68 body repaired. Not merged.
+
+## Run report — `ATHENA-ICS-2026-12-06T23:41Z`
+
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` and reconciled against GitHub: #56 merged; #57/#58/#65/#66/#67/#68 open and unmerged; no PR yet for OD-05. The coordination lock held at start was stale (an idle leftover PID from a prior workspace shell, not an active ATHENA); this run took it over as `ATHENA-ICS-2026-12-06T23:41Z`. Owner has still not answered OD-02 (#13) or OD-10 (merge authorization).
+
+**UOW selected and completed.** Prepare the mandated OD-05 decision brief (#21) — the last dependency-eligible owner decision with no brief (OD-06/07/08 also lack briefs; OD-07 needs the unstarted WS-05 #39 research; OD-06/08 depend on #25/#46 which are themselves open, so a brief can be assembled but the OD-05 brief is the cleanest bounded unit). Directive §6 requires a brief for every unresolved decision; OD-05 was `OPEN`.
+
+**Delivered. PR #69** (`docs/od05-vocabulary-governance-brief`, head `9e5a273`):
+- `docs/planning/decision-briefs/OD-05-vocabulary-governance.md` — new, 285 lines, informative. Six sub-decisions (Q1 open/closed, Q2 extension namespaces, Q3 deprecation, Q4 versioning, Q5 external mapping, Q6 dimension-set mutability), 3 options each with a recorded recommendation; interoperability/compatibility and reversibility/migration impacts; downstream work; deferral consequence; explicit owner-approval request. Built on merged #19 research + ADR-0002; no new external factual claim.
+- `docs/planning/OWNER-DECISIONS.md` — OD-05 `OPEN` → `OPTIONS PREPARED`, brief linked, recommendations recorded; OD-10 context reconciled to the merged state; change-log row added.
+
+**Gates (same-harness, not arm's-length; both at exact head `9e5a273`).**
+- THEMIS: APPROVE_WITH_NOTES, 0 blocking. Notes: independence limitation disclosed in §16; OD-10 wording lacks PR number; Q2-A deliberately independent of OD-03 (#61) and must reconcile if URI extensions chosen; Q4-B "machine-readable" constrained by OD-06 (#31). Brief takes no decision, allocates no identifiers, imports no Orynth/IEC/runtime behaviour, does not contradict ADR-0002.
+- APOLLO: VERIFIED_WITH_GAPS. Diff limited to 2 files (+317/−21); `git diff --check` clean; 0 uppercase RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 16 `##` sections; 18 option blocks (6×3); relative links resolve. Gaps: no arm's-length review; no CI (no `.github/workflows`); register snapshot is point-in-time.
+
+**Coordination lock.** Stale lock taken over at start (run_id `ATHENA-ICS-2026-12-06T23:41Z`, PID 36259); released at end of run.
+
+**Not done, deliberately.** Nothing merged (OD-10 open). #21 not closed (owner decision + #20 dependency). No normative text, schema, catalog, registry or runtime work. No owner question answered.
+
+**Next eligible UOW.** (a) OD-06 (#31) brief assembled from merged #25 research; (b) OD-08 (#52) brief assembled from merged #46 research; (c) OD-07 (#45) blocked on unstarted WS-05 #39 research; (d) citation-currency pass on the #25/#32/#46 registers; (e) owner action on OD-02 and OD-10 remains the highest-leverage unblock.
 
 ## Run report — `ATHENA-ICS-2026-12-06T23:12Z`
 
