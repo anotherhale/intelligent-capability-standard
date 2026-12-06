@@ -4,13 +4,49 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-2026-12-06T17:15Z`
-- **Timestamp:** 2026-12-06T17:15Z
+- **Run ID:** `ATHENA-2026-12-06T17:41Z`
+- **Timestamp:** 2026-12-06T17:41Z (ended ~18:05Z)
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA at run start:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; no merge performed)
 - **Checkpoint location:** branch `docs/athena-checkpoint` (this file), with the run report mirrored as a comment on issue #55
 - **Checkpoint persistence:** branch + pull request #58; not yet on `main`
-- **Previous run:** `ATHENA-2026-12-06T17:11Z` (see run log below)
+- **Previous run:** `ATHENA-2026-12-06T17:15Z` (reconciliation-only; see its findings below)
+
+## Run report — `ATHENA-2026-12-06T17:41Z`
+
+This run advanced issue #17 (dependency-free, unblocks stable requirement IDs for all
+workstreams). It opened one PR and merged nothing.
+
+- **Work completed:**
+  - PR **#60** (`docs/ws01-terminology-traceability`, head **`814ae6c`**, base `main` @ `f97917e`)
+    proposes the first #17 artifacts:
+    - `docs/ontology/TERMINOLOGY.md` — cross-workstream term register, 26 candidate terms with
+      definition, status, owner and source.
+    - `docs/TRACEABILITY.md` — `ICS-<AREA>-<NNN>` identifier scheme, requirement record fields,
+      traceability matrix, and milestone-exit check `ICS-XC-010`.
+    - `docs/adr/0007-requirement-identifiers-and-traceability.md` — **Proposed** ADR.
+    - ADR index added to `docs/adr/README.md` (pre-existing gap); new docs linked from
+      `docs/ontology/README.md`.
+- **Verification (exact SHA `814ae6c`):**
+  - APOLLO: **VERIFIED_WITH_GAPS** — `git diff --check` clean; 0 broken relative links; 10/10
+    requirement IDs match `^ICS-[A-Z]{2,3}-[0-9]{3}$` and are unique; ADR status `Proposed`;
+    no vendor/runtime normative content; no catalog/registry/validator/runtime work.
+  - THEMIS: **APPROVE_WITH_NOTES** — no blocking findings; independence caveat recorded (same
+    agent as author); notes: ADR number provisional pending PR #56, bootstrap circularity
+    disclosed, no CI enforcement yet.
+- **Work left unfinished:** each WS-01..WS-06 must contribute its terms; owner approval of the
+  identifier format and numbering authority is required; arm's-length THEMIS confirmation
+  still needed. Issue #17 stays open.
+- **Issues progressed:** #17 (in progress). #55 updated with this report.
+- **Blocked:** none for #17. WS-06 items #52/#53/#54 still need owner decisions.
+- **PRs and SHAs:** #60 @ `814ae6c`; #56 @ `18ea1c8`; #58 (this checkpoint); #59 @ `e0f1390`;
+  #57 @ `4225fd2`.
+- **Owner decisions requested:** approve/amend/reject `ICS-<AREA>-<NNN>` and the ICS numbering
+  authority (ADR-0007). Also still open: F1 dual-track (IEC vs ICS conformance authority).
+- **Next eligible task:** have workstreams contribute terms to the register, or start #12
+  (capability/boundary/granularity) once #13's namespace direction is accepted; #52/#53/#54
+  remain owner-blocked.
+- **Restart point:** PR #60 is open and needs arm's-length review; no worktree is dirty.
 
 ## Reconciliation findings (run `ATHENA-2026-12-06T17:15Z`)
 
@@ -83,16 +119,17 @@ observed in-repo. Overlap is prohibited by the directive.
 
 ## Execution state
 
-- **Active UOW at end of run:** none. Reconciliation-only run; no implementation unit was
-  started, so nothing is left half-finished in a worktree.
-- **Active branches:** unchanged from run `17:11Z` — `docs/research-capability-ontology-prior-art`
-  @ `e0f1390` (PR #59), `docs/ics-v0.1-backlog` @ `4225fd2` (PR #57),
+- **Active UOW at end of run:** none. #17 increment is complete and committed on PR #60; no
+  worktree is dirty, so nothing is left half-finished.
+- **Active branches:** `docs/ws01-terminology-traceability` @ `814ae6c` (PR #60),
+  `docs/research-capability-ontology-prior-art` @ `e0f1390` (PR #59),
+  `docs/ics-v0.1-backlog` @ `4225fd2` (PR #57),
   `docs/accept-capability-identity-namespace` @ `18ea1c8` (PR #56), and this checkpoint
   branch (PR #58).
-- **Elapsed:** ~15 minutes; stopped short of the 20-minute UOW because the next cron
-  invocation was due and starting a normative unit could not reach a safe checkpoint.
-- **Execution lock:** held at `~/.openhands/agent-canvas/maintenance/athena-iec-orynth.lock`
-  (PID-scoped). See F3 — the lock path is not shared across runs yet.
+- **Elapsed:** ~24 minutes. Stopped at a safe boundary: PR #60 opened, both verdicts recorded.
+- **Execution lock:** canonical path `~/.openhands/agent-canvas/maintenance/athena-coordination.lock`
+  (`<pid> <iso8601> <run-id>`). Prior run's lock was stale (its worktree inactive since 17:21Z,
+  no file changes), so this run took over. Lock is released at run end.
 
 ## Completed by run `ATHENA-2026-12-06T17:11Z` (previous run log)
 
