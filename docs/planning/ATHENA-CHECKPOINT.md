@@ -4,13 +4,45 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-2026-12-06T17:41Z`
-- **Timestamp:** 2026-12-06T17:41Z (ended ~18:05Z)
-- **Repository:** `anotherhale/intelligent-capability-standard`
-- **Main SHA at run start:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; no merge performed)
-- **Checkpoint location:** branch `docs/athena-checkpoint` (this file), with the run report mirrored as a comment on issue #55
-- **Checkpoint persistence:** branch + pull request #58; not yet on `main`
-- **Previous run:** `ATHENA-2026-12-06T17:15Z` (reconciliation-only; see its findings below)
+- **Run ID:** `ATHENA-IEC-ORYNTH-2026-12-06T17:45Z`
+- **Timestamp:** 2026-12-06T17:45Z (window 17:45–18:05Z)
+- **Scope:** IEC + Orynth (conformance stream held on F1; see below)
+- **Repository:** `anotherhale/intelligent-evolution-computing` (work); `anotherhale/orynth` (sync only)
+- **Main SHAs at run start:** IEC `4e8ce99`; Orynth `a9fd30d` (both unchanged; nothing merged)
+- **Working branch:** IEC `docs/manual-reference-cycle-mrc-001` @ `076d03ca9515171a456fa669f01ef782f87faf2f`
+- **Checkpoint location:** this file; full run checkpoint mirrored as a comment on IEC #26
+- **Checkpoint persistence:** branch + PR #58; not yet on `main`
+- **Previous run:** `ATHENA-2026-12-06T17:41Z` (ICS-only; report below)
+
+## Run report — `ATHENA-IEC-ORYNTH-2026-12-06T17:45Z`
+
+The conformance stream (A–E) stays **held** on F1. This run advanced IEC #18, the
+explicitly-authorized non-contested parallel track, and opened one PR; it merged nothing.
+
+- **Work completed:**
+  - IEC PR **#30** (`docs/manual-reference-cycle-mrc-001`, head `076d03ca9`, base IEC `main`
+    @ `4e8ce99`) adds `docs/prototype/MRC-001-manual-reference-cycle.md` and one
+    `docs/INDEX.md` row: one hand-run governed evolution cycle using only repository-native
+    records — offline `records-lint` subject with content-addressed baseline/candidate, fixed
+    experiment profile, six pre-approved machine-checkable acceptance criteria, seven durable
+    records (AUTH, EXEC, EVID, VALID, DECISION, LINEAGE), reconstruction test, runbook.
+  - **Definition increment only.** Execution, independent validation and the decision are
+    human-gated (A0); no conformance claim is made.
+- **Verification (exact SHA `076d03ca9`):**
+  - APOLLO-equivalent: `./scripts/validate.sh` clean (whitespace; lychee 175 links, 0 errors,
+    10 excluded). PR #30 CI: both checks pass; MERGEABLE; not draft.
+  - THEMIS: **not yet performed** — self-review only (non-independent). Independent review of
+    `076d03ca9` requested.
+- **Work left unfinished:** #18 execution (needs owner AUTH + a separate validator). None of
+  #18's nine acceptance criteria are claimed complete.
+- **Blocked:** A (#19), B (#27), C (Orynth #80), D (#81) — pending F1.
+- **PRs and SHAs:** IEC #30 @ `076d03ca9`; IEC #29 @ `a9331cc3` (held); IEC
+  `hold/conformance-requirements-a2` @ `24e291b` (held, no PR).
+- **Owner decisions requested:** F1 (IEC vs ICS conformance-requirement authority) — see
+  `ATHENA-2026-12-06T17:15Z` finding below. No new decision is requested by this run.
+- **Next eligible task:** #18 execution (human-gated); otherwise another IEC
+  evolution-governance item that does not touch conformance requirements.
+- **Restart point:** IEC PR #30 open, needs arm's-length review; no worktree dirty.
 
 ## Run report — `ATHENA-2026-12-06T17:41Z`
 
