@@ -17,7 +17,7 @@ The namespace must have an accountable allocation authority. A domain name alone
 1. Use persistent HTTPS URIs as the canonical form of capability identifiers.
 2. Use **`intelligentcapability.org`** as the provisional namespace domain.
 3. Use **`https://id.intelligentcapability.org`** as the provisional identifier base.
-4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published version of that capability; version syntax and semantics remain open.
+4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published version of that capability; capability version identity syntax, immutability and compatibility remain open.
 5. A capability rename MUST NOT change its canonical identifier. Renamed or retired names are represented through governed aliases that resolve to the canonical identifier.
 6. Canonical identifiers MUST NOT be reassigned or recycled, including after deprecation or retirement.
 7. Namespace allocation is controlled by the ICS namespace authority once formally designated. Contributors may propose capability definitions but do not acquire namespace authority merely by authoring them.
@@ -61,6 +61,10 @@ These URI shapes illustrate the proposed direction; exact path grammar, identifi
 - The normative identity specification must define exact identifier grammar, version identity, alias lifecycle, collision handling, deprecation and resolution requirements.
 - Compatibility, conformance and interoperability impacts must be analyzed in the normative deliverable.
 - No catalog, registry, validator or runtime implementation is authorized by this ADR.
+
+### Prerequisite tracking
+
+The administrative and legal prerequisites above are tracked in issue #61 (namespace authority designation and succession, domain registration and legal ownership, legal review, resolution and preservation arrangements). A prerequisite recorded only in this ADR is not treated as satisfied; issue #61 carries the acceptance criteria and the owner decision record.
 
 ## Owner authorization (recorded separately)
 
