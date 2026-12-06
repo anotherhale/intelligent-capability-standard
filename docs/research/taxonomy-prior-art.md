@@ -50,6 +50,7 @@ A taxonomy is only as good as the rules that govern its terms. The table compare
 | ANSI/NISO Z39.19 | NISO | 2005 (later reaffirmation; current status **(verify)**) | Guidelines for monolingual controlled vocabularies: term selection, form, scope notes, relationships | Practical construction guidance; widely taught | Guidance, not a formal model; no versioning or deprecation mechanism | Medium |
 | OWL 2 | W3C Recommendation | 2009 | Description-logic ontology: classes, properties, individuals, axioms, reasoning | Formal semantics; machine reasoning can detect inconsistency | Heavy for a controlled vocabulary; open-world semantics surprise practitioners; governance external | High |
 | SHACL | W3C Recommendation | 2017 | Constraint shapes over RDF graphs | Machine-checkable constraints without full ontology commitment | Constrains instance data, not vocabulary governance or lifecycle | High |
+| ISO/IEC 11179-2 classification schemes | ISO/IEC | 11179-2:2005 (revision status **(verify)**) | Metadata-registry model for classification schemes: scheme items, value domains, administration records | Formal registry semantics for classification schemes, separate from the scheme's content | Data-element centric; no capability semantics or conformance model | Medium |
 | ISO 704 / ISO 1087 | ISO | 704:2009; 1087:2019 **(verify)** | Terminology principles: concept orientation, intensional/extensional definitions, designation rules | Rigorous concept/term separation; discourages synonym-as-concept errors | Terminology science, not a published-vocabulary mechanism | Medium |
 | Schema.org term status | Schema.org community | ongoing releases | Terms carry status (open, pending, closed) and can be superseded | Demonstrates lightweight public term lifecycle | Consumer-facing web vocabulary; governance is informal | Medium |
 
@@ -204,7 +205,7 @@ These questions are recorded so the decision briefs for #20 and #21 can be built
 | S28 | Mitchell et al., Model Cards for Model Reporting | 2019 | High | — |
 | S29 | SNOMED CT concept inactivation guidance | biannual releases | High | Release/version **(verify)** |
 | S30 | WHO ICD-11 | adopted 2019; in effect 2022 | Medium | Dates **(verify)** |
-| S31 | ISO/IEC 11179 metadata registries | 11179-1:2015 | Medium | Edition **(verify)** |
+| S31 | ISO/IEC 11179-2 classification schemes | 11179-2:2005 | Medium | Revision status **(verify)** |
 
 **Verification gap (honest disclosure).** Dates and editions marked **(verify)** were not independently re-fetched from primary sources in this run. They reflect stable, widely known publication facts but must be confirmed by APOLLO before #19 is accepted. No claim here should be treated as a verified citation until that check is recorded.
 
