@@ -8,7 +8,7 @@
 
 ## Context
 
-ICS requires capability identifiers that remain stable across renames, are globally unambiguous, and do not conflate a capability with a particular version, implementation, release, offering or deployment. The identifier strategy must remain independent of any runtime, harness, vendor, model provider or implementation technology.
+ICS requires capability identifiers that remain stable across renames, are globally unambiguous, and do not conflate a capability with a particular version, implementation, release, offering or deployment. The identifier strategy must remain independent of any runtime, harness, vendor, model provider or implementation technology. Capability identity is global under a single ICS-governed namespace rather than scoped to a contributor, implementation or provider namespace.
 
 The namespace must have an accountable allocation authority. A domain name alone does not establish that authority or prove legal control.
 
@@ -17,11 +17,13 @@ The namespace must have an accountable allocation authority. A domain name alone
 1. Use persistent HTTPS URIs as the canonical form of capability identifiers.
 2. Use **`intelligentcapability.org`** as the provisional namespace domain.
 3. Use **`https://id.intelligentcapability.org`** as the provisional identifier base.
-4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published semantic version of that capability.
+4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published version of that capability; version syntax and semantics remain open.
 5. A capability rename MUST NOT change its canonical identifier. Renamed or retired names are represented through governed aliases that resolve to the canonical identifier.
 6. Canonical identifiers MUST NOT be reassigned or recycled, including after deprecation or retirement.
-7. Namespace allocation is controlled by the designated ICS namespace authority. Contributors may propose capability definitions but do not acquire namespace authority merely by authoring them.
+7. Namespace allocation is controlled by the ICS namespace authority once formally designated. Contributors may propose capability definitions but do not acquire namespace authority merely by authoring them.
 8. Capability identity and capability-version identity remain distinct from realization, implementation, release, offering and deployment identities.
+
+The MUST and MUST NOT statements above are proposed requirements. They are to be carried into the WS-01 normative identity deliverable with stable requirement identifiers and recorded verification strategies; they are not yet approved normative requirements.
 
 Illustrative URI shape:
 
@@ -46,7 +48,7 @@ These URI shapes illustrate the proposed direction; exact path grammar, identifi
 ### Expected benefits
 
 - Capability identity remains stable across renames and version evolution.
-- The namespace has one accountable allocation authority.
+- The namespace is intended to have one accountable allocation authority once that authority is formally established.
 - Capability versions can be immutable and independently referenced.
 - Implementations and providers can publish realizations without owning canonical capability identity.
 - HTTPS identifiers are naturally linkable and can support resolution.
@@ -54,7 +56,7 @@ These URI shapes illustrate the proposed direction; exact path grammar, identifi
 ### Constraints and unresolved work
 
 - The domain is **provisional** until registration and legal review are completed. This ADR does not claim that ICS currently owns or controls it.
-- The project must establish the legal entity or governance body authorized to control the namespace, including authority succession if that body changes or ceases to exist.
+- The project must formally designate the legal entity or governance body authorized to control the namespace, including authority succession if that body changes or ceases to exist. Legal review remains outstanding.
 - Resolution, redirects, long-term preservation and migration behavior must be designed so identifiers remain durable if hosting or domain arrangements change.
 - The normative identity specification must define exact identifier grammar, version identity, alias lifecycle, collision handling, deprecation and resolution requirements.
 - Compatibility, conformance and interoperability impacts must be analyzed in the normative deliverable.
