@@ -1,14 +1,15 @@
 # Capability Definition, Boundary and Granularity
 
-- **Status:** Proposed normative. Every requirement in this document is `proposed` pending
-  owner approval of the requirement-identifier convention (ADR-0007, issue #17) and
-  independent THEMIS review plus APOLLO verification. Nothing here is accepted normative text
-  until those gates and the owner approval exist.
+- **Status:** Proposed normative. Every requirement in this document is `proposed`. The
+  requirement-identifier convention is still in review (ADR-0007, issue #17, PR #60) and is not
+  on `main`, so identifiers here are provisional. Nothing here is accepted normative text until
+  the review gates, the identifier convention and the owner decisions in Section 4.1 exist.
 - **Workstream:** WS-01 — Capability Ontology and Identity (#5)
 - **Issue:** #12 — Define capability, boundary, and granularity normatively
 - **Author role:** HEPHAESTUS (drafting) with METIS (decomposition); ATHENA coordinating.
-- **Evidence base:** `docs/research/capability-ontology-prior-art.md` (#11) is used as
-  informative prior-art input only. No finding there is imported as an ICS requirement.
+- **Evidence base:** the prior-art research for #11 is still in review (PR #59) and is **not on
+  `main`**. When it lands it is informative input only; no finding in it is imported as an ICS
+  requirement.
 
 ## 1. Scope and reading conventions
 
@@ -73,11 +74,11 @@ verification strategy. All are `proposed`.
 ### ICS-ONT-005 — Boundary: tools and implementation artifacts
 
 - **Level:** MUST NOT
-- **Statement:** A tool, model, library, function or other implementation artifact MUST NOT be defined as a capability; it MAY be referenced only as an implementation or implementation detail under WS-04.
+- **Statement:** A tool, model, library, function or other implementation artifact MUST NOT be defined as a capability.
 - **Actor:** capability author
 - **Condition:** whenever classifying an entity as a capability
-- **Rationale:** Implementation artifacts are one way an ability is realized; equating them with a capability collapses the realization layer. (informative)
-- **Verification:** boundary test in Section 3 classifies each candidate; a candidate that is an artifact fails ICS-ONT-004 and is rejected.
+- **Rationale:** Implementation artifacts are one way an ability is realized; equating them with a capability collapses the realization layer. An artifact may be referenced as an implementation or implementation detail under WS-04. (informative)
+- **Verification:** the boundary test in Section 3 classifies each candidate. An artifact is rejected because it names no externally observable outcome and states no contract (ICS-ONT-001, ICS-ONT-002, ICS-ONT-009), not because it fails ICS-ONT-004 — an artifact can be perfectly substitutable.
 - **Trace:** #12
 - **Status:** proposed
 
@@ -85,7 +86,7 @@ verification strategy. All are `proposed`.
 
 - **Level:** MUST
 - **Statement:** A product, service or offering MUST be modeled as a delivery form of a capability, not as the capability itself.
-- **Actor:** capability author
+- **Actor:** capability author and delivery publisher
 - **Condition:** whenever an entity is packaged for delivery
 - **Rationale:** Delivery form is a classification dimension (D-005), not capability identity; the same capability can be delivered as different products or services. (informative)
 - **Verification:** boundary test confirms the entity names a packaged delivery rather than an ability and contract; such an entity is mapped to the capability it delivers.
@@ -95,7 +96,7 @@ verification strategy. All are `proposed`.
 ### ICS-ONT-007 — Boundary: workflows and processes
 
 - **Level:** MUST
-- **Statement:** A workflow or process MUST be modeled as an ordered composition of steps that may invoke capabilities, and MUST NOT be defined as a single primitive capability unless it satisfies ICS-ONT-009.
+- **Statement:** A workflow or process MUST NOT be defined as a primitive capability; where a workflow is offered as a capability it is a composite capability under WS-05.
 - **Actor:** capability author
 - **Condition:** whenever a sequence of steps is proposed as a capability
 - **Rationale:** A workflow is a *how*; a capability is a *what*. A workflow can itself provide a composite capability under WS-05, but that is a composition decision, not a primitive definition. (informative)
@@ -106,11 +107,11 @@ verification strategy. All are `proposed`.
 ### ICS-ONT-008 — Boundary: releases and deployments
 
 - **Level:** MUST
-- **Statement:** An implementation release or deployment MUST be identified separately from the capability it realizes, and a release or deployment identifier MUST NOT be used as a capability identifier.
+- **Statement:** Capability identity MUST be independent of the identity of any implementation release or deployment that realizes it.
 - **Actor:** capability author and implementation publisher
 - **Condition:** whenever a release or deployment is described
 - **Rationale:** Release and deployment identity change on every build or environment; capability identity must persist across them. (informative)
-- **Verification:** review confirms that capability identifiers and release/deployment identifiers are distinct and that no capability identifier is derived from a release tag or environment name. Detail is owned by #16.
+- **Verification:** review confirms that capability identifiers and release/deployment identifiers are distinct, that no capability identifier is derived from a release tag or environment name, and that no release or deployment identifier is used as a capability identifier. Detail is owned by #16.
 - **Trace:** #12; #16
 - **Status:** proposed
 
@@ -150,7 +151,7 @@ verification strategy. All are `proposed`.
 ### ICS-ONT-012 — Boundary-relative externality
 
 - **Level:** MUST
-- **Statement:** "Externally observable" MUST be interpreted relative to the capability boundary, so an internal-only ability MAY be a capability when its outcome is observable by a consumer across that boundary.
+- **Statement:** "Externally observable" MUST be interpreted relative to the capability boundary, so an internal-only ability is a capability when a consumer observes its outcome across that boundary.
 - **Actor:** capability author
 - **Condition:** when classifying an internal-only ability
 - **Rationale:** "External" means external to the capability, not external to the organization; otherwise internal platform capabilities could never be defined. (informative)
@@ -160,7 +161,9 @@ verification strategy. All are `proposed`.
 
 ## 3. Boundary decision table (informative)
 
-Apply the tests in order. The first row that matches determines how the entity is modeled.
+Apply the rows in order and take the first match. The artifact and realization rows (2 and 5)
+take precedence over the outcome row (1), so a substitutable artifact is not admitted merely
+because a contract could be written for it.
 
 | Candidate entity | Capability? | Model as | Test that decides |
 |---|---|---|---|
@@ -233,15 +236,22 @@ The rules above leave one question open that this document does not decide.
 | ICS-ONT-011 | #12 | this document §2 | proposed |
 | ICS-ONT-012 | #12 | this document §2 | proposed |
 
-Identifiers follow `ICS-<AREA>-<NNN>` from `docs/TRACEABILITY.md` (issue #17). The `ONT` area
-code is allocated to WS-01. All requirements are `proposed` until ADR-0007 is approved.
+Identifiers use the `ICS-<AREA>-<NNN>` form proposed in #17, with `ONT` proposed as the WS-01
+area code. The scheme is **not yet ratified**: `docs/TRACEABILITY.md` and ADR-0007 are drafted
+in PR #60 and are not on `main`. Every identifier here is therefore provisional and may be
+renumbered if #17 changes the scheme. All requirements are `proposed`.
 
 ## 6. Open questions and next steps
 
 1. Owner decision on canonical granularity level (Section 4.1).
 2. Independent THEMIS review and APOLLO verification of this document at its exact commit.
-3. Terminology reconciliation: `capability`, `capability boundary`, `granularity`,
-   `implementation`, `release`, `offering` and `deployment` are aligned with
-   `docs/ontology/TERMINOLOGY.md` (#17); the register remains open.
-4. #13 may now use this definition as its prerequisite; identity syntax remains out of scope
+3. Terminology reconciliation is **not complete**. #17 is still in review (PR #60), so no
+   published register exists to reconcile against. `offering`, `deployment` and `delivery form`
+   have no definition in `docs/DOMAIN-MODEL.md` or ADR-0002 and are working terms only.
+4. `docs/DOMAIN-MODEL.md` describes a capability by "observable outcome**s**" (plural), while
+   ICS-ONT-009 requires exactly one outcome. The conflict is unresolved and must be settled in
+   #17 or by a domain-model change before either text is treated as agreed vocabulary.
+5. ICS-ONT-001 requires a contract without defining one. The contract content model belongs to
+   WS-03 (#26, #27); this document does not decide it.
+6. #13 may now use this definition as its prerequisite; identity syntax remains out of scope
    here.
