@@ -4,21 +4,78 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T22:00Z`
-- **Timestamp:** 2026-12-06T22:00Z (ICS-only run)
-- **Scope:** ICS — produce the WS-06 conformance/assurance/certification prior-art research (#46)
+- **Run ID:** `ATHENA-ICS-2026-12-06T22:16Z`
+- **Timestamp:** 2026-12-06T22:16Z (ICS-only run)
+- **Scope:** ICS — produce the WS-03 specification-schema prior-art research (#25)
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
-- **Active branch:** `docs/athena-checkpoint` (this file); work branch `docs/ws06-assurance-prior-art` @ `a1573a3`
+- **Active branch:** `docs/athena-checkpoint` (this file); work branch `docs/ws03-spec-schema-prior-art` @ `93571e2`
 - **Open PRs and heads after this run:**
-  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3cad2b98906fc974396eafc476e74fbc71` — WS-06 research for #46; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at that SHA; **not merged** (owner merge authorization pending)
-  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; gates at that SHA; **not merged**
-  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**; not re-gated at this new head
+  - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2e7cf1a67f1f4c38d303a1b31d573bd50d` — WS-03 research for #25; THEMIS APPROVE_WITH_CONDITIONS + APOLLO VERIFIED_WITH_ONE_GAP at that SHA; **not merged** (OD-10 pending)
+  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3cad2b98906fc974396eafc476e74fbc71` — WS-06 research for #46; gated at that SHA; **not merged**
+  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; gated at that SHA; **not merged**
+  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**; not re-gated at this head
   - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — backlog docs; **not merged** (no review gates run)
 - **Merged this run:** none
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T21:14Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T22:00Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T22:16Z`
+
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch
+`docs/athena-checkpoint` and reconciled against GitHub: #56 MERGED, #57/#58/#65/#66 open and
+unmerged, #67 did not exist. Work branch `docs/ws03-spec-schema-prior-art` carried one uncommitted
+research draft from the previous invocation; that draft was the restart point.
+
+**UOW selected and completed.** Issue #25 (WS-03 research, "may start immediately",
+dependency-free). The prior invocation had already drafted
+`docs/research/specification-schema-prior-art.md` but had not committed it. This run verified,
+corrected, committed and delivered it rather than restarting the work.
+
+**Delivered. PR #67** (`docs/ws03-spec-schema-prior-art`, head `93571e2`):
+- `docs/research/specification-schema-prior-art.md` — 209 lines, informative. Sections: scope and
+  method; service/API descriptor formats (OpenAPI 3.1, AsyncAPI, WSDL 2.0, TOSCA 2.0,
+  Protobuf/gRPC, RAML); interface and interaction contracts (abstract WSDL, OpenAPI operations,
+  CloudEvents, OWL-S/SAWSDL IOPE, OSLC, MCP tool definitions); documentation conventions (Model
+  Cards, Datasheets, FactSheets, ISO/IEC/IEEE 42010, CycloneDX/SPDX); schema languages and
+  validation (JSON Schema 2020-12, XSD 1.1, SHACL, CDDL, LinkML); versioning, compatibility and
+  extension practice; quality-attribute and measurable-outcome models; seven cross-cutting failure
+  modes; §8 implications for #26–#31; §9 seven owner questions; §10 a 35-source register; §11
+  non-transfer statement. Six comparison sections each carry an Observation and a
+  Disconfirming-evidence paragraph.
+- `docs/specifications/README.md` — "Research inputs" link (+4).
+- **#25 and #7 comments** — delivery, gate verdicts and remaining acceptance criteria.
+
+**Gates (same-harness, not arm's-length; both at exact head `93571e2`).**
+- THEMIS: APPROVE_WITH_CONDITIONS, 0 blocking. T-1 (31 `(verify)` citations must stay marked until
+  confirmed), T-2 (source register needs a primary/secondary/vendor tier column) are conditions on
+  later normative reuse, not merge blockers. T-3–T-5 accepted with flags; T-6 resolved in-run.
+- APOLLO: VERIFIED_WITH_ONE_GAP. 10/10 mechanical checks pass. Gap: citation currency — 31 of 35
+  register entries not re-fetched.
+
+**Remediation applied in-run.** Head `cc61774` contained an unsourced empirical claim ("studies of
+published model cards report frequent omission"). It was replaced with a mechanism statement that
+requires no citation, the commit amended, and the branch force-pushed to `93571e2` before either
+gate ran. Both verdicts bind only to `93571e2`.
+
+**Validation actually run at `93571e2`.** PR head re-confirmed equal to reviewed SHA after the
+force-push; `git diff --cached --check` clean; diff limited to the two declared files (+213/−0);
+0 uppercase RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 12 sections; 6 comparison tables; 6/6
+Observation and 6/6 Disconfirming-evidence paragraphs; 35 source rows; 31 `(verify)` marks
+disclosed; 0 broken relative links in both changed files. No CI exists and `main` has no branch
+protection, so no CI result is claimed.
+
+**Not done, deliberately.** Nothing merged (OD-10 owner merge authorization still open). #25 not
+closed (citation-currency pass and arm's-length review outstanding). #7 not closed (child issues
+#26–#31 remain). No schema, serialization policy, dialect or tooling adopted. No owner question in
+§9 answered.
+
+**Next eligible UOW.** (a) Citation-currency pass on #25's register plus the #66 and #67 registers,
+then remove `(verify)` only where confirmed; (b) WS-04 #32 and WS-05 #39 prior-art research, both
+still unstarted and dependency-free; (c) OD-06 (#31) brief can now be assembled from #25 §9 plus
+the WS-03 research; (d) gate #57 (backlog) which has no review verdicts; (e) nothing in WS-06 may
+proceed to requirements until OD-09/F1 is decided.
 
 ## Run report — `ATHENA-ICS-2026-12-06T22:00Z`
 
@@ -658,6 +715,11 @@ or closed. It records no decision itself.
 
 ## Next eligible task
 
+**Current (run `22:16Z`):** see "Next eligible UOW" in the latest run report above — citation
+currency pass (#25/#66/#67 registers), WS-04 #32 and WS-05 #39 research, the OD-06 (#31) brief,
+and gating PR #57. The 20:14Z list below is retained as history; items 1, 3 and 5 there are now
+partly discharged (#25 and #46 research exist in PR #67 and #66).
+
 **Update after run `20:14Z`:** #19 now has a deliverable (PR #64) and no longer blocks research
 for #21's brief. The remaining unstarted research issues are #25 (WS-03), #32 (WS-04), #39
 (WS-05) and #46 (WS-06); each is dependency-free and each feeds a missing owner-decision brief
@@ -696,8 +758,8 @@ Then, in order:
 4. **Check OD-09 / F1 first.** If undecided, do not write conformance requirements anywhere.
 5. PR #56's verdicts are current at `2e01f396`. Do not re-gate unless its head moves; if it
    does, re-run THEMIS then APOLLO per the issue #13 order.
-6. Do not merge PRs #56–#63 and do not close #11, #12, #13, #17 or #55 without explicit owner
-   authorization.
+6. Do not merge PRs #56–#67 and do not close #11, #12, #13, #17, #25, #46 or #55 without explicit
+   owner authorization (OD-10). #56 is already merged; the open set is #57, #58, #65, #66, #67.
 7. Check `~/.openhands/agent-canvas/maintenance/athena-coordination.lock` before starting; the
    run `19:40Z` released it at end of run. If present and its PID is dead, take over and note
    it.
