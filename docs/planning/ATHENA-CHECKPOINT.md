@@ -4,20 +4,62 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T21:14Z`
-- **Timestamp:** 2026-12-06T21:14Z (ICS-only run)
-- **Scope:** ICS — prepare the OD-02 capability identity decision brief (critical path for #13)
+- **Run ID:** `ATHENA-ICS-2026-12-06T22:00Z`
+- **Timestamp:** 2026-12-06T22:00Z (ICS-only run)
+- **Scope:** ICS — produce the WS-06 conformance/assurance/certification prior-art research (#46)
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
-- **Active branch:** `docs/athena-checkpoint` (this file); work branch `docs/od02-identity-decision-brief` @ `5ed47be`
+- **Active branch:** `docs/athena-checkpoint` (this file); work branch `docs/ws06-assurance-prior-art` @ `a1573a3`
 - **Open PRs and heads after this run:**
-  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at that SHA; **not merged** (owner merge authorization pending)
-  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**
+  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3cad2b98906fc974396eafc476e74fbc71` — WS-06 research for #46; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at that SHA; **not merged** (owner merge authorization pending)
+  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be3b7003f1c124b6cd93da1f23edba85f6f` — OD-02 decision brief; gates at that SHA; **not merged**
+  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; **not merged**; not re-gated at this new head
   - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — backlog docs; **not merged** (no review gates run)
 - **Merged this run:** none
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T20:49Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T21:14Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T22:00Z`
+
+**Recovery.** `main` at `d83e78e`. Read the prior checkpoint (from branch `docs/athena-checkpoint`),
+reconciled against GitHub: PR #56 is already MERGED (directive §8 priority satisfied by owner
+action), and #57, #58, #65 remain open and unmerged. No checkpoint exists on `main`. Issue #13
+remains open pending the owner's Q1–Q4 decision on OD-02 (PR #65).
+
+**UOW selected.** Issue #46 (WS-06 research), explicitly marked "may start immediately" and
+dependency-free. It advances an entirely unstarted workstream and unblocks #47–#54. No open PR
+touched `docs/research/assurance-certification-prior-art.md` or `docs/assurance/README.md`.
+
+**Delivered.** **PR #66** (`docs/ws06-assurance-prior-art`, head `a1573a3`):
+- `docs/research/assurance-certification-prior-art.md` — 218 lines, informative. Seven comparison
+  sections (conformity-assessment chain; certification scheme design; graded assurance levels;
+  structured assurance cases; independence/impartiality; self-declaration and failure modes; AI
+  frameworks), each with an Observation and a Disconfirming-evidence paragraph; §8 implications for
+  WS-06; §9 owner questions Q1–Q7; §10 a 28-source register; §11 non-transfer statement.
+- `docs/assurance/README.md` — "Research inputs" link.
+- **#46 comment** — delivery, gate verdicts and remaining acceptance criteria.
+
+**Gates (same-harness, not arm's-length — both at exact head `a1573a3`).**
+- THEMIS: APPROVE_WITH_NOTES, 0 blocking. T1 (22 `(verify)` dates disclosed), T2 (EAL
+  characterisation), T3 (EU AI Act non-transfer conclusion) all LOW non-blocking.
+- APOLLO: VERIFIED_WITH_GAPS, 12/12 mechanical checks pass, 0 fail. Gaps: source dates not
+  re-fetched, no arm's-length review, no CI.
+
+**Validation actually run at `a1573a3`.** PR head re-confirmed equals reviewed SHA after final
+push; `git diff --check main...HEAD` clean; diff limited to the two declared files (+222/−0);
+0 broken relative links; 0 uppercase RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 12 sections;
+7 comparison sections with 7/7 Observation and 7/7 Disconfirming paragraphs; 28 source rows;
+22 `(verify)` marks disclosed. No CI exists and `main` has no branch protection.
+
+**Not done, deliberately.** Nothing merged (no owner merge authorization). #46 not closed (source
+dates and arm's-length review outstanding). #57 and #58 still ungated. No assurance level, scheme or
+owner decision adopted.
+
+**Next eligible UOW.** (a) Gate PR #57 (backlog) and #58 (checkpoint) with THEMIS/APOLLO; (b) once
+the owner records Q1–Q4 on #13, draft normative `docs/ontology/identity.md`; (c) WS-02 #20
+classification dimensions is eligible after #19 (merged); (d) #47 WS-06 normative model is now
+partially unblocked by #46 research but still awaits owner decisions.
 
 ## Run report — `ATHENA-ICS-2026-12-06T21:14Z`
 
