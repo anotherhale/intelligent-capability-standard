@@ -4,16 +4,65 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T19:40Z`
-- **Timestamp:** 2026-12-06T19:40Z–20:00Z (ICS-only run)
-- **Scope:** ICS — consolidated owner-decision register (§6 deliverable); PR #63 opened and gated
+- **Run ID:** `ATHENA-ICS-2026-12-06T20:14Z`
+- **Timestamp:** 2026-12-06T20:14Z–20:50Z (ICS-only run)
+- **Scope:** ICS — WS-02 research deliverable for #19; PR #64 opened and gated
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; nothing merged)
-- **Active branch:** `docs/owner-decision-register` @ `da56f00f85911d80b656690fc0f60d7efb72d3b6`
-  (PR #63, pushed). Checkpoint branch also advanced by this run.
+- **Active branch:** `docs/ws02-taxonomy-prior-art` @ `c9878b19f2eaa26622fe74718cd1cf1582be3047`
+  (PR #64, pushed). Checkpoint branch also advanced by this run.
 - **Checkpoint location:** this file; summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; not on `main`
-- **Previous run:** `ATHENA-ICS-2026-12-06T19:10Z` (report below)
+- **Previous run:** `ATHENA-ICS-2026-12-06T19:40Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T20:14Z`
+
+**UOW selected.** Issue #19 (`tax.research`) — the only WS-02 work that is dependency-eligible
+today, because #20 and #21 both wait on it and on owner decisions. No open PR touched
+`docs/research/taxonomy-prior-art.md` or `docs/taxonomy/README.md`, so the UOW was conflict-free.
+
+**Delivered.** PR **#64** (`docs/ws02-taxonomy-prior-art`, head `c9878b19`, base `main` @
+`f97917e`):
+
+- `docs/research/taxonomy-prior-art.md` — 213 lines, informative. Six comparison sections
+  (faceted classification; controlled-vocabulary standards; enterprise capability frameworks;
+  AI risk/system classifications; extension-versioning-mapping-deprecation practice; failure
+  modes of exclusive type hierarchies), each with an Observation and a Disconfirming-evidence
+  paragraph, plus §7 implications for #20/#21, §8 owner questions Q1–Q6, §9 a 31-source
+  register with confidence and `(verify)` marks, and §10 a non-transfer statement.
+- `docs/taxonomy/README.md` — adds a "Research inputs" link.
+
+**Gates (both at exact SHA `c9878b19`):**
+
+| Gate | Verdict | Detail |
+|---|---|---|
+| THEMIS | APPROVE_WITH_NOTES | 0 blocking. T1 MEDIUM (uncited S31 ISO/IEC 11179) remediated before the PR opened in `c9878b1`; T2–T4 LOW non-blocking (section-4 heading breadth, lowercase "should", one variant row in §1) |
+| APOLLO | VERIFIED_WITH_GAPS | 8/10 criteria pass, 2 partial (unconfirmed citation dates; gate independence), 0 fail |
+
+Both gates were run by the coordinating harness in separate read-only passes — **not
+arm's-length**. The limitation is stated in both verdicts and in #19's remaining criteria.
+
+**Remediation in-run (HEPHAESTUS).** `5d3cf36` → `c9878b1`: added the ISO/IEC 11179-2 row to
+§2 and re-pointed source S31, removing an uncited register entry.
+
+**Validation actually run at `c9878b19`.** `git diff --check` clean; diff touches only the two
+declared files; 18 relative links tree-wide, 0 broken; 0 uppercase RFC 2119 keywords; 0
+`ICS-*-NNN` identifiers; 6/6 comparison sections with >= 3 data rows; 6 Observation + 6
+Disconfirming-evidence paragraphs; 31 register rows, 23 `(verify)` marks disclosed. No CI
+exists on the repository and `main` has no branch protection.
+
+**Coordination defect found and fixed in-run.** The first push ran inside a heredoc command that
+the terminal mangled; the PR was created while the remote branch still pointed at `5d3cf36`, so
+the two gate comments (bound to `c9878b19`) briefly referenced a SHA that was not the PR head.
+Re-pushing fixed it: PR #64 head is now `c9878b19`, matching both verdicts. Lesson: confirm
+`gh pr view <n> --json headRefOid` equals the reviewed SHA *after* the final push, before
+recording verdicts. Long heredocs are unreliable in this terminal; use file writes instead.
+
+**Not done, deliberately.** No ICS dimension, value, governance rule or external taxonomy is
+adopted; #19 is not closed; nothing merged. OD-05 (#21) stays open and now has research input.
+
+**Elapsed.** ~35 minutes including a terminal-pager recovery and the push defect. Over the
+25-minute target; stopped at a safe boundary with no dirty worktree and no half-written file.
 
 ## Run report — `ATHENA-ICS-2026-12-06T19:40Z`
 
@@ -341,7 +390,7 @@ observed in-repo. Overlap is prohibited by the directive.
 
 ## Execution state
 
-- **Active UOW at end of run:** none. PR #63 is pushed with both verdicts at `da56f00`; no
+- **Active UOW at end of run:** none. PR #64 is pushed with both verdicts at `c9878b19`; no
   worktree is dirty, so nothing is left half-finished.
 - **Active branches:** `docs/owner-decision-register` @ `da56f00` (PR #63),
   `docs/ws01-capability-definition` @ `3d0b943` (PR #62),
@@ -395,6 +444,7 @@ Verified via `gh pr list` at 2026-12-06T19:47Z. Nothing merged; `main` remains `
 | #60 | `814ae6cd` | OPEN, MERGEABLE | #17 terminology + requirement identifiers. Verdicts at `814ae6c` (in-run). |
 | #62 | `3d0b9437` | OPEN, MERGEABLE | #12 capability definition. THEMIS APPROVE_WITH_NOTES + APOLLO at `3d0b943` (in-run). |
 | #63 | `da56f00f` | OPEN | Owner decision register. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED (14/14) at `da56f00`. |
+| #64 | `c9878b19` | OPEN | #19 taxonomy research. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS (8/10) at `c9878b19` (in-run, not independent). |
 
 Merge order recommended in OD-10: #59 → #60 → #62 → #56 (both #60 and #62 edit
 `docs/ontology/README.md`; #60 establishes the identifier convention #62 cites). PR #63 and
@@ -445,6 +495,13 @@ or closed. It records no decision itself.
 - `docs/adr/README.md` has no ADR index (pre-existing gap).
 
 ## Next eligible task
+
+**Update after run `20:14Z`:** #19 now has a deliverable (PR #64) and no longer blocks research
+for #21's brief. The remaining unstarted research issues are #25 (WS-03), #32 (WS-04), #39
+(WS-05) and #46 (WS-06); each is dependency-free and each feeds a missing owner-decision brief
+(OD-06, OD-07, OD-08). Recommended next UOW: **#46** (conformance/assurance/certification
+research) because OD-08 (#52) and OD-09/F1 are the highest-risk open decisions and #46 is the
+only research that informs both. Do not draft conformance requirements while F1 is undecided.
 
 **Blocking decision first: OD-09 / F1.** Until the owner chooses (a), (b) or (c), do not create
 or extend a conformance-requirements document in either repository.
