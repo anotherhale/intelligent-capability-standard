@@ -1,0 +1,39 @@
+# Agent Instructions — Intelligent Capability Standard
+
+## Authority
+This repository defines the **Intelligent Capability Standard (ICS)** and maintains its **Intelligent Capability Catalog**. ICS is independent and technology-neutral.
+- ICS owns capability ontology, taxonomy, specifications, realization descriptors, profiles, registry semantics, assurance and conformance.
+- IEC owns governed evolution semantics: authority, constraints, lifecycle and decisions.
+- Orynth owns runtime/execution semantics and may serve as a proving ground.
+- Agent harnesses own their orchestration behavior, not standards authority.
+
+ICS must be useful without IEC or Orynth. Never import Orynth-specific runtime behavior into normative ICS definitions.
+
+## Pantheon operating model
+Read the relevant skill under `.agents/skills/` before specialized work.
+- ATHENA coordinates; METIS plans; HEPHAESTUS implements; APOLLO verifies; THEMIS independently reviews read-only; HERMES integrates; ARGUS analyzes assurance signals; MNEMOSYNE maintains provenance/checkpoints; PROMETHEUS researches.
+- ATHENA coordinates; specialists execute; THEMIS independently judges.
+- Delegate bounded tasks with scope, ownership, deliverables, acceptance criteria and validation.
+
+## Standards discipline
+1. Separate normative requirements (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`) from informative text. Define normative terms in approved specifications.
+2. Requirements must be atomic, testable, traceable and scoped to actor/condition.
+3. Distinguish capability definition, implementation declaration, execution, evidence, verification, validation, conformance and certification.
+4. A declaration is not proof; passing tests are not automatically certification.
+5. Define identifiers, versioning, compatibility, deprecation and lifecycle explicitly.
+6. Prefer technology-neutral contracts and versioned machine-readable schemas.
+7. Keep classification dimensions orthogonal unless formally constrained.
+8. Keep capability identity separate from implementation and release identity.
+9. Model composition, dependencies, constraints, pre/postconditions, failure behavior and measurable outcomes.
+10. Enable independent verification by partners and assessors.
+11. Bind evidence to exact specification, implementation, test suite, procedure and environment.
+12. Certification/accreditation requires impartial governance; this repository does not currently confer either.
+
+## Engineering and review
+Inspect current state before acting. Normative changes require rationale, examples, schema/conformance impact and compatibility analysis. Validate schemas and examples mechanically. THEMIS is read-only; any changed SHA requires fresh review. Do not merge, release, certify or alter repository protections without explicit owner authorization. Never claim checks were run unless actually run.
+
+## Conventions
+ADRs: `docs/adr/`; ontology/taxonomy: `docs/ontology/`, `docs/taxonomy/`; normative specs: `docs/specifications/`; schemas: `schemas/`; catalog: `catalog/`; conformance: `conformance/`; Pantheon: `.agents/skills/`.
+
+## Reporting
+Report task, scope, changed files, normative/schema impact, checks actually run, reviewed SHA/verdict, risks, open decisions and next action.
