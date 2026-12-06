@@ -4,16 +4,58 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T20:14Z`
-- **Timestamp:** 2026-12-06T20:14Z–20:50Z (ICS-only run)
-- **Scope:** ICS — WS-02 research deliverable for #19; PR #64 opened and gated
+- **Run ID:** `ATHENA-ICS-2026-12-06T21:40Z`
+- **Timestamp:** 2026-12-06T21:40Z (ICS-only run)
+- **Scope:** ICS — reconcile the owner merges (#56/#59/#63/#64) and clear the two conflicting WS-01 PRs
 - **Repository:** `anotherhale/intelligent-capability-standard`
-- **Main SHA:** `f97917e96cad934beaca8a0aca9c21ce011cbabf` (unchanged; nothing merged)
-- **Active branch:** `docs/ws02-taxonomy-prior-art` @ `c9878b19f2eaa26622fe74718cd1cf1582be3047`
-  (PR #64, pushed). Checkpoint branch also advanced by this run.
+- **Main SHA:** `7e021711a6684b13ba5f180fcefc20f069bbf854` (advanced by owner merges; ATHENA merged nothing)
+- **Active branch:** `docs/athena-checkpoint` (this file). Two PR branches advanced by this run.
+- **Open PRs and heads after this run:**
+  - **#62** `docs/ws01-capability-definition` @ `d5df93f3f6ef7278a1bef4a96f02f7f039e1749b` — **MERGEABLE** (was CONFLICTING)
+  - **#60** `docs/ws01-terminology-traceability` @ `fd1f66b6a44522609c168f3cbbc0939d9ec468ea` — **MERGEABLE** (was CONFLICTING)
+  - **#58** `docs/athena-checkpoint` (this PR) — MERGEABLE
+  - **#57** `docs/ics-v0.1-backlog` @ `4225fd21a7126072ba81a359c0802005bc7537f7` — MERGEABLE
 - **Checkpoint location:** this file; summary mirrored on ICS #55
-- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; not on `main`
-- **Previous run:** `ATHENA-ICS-2026-12-06T19:40Z` (report below)
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
+- **Previous run:** `ATHENA-ICS-2026-12-06T20:14Z` (report below)
+
+## Run report — `ATHENA-ICS-2026-12-06T21:40Z`
+
+**Recovery.** `main` advanced from `f97917e` to `7e02171` by **owner** merges: #56 (ADR-0006
+namespace strategy, merged by @anotherhale 20:25Z), #59 (ontology prior art), #63 (owner-decision
+register), #64 (taxonomy prior art). ATHENA merged nothing. The directive's §8 priority (gate PR
+#56) is therefore satisfied by owner action; #13 remains open because the full normative identity
+model is still unfinished (ADR-0006 stays Proposed).
+
+**UOW selected.** Integration: both remaining WS-01 PRs (#62, #60) were `CONFLICTING` with
+`main` solely on `docs/ontology/README.md` — a trivial index conflict. Rebasing/merging them is
+bounded, dependency-free ATHENA work and unblocks the two open WS-01 normative deliverables.
+
+**Delivered.**
+- **PR #62** → `d5df93f`: merged `main` into the branch; resolved the README conflict by keeping
+  main's prior-art line plus the branch's two #12 links. Diff vs `main` remains exactly the three
+  declared files (366 insertions).
+- **PR #60** → `fd1f66b`: merged `main`; same README resolution with the #17 links; then fixed a
+  merge-induced staleness — the ADR index said ADR-0006 was "proposed in PR #56", but #56 has
+  merged, so ADR-0006 now appears in the index as Proposed and the stale sentence is removed.
+  Diff vs `main` remains the five declared files (368 insertions).
+
+**Gates (self-review, not arm's-length — both at the exact PR heads above).**
+- APOLLO-equivalent mechanical: `git diff --check` clean on both; diffs limited to declared
+  files; PR #62 0 broken relative links, 12 unique `ICS-ONT` ids each with one Verification
+  line; PR #60 0 broken relative links, 43 table rows in `TERMINOLOGY.md`, ADR-0007 Status
+  "Proposed (owner approval pending)". No CI exists and `main` has no branch protection.
+- THEMIS-equivalent: no blocking finding in the rebased content; the only new issue found was
+  the ADR-0006 index staleness, remediated in `fd1f66b`. Both verdicts are same-harness
+  read-only passes and are recorded as such; they do not substitute for independent review.
+
+**Not done, deliberately.** Nothing merged (#62/#60/#58/#57 all await OD-10 owner merge
+authorization). #12, #17, #13 not closed. OD-01/OD-02/OD-03/OD-04 remain open owner decisions.
+
+**Next eligible UOW.** Either (a) independent THEMIS/APOLLO review of #62 and #60 at the SHAs
+above, or (b) draft the next WS-01 normative item that does not prejudge OD-02 — candidate
+#16 (separate capability identity from implementation/release identity), which depends on the
+now-merged ADR-0006. Confirm no open PR touches the target files first.
 
 ## Run report — `ATHENA-ICS-2026-12-06T20:14Z`
 
