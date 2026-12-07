@@ -27,7 +27,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
 | OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
-| OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
+| OD-06 | Normative schema designation and serialization | #31 | OPTIONS PREPARED | #28, #29, #30 |
 | OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
@@ -163,18 +163,28 @@ that makes the outstanding set visible in one place and keeps deferral from beco
   relate?
 - **Context and constraints:** tracked in #31 (WS-03). Draft schemas could otherwise be treated
   as contracts prematurely.
-- **Options:** not yet prepared. Sub-questions: normative status of schemas, canonical
-  serialization, schema language and version, prose/schema relationship, extension and
-  compatibility behavior.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #25 research is unstarted.
+- **Options:** prepared in
+  [`decision-briefs/OD-06-schema-designation.md`](decision-briefs/OD-06-schema-designation.md)
+  (informative). Six sub-decisions, each with options and a recorded recommendation: Q1
+  normative status, Q2 canonical serialization, Q3 schema language and version, Q4 prose/schema
+  relationship, Q5 extension and compatibility, Q6 validation reproducibility.
+- **Recorded recommendation:** Q1-C (prose normative by default; schema normative only when
+  designated per artifact, after Q6); Q2-C (JSON canonical, YAML an informative derived mirror);
+  Q3-A (JSON Schema 2020-12, conditional on the #26 content model); Q4-A (prose is the single
+  source of truth; schema a derived, traceability-bound projection); Q5-A (closed core,
+  reserved non-normative extension namespace, operational compatibility via change sets); Q6-A
+  (pin validator, dialect and strictness; publish procedure and results).
+- **Rationale:** the #25 prior-art research records prose–schema divergence, dialect confusion
+  and unpinned validation as the dominant failure modes; the recommendations choose the
+  reversible direction and state a guarantee ICS can operate without an institution.
 - **Interoperability impact:** determines whether third-party tooling can validate against ICS
   without reinterpreting prose.
 - **Reversibility and migration:** a canonical serialization change is a breaking change for
   every consumer; choose before publishing schemas.
 - **Downstream work affected:** #28, #29, #30 and every schema artifact in `schemas/`.
 - **Consequence of deferral:** no schema in `schemas/` may be described as normative.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+- **Owner approval requested:** choose one option per Q1–Q6 on #31, or record a dated deferral.
+  See [`decision-briefs/OD-06-schema-designation.md`](decision-briefs/OD-06-schema-designation.md).
 
 ## OD-07 — Profile inheritance and composition semantics
 
@@ -295,3 +305,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-07 | OD-06 `OPEN` → `OPTIONS PREPARED`; brief `decision-briefs/OD-06-schema-designation.md` linked; recommendations recorded. | `ATHENA-ICS-2026-12-07T17:40Z` |
