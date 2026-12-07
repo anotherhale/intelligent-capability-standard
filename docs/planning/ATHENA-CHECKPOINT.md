@@ -4,14 +4,15 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-06T23:41Z`
-- **Timestamp:** 2026-12-06T23:41Z (ICS-only coordination run)
-- **Scope:** ICS — prepare and gate the OD-05 controlled-vocabulary governance decision brief (#21, WS-02); refresh this checkpoint. No new normative drafting.
+- **Run ID:** `ATHENA-ICS-2026-12-07T00:11Z`
+- **Timestamp:** 2026-12-07T00:11Z (ICS-only coordination run)
+- **Scope:** ICS — deliver WS-05 prior-art research (#39) and gate it; refresh this checkpoint. No new normative drafting.
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
-- **Active branch:** `docs/od05-vocabulary-governance-brief` (work); `docs/athena-checkpoint` (this file)
+- **Active branch:** `docs/ws05-profile-composition-prior-art` (work); `docs/athena-checkpoint` (this file)
 - **Open PRs and heads after this run:**
-  - **#69** `docs/od05-vocabulary-governance-brief` @ `9e5a2731b87a012766c0ce55d2e20ac51e982e2d` — **NEW**; OD-05 brief + register; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at this SHA; **not merged**
+  - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a59c6db25cf5e9250a35cf39eb24ecbc13` — **NEW**; WS-05 research for #39 + `docs/profiles/README.md` link; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at this SHA; **not merged**
+  - **#69** `docs/od05-vocabulary-governance-brief` @ `9e5a2731b87a012766c0ce55d2e20ac51e982e2d` — OD-05 brief + register; gated; not merged
   - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — WS-04 research for #32; gated; not merged
   - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2` — WS-03 research for #25; gated; not merged
   - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3` — WS-06 research for #46; gated; not merged
@@ -20,14 +21,38 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
   - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; not merged
 - **Merged this run:** none
 - **Checkpoint location:** this file; run summary mirrored on ICS #55
-- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T23:12Z` (snapshot below; full report further down)
 
-## Previous run snapshot — `ATHENA-ICS-2026-12-06T23:12Z`
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
+- **Previous run:** `ATHENA-ICS-2026-12-06T23:41Z` (snapshot below; full report further down)
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-06T23:41Z`
 
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b`
-- **Work branch:** `docs/ics-v0.1-backlog`
-- **Delivered:** PR #57 whitespace remediation (new head `2ae769a`) + same-harness THEMIS/APOLLO gates at that SHA; PR #68 body repaired. Not merged.
+- **Work branch:** `docs/od05-vocabulary-governance-brief`
+- **Delivered:** PR #69 (OD-05 decision brief + OWNER-DECISIONS register update) gated THEMIS APPROVE_WITH_NOTES / APOLLO VERIFIED_WITH_GAPS at `9e5a273`. Not merged.
+
+## Run report — `ATHENA-ICS-2026-12-07T00:11Z`
+
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` (head `609fe6e`) and reconciled against GitHub: #70 did not exist; #57/#58/#65/#66/#67/#68/#69 open and unmerged; no PR touched `docs/research/profile-composition-prior-art.md` or `docs/profiles/README.md`. No coordination lock file was present at start, so this run created it (`run_id=ATHENA-ICS-2026-12-07T00:11Z`) and released it at end of run. The owner has still not answered OD-02 (#13), OD-03 (#61) or OD-10 (merge authorization).
+
+**UOW selected and completed.** Issue #39 (WS-05 research) — unstarted, dependency-free ("may start immediately"), and the prerequisite for #40, #42 and the OD-07 (#45) brief. WS-05 had no artifacts at all, so this advances a workstream with zero prior work rather than adding to an already-queued review backlog.
+
+**Delivered. PR #70** (`docs/ws05-profile-composition-prior-art`, head `257770a`):
+- `docs/research/profile-composition-prior-art.md` — new, 221 lines, informative. Six comparison areas (profiles as constrained subsets; capability selection; feature models and constraint composition; dependency resolution and conflict detection; operational/context/autonomy/assurance profiles; composition semantics), each with an Observation and a Disconfirming-evidence paragraph. Plus 8 cross-cutting failure modes, implications for #40–#45, 6 owner questions, a 37-row source register and a non-transfer statement.
+- `docs/profiles/README.md` — "Research inputs" link (+4).
+- #39 and #9 comments — delivery, verdicts, acceptance-criteria status, workstream sync.
+
+**Gates (same-harness, not arm's-length; both at exact head `257770a`).**
+- THEMIS: APPROVE_WITH_NOTES, 0 blocking. Notes: 16 `(verify)` citations stay marked; §5 is interpretation; the OSGi comparison depends on OD-02; the conflict-strategy choice belongs to OD-07.
+- APOLLO: VERIFIED_WITH_GAPS. 12/12 mechanical checks pass (below). Gaps: 16 unverified dates/editions; no arm's-length review; no CI; no source-tier column.
+
+**Validation actually run at `257770a`.** Diff limited to 2 declared files; 221 lines; 12 `##` sections; 7 tables; 6/6 Observation and 6/6 Disconfirming-evidence paragraphs; 37 source rows; 16 `(verify)` marks disclosed; 0 uppercase RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 1/1 relative link resolves; `git diff --check` clean. No CI exists (no `.github/workflows`) and `main` has no branch protection, so no CI result is claimed.
+
+**PR body incident (ARGUS).** The first `gh pr create` body was corrupted by shell/heredoc mangling (repeated fragments), the same failure that affected PR #68 on 2026-12-06. The body was rewritten from a file created outside the shell and replaced with `gh pr edit`; the file content itself was never affected. **Next invocation: write PR/issue bodies with the file editor, not shell heredocs, then `gh ... --body-file`.**
+
+**Not done, deliberately.** Nothing merged (OD-10 open). #39 not closed (citation-currency pass and arm's-length review outstanding). #9 not closed (children #40–#45 unstarted). No profile class, inheritance rule, conflict strategy, schema or resolver adopted. No owner question in §9 answered.
+
+**Next eligible UOW.** (a) OD-06 (#31) brief assembled from the #25 research register; (b) OD-08 (#52) brief assembled from the #46 research; (c) citation-currency pass on the #25/#32/#39/#46 registers; (d) OD-07 (#45) brief can now be drafted from #39 §4/§6/§9 once the owner is ready to decide; (e) owner action on OD-02, OD-03 and OD-10 remains the highest-leverage unblock.
 
 ## Run report — `ATHENA-ICS-2026-12-06T23:41Z`
 
