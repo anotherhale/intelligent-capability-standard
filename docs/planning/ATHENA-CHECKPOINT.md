@@ -1,5 +1,48 @@
 ## Latest run
-- **Run ID:** `ATHENA-ICS-2026-12-07T04:12Z`
+- **Run ID:** `ATHENA-ICS-2026-12-07T04:41Z`
+- **Timestamp:** 2026-12-07T04:41Z (run clock; host clock is UTC-7, so 2026-12-06T21:41 local). Order runs by PR number, not timestamp; earlier entries carry inconsistent wall-clock labels.
+- **Scope:** ICS — recover state; clear the last review debt by re-gating the five decision-brief PRs whose heads moved in the 2026-12-07T03:45Z rebase (#74, #65, #69, #71, #72) and recording PR #68's missing verdict, each at its exact head; refresh #55 and this checkpoint. No merge; no owner decision taken; no normative text changed.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — owner commit "Record D-015 owner decision for capability identity semantics". ATHENA merged nothing.
+- **Active branch:** none held after the run; `docs/athena-checkpoint` holds this file.
+- **Active UOW:** review-debt clearance — APOLLO verification and THEMIS adversarial review at exact heads for six PRs (no HEPHAESTUS work this run).
+- **Open PRs, heads and verdict currency (verified this run via GitHub API):**
+  - **#76** `docs/ws01-identity-model` @ `26c7bdc` — current ✓
+  - **#75** `docs/od09-d014-reconciliation` @ `75d8633` — current ✓
+  - **#74** `docs/od03-namespace-authority-brief` @ `28c3fd4` — **re-gated this run**: APOLLO `7472022394`, THEMIS `7472022744`
+  - **#73** `docs/od08-certification-governance-brief` @ `20d5f7f` — current (gated in the 04:12Z run) ✓
+  - **#72** `docs/od07-profile-semantics-brief` @ `d03a7ae` — **re-gated this run**: APOLLO `7472025047`, THEMIS `7472025371`
+  - **#71** `docs/od06-schema-designation-brief` @ `4ba2f72` — **re-gated this run**: APOLLO `7472024361`, THEMIS `7472024707`
+  - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a` — current; combined THEMIS+APOLLO gate comment present (2026-12-07T00:13Z) ✓
+  - **#69** `docs/od05-vocabulary-governance-brief` @ `63972eb` — **re-gated this run**: APOLLO `7472023704`, THEMIS `7472024042`
+  - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — **gated this run** (no earlier verdict comment existed): APOLLO `7472025659`, THEMIS `7472026105`
+  - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2` — current (gate comments present) ✓
+  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3` — current ✓
+  - **#65** `docs/od02-identity-decision-brief` @ `257c3c8` — **re-gated this run**: APOLLO `7472023050`, THEMIS `7472023402`
+  - **#57** `docs/ics-v0.1-backlog` @ `2ae769a` — current ✓
+  - **#58** `docs/athena-checkpoint` — this checkpoint
+- **Work completed:**
+  - Recovered state; verified `main` = `6fe6fea`, all 14 open PR heads and the checkpoint branch through the GitHub API.
+  - Ran the mechanical gates per PR at its exact head: diff scope, `git diff --check`, relative-link resolution (13/8/9/8/15/1 links for #74/#65/#69/#71/#72/#68, zero broken), zero uppercase RFC 2119 keyword lines added, zero newly minted `ICS-<AREA>-<NNN>` identifiers, register-row consistency.
+  - Established artifact identity for the five re-gated briefs: each brief's blob SHA is unchanged from the revision the earlier verdict covered (#74 `dec3dbc`, #65 `fd946ff`, #69 `fdd54e7`, #71 `6aa758e`, #72 `aee04df`). The rebase changed only the shared register file, so the new verdicts bind the same artifacts at the new heads.
+  - Posted 12 verdict comments (APOLLO then THEMIS per PR), all bound to the exact head SHA and all disclosing same-harness review.
+- **Work left unfinished:** nothing partial in the working tree. No known PR is un-gated at its current head.
+- **Exact restart point:** re-verify each head against the table above; any push invalidates that PR's verdict and requires a fresh gate. If heads are unchanged, do not re-gate — the next substantive action needs an owner decision (OD-10 for merge, or any open OD for normative work).
+- **Dependencies and blockers:** every merge is blocked on OD-10 (owner). #13 acceptance blocked on OD-03 (#61) and the §7.1 token grammar / §7.4 version-identifier form. OD-03 Q3-B (`intelligentcapability.org` still unregistered) remains time-sensitive.
+- **Owner decisions requested:** unchanged — OD-01 (#12), OD-03 (#61), OD-04 (#17), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). OD-02 and OD-09 are DECIDED.
+- **Pantheon assignments and verdicts:** ATHENA (coordination), APOLLO (six VERIFIED_WITH_GAPS at the heads above), THEMIS (six APPROVE_WITH_NOTES at the same heads), ARGUS (verdict-currency reconciliation), MNEMOSYNE (checkpoint). All gates are same-harness and disclosed; none is arm's-length independence or certification.
+- **Validation performed:** all checks listed above were executed in this run. No CI exists in the repository; none is claimed.
+- **Risks and outstanding questions:**
+  - **#71 and #72 cite research through branch-pinned URLs** (`blob/docs/ws03-spec-schema-prior-art/...`, `blob/docs/ws05-profile-composition-prior-art/...`). Those URLs follow the branch head and will 404 once #67/#70 merge and the branches are deleted. Re-point them to a commit SHA or a relative path before merge.
+  - **#74 carries `main`'s stale `OD-10` row** ("integration of #56, #57, #59, #60, #62", four of which are merged); #69 carries the reconciled wording. Whichever merges second must keep #69's text.
+  - **#65's status banner predates D-015.** Its own change-control clause makes it provenance rather than a competing status, but a reader arriving there first could be misled; a pointer line to `D-015` is a cheap fix.
+  - **#68 is four commits behind `main`** (`d83e78e`) and carries 35 `(verify)` source marks that APOLLO has not confirmed from primary sources. Rebase before merge; do not cite its dates as verified.
+  - The six decision briefs still conflict on `docs/planning/OWNER-DECISIONS.md`; sequential merges need a rebase between each.
+- **Checkpoint location:** this file; run report also posted on ICS #55.
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
+- **Next eligible task:** with OD-10 authorization, merge the gated PRs in ascending PR order with a rebase between each (recommended: research #66–#70, then briefs #65/#69/#71/#72/#73/#74, then #76/#75, then #57/#58). Without it, open no further normative PRs — the bottleneck is decision throughput.
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-07T04:12Z`
 - **Timestamp:** 2026-12-07T04:12Z (run clock). Order runs by PR number, not timestamp; earlier entries carry inconsistent wall-clock labels.
 - **Scope:** ICS — recover state; close the missing review gate on PR #73 (OD-08 certification-governance brief, #52) at its exact head; ARGUS reconciliation of verdict currency across all open PRs; refresh #55 and this checkpoint. No merge; no owner decision taken; no normative text changed.
 - **Repository:** `anotherhale/intelligent-capability-standard`
@@ -32,7 +75,7 @@
 - **Pantheon assignments and verdicts:** ATHENA (coordination, ARGUS reconciliation), APOLLO (VERIFIED_WITH_GAPS at `20d5f7f`, PR #73), THEMIS (APPROVE_WITH_NOTES at `20d5f7f`, PR #73), MNEMOSYNE (checkpoint). Both gates are same-harness and disclosed as such; neither is arm's-length independence or certification.
 - **Validation performed at `20d5f7f`:** 2 files changed (`M OWNER-DECISIONS.md`, `A OD-08-certification-governance.md`); `git diff --check` clean; 19/19 relative links resolve; 0 uppercase RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 16 `##` sections; 21 option blocks (Q1–Q6); register row `OPTIONS PREPARED`; no implementation artifacts. No CI exists in the repository; none is claimed.
 - **Risks and outstanding questions:** stale verdicts on #65/#69/#71/#72/#74 mean those PRs must be re-gated before merge or the merged content would be un-reviewed at the merge SHA. The six decision briefs mutually conflict on `docs/planning/OWNER-DECISIONS.md`; sequential merges need a rebase between each. The provisional namespace `intelligentcapability.org` is still unregistered.
-- **Checkpoint location:** this file; run report mirrored on ICS #55
+- **Checkpoint location:** this file; run report also posted on ICS #55.
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
 - **Next eligible task:** re-gate the five stale decision briefs (#74 first), then record #68's verdict. Do not open further normative PRs before the merge gate resolves; that only compounds review debt.
 
@@ -65,7 +108,7 @@
 - **Pantheon assignments and verdicts:** ATHENA (coordination, merge-order note), HERMES (conflict reconciliation, register consistency), APOLLO (mechanical re-verification at each new head), MNEMOSYNE (checkpoint). THEMIS re-review is scoped to the conflict resolution only; no new THEMIS verdict is claimed, because the reviewed artifacts are byte-identical.
 - **Validation performed:** the checks listed above, run per branch at the pushed heads. No CI exists in the repository; none is claimed.
 - **Risks and outstanding questions:** the decision briefs are evidence, not decisions — merging them records recommendations and does not approve any option. Merging six register edits one at a time risks a lost change-log row; each merge must re-diff `OWNER-DECISIONS.md` against `main` before it is accepted.
-- **Checkpoint location:** this file; run report mirrored on ICS #55
+- **Checkpoint location:** this file; run report also posted on ICS #55.
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
 - **Next eligible task:** obtain OD-10 merge authorization and the merge order, then merge the six briefs in ascending PR order with a rebase between each. Do not open further normative PRs before the merge gate resolves.
 
@@ -91,7 +134,7 @@
 - **Pantheon assignments and verdicts:** ATHENA (coordination), THEMIS (APPROVE_WITH_NOTES at `26c7bdc`), APOLLO (VERIFIED_WITH_GAPS at `26c7bdc`), HEPHAESTUS (remediation), MNEMOSYNE (checkpoint).
 - **Validation performed at `26c7bdc`:** 23 requirements ICS-ONT-013–035, contiguous; 23/23 carry every required field and trace to #13; all statuses `proposed`; 0 broken relative links across the 4 identity files; `git diff --check` clean; 5 files changed, all in declared scope; no implementation artifacts; no public identifier allocated. No CI exists in the repository; none is claimed.
 - **Risks and outstanding questions:** `main` advanced to `6fe6fea` while 13 PRs remain open; re-check `mergeable` before the OD-10 gate and expect `docs/planning/OWNER-DECISIONS.md` conflicts (#73 and others). The provisional namespace `intelligentcapability.org` is still unregistered; a third party could take it.
-- **Checkpoint location:** this file; run report mirrored on ICS #55
+- **Checkpoint location:** this file; run report also posted on ICS #55.
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
 - **Next eligible task:** (1) keep #13 open pending OD-02 and the §7.1/§7.4 decisions; (2) rebase PR #73 to clear its conflict; (3) with the owner's OD-10 authorization, merge the gated PRs in dependency order, WS-01 first. Do not open further normative PRs before the merge gate resolves.
 
