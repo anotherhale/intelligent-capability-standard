@@ -1,4 +1,28 @@
 ## Latest run
+- **Run ID:** `ATHENA-ICS-2026-12-07T05:43Z`
+- **Timestamp:** 2026-12-07T05:43Z (UTC, verified via `date -u`).
+- **Scope:** ICS — recover state, re-verify every open PR head and `main` through the GitHub API, assess whether any non-blocked normative work is eligible, and escalate the decision gate. No merge; no owner decision taken; no normative text changed; no new PR opened.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — owner commit "Record D-015 owner decision for capability identity semantics". Unchanged; ATHENA merged nothing.
+- **Active branch:** none held after the run; `docs/athena-checkpoint` carries this file. No scratch branch pushed.
+- **Active UOW:** ATHENA coordination + METIS eligibility assessment + escalation; MNEMOSYNE checkpoint. No HEPHAESTUS work (nothing unblocked).
+- **Open PRs (heads re-verified this run; all `MERGEABLE`):** #76 `26c7bdc`, #75 `75d8633`, #74 `28c3fd4`, #73 `20d5f7f`, #72 `0e382ae`, #71 `86f8611`, #70 `257770a`, #69 `63972eb`, #68 `8613e81`, #67 `93571e2`, #66 `a1573a3`, #65 `915a6df`, #57 `2ae769a`, #58 (this checkpoint). Every head matches the 05:10Z list — no head moved, so no verdict is stale.
+- **Work completed:**
+  - Verified `main` and all 14 open PR heads/mergeability via the GitHub API. Confirmed **no new owner activity** since the OD-02 decision (2026-12-07T02:42Z); last #55 comment before this run was the 05:10Z report at 05:14Z.
+  - **Eligibility assessment (METIS):** checked the dependency graph directly. #14 (lifecycle) and #16 (identity separation) are both `Blocked by: #13`; #13 is in review (PR #76) and blocked on OD-03 plus the §7.1 token grammar / §7.4 version-identifier form; WS-02–WS-06 are downstream. No normative deliverable is finalizable. Deliberately did **not** open a 15th unmerged PR.
+  - Posted a consolidated **decision gate** on #55 ([comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7473065120)): 8 owner actions with recommended options, reply targets, unblock map, and the register-accuracy caveat that OD-03/05/06/07/08 read `OPEN` on `main` only because their briefs are in unmerged PRs.
+- **Work left unfinished:** none in the working tree. The owner-decision gate is the only path forward.
+- **Exact restart point:** re-verify heads against the list above. If unchanged, do not re-gate and do not re-run the dry run. If the owner answers OD-10, execute the verified merge order (below); if the owner answers any OD, transcribe it as a dated `D-nnn` in `docs/DECISIONS.md`, update the affected requirements/register row, and re-gate the changed deliverable at its new SHA.
+- **Dependencies and blockers:** every merge blocked on OD-10 (owner). #13 acceptance blocked on OD-03 (#61) and the §7.1/§7.4 identifier-form decisions. OD-03 Q3-B time-sensitive (`intelligentcapability.org` still unregistered).
+- **Owner decisions requested:** OD-01 (#12), OD-03 (#61), OD-04 (#17), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). OD-02 and OD-09 DECIDED.
+- **Pantheon assignments and verdicts:** ATHENA (coordination, escalation), METIS (eligibility/dependency assessment), MNEMOSYNE (checkpoint). No THEMIS/APOLLO verdict this run — no artifact changed, so no new review was warranted.
+- **Validation performed:** PR heads, mergeability and `main` SHA read from the GitHub API this run; no CI exists in the repository and none is claimed.
+- **Risks and outstanding questions:** (1) Recoverability gap persists — this file is not on `main`, so each fresh run reconstructs state from #55. (2) `OD-10` register row on `main` and in every brief PR is stale ("integration of #56, #57, #59, #60, #62"; four already merged) — correct it in one post-merge commit. (3) #68 is four commits behind `main` with 35 unconfirmed `(verify)` source marks — rebase before merge; do not cite its dates as verified. (4) Register time-stamps remain inconsistent (cosmetic).
+- **Checkpoint location:** this file; run report also posted on ICS #55.
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10).
+- **Next eligible task:** with OD-10, merge in the verified order `#66 → #67 → #68 → #70 → #65 → #69 → #71 → #72 → #73 → #74 → #75 → #76 → #57 → #58`, applying the two resolution rules at the five conflict steps (keep one `OWNER-DECISIONS.md` register row per `OD-nn` at the most advanced status and union change-log rows; keep both disjoint `docs/assurance/README.md` sections), then apply the `OD-10` row correction and merge #58. Without OD-10, do not open further normative PRs and do not re-run the dry run — the bottleneck is decision throughput.
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-07T05:10Z`
 - **Run ID:** `ATHENA-ICS-2026-12-07T05:10Z`
 - **Timestamp:** 2026-12-07T05:10Z (UTC). Prior entries label the run clock `Z`; treat them as ordering hints, not verified UTC.
 - **Scope:** ICS — verify the OD-10 merge set by executing the full merge sequence in a throwaway local branch (`athena/merge-dryrun`, **not pushed**), so the owner's merge authorization is not followed by avoidable conflicts; correct a prior checkpoint claim; refresh #55 and this checkpoint. No merge to `main`; no owner decision taken; no normative text changed.
