@@ -157,7 +157,7 @@ here are provisional and may be renumbered.
 - **Actor:** capability author and ICS namespace authority
 - **Condition:** whenever a capability version is published
 - **Rationale:** Compatibility is a judgment about change, not a property of a string; encoding it invites false inference. (informative)
-- **Verification:** the version record carries an explicit compatibility field and no normative text instructs a consumer to derive compatibility from the identifier.
+- **Verification:** the version record carries an explicit compatibility field and no normative text instructs a consumer to derive compatibility from the identifier; the concrete version-identifier form is checked against the decision recorded under Section 7.4.
 - **Trace:** #13; D-015 (Q2-C)
 - **Status:** proposed
 
@@ -210,10 +210,10 @@ here are provisional and may be renumbered.
 #### ICS-ONT-027 — Identity-model relationship closure
 
 - **Level:** MUST NOT
-- **Statement:** The identity model MUST NOT define hierarchy, dependency, decomposition or composition relationships; those relationships belong to #15 and WS-05, and their vocabulary MUST be reconciled with this document before either is finalized.
+- **Statement:** The identity model MUST NOT define hierarchy, dependency, decomposition or composition relationships; those relationships belong to #15 and WS-05.
 - **Actor:** capability author and specification editor
 - **Condition:** in any identity specification
-- **Rationale:** D-015 Q4-A limits the identity model to the relationships needed to bind identity; broader relationship semantics require their own analysis. (informative)
+- **Rationale:** D-015 Q4-A limits the identity model to the relationships needed to bind identity; broader relationship semantics require their own analysis. Reconciling the identity vocabulary with #15's general relationship model is a review obligation recorded in Section 7.3, not a separate identity rule. (informative)
 - **Verification:** review of the identity specification's relationship list against `version-of`, `alias-of`, `supersedes` and `superseded-by`; any additional relationship is out of scope here.
 - **Trace:** #13, #15; D-015 (Q4-A)
 - **Status:** proposed
@@ -289,11 +289,11 @@ here are provisional and may be renumbered.
 #### ICS-ONT-034 — Retirement preserves resolution and identity
 
 - **Level:** MUST
-- **Statement:** When a capability is deprecated or retired, its canonical identifier MUST remain resolvable to a resolution record that reports the retirement status and any successor, and the identifier MUST NOT be deleted or reused.
+- **Statement:** When a capability is deprecated or retired, its canonical identifier MUST remain resolvable to a resolution record that reports the retirement status and any successor.
 - **Actor:** ICS namespace authority and resolution service operator
 - **Condition:** at deprecation or retirement
-- **Rationale:** Retired capabilities still appear in historical evidence; breaking resolution destroys the audit trail. Lifecycle transitions and status vocabulary themselves are #14's concern. (informative)
-- **Verification:** after retirement, the identifier still resolves and reports retirement; deletion or reuse is a blocking defect.
+- **Rationale:** Retired capabilities still appear in historical evidence; breaking resolution destroys the audit trail. Deletion and reuse are already prohibited by ICS-ONT-015. Lifecycle transitions and status vocabulary themselves are #14's concern. (informative)
+- **Verification:** after retirement, the identifier still resolves and reports retirement; deletion or reuse is a blocking defect under ICS-ONT-015.
 - **Trace:** #13, #14; D-015
 - **Status:** proposed
 
@@ -305,7 +305,7 @@ here are provisional and may be renumbered.
 - **Condition:** whenever a duplicate or conflated capability is discovered
 - **Rationale:** The two failures — two identities for one capability, and one identity for two capabilities — need opposite repairs, and both preserve history rather than deleting it. (informative)
 - **Verification:** the reconciliation record names the retained canonical identifier, the demoted alias or the newly allocated identifier, the reason, and any new version published for a scope correction; see the collision cases in [Identity Examples](examples/identity.md).
-- **Trace:** #13; D-015 (Q1-B)
+- **Trace:** #13; D-015 (Q1-B, Q2-C)
 - **Status:** proposed
 
 ## 3. Identity layers (informative)
@@ -438,6 +438,38 @@ options and a recommendation, so the owner can decide.
 - **Owner approval requested:** confirm the relationship vocabulary as part of #15's review;
   no separate owner decision is needed unless the reconciliation changes a definition.
 
+### 7.4 Capability version identifier form and syntax
+
+- **Decision question:** What concrete form does a capability version identifier take, and how
+  is it related to the canonical capability identifier?
+- **Context:** D-015 (Q2-C) fixes the *properties* — immutable, distinct from capability
+  identity, with compatibility as explicit metadata and a monotonic ordinal permitted for
+  ordering or display but not as the immutable version identity. D-013 lists the exact version
+  identity syntax as still pending. ICS-ONT-020 to ICS-ONT-022 constrain any choice but do not
+  select a form. This is separate from the capability token grammar in Section 7.1.
+- **Options:**
+  - **(a) A version path segment under the canonical identifier**, for example
+    `https://id.intelligentcapability.org/capabilities/<token>/versions/<version-token>`,
+    using an opaque generated version token.
+  - **(b) A version segment carrying a monotonic ordinal** (for example `/versions/2`),
+    accepted as ordering only and not as the immutable identity.
+  - **(c) A separate opaque identifier minted per version**, unrelated in form to the
+    capability identifier and bound by `version-of`.
+  - **(d) Defer the selection**, keeping only the property requirements in ICS-ONT-020 to
+    ICS-ONT-022.
+- **Recommendation:** (a) with an opaque generated version token, or (d) until the namespace
+  authority exists (#61); (b) is rejected if the ordinal is treated as identity.
+- **Interoperability and compatibility impact:** (a) and (c) keep version identity opaque and
+  stable; (b) invites consumers to read ordering or compatibility from the string, which
+  ICS-ONT-022 forbids; (d) commits nothing.
+- **Reversibility:** (d) is fully reversible; (a)–(c) become hard to reverse once versions are
+  published.
+- **Downstream work affected:** #13 acceptance; #14 (lifecycle and compatibility); #28 and #29
+  (specification examples); the resolution record format in Section 7.2.
+- **Consequence of deferral:** version identity is defined by property only; no version
+  identifier can be instantiated, so no published version can be resolved.
+- **Owner approval requested:** choose (a), (b), (c) or (d) on #13.
+
 ## 8. Compatibility, conformance and interoperability analysis (informative)
 
 **Compatibility.** The model is additive to #12: it identifies the entity that #12 defines and
@@ -508,7 +540,7 @@ The concrete token scheme remains open (Section 7.1) and is deliberately not cho
 | ICS-ONT-032 | #13 | D-015 (Q3-D) | proposed |
 | ICS-ONT-033 | #13, #61 | D-013 | proposed |
 | ICS-ONT-034 | #13, #14 | D-015 | proposed |
-| ICS-ONT-035 | #13 | D-015 (Q1-B) | proposed |
+| ICS-ONT-035 | #13 | D-015 (Q1-B, Q2-C) | proposed |
 
 All requirements are `proposed`. The `ONT` area code and the identifier form come from #17
 (ADR-0007), which remains **Proposed**; identifiers here are provisional.
@@ -516,12 +548,13 @@ All requirements are `proposed`. The `ONT` area code and the identifier form com
 ## 11. Open questions and next steps
 
 1. Owner decision on the concrete token grammar and generation scheme (Section 7.1).
-2. Owner decision on the resolution record format (OD-06, #31) before the record is
+2. Owner decision on the capability version identifier form (Section 7.4).
+3. Owner decision on the resolution record format (OD-06, #31) before the record is
    instantiated.
-3. Reconcile the relationship vocabulary with #15 (Section 7.3).
-4. #61 must designate the namespace authority and settle the domain and legal prerequisites
+4. Reconcile the relationship vocabulary with #15 (Section 7.3).
+5. #61 must designate the namespace authority and settle the domain and legal prerequisites
    before any public identifier is allocated.
-5. Independent THEMIS review and APOLLO verification of this document at its exact commit.
-6. Terminology reconciliation is not complete: `capability identifier` and `capability version
+6. Independent THEMIS review and APOLLO verification of this document at its exact commit.
+7. Terminology reconciliation is not complete: `capability identifier` and `capability version
    identifier` remain `candidate` entries in `docs/ontology/TERMINOLOGY.md` until the register
    is ratified (#17).
