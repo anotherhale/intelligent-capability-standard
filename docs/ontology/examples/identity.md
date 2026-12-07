@@ -126,19 +126,20 @@ Original
   TKN-A  "Invoice Generation and Delivery"   (bundled)
 
 Resolution
-  retain:    TKN-A re-scoped to "Invoice Generation"
+  retain:    TKN-A re-scoped to "Invoice Generation", published as TKN-A-2
   allocate:  TKN-D for "Invoice Delivery"
-  record:    reconciliation note naming the split and the new identifier
+  record:    reconciliation note naming the split, the new identifier and the new version
 ```
 
 - One identity no longer covers two capabilities; a separate identifier is allocated
   (ICS-ONT-035).
 - The retained identifier is not reused for a different capability (ICS-ONT-015); its scope
-  narrows to the capability it was originally closest to, and the change is recorded.
+  narrows to the capability it was originally closest to, and the narrowed scope is published
+  as a new version rather than by editing the published one (ICS-ONT-021, ICS-ONT-035).
 
 **Negative — silently widening a definition.** Adding "and delivery" to an existing capability
-without a new identity, or narrowing it without a reconciliation record, breaks the one-to-one
-mapping (ICS-ONT-014, ICS-ONT-035).
+without a new identity, or narrowing it without a new version and a reconciliation record,
+breaks the one-to-one mapping (ICS-ONT-014, ICS-ONT-035).
 
 ## 6. Conflation cases (negative examples)
 

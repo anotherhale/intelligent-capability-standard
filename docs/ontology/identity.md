@@ -111,7 +111,7 @@ here are provisional and may be renumbered.
 - **Actor:** ICS namespace authority
 - **Condition:** whenever a canonical identifier is published
 - **Rationale:** An HTTPS URI is linkable, dereferenceable and independent of any registry API; the provisional base is D-013's selected direction. (informative)
-- **Verification:** each published identifier parses as an absolute `https` URI under the registered base and carries exactly one capability segment; the concrete token grammar and path form are checked against the decision recorded under Section 7.1.
+- **Verification:** each published identifier parses as an absolute `https` URI under the identifier base named in the statement and carries exactly one capability segment; the concrete token grammar and path form are checked against the decision recorded under Section 7.1.
 - **Trace:** #13; D-013
 - **Status:** proposed
 
@@ -164,7 +164,7 @@ here are provisional and may be renumbered.
 #### ICS-ONT-023 — Identity namespace separation
 
 - **Level:** MUST NOT
-- **Statement:** A capability or capability version identifier MUST NOT be used as an identifier for an implementation, release, offering or deployment, and an identifier for any of those MUST NOT be used as a capability or capability version identifier.
+- **Statement:** The capability and capability-version identity namespace MUST remain disjoint from every implementation, release, offering and deployment identity namespace, so that no identifier is used in both.
 - **Actor:** capability author, implementation publisher and ICS namespace authority
 - **Condition:** whenever an identifier is assigned in either direction
 - **Rationale:** ICS-ONT-008 forbids deriving capability identity from a release; this requirement forbids the converse reuse, which otherwise lets a provider's release identity masquerade as capability identity. (informative)
@@ -300,11 +300,11 @@ here are provisional and may be renumbered.
 #### ICS-ONT-035 — Collision and split handling
 
 - **Level:** MUST
-- **Statement:** When two definitions are found to denote the same capability, one canonical identifier MUST be retained and the other recorded as an alias of it; when one definition is found to denote two capabilities, a separate canonical identifier MUST be allocated for the additional capability.
+- **Statement:** When two definitions are found to denote the same capability, one canonical identifier MUST be retained and the other recorded as an alias of it; when one definition is found to denote two capabilities, a separate canonical identifier MUST be allocated for the additional capability, and any correction to the retained capability's scope MUST be published as a new version of that capability rather than by silently altering a published version.
 - **Actor:** ICS namespace authority
 - **Condition:** whenever a duplicate or conflated capability is discovered
 - **Rationale:** The two failures — two identities for one capability, and one identity for two capabilities — need opposite repairs, and both preserve history rather than deleting it. (informative)
-- **Verification:** the reconciliation record names the retained canonical identifier, the demoted alias or the newly allocated identifier, and the reason; see the collision cases in [Identity Examples](examples/identity.md).
+- **Verification:** the reconciliation record names the retained canonical identifier, the demoted alias or the newly allocated identifier, the reason, and any new version published for a scope correction; see the collision cases in [Identity Examples](examples/identity.md).
 - **Trace:** #13; D-015 (Q1-B)
 - **Status:** proposed
 
