@@ -24,7 +24,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 |---|---|---|---|---|
 | OD-01 | Canonical capability granularity level | #12, #13 | OPTIONS PREPARED | #13, #15, WS-02, WS-05 |
 | OD-02 | Remaining capability identity semantics | #13 | DECIDED — Q1-B, Q2-C, Q3-D, Q4-A | #13 normative identity deliverable, #16, #33 |
-| OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
+| OD-03 | Namespace authority and administrative prerequisites | #61 | OPTIONS PREPARED | #13 acceptance, catalog work |
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
 | OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
 | OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
@@ -102,19 +102,36 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 - **Decision question:** Who is the ICS namespace authority, how is that authority succeeded,
   and how are domain registration, legal ownership and operational resolution arranged?
 - **Context and constraints:** tracked in #61. `intelligentcapability.org` is provisional; the
-  repository contains no evidence of registration, legal control, or a designated authority.
-- **Options:** not yet prepared. The issue lists the questions and dated deferral criteria.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared.
+  repository contains no evidence of registration, legal control, or a designated authority. A
+  dated RDAP and DNS check on 2026-12-07 found the domain absent from the `.org` registry and
+  without public DNS records; this is an observation, not a legal determination.
+- **Options:** prepared in
+  [`decision-briefs/OD-03-namespace-authority.md`](decision-briefs/OD-03-namespace-authority.md).
+  Sub-questions: authority holder and interim custodian (Q1), succession and continuity (Q2),
+  domain registration timing and ownership (Q3), legal review scope and trigger (Q4), operational
+  resolution and preservation (Q5), and interim allocation control (Q6).
+- **Recorded recommendation:** Q1-B a dedicated legal entity with Q1-A as interim custodian only;
+  Q2-A charter succession clause with a named successor class and credential escrow; Q3-B
+  defensive registration now with registrar lock, DNSSEC and a recorded transfer commitment;
+  Q4-A legal review before any public permanence commitment (Q4-B for base publication only);
+  Q5-A minimal durable redirect layer with alias map and snapshot escrow; Q6-C no identifier
+  allocation until the authority is designated. Recorded by METIS/PROMETHEUS; not selected.
+- **Rationale (as recorded):** a permanent identifier namespace needs a holder that outlives
+  individuals, and the unregistered domain is the one prerequisite whose delay is irreversible.
+  No authority has been designated, so no one may allocate identifiers yet.
 - **Interoperability impact:** without a designated authority, third parties cannot know who may
-  allocate identifiers, and resolution cannot be depended on.
+  allocate identifiers, and resolution cannot be depended on. A non-resolving base means stored
+  identifiers cannot be dereferenced; an alias resolver is what makes the rename rule enforceable.
 - **Reversibility and migration:** a domain transfer or authority change after identifiers are
-  published requires a migration plan; succession must be defined in advance.
-- **Downstream work affected:** #13 acceptance; any future catalog or resolution work.
+  published requires a migration plan; succession must be defined in advance. Losing the
+  unregistered name to a third party is not recoverable by project action alone.
+- **Downstream work affected:** #13 acceptance; #14, #15, #16 identifier references; every later
+  workstream that cites an identifier; any future catalog or resolution work.
 - **Consequence of deferral:** identifiers stay provisional and the standard cannot claim a
-  durable identity namespace.
-- **Owner approval requested:** designate the authority and succession, confirm domain
-  registration and legal ownership, approve legal review, choose the resolution arrangement.
+  durable identity namespace. Deferral is acceptable only with a date, a review trigger and an
+  explicit statement about the domain exposure.
+- **Owner approval requested:** choose one option for each of Q1–Q6 on #61, or record a dated
+  deferral with a review trigger; state whether defensive registration is authorized now.
 
 ## OD-04 — Requirement identifier scheme
 
@@ -295,3 +312,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-07 | OD-03 `OPEN` → `OPTIONS PREPARED`; brief linked and recommendations recorded. | `ATHENA-ICS-2026-12-07T02:15Z` |
