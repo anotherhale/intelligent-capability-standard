@@ -15,6 +15,10 @@ The **Intelligent Capability Catalog** is the catalog artifact maintained under 
 
 These are distinct authorities linked by contracts, not a mandatory call hierarchy. ICS must be useful without IEC or Orynth.
 
+### Relationship to the IEC Constitution
+
+IEC has adopted a foundational Constitution that establishes universal protections for governed evolution, including authority, objective, constraint, evidence, evaluation, containment, transition, and recoverability integrity. Those protections apply to every IEC-conformant evolutionary process regardless of autonomy level. ICS does not own or redefine those constitutional semantics. ICS remains independently usable and specifies capability-level semantics, declarations, constraints, profiles, assurance, and conformance. A capability declaration or ICS conformance claim does not itself establish IEC constitutional conformance.
+
 ## Core principles
 1. Technology-, vendor-, runtime- and harness-independent definitions.
 2. Separate capability identity from implementation and release identity.
