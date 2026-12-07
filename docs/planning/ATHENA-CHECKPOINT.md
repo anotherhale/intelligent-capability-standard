@@ -4,14 +4,15 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-07T00:11Z`
-- **Timestamp:** 2026-12-07T00:11Z (ICS-only coordination run)
-- **Scope:** ICS — deliver WS-05 prior-art research (#39) and gate it; refresh this checkpoint. No new normative drafting.
+- **Run ID:** `ATHENA-ICS-2026-12-07T17:40Z`
+- **Timestamp:** 2026-12-07T17:40Z (ICS-only coordination run)
+- **Scope:** ICS — deliver the OD-06 (#31) decision brief and gate it; refresh this checkpoint. No new normative drafting, no merge.
 - **Repository:** `anotherhale/intelligent-capability-standard`
-- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged this run; ATHENA merged nothing)
-- **Active branch:** `docs/ws05-profile-composition-prior-art` (work); `docs/athena-checkpoint` (this file)
+- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged; ATHENA merged nothing)
+- **Active branch:** `docs/od06-schema-designation-brief` (work, committed `765d972`); `docs/athena-checkpoint` (this file)
 - **Open PRs and heads after this run:**
-  - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a59c6db25cf5e9250a35cf39eb24ecbc13` — **NEW**; WS-05 research for #39 + `docs/profiles/README.md` link; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at this SHA; **not merged**
+  - **#71** `docs/od06-schema-designation-brief` @ `765d9725c477953656697d64bb4fe4d887070986` — **NEW**; OD-06 brief for #31 + register update; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS at this SHA; **not merged**
+  - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a59c6db25cf5e9250a35cf39eb24ecbc13` — WS-05 research for #39; gated; not merged
   - **#69** `docs/od05-vocabulary-governance-brief` @ `9e5a2731b87a012766c0ce55d2e20ac51e982e2d` — OD-05 brief + register; gated; not merged
   - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — WS-04 research for #32; gated; not merged
   - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2` — WS-03 research for #25; gated; not merged
@@ -21,15 +22,32 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
   - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; not merged
 - **Merged this run:** none
 - **Checkpoint location:** this file; run summary mirrored on ICS #55
-
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-06T23:41Z` (snapshot below; full report further down)
+- **Previous run:** `ATHENA-ICS-2026-12-07T00:11Z` (snapshot below; full report further down)
 
 ## Previous run snapshot — `ATHENA-ICS-2026-12-06T23:41Z`
 
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b`
 - **Work branch:** `docs/od05-vocabulary-governance-brief`
 - **Delivered:** PR #69 (OD-05 decision brief + OWNER-DECISIONS register update) gated THEMIS APPROVE_WITH_NOTES / APOLLO VERIFIED_WITH_GAPS at `9e5a273`. Not merged.
+
+## Run report — `ATHENA-ICS-2026-12-07T17:40Z`
+
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` (head `fccd0d7`) and reconciled against GitHub: #71 did not exist; #57/#58/#65-#70 open and unmerged; issue #61 (namespace authority) open; owner has not answered OD-02 (#13), OD-03 (#61), OD-06 (#31) or OD-10 (merge authorization). No coordination lock file present; created `run_id=ATHENA-ICS-2026-12-07T17:40Z` and released at end of run.
+
+**UOW selected and completed.** Issue #31 / OD-06 (WS-03) — the only open owner-decision issue whose mandated brief had not yet been prepared (OD-02/OD-03/OD-05 briefs already delivered; OD-07/OD-08/OD-09 also open). Not blocked by any dependency: the brief is informative and depends only on prior-art research, which exists (#25, PR #67).
+
+**Delivered. PR #71** (`docs/od06-schema-designation-brief`, head `765d972`):
+- `docs/planning/decision-briefs/OD-06-schema-designation.md` — new, informative, 16 sections, 22 option blocks. Six sub-decisions (Q1 normative status, Q2 canonical serialization, Q3 schema language, Q4 prose/schema relationship, Q5 extension and compatibility, Q6 validation reproducibility) with options and recorded recommendations.
+- `docs/planning/OWNER-DECISIONS.md` — OD-06 `OPEN` -> `OPTIONS PREPARED`; brief linked; recommendations recorded; change-log row.
+
+**Gates at `765d972`** (same-harness read-only; not arm's-length): THEMIS APPROVE_WITH_NOTES (0 blocking; notes: independence limitation, unmerged #25 source, Q3 conditional on #26, Q5 must reconcile with OD-05, Q4 depends on OD-04); APOLLO VERIFIED_WITH_GAPS (diff 2 files, diff-check clean, 16 sections, 22 options, 0 uppercase RFC 2119, 0 ICS ids, relative links resolve; gaps: no arm's-length review, no CI, #25 unmerged with `(verify)` dates).
+
+**Unfinished / blocked.** Nothing partial in this run. OD-06 awaits an owner decision on #31. All prior PRs remain gated on OD-10.
+
+**Next eligible UOW.** Next unstarted owner-decision brief: OD-07 (#45 profiles), OD-08 (#52 certification governance) or OD-09; else the next unstarted WS research issue. Recommended: OD-07 (#45), since WS-05 research (#39, PR #70) now grounds it.
+
+**Restart.** `git fetch origin`, read this file, verify against GitHub, then select the next unstarted decision brief. Checkpoint persisted on `docs/athena-checkpoint` (PR #58).
 
 ## Run report — `ATHENA-ICS-2026-12-07T00:11Z`
 
