@@ -1,4 +1,28 @@
 ## Latest run
+- **Run ID:** `ATHENA-ICS-2026-12-07T06:42Z`
+- **Timestamp:** 2026-12-07T06:42Z start, ~07:12Z end (UTC).
+- **Scope:** ICS — continue APOLLO independent citation verification of the two merged prior-art research documents (`docs/research/capability-ontology-prior-art.md` for #11; `docs/research/taxonomy-prior-art.md` for #19). This is the only work that is neither gated on OD-10 nor dependent on an unresolved normative decision. No merge; no owner decision taken; no repository file changed except this checkpoint.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — unchanged. ATHENA merged nothing.
+- **Active branch:** `docs/athena-checkpoint` (this file only). Worktree otherwise clean.
+- **Active UOW:** APOLLO citation verification (#11, #19). No HEPHAESTUS work (nothing unblocked).
+- **Work completed:**
+  - Confirmed **ISO 704:2009** (`iso.org/standard/38109.html`): Edition 3, published 2009-11; **Withdrawn**; revised by **ISO 704:2022** (`standard/79077.html`). Confirmed **ISO/IEC 11179-2:2005** (`standard/35345.html`): Edition 2, published 2005-11-14; **Withdrawn**; revised by **ISO/IEC TR 11179-2:2019** (`standard/74570.html`). Both are new findings: the taxonomy research cites standards that are no longer current.
+  - Confirmed **UML 2.5.1** ("2017") (`omg.org/spec/UML/2.5.1/`, "Publication Date: December 2017", formal/17-12-05) and **FHIR R4** ("2019") (`hl7.org/fhir/R4/`, 4.0.1, 2019).
+  - Posted evidence: [#19 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/19#issuecomment-7474218457) (VERIFIED_WITH_GAPS, 3/10 confirmed) and [#11 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/11#issuecomment-7474222791) (VERIFIED_WITH_GAPS, 2/4 year-only resolved).
+- **Work left unfinished:** ISO 1087:2019 id unresolved (`62330` returned a Cloudflare challenge; `5591`/`20057` are 1087:1990 and 1087-1:2000); ANSI/NISO Z39.19-2005 (niso URL 404); APQC PCF 7.x (403); DoDAF 2.02 year (dodcio 403); SLSA v1.0 release date; SNOMED CT cadence; eTOM/BIAN/IT-CMF "current release" are unfalsifiable as written.
+- **Exact restart point:** open the #19 and #11 comments linked above; continue from their "Restart instructions". Do not re-verify anything already listed as CONFIRMED. Resolve each ISO catalogue id from a search result before trusting a page (never guess an id).
+- **Dependencies and blockers:** verification is not blocked by OD-10. `iso.org`, `apqc.org`, `dodcio.defense.gov` return 403; `niso.org` path 404. `https://r.jina.ai/https://www.iso.org/standard/<id>.html` is the working fetch route, but Cloudflare intermittently serves a `Just a moment...` page — check the returned `Title:` before trusting any field.
+- **Owner decisions requested:** unchanged — OD-01 (#12), OD-03 (#61), OD-04 (#17), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). OD-02 and OD-09 DECIDED.
+- **Pantheon assignments and verdicts:** APOLLO (citation verification — `VERIFIED_WITH_GAPS` for both #11 and #19, bound to `main` `6fe6fea` and unchanged file content), ATHENA (coordination), MNEMOSYNE (checkpoint). No THEMIS verdict: no artifact changed.
+- **Validation performed:** every quoted line was fetched this run; the checks are reproducible from the URLs in the issue comments. No CI exists in the repository and none is claimed.
+- **Independence caveat:** same-harness source check, not arm's-length review; does not by itself satisfy #11's or #19's acceptance.
+- **Risks and outstanding questions:** (1) Recoverability gap persists — this file is not on `main`; each fresh run reconstructs state from #55. (2) 14 open PRs remain gated on OD-10. (3) The `OD-10` register row is stale ("integration of #56, #57, #59, #60, #62"; four already merged) and must be corrected in one post-merge commit. (4) #68 carries 35 unconfirmed `(verify)` marks; apply the same APOLLO pass before merge. (5) **New:** two ISO standards cited in `docs/research/taxonomy-prior-art.md` are withdrawn (ISO 704:2009 → 704:2022; ISO/IEC 11179-2:2005 → TR 11179-2:2019); the document must be updated or its citations qualified before acceptance.
+- **Checkpoint location:** this file; run report also posted on ICS #55.
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10).
+- **Next eligible task:** finish the remaining APOLLO citations (ISO 1087:2019, NISO Z39.19, DoDAF year, SLSA date, SNOMED cadence), then correct the withdrawn-ISO citations in the taxonomy research. Without OD-10, do not open further normative PRs.
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-07T06:12Z`
 - **Run ID:** `ATHENA-ICS-2026-12-07T06:12Z`
 - **Timestamp:** 2026-12-07T06:12Z start, ~06:40Z end (UTC).
 - **Scope:** ICS — APOLLO independent citation verification of the two prior-art research documents (`docs/research/capability-ontology-prior-art.md` for #11, `docs/research/taxonomy-prior-art.md` for #19), because that is the only work that is neither gated on OD-10 nor dependent on an unresolved normative decision. No merge; no owner decision taken; no repository file changed.
