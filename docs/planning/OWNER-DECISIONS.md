@@ -30,7 +30,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
 | OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
-| OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | OPTIONS PREPARED | #46–#54 |
+| OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
 | OD-10 | Merge authorization for open pull requests | #55 | OPEN | integration of #56, #57, #59, #60, #62 |
 
 ## OD-01 — Canonical capability granularity level
@@ -203,29 +203,34 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 
 ## OD-09 — Conformance-requirement authority (IEC vs ICS)
 
-- **Decision question:** Which repository holds normative authority for conformance
-  requirements: ICS, IEC, or both with an explicit written boundary?
-- **Context and constraints:** IEC carries a candidate conformance-requirements inventory
-  (IEC PR #29, `a9331cc`, with a preserved A2 increment at `hold/conformance-requirements-a2`
-  @ `24e291b`). ICS #48 proposes an independent inventory in
-  `docs/conformance/conformance-requirements.md`. Two inventories would create competing
-  authority.
-- **Options:**
-  - (a) Port the IEC inventory into ICS as input to #48 and retire IEC PR #29.
-  - (b) Keep IEC as the conformance-requirements authority and scope ICS #48 to reference it.
-  - (c) Keep both deliberately, with an explicit written boundary.
-- **Recorded recommendation:** (a), recorded in the reconciliation findings of run
-  `ATHENA-2026-12-06T17:15Z`. It matches ADR-0001 and avoids two requirement vocabularies.
-- **Rationale (as recorded):** ICS is the independent standard and catalog; one inventory
-  avoids divergent requirement vocabularies.
-- **Interoperability impact:** two inventories would let a conforming party cite two different
-  requirement sets with the same intent.
-- **Reversibility and migration:** (a) requires replaying content between repositories but
-  keeps one authority; (c) is the hardest to unwind later.
-- **Downstream work affected:** #46–#54 (all WS-06 work) and the IEC conformance stream.
-- **Consequence of deferral:** no conformance-requirements document may be created or extended
-  in either repository; WS-06 stays held.
-- **Owner approval requested:** choose (a), (b) or (c).
+- **Status:** DECIDED — option (c), approved by the project owner on 2026-12-06.
+- **Owner approval record:** [ICS #48 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/48#issuecomment-7470055010).
+- **Decision:** Retain both inventories with an explicit normative boundary. This rejects
+  options (a) and (b).
+- **Normative ownership:**
+  - **ICS** owns capability-standard semantics and requirements: capability ontology,
+    identity, taxonomy, specifications, realizations, profiles, composition, capability-level
+    assurance, and capability conformance claims.
+  - **IEC** owns evolution-framework semantics and requirements: evolution lifecycle,
+    governance, authority, policy, evolution evidence, independent validation, advancement,
+    recovery, and execution assurance within governed evolution.
+  - **Implementations** such as Orynth may implement both standards but do not own either
+    standard's normative semantics.
+- **Integration rule:** IEC may consume ICS capability definitions and conformance evidence,
+  but MUST NOT redefine ICS capability semantics. ICS MUST remain independently usable
+  without IEC, an IEC runtime, or an IEC evolution lifecycle. An ICS capability-conformance
+  claim does not imply IEC conformance; IEC conformance does not imply that every capability
+  conforms to ICS.
+- **Required reconciliation:** ICS #48 remains responsible for ICS capability conformance
+  requirements and must be scoped accordingly. IEC's inventory remains authoritative only
+  for IEC evolution-governance and execution-assurance requirements. Cross-references are
+  permitted where concepts intersect; normative ownership must not be duplicated or silently
+  transferred.
+- **Implementation status:** owner decision recorded; affected documents and issues still
+  require reconciliation by ATHENA, followed by exact-SHA THEMIS review and APOLLO verification.
+  This decision does not itself approve or merge any PR.
+- **Downstream work affected:** ICS #46–#54 and IEC Workstream A/B, including IEC PR #29
+  and the Execution Assurance work.
 
 ## OD-10 — Merge authorization for open pull requests
 
