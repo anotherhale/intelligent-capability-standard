@@ -11,8 +11,8 @@
   - **#75** `docs/od09-d014-reconciliation` @ `75d8633` — current ✓
   - **#74** `docs/od03-namespace-authority-brief` @ `28c3fd4` — **re-gated this run**: APOLLO `7472022394`, THEMIS `7472022744`
   - **#73** `docs/od08-certification-governance-brief` @ `20d5f7f` — current (gated in the 04:12Z run) ✓
-  - **#72** `docs/od07-profile-semantics-brief` @ `d03a7ae` — **re-gated this run**: APOLLO `7472025047`, THEMIS `7472025371`
-  - **#71** `docs/od06-schema-designation-brief` @ `4ba2f72` — **re-gated this run**: APOLLO `7472024361`, THEMIS `7472024707`
+  - **#72** `docs/od07-profile-semantics-brief` @ `0e382ae` — **re-gated this run**: APOLLO `7472025047`, THEMIS `7472025371` at `d03a7ae`; then link-durability fix re-gated at `0e382ae` by `7472050727`
+  - **#71** `docs/od06-schema-designation-brief` @ `86f8611` — **re-gated this run**: APOLLO `7472024361`, THEMIS `7472024707` at `4ba2f72`; then link-durability fix re-gated at `86f8611` by `7472050430`
   - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a` — current; combined THEMIS+APOLLO gate comment present (2026-12-07T00:13Z) ✓
   - **#69** `docs/od05-vocabulary-governance-brief` @ `63972eb` — **re-gated this run**: APOLLO `7472023704`, THEMIS `7472024042`
   - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — **gated this run** (no earlier verdict comment existed): APOLLO `7472025659`, THEMIS `7472026105`
@@ -26,6 +26,7 @@
   - Ran the mechanical gates per PR at its exact head: diff scope, `git diff --check`, relative-link resolution (13/8/9/8/15/1 links for #74/#65/#69/#71/#72/#68, zero broken), zero uppercase RFC 2119 keyword lines added, zero newly minted `ICS-<AREA>-<NNN>` identifiers, register-row consistency.
   - Established artifact identity for the five re-gated briefs: each brief's blob SHA is unchanged from the revision the earlier verdict covered (#74 `dec3dbc`, #65 `fd946ff`, #69 `fdd54e7`, #71 `6aa758e`, #72 `aee04df`). The rebase changed only the shared register file, so the new verdicts bind the same artifacts at the new heads.
   - Posted 12 verdict comments (APOLLO then THEMIS per PR), all bound to the exact head SHA and all disclosing same-harness review.
+  - Fixed the one defect the re-gate surfaced, in the two briefs that introduced it: #71 (`86f8611`) and #72 (`0e382ae`) now cite their research source by commit SHA (`93571e2`, `257770a`) instead of a branch name. Both pinned URLs return HTTP 200; both PRs re-gated and re-commented (`7472050430`, `7472050727`).
 - **Work left unfinished:** nothing partial in the working tree. No known PR is un-gated at its current head.
 - **Exact restart point:** re-verify each head against the table above; any push invalidates that PR's verdict and requires a fresh gate. If heads are unchanged, do not re-gate — the next substantive action needs an owner decision (OD-10 for merge, or any open OD for normative work).
 - **Dependencies and blockers:** every merge is blocked on OD-10 (owner). #13 acceptance blocked on OD-03 (#61) and the §7.1 token grammar / §7.4 version-identifier form. OD-03 Q3-B (`intelligentcapability.org` still unregistered) remains time-sensitive.
@@ -33,7 +34,7 @@
 - **Pantheon assignments and verdicts:** ATHENA (coordination), APOLLO (six VERIFIED_WITH_GAPS at the heads above), THEMIS (six APPROVE_WITH_NOTES at the same heads), ARGUS (verdict-currency reconciliation), MNEMOSYNE (checkpoint). All gates are same-harness and disclosed; none is arm's-length independence or certification.
 - **Validation performed:** all checks listed above were executed in this run. No CI exists in the repository; none is claimed.
 - **Risks and outstanding questions:**
-  - **#71 and #72 cite research through branch-pinned URLs** (`blob/docs/ws03-spec-schema-prior-art/...`, `blob/docs/ws05-profile-composition-prior-art/...`). Those URLs follow the branch head and will 404 once #67/#70 merge and the branches are deleted. Re-point them to a commit SHA or a relative path before merge.
+  - ~~#71/#72 branch-pinned research URLs~~ — **resolved this run** by pinning to `93571e2` / `257770a`; verified HTTP 200.
   - **#74 carries `main`'s stale `OD-10` row** ("integration of #56, #57, #59, #60, #62", four of which are merged); #69 carries the reconciled wording. Whichever merges second must keep #69's text.
   - **#65's status banner predates D-015.** Its own change-control clause makes it provenance rather than a competing status, but a reader arriving there first could be misled; a pointer line to `D-015` is a cheap fix.
   - **#68 is four commits behind `main`** (`d83e78e`) and carries 35 `(verify)` source marks that APOLLO has not confirmed from primary sources. Rebase before merge; do not cite its dates as verified.
