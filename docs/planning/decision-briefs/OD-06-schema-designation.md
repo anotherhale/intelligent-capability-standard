@@ -11,7 +11,7 @@
 > - **Register entry:** OD-06 in [`docs/planning/OWNER-DECISIONS.md`](../OWNER-DECISIONS.md)
 > - **Depends on:** OD-02 (version identity, #13), OD-04 (requirement identifiers, #17),
 >   OD-05 (controlled-vocabulary governance, #21)
-> - **Grounded in:** [WS-03 schema prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/ws03-spec-schema-prior-art/docs/research/specification-schema-prior-art.md)
+> - **Grounded in:** [WS-03 schema prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/93571e2e7cf1a67f1f4c38d303a1b31d573bd50d/docs/research/specification-schema-prior-art.md)
 >   (#25; delivered on open PR #67, not yet on `main`)
 
 ## 1. Decision question
@@ -315,7 +315,7 @@ that choice is recorded.
 
 ## 15. References
 
-- [WS-03 schema prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/ws03-spec-schema-prior-art/docs/research/specification-schema-prior-art.md)
+- [WS-03 schema prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/93571e2e7cf1a67f1f4c38d303a1b31d573bd50d/docs/research/specification-schema-prior-art.md)
   (#25; delivered on open PR #67, not yet on `main`)
 - [Owner Decision Register](../OWNER-DECISIONS.md)
 - [D-003 — technology neutrality](../../DECISIONS.md), [D-006 — declaration is not proof](../../DECISIONS.md)
