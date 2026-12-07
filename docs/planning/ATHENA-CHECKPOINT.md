@@ -4,6 +4,48 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
+- **Run ID:** `ATHENA-ICS-2026-12-07T02:10Z`
+- **Timestamp:** 2026-12-07T02:10Z–02:45Z (sandbox UTC clock; earlier entries carry later wall-clock labels, so order runs by PR number rather than timestamp)
+- **Scope:** ICS — complete the OD-03 (#61) namespace-authority decision brief, gate it, record both verdicts, refresh this checkpoint. No normative drafting, no merge, no owner decision taken.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged; ATHENA merged nothing)
+- **Active branch:** `docs/od03-namespace-authority-brief` (head `d461fd13bed7c26fa050bc2a9c17024ddbaa19c5`); `docs/athena-checkpoint` (this file)
+- **Open PRs and heads after this run:**
+  - **#74** `docs/od03-namespace-authority-brief` @ `d461fd13bed7c26fa050bc2a9c17024ddbaa19c5` — **NEW**; OD-03 brief for #61 plus the OD-03 register row; THEMIS **PASS** (no blocking findings) and APOLLO **all executable checks pass, #61 criteria NOT MET (owner decision outstanding)**, both recorded at this SHA; **not merged**
+  - **#73** `docs/od08-certification-governance-brief` @ `d3076bc2d8b8e13c37363a07ddd47b9ffb61b1bc` — OD-08 brief; gated; not merged
+  - **#72** `docs/od07-profile-semantics-brief` @ `6d03d687ad49ec7e304338c040247373ba12a34e` — OD-07 brief; gated; not merged
+  - **#71** `docs/od06-schema-designation-brief` @ `765d9725c477953656697d64bb4fe4d887070986` — OD-06 brief; gated; not merged
+  - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a59c6db25cf5e9250a35cf39eb24ecbc13` — WS-05 research; gated; not merged
+  - **#69** `docs/od05-vocabulary-governance-brief` @ `9e5a2731b87a012766c0ce55d2e20ac51e982e2d` — OD-05 brief; gated; not merged
+  - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — WS-04 research; gated; not merged
+  - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2` — WS-03 research; gated; not merged
+  - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3` — WS-06 research; gated; not merged
+  - **#65** `docs/od02-identity-decision-brief` @ `5ed47be` — OD-02 brief; gated; not merged
+  - **#57** `docs/ics-v0.1-backlog` @ `2ae769a` — backlog docs; gated; not merged
+  - **#58** `docs/athena-checkpoint` (this PR) @ current head — checkpoint; not merged
+- **Merged this run:** none
+- **Work completed:**
+  - Authored `docs/planning/decision-briefs/OD-03-namespace-authority.md` (534 lines, 16 sections, 24 options across six sub-decisions Q1–Q6) and moved the OD-03 register row from `OPEN` to `OPTIONS PREPARED` in `docs/planning/OWNER-DECISIONS.md`.
+  - Collected fresh evidence: PIR RDAP `intelligentcapability.org` → 404 with an `example.org` → 200 control (02:12Z, re-confirmed 02:17Z); `dig` returned no A or NS records for the domain or the `id.` subdomain (02:15Z).
+  - Fixed four defects found while reviewing, before any verdict was recorded: an unverified DNS timestamp, a "no authority exists" over-claim, a mis-cited research section (§7 → §8 item 1), and inconsistent accepted-risk option references (§13 now names Q3-A and Q3-C). Because these changed the SHA, both gates were run only after the final amend.
+  - Recorded THEMIS PASS and APOLLO verification as PR #74 comments at `d461fd1`; updated the PR body with review status; posted the gate summary on #61.
+- **Work left unfinished:** nothing partial in the working tree. #61 stays open by design; the owner decision is outstanding.
+- **Owner decisions requested:** OD-03 on #61 — six sub-decisions (authority holder, succession, domain registration, legal review, resolution and preservation, interim allocation). Most time-sensitive is Q3-B, defensive registration of `intelligentcapability.org`, which is currently unregistered and therefore available to a third party.
+- **Pantheon assignments and verdicts:** ATHENA (coordination), METIS (brief structure), PROMETHEUS (prior-art grounding), HEPHAESTUS (drafting), THEMIS (PASS at `d461fd1`), APOLLO (checks pass at `d461fd1`), MNEMOSYNE (this checkpoint).
+- **Validation performed:** 2 files changed; `git diff --check` clean; 0 RFC 2119 keywords; 0 `ICS-*-NNN` identifiers; 0 Orynth/IEC references; 7 of 7 relative links resolve; register row and link target consistent; RDAP re-run 404 with 200 control; no identifier minted anywhere in the repository. This repository has no CI, so no CI result is claimed.
+- **Risks and outstanding questions:** the domain is unregistered, so the approved identifier base can be taken at any time; the RDAP and DNS evidence is point-in-time and must be re-run before a decision is recorded; the brief's options assume institutional capacity the project does not yet have, which the brief states rather than assumes away.
+- **Checkpoint location:** this file; run summary mirrored on ICS #55
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` plus PR #58; **not on `main`** (merge awaits OD-10)
+- **Next eligible task:** no OD briefs remain outstanding. Remaining work in every workstream is blocked on owner decisions (OD-01, OD-02, OD-03, OD-05, OD-06, OD-07, OD-08) and on the OD-10 merge gate. The next run should either reconcile all open PRs against `main` and confirm no recorded verdict has gone stale, or refresh the #55 consolidated status report. Do not open further normative PRs before the merge gate resolves; that only compounds review debt.
+- **Recovery instructions for the next conversation:**
+  1. Read this section, then verify every SHA above with `gh pr view <n> --json headRefOid`. A changed SHA invalidates the verdict recorded for that PR.
+  2. Re-run the RDAP and DNS checks before citing the OD-03 evidence anywhere.
+  3. Merge nothing; OD-10 is the owner merge gate.
+  4. If the owner has recorded a decision on #61, transcribe it into `docs/DECISIONS.md` as a dated `D-nnn` entry and update the OD-03 register row before editing the brief.
+  5. Re-run both gates on any new SHA and record both verdicts with that SHA.
+
+## Previous run snapshot — ATHENA-ICS-2026-12-07T18:55Z (OD-08 brief, PR #73)
+
 - **Run ID:** `ATHENA-ICS-2026-12-07T18:55Z`
 - **Timestamp:** 2026-12-07T18:55Z (ICS-only coordination run)
 - **Scope:** ICS — deliver the OD-08 (#52) certification-governance decision brief and gate it; refresh this checkpoint. No normative drafting, no merge, no owner decision taken.
