@@ -1,4 +1,30 @@
 ## Latest run
+- **Run ID:** `ATHENA-ICS-2026-12-07T06:12Z`
+- **Timestamp:** 2026-12-07T06:12Z start, ~06:40Z end (UTC).
+- **Scope:** ICS — APOLLO independent citation verification of the two prior-art research documents (`docs/research/capability-ontology-prior-art.md` for #11, `docs/research/taxonomy-prior-art.md` for #19), because that is the only work that is neither gated on OD-10 nor dependent on an unresolved normative decision. No merge; no owner decision taken; no repository file changed.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — unchanged. ATHENA merged nothing.
+- **Active branch:** `docs/athena-checkpoint` (this file only). Working tree otherwise clean on `main`.
+- **Active UOW:** APOLLO verification of dated/edition claims. No HEPHAESTUS work (nothing unblocked).
+- **Work completed:**
+  - Verified **13 of 22 distinct `(verify)` claims** against primary sources and posted the evidence as two issue comments: [#11 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/11#issuecomment-7473639276) and [#19 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/19#issuecomment-7473639637). Each records the fetched URL, the quoted sentence, and a verdict.
+  - **#11: 9 of 12 claims fully confirmed.** ISO/IEC 25010:2011 (Edition 1) and 25010:2023 (Edition 2, 2023-11); SFIA 8 published 2021; SysML 1.6 December 2019; in-toto spec Version 1.0.0 dated Jun 02 2023; SCITT still active Internet-Drafts (2026); W3C VC 1.1 Rec 03 March 2022 and 2.0 Rec 15 May 2025; A2A announced 23 June 2025; WoT TD 1.1 Rec 05 December 2023; FHIR R5 v5.0.0 generated 26 Mar 2023. Four claims confirmed in **version** but not in **year**: DoDAF 2.02 ("2011" unconfirmed), UML 2.5.1 ("2017"), SLSA v1.0 ("2023"), FHIR R4 ("2019").
+  - **#19: 1 of 10 claims confirmed** (ICD-11 adopted by the 72nd WHA 2019, in effect 1 January 2022). Nine remain unchecked and are listed individually with the specific blocker.
+  - **New finding for the documentation backlog (not a defect):** ECMA-424 now has a **2nd edition, December 2025** (CycloneDX v1.7); the document's "CycloneDX 2024" refers to the 1st edition (v6, June 2024). One-line update for the next documentation pass.
+  - **Method finding worth keeping:** `iso.org` returns 403 to agents. The working route is `web.archive.org/web/<year>id_/https://www.iso.org/standard/<id>.html`, **but the catalogue id must be resolved first** — two ids guessed from memory resolved to unrelated standards (ISO 19115-2, ISO/IEC 15938-7) and would have produced false confirmations had the output not been read. Never accept an archived ISO snapshot without matching the standard number in the page title.
+- **Work left unfinished:** the year-only claims (DoDAF, UML 2.5.1, SLSA, FHIR R4); the 9 unchecked #19 claims; and a sample of at least five dated claims that carry **no** `(verify)` mark, since absence of a mark is not evidence of verification.
+- **Exact restart point:** open the two issue comments linked above. Continue from the "Restart instructions" section at the end of each. Do not re-verify anything already listed as CONFIRMED — the evidence and quotes are recorded on the issues.
+- **Dependencies and blockers:** verification is not blocked by OD-10. `iso.org` (403) and `apqc.org` (403) block direct fetches; NISO's controlled-vocabularies page 404s at the known URL.
+- **Owner decisions requested:** unchanged — OD-01 (#12), OD-03 (#61), OD-04 (#17), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). OD-02 and OD-09 DECIDED.
+- **Pantheon assignments and verdicts:** APOLLO (citation verification — `VERIFIED_WITH_GAPS` for #11, `NOT_COMPLETE` for #19, both bound to `main` `6fe6fea` and to the unchanged file content), ATHENA (coordination), MNEMOSYNE (checkpoint). No THEMIS verdict: no artifact changed.
+- **Validation performed:** every quoted line was fetched in this run; the checks are reproducible from the URLs in the issue comments. No CI exists in the repository and none is claimed.
+- **Independence caveat:** this verification ran in the same harness that authored the documents. It is a source check, not arm's-length review, and it does not by itself satisfy #11's or #19's acceptance.
+- **Risks and outstanding questions:** (1) Recoverability gap persists — this file is not on `main`; each fresh run reconstructs state from #55. (2) 14 open PRs remain gated on OD-10. (3) The `OD-10` register row is stale ("integration of #56, #57, #59, #60, #62"; four already merged) and must be corrected in one post-merge commit. (4) #68 carries 35 unconfirmed `(verify)` marks; the same APOLLO pass should be applied to it before merge.
+- **Checkpoint location:** this file; run report also posted on ICS #55.
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10).
+- **Next eligible task:** continue APOLLO verification — resolve the four year-only claims, then the 9 remaining #19 claims, then sample five unmarked dated claims. In parallel, the merge set stays gated on OD-10; without it, do not open further normative PRs.
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-07T05:43Z`
 - **Run ID:** `ATHENA-ICS-2026-12-07T05:43Z`
 - **Timestamp:** 2026-12-07T05:43Z (UTC, verified via `date -u`).
 - **Scope:** ICS — recover state, re-verify every open PR head and `main` through the GitHub API, assess whether any non-blocked normative work is eligible, and escalate the decision gate. No merge; no owner decision taken; no normative text changed; no new PR opened.
