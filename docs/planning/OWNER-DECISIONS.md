@@ -23,7 +23,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | ID | Decision area | Issue | Status | Blocks |
 |---|---|---|---|---|
 | OD-01 | Canonical capability granularity level | #12, #13 | OPTIONS PREPARED | #13, #15, WS-02, WS-05 |
-| OD-02 | Remaining capability identity semantics | #13 | OPEN | #13 acceptance, #16, #33 |
+| OD-02 | Remaining capability identity semantics | #13 | DECIDED — Q1-B, Q2-C, Q3-D, Q4-A | #13 normative identity deliverable, #16, #33 |
 | OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
 | OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
@@ -64,25 +64,38 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 
 ## OD-02 — Remaining capability identity semantics
 
-- **Decision question:** Which identity semantics beyond the approved namespace direction
-  become normative: exact identifier grammar, capability version identity syntax and
-  immutability, alias and resolution behavior, and relationship semantics?
-- **Context and constraints:** the owner approved the namespace direction on 2026-12-06
-  (recorded as D-013 and ADR-0006, PR #56): persistent HTTPS URI identifiers under
-  `https://id.intelligentcapability.org`, stable capability identity separate from immutable
-  version identity, aliases preserve identity across renames, identifiers are never reused.
-  The approval authorizes normative drafting only.
-- **Options:** not yet prepared. A METIS brief is required before this can be decided.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared.
-- **Interoperability impact:** identifier grammar and alias behavior determine whether other
-  parties can mint, resolve and compare identifiers without a shared registry.
-- **Reversibility and migration:** grammar and alias rules are expensive to change after
-  identifiers are published; version-identity immutability is effectively irreversible.
-- **Downstream work affected:** #13, #16, #33, #35, and every later catalog entry.
-- **Consequence of deferral:** `docs/ontology/identity.md` cannot be finalized; #16 may draft
-  but not be accepted.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+- **Status:** DECIDED — Q1-B, Q2-C, Q3-D and Q4-A approved by the project owner on 2026-12-06.
+- **Owner approval record:** [ICS #13 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/13#issuecomment-7470077995).
+- **Decision:** Approve the four recommendations in the OD-02 brief as a package:
+  - **Q1-B — Canonical identifier:** opaque, generated, immutable canonical capability
+    identifier. Human readability comes from aliases and catalog display names.
+  - **Q2-C — Version identity:** immutable version identifier distinct from capability
+    identity, with compatibility recorded as explicit metadata rather than inferred from the
+    identifier. A monotonic per-capability ordinal may provide ordering/display, but is not a
+    substitute for immutable version identity.
+  - **Q3-D — Alias and resolution:** canonical URLs dereference to a machine-readable record;
+    aliases use HTTP 308 permanent redirects; an append-only alias registry prevents reuse or
+    repointing; and a machine-readable resolution manifest records canonical identifier,
+    aliases, status and supersession.
+  - **Q4-A — Identity-coupled relationships:** define only `version-of`, `alias-of`, and
+    `supersedes`/`superseded-by` in the identity model. Defer hierarchy, dependency,
+    decomposition and composition to #15. Supersession timing and lifecycle remain #14's concern.
+- **Conditions and boundaries:**
+  1. Approval authorizes normative drafting, not registry/resolver implementation, public
+     identifier allocation, or publication of identifiers.
+  2. Exact opaque token format, generation algorithm, character set, length, normalization and
+     path grammar remain to be specified in `docs/ontology/identity.md`. UUIDv7 and ULID were
+     examples, not selections.
+  3. Keep immutable version identity separate from any monotonic ordering/display ordinal and
+     compatibility metadata.
+  4. Reconcile relationship names and definitions with #15 before finalizing either document.
+  5. Alias/resolution operational guarantees remain subject to OD-03 namespace authority,
+     domain, legal and preservation prerequisites.
+- **Implementation status:** owner decision recorded. Normative `docs/ontology/identity.md`
+  and examples remain to be drafted and reviewed; #13 stays open until its full acceptance
+  criteria are met. Fresh exact-SHA THEMIS review and APOLLO verification are required. This
+  decision does not authorize a PR merge.
+- **Downstream work affected:** #13, #14, #15, #16, #33, #35 and future catalog entries.
 
 ## OD-03 — Namespace authority and administrative prerequisites
 
@@ -281,3 +294,4 @@ date, and the review trigger that will bring it back.
 | Date | Change | Run |
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
+| 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
