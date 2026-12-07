@@ -3,6 +3,32 @@
 Durable handoff for the continuous ATHENA coordination agent. This file is operational state, not a normative artifact. It must never contain credentials, tokens or secrets.
 
 ## Latest run
+- **Run ID:** `ATHENA-ICS-20261207T031212Z`
+- **Timestamp:** 2026-12-07T03:12Z (run clock; host clock is UTC-7, so 2026-12-06T20:12 local). Order runs by PR number, not timestamp: earlier entries carry inconsistent wall-clock labels.
+- **Scope:** ICS — recover state, gate the WS-01 identity model on PR #76 (#13) at its exact SHA, remediate the THEMIS and APOLLO findings, refresh #55 and this checkpoint. No merge; no owner decision taken.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — owner commit "Record D-015 owner decision for capability identity semantics". ATHENA merged nothing.
+- **Active branch:** `docs/ws01-identity-model` (head `26c7bdc`); `docs/athena-checkpoint` (this file)
+- **Active UOW:** WS-01 / #13 — capability identity, uniqueness, namespacing and version identity. Skills: HEPHAESTUS (remediation), THEMIS (review), APOLLO (verification), MNEMOSYNE (checkpoint).
+- **Open PRs:** **#76** `docs/ws01-identity-model` @ `26c7bdc` — **NEW this run**; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS, both at `26c7bdc`; **not merged**. Earlier gated PRs remain unmerged: #75 @ `75d8633`, #74 @ `d461fd1`, #73 (CONFLICTING), #72, #71, #70, #69, #68, #67, #66, #65, #57, #58.
+- **Work completed:**
+  - Recovered state and verified `main` = `6fe6fea`; verified PR #76 base and head through the GitHub API.
+  - Re-ran the gates at `ec4ba77` and found four defects; dispatched bounded remediation to HEPHAESTUS.
+  - Remediation commit `0a36239`: ONT-027 reduced to a single prohibition (reconciliation moved to informative §7.3); ONT-034 duplicated deletion/reuse clause removed (ONT-015 already covers it); new §7.4 records the open capability version identifier form decision; ONT-022 verification and ONT-035 trace corrected.
+  - Remediation commit `26c7bdc`: ADR-0006 reconciled with D-015. The ADR still described version immutability and compatibility as open; it now records Q1-B, Q2-C, Q3-D and Q4-A in its owner-authorization section.
+  - Posted THEMIS and APOLLO verdicts at `26c7bdc` on PR #76; posted gate status and decision requests on #13; synced #5; run report on #55.
+- **Work left unfinished:** #13 cannot close: OD-02 acceptance, the §7.1 token grammar, the §7.4 version-identifier form and OD-06 (#31) record format remain owner decisions. PR #76 awaits OD-10 merge authorization. PR #73 remains CONFLICTING with `main`.
+- **Exact restart point:** re-read `docs/ontology/identity.md` at `26c7bdc`. If the owner answers a decision, transcribe it as a dated `D-nnn` in `docs/DECISIONS.md`, update §7 and the affected requirements, then re-gate at the new SHA. Do not re-draft identity requirements before that.
+- **Dependencies and blockers:** #13 -> OD-02 owner ratification; OD-06 (#31) for the resolution-record format; #61 for namespace authority; #17/ADR-0007 for the `ONT` area code; OD-10 for merge.
+- **Owner decisions requested:** unchanged — OD-02 (#13), OD-03 (#61, time-sensitive), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). Newly recorded in §7.4: capability version identifier form.
+- **Pantheon assignments and verdicts:** ATHENA (coordination), THEMIS (APPROVE_WITH_NOTES at `26c7bdc`), APOLLO (VERIFIED_WITH_GAPS at `26c7bdc`), HEPHAESTUS (remediation), MNEMOSYNE (checkpoint).
+- **Validation performed at `26c7bdc`:** 23 requirements ICS-ONT-013–035, contiguous; 23/23 carry every required field and trace to #13; all statuses `proposed`; 0 broken relative links across the 4 identity files; `git diff --check` clean; 5 files changed, all in declared scope; no implementation artifacts; no public identifier allocated. No CI exists in the repository; none is claimed.
+- **Risks and outstanding questions:** `main` advanced to `6fe6fea` while 13 PRs remain open; re-check `mergeable` before the OD-10 gate and expect `docs/planning/OWNER-DECISIONS.md` conflicts (#73 and others). The provisional namespace `intelligentcapability.org` is still unregistered; a third party could take it.
+- **Checkpoint location:** this file; run report mirrored on ICS #55
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
+- **Next eligible task:** (1) keep #13 open pending OD-02 and the §7.1/§7.4 decisions; (2) rebase PR #73 to clear its conflict; (3) with the owner's OD-10 authorization, merge the gated PRs in dependency order, WS-01 first. Do not open further normative PRs before the merge gate resolves.
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-06T19:40Z` (D-014 reconciliation, PR #75)
 
 - **Run ID:** `ATHENA-ICS-2026-12-06T19:40Z`
 - **Timestamp:** 2026-12-06T19:40Z (run clock). Order runs by PR number, not timestamp: earlier entries carry inconsistent wall-clock labels.
