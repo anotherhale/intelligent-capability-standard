@@ -1,4 +1,39 @@
 ## Latest run
+- **Run ID:** `ATHENA-ICS-2026-12-07T05:10Z`
+- **Timestamp:** 2026-12-07T05:10Z (UTC). Prior entries label the run clock `Z`; treat them as ordering hints, not verified UTC.
+- **Scope:** ICS — verify the OD-10 merge set by executing the full merge sequence in a throwaway local branch (`athena/merge-dryrun`, **not pushed**), so the owner's merge authorization is not followed by avoidable conflicts; correct a prior checkpoint claim; refresh #55 and this checkpoint. No merge to `main`; no owner decision taken; no normative text changed.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — owner commit "Record D-015 owner decision for capability identity semantics". ATHENA merged nothing.
+- **Active branch:** none held after the run. `athena/merge-dryrun` is a local scratch branch and must not be pushed; `docs/athena-checkpoint` holds this file.
+- **Active UOW:** HERMES/APOLLO merge-readiness dry run over the 13 PRs proposed for OD-10, plus ARGUS/MNEMOSYNE checkpoint reconciliation. No HEPHAESTUS work this run.
+- **Open PRs at this run (heads verified via GitHub API, unchanged since 2026-12-07T04:41Z):** #76 `26c7bdc`, #75 `75d8633`, #74 `28c3fd4`, #73 `20d5f7f`, #72 `0e382ae`, #71 `86f8611`, #70 `257770a`, #69 `63972eb`, #68 `8613e81`, #67 `93571e2`, #66 `a1573a3`, #65 `915a6df`, #57 `2ae769a`, #58 (this checkpoint). Every PR is gated at its current head; no head moved, so no verdict is stale.
+- **Work completed:**
+  - Verified `main`, all 14 open PR heads and per-PR mergeability. #71, #72 and #58 report `UNKNOWN` (GitHub had not finished recomputing); all others `MERGEABLE`/`CLEAN`.
+  - Executed the **whole merge sequence** on `athena/merge-dryrun` from `main`, in the proposed order #66 → #67 → #68 → #70 → #65 → #69 → #71 → #72 → #73 → #74 → #75 → #76 → #57. Result: **8 steps clean, 5 steps conflicted**, all conflicts confined to two files and all mechanical:
+    | Step | File | Conflict shape | Resolution rule |
+    |---|---|---|---|
+    | #71, #72, #73, #74 | `docs/planning/OWNER-DECISIONS.md` | adjacent register rows (two PRs edit neighbouring `OD-nn` lines) and one appended change-log row each | keep one row per `OD-nn` with the most advanced status (`DECIDED` > `OPTIONS PREPARED` > `DEFERRED` > `OPEN`); union change-log rows |
+    | #75 | `docs/assurance/README.md` | #66 and #75 both append a section after the same anchor line | keep both sections (disjoint content) |
+    Note the failure mode this rule exists to prevent: resolving the register table with a plain "take ours" silently drops the incoming brief's `OPEN → OPTIONS PREPARED` status change. Any resolution that downgrades a recorded decision is wrong.
+  - Verified the merged tree mechanically: 0 conflict markers; 10 `OD-nn` register rows, exactly one per ID, with `OD-02` and `OD-09` still `DECIDED` and `OD-03`/`OD-05`/`OD-06`/`OD-07`/`OD-08` advanced to `OPTIONS PREPARED`; change-log rows 2 (main) + 5 (briefs) = 7 with 0 duplicates; `docs/assurance/README.md` carries both appended sections; 25 changed Markdown files with 94 relative links and **0 broken**; `git diff --check` clean.
+  - **Corrected a prior checkpoint claim (ARGUS/MNEMOSYNE).** The 04:41Z entry said "#74 carries `main`'s stale `OD-10` row while #69 carries the reconciled one". That is not what the repository contains: the `OD-10` register row reads `integration of #56, #57, #59, #60, #62` on `main` **and at every brief PR head** (#65, #69, #71, #72, #73, #74). The reconciled wording exists only in #69's *change-log* entry, not in the table row. So there is no row to "keep #69's version of" — the row is stale everywhere and must be corrected after the merges, not before.
+  - Recorded the exact corrected row text for the post-merge step: `| OD-10 | Merge authorization for open pull requests | #55 | OPEN | integration of #57, #58, #65–#76 |`.
+- **Work left unfinished:** nothing partial in the working tree. The dry-run branch is complete and disposable. No PR was modified, so no verdict was invalidated.
+- **Exact restart point:** re-verify heads against the list above. If unchanged, do not re-gate and do not re-run the dry run — it is reproducible from the commands posted on #55. The next substantive action needs an owner decision.
+- **Dependencies and blockers:** every merge is blocked on OD-10 (owner). #13 acceptance blocked on OD-03 (#61) and the §7.1 token grammar / §7.4 version-identifier form. OD-03 Q3-B remains time-sensitive (`intelligentcapability.org` still unregistered).
+- **Owner decisions requested:** unchanged — OD-01 (#12), OD-03 (#61), OD-04 (#17), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). OD-02 and OD-09 are DECIDED. OD-10 is now cheaper to grant: the merge sequence is executed, the five conflicts are enumerated with a safe resolution rule, and the merged result validates.
+- **Pantheon assignments and verdicts:** ATHENA (coordination), HERMES (integration dry run), APOLLO (mechanical validation of the merged tree), ARGUS (claim reconciliation), MNEMOSYNE (checkpoint). No THEMIS verdict this run — no artifact changed, so no new review was warranted.
+- **Validation performed:** all counts above were produced by commands executed in this run. No CI exists in the repository; none is claimed.
+- **Risks and outstanding questions:**
+  - **Recoverability gap.** This checkpoint lives only on `docs/athena-checkpoint` / PR #58, and the automation harness clones `main` only. A fresh run therefore starts with no checkpoint file and must reconstruct state from #55 comments, as this run did. Merging #58 (or authorizing ATHENA to commit checkpoints to `main`) would remove that recurring cost. This is a consequence of OD-10, not a separate decision.
+  - **#68 remains four commits behind `main`** and carries 35 `(verify)` source marks APOLLO has not confirmed from primary sources. Rebase before merge; do not cite its dates as verified.
+  - **The `OD-10` register row is stale on `main`** and in every brief PR. Correct it in a single post-merge commit; do not ask a brief PR to carry the correction.
+  - **Register time-stamps are inconsistent** (`ATHENA-ICS-2026-12-06T23:41Z` vs `ATHENA-ICS-2026-12-07T17:40Z` on adjacent rows, the latter future-dated against real UTC). Cosmetic, but it makes the change log unreliable for sequencing.
+- **Checkpoint location:** this file; run report also posted on ICS #55.
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10).
+- **Next eligible task:** with OD-10, merge in the verified order #66 → #67 → #68 → #70 → #65 → #69 → #71 → #72 → #73 → #74 → #75 → #76 → #57, applying the two resolution rules above at the five conflict steps, then apply the `OD-10` row correction and merge #58. Without OD-10, do not open further normative PRs and do not re-run the dry run — the bottleneck is decision throughput.
+
+## Previous run snapshot — `ATHENA-ICS-2026-12-07T04:41Z`
 - **Run ID:** `ATHENA-ICS-2026-12-07T04:41Z`
 - **Timestamp:** 2026-12-07T04:41Z (run clock; host clock is UTC-7, so 2026-12-06T21:41 local). Order runs by PR number, not timestamp; earlier entries carry inconsistent wall-clock labels.
 - **Scope:** ICS — recover state; clear the last review debt by re-gating the five decision-brief PRs whose heads moved in the 2026-12-07T03:45Z rebase (#74, #65, #69, #71, #72) and recording PR #68's missing verdict, each at its exact head; refresh #55 and this checkpoint. No merge; no owner decision taken; no normative text changed.
