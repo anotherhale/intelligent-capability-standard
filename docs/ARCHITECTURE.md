@@ -15,9 +15,13 @@ ICS is the independent source of truth for capability semantics. The Intelligent
 
 ## Ecosystem boundaries
 - **ICS:** capability identity/semantics, classifications, contracts, realization descriptors, profiles, catalog metadata, assurance and conformance.
-- **IEC:** platform-independent software evolution governance: authority, permissions, constraints, lifecycle and advancement decisions. IEC may reference ICS definitions but does not redefine them.
+- **IEC:** platform-independent software evolution governance, including its foundational Constitution and universal protected boundaries for authority, objectives, constraints, evidence, evaluation, containment, transition and recoverability. IEC may consume ICS capability definitions and evidence but does not redefine capability semantics.
 - **Orynth:** runtime semantics: discovery/resolution, invocation, durable orchestration, execution lifecycle, validation execution, observability, recovery and evidence collection. It may demonstrate ICS conformance but does not own the universal ontology or independently grant certification.
 - **Agent harnesses:** model interaction and agent orchestration. Their manifests may be mapped to ICS concepts but do not define ICS semantics.
+
+## IEC constitutional interface
+
+The IEC Constitution applies to every evolutionary process claiming IEC conformance, regardless of autonomy level. Its constitutional invariants govern the legitimacy of evolution; ICS remains independent and does not incorporate the Constitution as an ICS dependency. ICS specifications may declare capability-level constraints, preconditions, postconditions, permissions, failure behavior and assurance evidence. Those declarations do not create authority to weaken IEC constitutional invariants or any effective hard constraint governing an IEC evolution run. An ICS conformance result is not an IEC constitutional-conformance result, and the two claims must remain separately scoped and evidenced.
 
 ## Interaction model
 A publisher authors a capability specification under ICS. An implementation provider declares that a release realizes it. A runtime discovers/resolves the declaration. Execution produces observations/evidence. Verification evaluates evidence against requirements and profiles. IEC may govern evolution of an implementation and require renewed evidence after material change. An authorized scheme may issue certification under its own rules.
