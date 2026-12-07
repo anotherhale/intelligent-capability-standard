@@ -28,7 +28,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
 | OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
 | OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
-| OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
+| OD-07 | Profile inheritance and composition semantics | #45 | OPTIONS PREPARED | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
 | OD-10 | Merge authorization for open pull requests | #55 | OPEN | integration of #56, #57, #59, #60, #62 |
@@ -180,18 +180,38 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 
 - **Decision question:** Is profile inheritance permitted, who resolves conflicts, are partial
   profiles valid, and where does standards authority end and runtime resolution begin?
-- **Context and constraints:** tracked in #45 (WS-05). ADR-0010 is the proposed vehicle.
-- **Options:** not yet prepared. Sub-questions: inheritance, conflict resolution, partial
-  profile validity, composition semantics, runtime vs standards boundary.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #39 research is unstarted.
+- **Context and constraints:** tracked in #45 (WS-05). ADR-0010 is the proposed vehicle. #45 is
+  blocked by #40 (profile model) and #42 (composition model), so a decision recorded here is
+  direction for those issues, not a resolved model.
+- **Options:** prepared in
+  [`decision-briefs/OD-07-profile-semantics.md`](decision-briefs/OD-07-profile-semantics.md).
+  Sub-questions: inheritance and extension (Q1), conflict-resolution authority and precedence
+  (Q2), partial-profile validity (Q3), composition semantics (Q4), standards versus runtime
+  boundary (Q5), and profile identity (Q6).
+- **Recorded recommendation:** Q1-A restriction-only single-chain derivation with a reserved
+  non-normative extension namespace; Q2-A rejection with an explanation as the default, Q2-B
+  precedence only as an explicitly declared policy; Q3-B declared scope with per-class
+  conformance; Q4-C conjunctive composition with an optional declared conflict policy; Q5-B
+  standards define semantics and validity while runtime implements resolution and enforcement;
+  Q6-A reuse the OD-02 identity discipline with profile identity distinct. Recorded by
+  METIS/PROMETHEUS; not selected.
+- **Rationale (as recorded):** restriction-only and conjunction are the only options that make
+  "a derived or composed profile cannot silently weaken a guarantee" mechanically checkable,
+  which the architecture and ADR-0003 require. Prior art has no dominant conflict strategy, so
+  the safe default (rejection) is recommended with a visible, recorded override path.
 - **Interoperability impact:** conflict-resolution authority decides whether two conforming
-  implementations can disagree about a composed profile and both be right.
+  implementations can disagree about a composed profile and both be right. Rejection with an
+  explanation gives both parties the same verdict; runtime-decided conflict resolution does not.
 - **Reversibility and migration:** inheritance rules are hard to withdraw once profiles are
-  published; partial-profile validity is cheaper to relax later than to tighten.
-- **Downstream work affected:** #41, #42, #43, #44 and conformance profiles in WS-06.
-- **Consequence of deferral:** WS-05 normative work cannot start.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+  published; partial-profile validity is cheaper to relax later than to tighten. Rejection as a
+  default can be relaxed additively; precedence as a default cannot be tightened without
+  breaking existing compositions.
+- **Downstream work affected:** #40, #41, #42, #43, #44 and conformance profiles in WS-06; coupled
+  to OD-02 (#13) for profile identity and OD-05 (#21) for the profile-class vocabulary.
+- **Consequence of deferral:** WS-05 normative work cannot start; examples may be drafted but
+  cannot be cited as conforming.
+- **Owner approval requested:** choose one option for each of Q1–Q6 on #45, with a date and any
+  conditions, or record a dated deferral with a review trigger.
 
 ## OD-08 — Certification scheme and governance
 
@@ -295,3 +315,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-07 | OD-07 `OPEN` → `OPTIONS PREPARED`; brief linked and recommendations recorded. | `ATHENA-ICS-2026-12-07T18:10Z` |
