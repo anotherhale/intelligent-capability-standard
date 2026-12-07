@@ -29,7 +29,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
 | OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
 | OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
-| OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
+| OD-08 | Certification scheme and governance | #52 | OPTIONS PREPARED | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
 | OD-10 | Merge authorization for open pull requests | #55 | OPEN | integration of #56, #57, #59, #60, #62 |
 
@@ -200,19 +200,38 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 - **Context and constraints:** tracked in #52 (WS-06). No scheme exists, and the repository
   does not confer certification. ADR-0003 already separates assurance, conformance and
   certification.
-- **Options:** not yet prepared. Sub-questions: whether a scheme should exist, scheme
-  ownership, impartiality and independence, accreditation and assessor qualification, legal
-  and liability implications.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #46 research is unstarted.
+- **Options:** prepared in
+  [`decision-briefs/OD-08-certification-governance.md`](decision-briefs/OD-08-certification-governance.md).
+  Sub-questions: whether any scheme should exist (Q1), scheme ownership and operating model
+  (Q2), impartiality and independence controls (Q3), accreditation and assessor qualification
+  (Q4), audit/surveillance/suspension/revocation/appeals (Q5), and records, public claims,
+  licensing and liability (Q6).
+- **Recorded recommendation:** Q1-A conformance-only, with a recorded re-open trigger and an
+  explicit prohibition on certification claims; Q2-C if a scheme is ever pursued (independent
+  scheme owner plus accredited certification bodies), Q2-D the only posture supportable today;
+  Q3-A structural impartiality for any scheme, Q3-B independence vocabulary for conformance
+  claims; Q4-A accreditation as a precondition, Q4-D interim recognition of existing accredited
+  scopes; Q5-B version-bound certification invalidated on change, with a published appeals
+  procedure; Q6-A public register, prescribed claim wording, licensing, liability terms and
+  legal review. Recorded by METIS/PROMETHEUS; not selected.
+- **Rationale (as recorded):** ICS has no accreditation body, certification body, scheme
+  committee or legal entity, and research §1 warns that adopting the vocabulary without the
+  institutions would create the appearance of a trust chain that does not exist. Version-bound
+  certification is the option that makes scope drift structurally impossible, which ADR-0003
+  and D-006 require.
 - **Interoperability impact:** a scheme changes how external claims may reference ICS; its
-  absence means conformance claims stay self-asserted.
+  absence means conformance claims stay self-asserted. Prescribed wording and a public register
+  let a third party verify a claim without contacting the certifier; private records do not.
 - **Reversibility and migration:** creating a scheme is reversible; withdrawing one after
-  certificates are issued is not.
-- **Downstream work affected:** #53, #54 and all certification wording.
+  certificates are issued is not, so a withdrawal plan is required before any certificate is
+  issued. Starting separate from the standard author is far cheaper than migrating later.
+- **Downstream work affected:** #47, #49, #50, #51, #53, #54 and all certification wording;
+  coupled to #53 for revocation semantics and #50 for the independence vocabulary.
 - **Consequence of deferral:** the standard remains a conformance model with no certification
-  path, which is the current, explicitly stated position.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+  path, which is the current, explicitly stated position. Deferral is acceptable only with a
+  recorded date and review trigger.
+- **Owner approval requested:** choose one option for each of Q1–Q6 on #52, with a date and any
+  conditions, or record a dated deferral with a review trigger.
 
 ## OD-09 — Conformance-requirement authority (IEC vs ICS)
 
@@ -295,3 +314,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-07 | OD-08 `OPEN` → `OPTIONS PREPARED`; brief linked and recommendations recorded. | `ATHENA-ICS-2026-12-07T18:55Z` |
