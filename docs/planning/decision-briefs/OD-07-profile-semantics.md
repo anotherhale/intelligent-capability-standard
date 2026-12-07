@@ -12,7 +12,7 @@
 > - **Depends on:** #40 (normative profile model and profile classes), #42 (capability
 >   composition model), OD-02 (capability identity and version identity, #13),
 >   OD-05 (controlled-vocabulary governance, #21)
-> - **Grounded in:** [WS-05 profile and composition prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/ws05-profile-composition-prior-art/docs/research/profile-composition-prior-art.md)
+> - **Grounded in:** [WS-05 profile and composition prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/257770a59c6db25cf5e9250a35cf39eb24ecbc13/docs/research/profile-composition-prior-art.md)
 >   (#39; delivered on open PR #70, not yet on `main`)
 
 ## 1. Decision question
@@ -361,7 +361,7 @@ dated deferral with a review trigger is recorded instead.
 
 ## 15. References
 
-- [WS-05 profile and composition prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/ws05-profile-composition-prior-art/docs/research/profile-composition-prior-art.md)
+- [WS-05 profile and composition prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/257770a59c6db25cf5e9250a35cf39eb24ecbc13/docs/research/profile-composition-prior-art.md)
   (#39; delivered on open PR #70, not yet on `main`)
 - [Owner Decision Register](../OWNER-DECISIONS.md)
 - [D-003 — technology neutrality](../../DECISIONS.md), [D-005 — orthogonal classification](../../DECISIONS.md),
