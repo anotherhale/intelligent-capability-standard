@@ -3,14 +3,18 @@
 > **Status:** Informative decision brief. Prepared by METIS (planning) with PROMETHEUS
 > (research) input during an ATHENA coordination run. **This document does not take a
 > decision.** It records options and a recorded recommendation so the owner can choose. No
-> text here is an ICS requirement, and no option is selected until the owner records a choice
-> on issue #13 and a dated `D-nnn` entry is added to [`docs/DECISIONS.md`](../../DECISIONS.md).
+> text here is an ICS requirement, and no option in it was selected by this document.
 >
 > - **Decision owner:** ICS project owner
 > - **Decision issue:** #13
 > - **Register entry:** OD-02 in [`docs/planning/OWNER-DECISIONS.md`](../OWNER-DECISIONS.md)
+> - **Owner decision:** **D-015 (accepted 2026-12-06)** approves Q1-B, Q2-C, Q3-D and Q4-A as
+>   a package. The approval is recorded in [`docs/DECISIONS.md`](../../DECISIONS.md) and on
+>   [#13](https://github.com/anotherhale/intelligent-capability-standard/issues/13#issuecomment-7470077995).
+>   D-015 is the authority; where this brief differs from it, D-015 governs. The approval
+>   authorizes normative drafting only — not registry, resolver or identifier-allocation work.
 > - **Depends on:** OD-01 (granularity, #12), OD-03 (namespace authority, #61)
-> - **Governed by:** D-013 and [ADR-0006](../../adr/0006-capability-identifier-strategy.md)
+> - **Governed by:** D-013, D-015 and [ADR-0006](../../adr/0006-capability-identifier-strategy.md)
 
 ## 1. Decision question
 
@@ -89,7 +93,7 @@ creates tension with both.
 | Tooling simplicity | strong | strong | medium | n/a |
 | Resolves #13 acceptance | partial | yes | yes | no |
 
-### Recorded recommendation
+### Recorded recommendation (accepted as D-015)
 
 **Q1-B.** Use an opaque, generated, immutable token as the canonical identifier. Provide
 human-readable aliases and catalog display names for usability. Rationale: only an opaque
@@ -133,7 +137,7 @@ or must be read from metadata.
   - Strength: natural chronology.
   - Weakness: multiple versions per day, ambiguous ordering, and no compatibility signal.
 
-### Recorded recommendation
+### Recorded recommendation (accepted as D-015)
 
 **Q2-C**, using a monotonic ordinal for human ordering within a capability and an explicit
 compatibility classification recorded as metadata. Rationale: ADR-0006 already separates
@@ -171,7 +175,7 @@ but its contract must be normative enough for third parties to depend on.
   - Strength: link-friendly and machine-readable; the manifest gives an auditable mapping.
   - Weakness: the most components to operate and keep consistent.
 
-### Recorded recommendation
+### Recorded recommendation (accepted as D-015)
 
 **Q3-D.** Use `308` permanent redirects from aliases to canonical URLs, an append-only alias
 registry (aliases are never reused or repointed to a different capability), and a machine-readable
@@ -204,7 +208,7 @@ relations that are inseparable from identity, to avoid two competing relationshi
   - Weakness: leaves the alias/version/supersession distinctions undefined, which are exactly
     where identity conflation happens.
 
-### Recorded recommendation
+### Recorded recommendation (accepted as D-015)
 
 **Q4-A.** Define only the identity-coupled relations and explicitly defer hierarchy, dependency,
 decomposition and composition to #15. Rationale: it prevents the three most likely conflations
@@ -222,7 +226,10 @@ be reconciled with #15's vocabulary before either document is finalized.
 | Q3 — Alias and resolution | Q3-D: 308 alias redirects, append-only alias registry, resolution manifest |
 | Q4 — Relationship scope | Q4-A: minimal identity relations now; defer the rest to #15 |
 
-These are recommendations, not selections. The owner may choose any option per sub-decision.
+These were recommendations when written. **D-015 accepted all four on 2026-12-06**, subject to
+the qualifications D-015 states: the exact token grammar and generation remain to be specified
+(UUIDv7 and ULID are examples, not selections), the relationship vocabulary must be reconciled
+with #15, and operational alias and resolution guarantees remain subject to OD-03.
 
 ## 8. Interoperability and compatibility impacts
 
