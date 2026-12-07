@@ -4,14 +4,15 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Latest run
 
-- **Run ID:** `ATHENA-ICS-2026-12-07T18:10Z`
-- **Timestamp:** 2026-12-07T18:10Z (ICS-only coordination run)
-- **Scope:** ICS — deliver the OD-07 (#45) profile-semantics decision brief and gate it; refresh this checkpoint. No normative drafting, no merge, no owner decision taken.
+- **Run ID:** `ATHENA-ICS-2026-12-07T18:55Z`
+- **Timestamp:** 2026-12-07T18:55Z (ICS-only coordination run)
+- **Scope:** ICS — deliver the OD-08 (#52) certification-governance decision brief and gate it; refresh this checkpoint. No normative drafting, no merge, no owner decision taken.
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b` (unchanged; ATHENA merged nothing)
-- **Active branch:** `docs/od07-profile-semantics-brief` (head `6d03d687ad49ec7e304338c040247373ba12a34e`); `docs/athena-checkpoint` (this file)
+- **Active branch:** `docs/od08-certification-governance-brief` (head `d3076bc2d8b8e13c37363a07ddd47b9ffb61b1bc`); `docs/athena-checkpoint` (this file)
 - **Open PRs and heads after this run:**
-  - **#72** `docs/od07-profile-semantics-brief` @ `6d03d687ad49ec7e304338c040247373ba12a34e` — **NEW**; OD-07 brief for #45 + register update; THEMIS APPROVE_WITH_NOTES + APOLLO PASS (brief) / #45 criteria NOT MET, both at this SHA; **not merged**
+  - **#73** `docs/od08-certification-governance-brief` @ `d3076bc2d8b8e13c37363a07ddd47b9ffb61b1bc` — **NEW**; OD-08 brief for #52 + register update; THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS (artifact) / #52 criteria NOT MET, both at this SHA; **not merged**
+  - **#72** `docs/od07-profile-semantics-brief` @ `6d03d687ad49ec7e304338c040247373ba12a34e` — OD-07 brief; gated; not merged
   - **#71** `docs/od06-schema-designation-brief` @ `765d9725c477953656697d64bb4fe4d887070986` — OD-06 brief; gated; not merged
   - **#70** `docs/ws05-profile-composition-prior-art` @ `257770a59c6db25cf5e9250a35cf39eb24ecbc13` — WS-05 research for #39; gated; not merged
   - **#69** `docs/od05-vocabulary-governance-brief` @ `9e5a2731b87a012766c0ce55d2e20ac51e982e2d` — OD-05 brief; gated; not merged
@@ -24,7 +25,13 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 - **Merged this run:** none
 - **Checkpoint location:** this file; run summary mirrored on ICS #55
 - **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
-- **Previous run:** `ATHENA-ICS-2026-12-07T17:40Z` (snapshot immediately below)
+- **Previous run:** `ATHENA-ICS-2026-12-07T18:10Z` (snapshot immediately below)
+
+## Previous run snapshot — ATHENA-ICS-2026-12-07T18:10Z (OD-07 brief, PR #72)
+
+- **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b`
+- **Work branch:** `docs/od07-profile-semantics-brief`
+- **Delivered:** PR #72 (OD-07 decision brief + OWNER-DECISIONS register update) gated THEMIS APPROVE_WITH_NOTES / APOLLO PASS (brief) / #45 criteria NOT MET at `6d03d68`. Not merged.
 
 ## Previous run snapshot — ATHENA-ICS-2026-12-07T17:40Z (OD-06 brief, PR #71)
 
@@ -54,6 +61,26 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 - **Main SHA:** `d83e78e533dcfcf1dd6a4ce5cfa8a1809957b00b`
 - **Work branch:** `docs/od05-vocabulary-governance-brief`
 - **Delivered:** PR #69 (OD-05 decision brief + OWNER-DECISIONS register update) gated THEMIS APPROVE_WITH_NOTES / APOLLO VERIFIED_WITH_GAPS at `9e5a273`. Not merged.
+
+## Run report — `ATHENA-ICS-2026-12-07T18:55Z`
+
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` (head `30a448f`) and reconciled against GitHub: #73 did not exist; #57/#58/#65–#72 open and unmerged; PR #56 is already merged; owner has not answered OD-02 (#13), OD-03 (#61), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-09 (#48) or OD-10 (merge authorization). No coordination lock file existed at start; this run recorded `run_id=ATHENA-ICS-2026-12-07T18:55Z` and released at end of run.
+
+**UOW selected and completed.** Issue #52 / OD-08 (WS-06) — the next unstarted mandated owner-decision brief, named as recommended by the prior run. Dependency-safe: informative only, grounded in WS-06 research (#46, PR #66), and it does not draft the normative deliverable that #47 and #50 block.
+
+**Delivered. PR #73** (`docs/od08-certification-governance-brief`, head `d3076bc`):
+- `docs/planning/decision-briefs/OD-08-certification-governance.md` — new, informative, 434 lines, 16 sections, 21 option blocks. Six sub-decisions: Q1 scheme existence, Q2 ownership and operating model, Q3 impartiality and independence, Q4 accreditation and assessor competence, Q5 audit/surveillance/revocation/appeals, Q6 records/claims/licensing/liability.
+- `docs/planning/OWNER-DECISIONS.md` — OD-08 `OPEN` -> `OPTIONS PREPARED`; brief linked; recommendations recorded; change-log row.
+
+**Gates at `d3076bc`** (same-harness read-only; not arm's-length): THEMIS `APPROVE_WITH_NOTES`, 0 blocking (N1 Q2-C assumes an accreditation route that does not exist and must stay conditional on Q1-C; N2 Q6-A's retention period must reconcile with #49; N3 Q5-B leaves operational assurance outside certification, to be restated in #53). APOLLO `VERIFIED_WITH_GAPS` for the artifact / `#52 acceptance criteria NOT MET`: 2 files changed (both declared), `git diff --check` clean, 16 sections, 21 option blocks, 0 uppercase RFC 2119 keywords, 0 `ICS-*-NNN` identifiers, 2/2 relative links resolve in both files, register row and change-log row present. No CI exists; none claimed.
+
+**GitHub state updated.** #52 decision-request comment with the six options and couplings; #10 WS-06 parent sync (nothing complete; #52 brief delivered, criteria not met).
+
+**Unfinished / blocked.** No partial work. #52 awaits the owner decision; the normative deliverable `docs/conformance/certification-boundaries.md` remains blocked by #47 and #50. Eleven PRs are open and unmerged, all gated on OD-10. OD-08 Q2-C remains conditional on an accreditation route ICS does not have.
+
+**Next eligible UOW.** OD-03 (#61) namespace authority and administrative prerequisites — the only mandated owner-decision brief still unwritten. Alternative: citation-currency pass over the #11/#25/#32/#39/#46 source registers.
+
+**Restart.** `git fetch origin`, read this file, verify against GitHub, then take OD-03 (#61). Checkpoint persisted on `docs/athena-checkpoint` (PR #58).
 
 ## Run report — `ATHENA-ICS-2026-12-07T18:10Z`
 
@@ -769,159 +796,123 @@ observed in-repo. Overlap is prohibited by the directive.
 
 ## Execution state
 
-- **Active UOW at end of run:** none. PR #64 is pushed with both verdicts at `c9878b19`; no
-  worktree is dirty, so nothing is left half-finished.
-- **Active branches:** `docs/owner-decision-register` @ `da56f00` (PR #63),
-  `docs/ws01-capability-definition` @ `3d0b943` (PR #62),
-  `docs/ws01-terminology-traceability` @ `814ae6c` (PR #60),
-  `docs/research-capability-ontology-prior-art` @ `e0f1390` (PR #59),
-  `docs/ics-v0.1-backlog` @ `4225fd2` (PR #57),
-  `docs/accept-capability-identity-namespace` @ `2e01f39` (PR #56), and this checkpoint
-  branch (PR #58).
-- **Elapsed:** ~20 minutes (19:40Z–20:00Z). Stopped at a safe boundary.
+- **Active UOW at end of run:** none. PR #73 is pushed with both verdicts at `d3076bc`; the
+  worktree is clean, so nothing is left half-finished.
+- **Active branches:** `docs/od08-certification-governance-brief` @ `d3076bc` (PR #73),
+  `docs/od07-profile-semantics-brief` @ `6d03d68` (PR #72),
+  `docs/od06-schema-designation-brief` @ `765d972` (PR #71),
+  `docs/ws05-profile-composition-prior-art` @ `257770a` (PR #70),
+  `docs/od05-vocabulary-governance-brief` @ `9e5a273` (PR #69),
+  `docs/ws04-realization-declaration-prior-art` @ `8613e81` (PR #68),
+  `docs/ws03-spec-schema-prior-art` @ `93571e2` (PR #67),
+  `docs/ws06-assurance-prior-art` @ `a1573a3` (PR #66),
+  `docs/od02-identity-decision-brief` @ `5ed47be` (PR #65),
+  `docs/ics-v0.1-backlog` @ `2ae769a` (PR #57), and this checkpoint branch (PR #58).
+- **Elapsed:** ~22 minutes. Stopped at a safe boundary.
 - **Execution lock:** canonical path `~/.openhands/agent-canvas/maintenance/athena-coordination.lock`
-  (`<pid> <iso8601> <run-id>`). No lock existed at run start; this run acquired it at 19:48Z
-  and released it at run end.
-
-## Completed by run `ATHENA-2026-12-06T17:11Z` (previous run log)
-
-1. **State recovery.** Confirmed `main` @ `f97917e`; read the checkpoint on `docs/athena-checkpoint`; listed open PRs (#56, #57, #58) and issues (#11, #12, #13, #52, #53, #54, #55).
-2. **Completed the interrupted #11 deliverable.** Prior run left branch `docs/research-capability-ontology-prior-art` pushed with no PR. Wrote `docs/research/capability-ontology-prior-art.md` (259 lines) and linked it from `docs/ontology/README.md`.
-3. **Opened PR #59** — "Add capability ontology prior-art research (#11)", head `e0f1390`.
-4. **Removed the one uppercase RFC 2119 keyword** from the informative doc so it cannot be read as normative (amended commit `e0f1390`).
-5. **In-run THEMIS pass** at `e0f1390`: APPROVE_WITH_NOTES, no blocking findings. Posted to PR #59.
-6. **In-run APOLLO pass** at `e0f1390`: VERIFIED_WITH_GAPS, 12/12 mechanical checks pass. Posted to PR #59.
-7. **Posted #11 status comment** recording the deliverable, verdicts, remaining gaps and dependency effect.
-8. **Updated this checkpoint.**
+  (`<pid> <iso8601> <run-id>`). No lock existed at run start; this run recorded
+  `run_id=ATHENA-ICS-2026-12-07T18:55Z` and released it at run end.
 
 ## In progress / not finished
 
-- **No arm's-length review exists for any open PR.** Every verdict on record
-  (#56, #59, #60, #62, #63) was produced by the coordinating harness in a separate read-only
-  pass. All five are bound to the current head SHA, so none is stale — the gap is independence,
-  not freshness.
-- **Five owner-decision briefs are still unwritten** (OD-02 #13, OD-05 #21, OD-06 #31,
-  OD-07 #45, OD-08 #52). Their prerequisite research (#19, #25, #39, #46) is unstarted, so no
-  WS-02..WS-06 normative work is eligible.
-- **Citation dates unverified.** Rows marked `(verify)` in the #11 source register (e.g. S4
-  DoDAF 2.02, S7 SFIA 8, S25 in-toto 1.0, S26 SLSA 1.0, S28 SCITT, S33 A2A, S36 WoT TD 1.1)
-  need primary-source confirmation. #11 acceptance depends on this.
-- **No canonical URLs** in the #11 source register; citations are name+edition only.
-- **Administrative prerequisites for #13 untracked** (domain registration, legal review,
-  namespace-authority designation/succession) — recorded as OD-03 but with no owner action yet.
+- **No arm's-length review exists for any open PR.** Every verdict on record (#57, #58, #65–#73)
+  was produced by the coordinating harness in a separate read-only pass. Each is bound to its
+  current head SHA, so none is stale — the gap is independence, not freshness.
+- **Owner-decision briefs delivered but unmerged:** OD-02 (PR #65), OD-05 (#69), OD-06 (#71),
+  OD-07 (#72), OD-08 (#73). Each updates its register row on its own branch; because the PRs are
+  unmerged, the register on `main` still shows those rows at their pre-brief status. Expect a
+  merge conflict in `docs/planning/OWNER-DECISIONS.md` when several land: resolve by keeping every
+  row and both change-log entries.
+- **OD-03 (#61) brief is still unwritten.** It is the only mandated owner-decision brief with no
+  artifact. The issue lists the questions and the dated deferral criteria.
+- **Citation dates unverified.** Rows marked `(verify)` in the #11, #25, #32, #39 and #46 source
+  registers need primary-source confirmation before those research issues can be accepted.
+- **Administrative prerequisites for #13 untracked by owner action** (domain registration, legal
+  review, namespace-authority designation/succession) — recorded as OD-03, no owner response yet.
+- **#52 normative deliverable not started by design.** `docs/conformance/certification-boundaries.md`
+  is blocked by #47 and #50 and by OD-08; drafting it now would prejudge both.
 
 ## Active PRs and exact SHAs
 
-Verified via `gh pr list` at 2026-12-06T19:47Z. Nothing merged; `main` remains `f97917e`.
+Verified via `gh pr list` at 2026-12-07T19:05Z. Nothing merged; `main` remains `d83e78e`.
 
 | PR | Head SHA | State | Notes |
 |---|---|---|---|
-| #56 | `2e01f396` | OPEN, MERGEABLE | Identity namespace direction. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS (13/13) **at this exact SHA** (18:14Z re-review). Current and valid; no commits since. |
-| #57 | `4225fd21` | OPEN, MERGEABLE | Backlog + coordination report. Refs #55. |
-| #58 | `0d0f9c65` | OPEN, MERGEABLE | This checkpoint. Advanced again by this run. |
-| #59 | `e0f13900` | OPEN, MERGEABLE | #11 prior-art research. Verdicts at `e0f1390` (in-run, not independent). |
-| #60 | `814ae6cd` | OPEN, MERGEABLE | #17 terminology + requirement identifiers. Verdicts at `814ae6c` (in-run). |
-| #62 | `3d0b9437` | OPEN, MERGEABLE | #12 capability definition. THEMIS APPROVE_WITH_NOTES + APOLLO at `3d0b943` (in-run). |
-| #63 | `da56f00f` | OPEN | Owner decision register. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED (14/14) at `da56f00`. |
-| #64 | `c9878b19` | OPEN | #19 taxonomy research. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS (8/10) at `c9878b19` (in-run, not independent). |
+| #73 | `d3076bc` | OPEN | **NEW** OD-08 certification governance brief + register. THEMIS APPROVE_WITH_NOTES + APOLLO VERIFIED_WITH_GAPS (artifact) / #52 criteria NOT MET at this SHA. |
+| #72 | `6d03d68` | OPEN | OD-07 profile semantics brief. Gated at this SHA. |
+| #71 | `765d972` | OPEN | OD-06 schema designation brief. Gated at this SHA. |
+| #70 | `257770a` | OPEN | WS-05 research (#39). Gated at this SHA. |
+| #69 | `9e5a273` | OPEN | OD-05 vocabulary governance brief. Gated at this SHA. |
+| #68 | `8613e81` | OPEN | WS-04 research (#32). Gated at this SHA. |
+| #67 | `93571e2` | OPEN | WS-03 research (#25). Gated at this SHA. |
+| #66 | `a1573a3` | OPEN | WS-06 research (#46). Gated at this SHA. |
+| #65 | `5ed47be` | OPEN | OD-02 identity semantics brief. Gated at this SHA. |
+| #58 | current head | OPEN | This checkpoint. Advanced again by this run. |
+| #57 | `2ae769a` | OPEN | Backlog + coordination report. Gated. |
 
-Merge order recommended in OD-10: #59 → #60 → #62 → #56 (both #60 and #62 edit
-`docs/ontology/README.md`; #60 establishes the identifier convention #62 cites). PR #63 and
-#58 both create files in `docs/planning/` with no path collision.
-
-## Validation performed and results (PR #59, SHA e0f1390)
-
-- Deliverable exists at declared path and is linked from `docs/ontology/README.md`: PASS.
-- Diff touches only the two declared files (`docs/ontology/README.md`, `docs/research/capability-ontology-prior-art.md`): PASS.
-- Relative markdown link resolution across whole tree: 0 broken.
-- `git diff --check origin/main...HEAD`: clean.
-- Uppercase RFC 2119 keywords in the doc: 0.
-- Models compared per section: §1=7, §2=10, §3=8, §4=7, §5=8, §6=7, §7=3 (all >= 3).
-- Disconfirming-evidence paragraphs: 7/7 comparison sections. Non-transfer statement: present.
-- No Orynth/runtime/vendor behavior imported: PASS.
-- No CI workflows configured; no CI results to report.
+PR #56 is **merged** (`2e01f396`), and its ADR-0006 is on `main`. Merge order recommended in
+OD-10: #59 → #60 → #62 → #56, all now merged or superseded; the remaining set has no recorded
+order.
 
 ## Owner decisions and approval state
 
-**Canonical index:** `docs/planning/OWNER-DECISIONS.md` (PR #63, `da56f00`) — OD-01..OD-10,
-each with question, constraints, options, recommendation, impacts, reversibility, downstream
-work, deferral consequence and approval request. Read it before assuming any decision is open
-or closed. It records no decision itself.
+**Canonical index:** `docs/planning/OWNER-DECISIONS.md`. On `main` it records OD-01..OD-10; the
+brief PRs carry updated rows for OD-02, OD-05, OD-06, OD-07 and OD-08 that are not yet on `main`.
+Read the index plus the open brief PRs before assuming any decision is open or closed. The index
+records no decision itself.
 
-- **D-013 (identifier direction):** owner-approved 2026-12-06.
-- **OD-01 granularity:** options a/b/c recorded (recommendation b) — awaiting owner.
-- **OD-04 identifier scheme:** approve/amend/reject ADR-0007 — awaiting owner.
-- **OD-09 F1 conformance authority:** options a/b/c recorded (recommendation a) — awaiting owner.
-- **OD-02, OD-03, OD-05, OD-06, OD-07, OD-08, OD-10:** open; no brief exists for OD-02/05/06/07/08.
-- **Still open under #13:** relationship semantics, version semantics, exact identifier
-  grammar, alias/resolution behavior, namespace authority and succession, domain
-  registration/legal ownership, operational resolution/migration.
-- **New open questions from #11 research (Q1–Q6):** definition boundary, identity form,
-  version scheme, relationship semantics, provenance stance, prior-model follow-up.
+- **D-013 (identifier direction):** owner-approved 2026-12-06; normative grammar, alias and
+  namespace-authority formalization still pending.
+- **OPTIONS PREPARED (awaiting owner):** OD-01 (granularity), OD-02 (#13 identity semantics, PR
+  #65), OD-04 (requirement identifier scheme), OD-05 (#21, PR #69), OD-06 (#31, PR #71), OD-07
+  (#45, PR #72), OD-08 (#52, PR #73), OD-09 (conformance authority).
+- **OPEN, no brief:** OD-03 (#61 namespace authority and administrative prerequisites).
+- **OD-10:** merge authorization for the open PR set — the single highest-leverage unblock.
 
 ## Blockers and dependencies
 
-- #11 -> #12 -> #13 chain: #12 is the next normative step and is not started.
-- #17 requirement-identifier convention blocks stable requirement IDs.
-- Independent THEMIS/APOLLO confirmation required before #11 acceptance.
-- WS-02..WS-06 remain dependency-gated; only research is eligible in parallel.
+- **OD-09 / F1** blocks any conformance-requirements document in either repository.
+- **#47 and #50** block #52's normative deliverable; #52 blocks #53 and #54.
+- **#49 and #51** are load-bearing prerequisites for any assurance level or certification claim.
+- **OD-02** blocks #13 acceptance, #16 and #33; **OD-05** blocks #22–#24; **OD-06** blocks
+  #28–#30; **OD-07** blocks #41–#44.
+- **OD-10** blocks every merge; eleven PRs are queued.
 
 ## Risks and outstanding questions
 
-- `intelligentcapability.org` remains provisional; no in-repo evidence of registration or legal control.
-- Four documentation-only PRs (#56, #57, #58, #59) will accumulate review debt; merging needs owner authorization.
-- In-run verdicts are self-review; independent confirmation is required.
-- `docs/adr/README.md` has no ADR index (pre-existing gap).
+- **Review backlog exceeds merge capacity.** Eleven PRs are open; each new run adds one. OD-10 is
+  the unblock.
+- **Checkpoint lives only on PR #58, not `main`.** A fresh clone of `main` cannot recover state.
+- **Same-harness gates are not independent.** No PR carries arm's-length review; #52 must not be
+  treated as decided without one.
+- **Register merge conflicts are likely** across the five brief PRs editing
+  `docs/planning/OWNER-DECISIONS.md`.
+- **OD-08 Q2-C depends on an accreditation route that does not exist.** It stays conditional on
+  Q1-C; the brief says so, and THEMIS N1 records it.
+- `intelligentcapability.org` remains provisional; no in-repo evidence of registration or legal
+  control.
 
 ## Next eligible task
 
-**Current (run `22:16Z`):** see "Next eligible UOW" in the latest run report above — citation
-currency pass (#25/#66/#67 registers), WS-04 #32 and WS-05 #39 research, the OD-06 (#31) brief,
-and gating PR #57. The 20:14Z list below is retained as history; items 1, 3 and 5 there are now
-partly discharged (#25 and #46 research exist in PR #67 and #66).
+**OD-03 (#61) namespace authority and administrative prerequisites** — the only mandated
+owner-decision brief still unwritten, and the prerequisite the OD-02 brief and #13 acceptance
+both point to. Alternative if the owner prefers research: the citation-currency pass over the
+#11/#25/#32/#39/#46 source registers.
 
-**Update after run `20:14Z`:** #19 now has a deliverable (PR #64) and no longer blocks research
-for #21's brief. The remaining unstarted research issues are #25 (WS-03), #32 (WS-04), #39
-(WS-05) and #46 (WS-06); each is dependency-free and each feeds a missing owner-decision brief
-(OD-06, OD-07, OD-08). Recommended next UOW: **#46** (conformance/assurance/certification
-research) because OD-08 (#52) and OD-09/F1 are the highest-risk open decisions and #46 is the
-only research that informs both. Do not draft conformance requirements while F1 is undecided.
-
-**Blocking decision first: OD-09 / F1.** Until the owner chooses (a), (b) or (c), do not create
-or extend a conformance-requirements document in either repository.
-
-Then, in order:
-
-1. **Owner decisions** — OD-01, OD-04 and OD-09 already have briefs; the cheapest owner action
-   is to answer those three. OD-10 (merge order) unblocks integration of six PRs.
-2. **Confirm PR #56 needs no new gate.** Its verdicts are already at the current head
-   `2e01f396` (18:14Z). Re-run only if the head moves. The `19:40Z` run re-checked it
-   mechanically (0 broken links tree-wide, clean whitespace, no stale terminology) and found
-   nothing new.
-3. **Prepare the missing briefs** for OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52) and
-   OD-02 (#13), starting the parallel research (#19, #25, #39, #46) each depends on. These are
-   the only WS-02..WS-06 work that is dependency-eligible today.
-4. Independent THEMIS + APOLLO review of PR #56, #59, #60, #62 and #63 by a party other than
-   the coordinating harness; all five currently carry in-run verdicts only.
-5. Add canonical URLs to the #11 source register and confirm the `(verify)` citation dates.
-6. Add an ADR index to `docs/adr/README.md` (main has ADR-0001–0005; ADR-0006 is in PR #56,
-   ADR-0007 in PR #60).
+Do not start WS-02..WS-06 normative drafting: every workstream is gated on an unresolved owner
+decision, and OD-09/F1 blocks conformance requirements specifically.
 
 ## Recovery instructions for the next conversation
 
-1. Read this file from branch `docs/athena-checkpoint`, or the run report comment on #55 if
-   unavailable.
+1. Read this file from branch `docs/athena-checkpoint` (PR #58), or the latest run report on #55.
 2. Verify against GitHub: `git fetch`, `git rev-parse origin/main`, `gh pr list --state open`,
-   `gh pr view 63 --json headRefOid,state`.
-3. Read `docs/planning/OWNER-DECISIONS.md` on branch `docs/owner-decision-register` (PR #63).
-   That is the current decision state. Do not re-derive it from issue threads.
+   `gh pr view 73 --json headRefOid,state`.
+3. Read `docs/planning/OWNER-DECISIONS.md`, then the open brief PRs (#65, #69, #71, #72, #73) for
+   rows not yet on `main`. Do not re-derive decision state from issue threads.
 4. **Check OD-09 / F1 first.** If undecided, do not write conformance requirements anywhere.
-5. PR #56's verdicts are current at `2e01f396`. Do not re-gate unless its head moves; if it
-   does, re-run THEMIS then APOLLO per the issue #13 order.
-6. Do not merge PRs #56–#67 and do not close #11, #12, #13, #17, #25, #46 or #55 without explicit
-   owner authorization (OD-10). #56 is already merged; the open set is #57, #58, #65, #66, #67.
-7. Check `~/.openhands/agent-canvas/maintenance/athena-coordination.lock` before starting; the
-   run `19:40Z` released it at end of run. If present and its PID is dead, take over and note
-   it.
-8. Resume at the next eligible task above; update this checkpoint and the #55 report at end of
+5. **Check OD-10.** Do not merge any PR and do not close #52 or any workstream issue without
+   explicit owner authorization.
+6. Check `~/.openhands/agent-canvas/maintenance/athena-coordination.lock` before starting. If
+   present and its PID is dead, take over and note it; release at run end.
+7. Resume at the next eligible task above; update this checkpoint and the #55 report at end of
    run, and reconcile the register's statuses against issue state (ARGUS duty).
