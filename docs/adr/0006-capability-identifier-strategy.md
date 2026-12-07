@@ -17,7 +17,7 @@ The namespace must have an accountable allocation authority. A domain name alone
 1. Use persistent HTTPS URIs as the canonical form of capability identifiers.
 2. Use **`intelligentcapability.org`** as the provisional namespace domain.
 3. Use **`https://id.intelligentcapability.org`** as the provisional identifier base.
-4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published version of that capability; capability version identity syntax, immutability and compatibility remain open.
+4. A stable capability identifier identifies the capability across its lifetime. A distinct immutable version identifier identifies one published version of that capability. D-015 (Q2-C) fixes version identity as immutable and distinct from capability identity, with compatibility carried as explicit metadata rather than inferred from the identifier; the concrete version-identifier syntax remains open and is tracked in Section 7.4 of the normative deliverable.
 5. A capability rename MUST NOT change its canonical identifier. Renamed or retired names are represented through governed aliases that resolve to the canonical identifier.
 6. Canonical identifiers MUST NOT be reassigned or recycled, including after deprecation or retirement.
 7. Namespace allocation is controlled by the ICS namespace authority once formally designated. Contributors may propose capability definitions but do not acquire namespace authority merely by authoring them.
@@ -58,7 +58,7 @@ These URI shapes illustrate the proposed direction; exact path grammar, identifi
 - The domain is **provisional** until registration and legal review are completed. This ADR does not claim that ICS currently owns or controls it.
 - The project must formally designate the legal entity or governance body authorized to control the namespace, including authority succession if that body changes or ceases to exist. Legal review remains outstanding.
 - Resolution, redirects, long-term preservation and migration behavior must be designed so identifiers remain durable if hosting or domain arrangements change.
-- The normative identity specification must define exact identifier grammar, version identity, alias lifecycle, collision handling, deprecation and resolution requirements.
+- The normative identity specification must define exact identifier grammar, alias lifecycle, collision handling, deprecation and resolution requirements. Version identity properties are fixed by D-015; the version-identifier syntax remains open.
 - Compatibility, conformance and interoperability impacts must be analyzed in the normative deliverable.
 - No catalog, registry, validator or runtime implementation is authorized by this ADR.
 
@@ -68,4 +68,4 @@ The administrative and legal prerequisites above are tracked in issue #61 (names
 
 ## Owner authorization (recorded separately)
 
-The ICS project owner selected `intelligentcapability.org` as the provisional namespace domain and authorized proceeding with this identity direction on 2026-12-06. That authorization is recorded separately as **D-013** in `docs/DECISIONS.md` and in the owner comment on issue #13. This ADR remains a proposal record; it does not itself assert acceptance. The normative identity deliverable remains subject to independent THEMIS review and APOLLO verification before finalization.
+The ICS project owner selected `intelligentcapability.org` as the provisional namespace domain and authorized proceeding with this identity direction on 2026-12-06. That authorization is recorded separately as **D-013** in `docs/DECISIONS.md` and in the owner comment on issue #13. The owner subsequently approved **D-015** (2026-12-06), which settles the identity-semantics questions Q1-B (opaque generated token properties), Q2-C (immutable version identity with explicit compatibility metadata), Q3-D (aliases resolve by permanent redirect, canonical identifiers dereference to a resolution record) and Q4-A (relationship closure, with hierarchy and composition deferred to #15). This ADR remains a proposal record; it does not itself assert acceptance. The normative identity deliverable remains subject to independent THEMIS review and APOLLO verification before finalization.
