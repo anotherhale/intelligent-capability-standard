@@ -3,11 +3,11 @@
 ## Authority
 This repository defines the **Intelligent Capability Standard (ICS)** and maintains its **Intelligent Capability Catalog**. ICS is independent and technology-neutral.
 - ICS owns capability ontology, taxonomy, specifications, realization descriptors, profiles, registry semantics, assurance and conformance.
-- IEC owns governed evolution semantics: authority, constraints, lifecycle and decisions.
+- IEC owns governed evolution semantics, including its foundational Constitution and universal protected boundaries: authority, objectives, constraints, evidence, evaluation, containment, transitions, recoverability, lifecycle and decisions.
 - Orynth owns runtime/execution semantics and may serve as a proving ground.
 - Agent harnesses own their orchestration behavior, not standards authority.
 
-ICS must be useful without IEC or Orynth. Never import Orynth-specific runtime behavior into normative ICS definitions.
+ICS must be useful without IEC or Orynth. Never import Orynth-specific runtime behavior into normative ICS definitions. Do not redefine IEC constitutional semantics in ICS: capability-level constraints and assurance obligations are ICS concerns, while the authority and protected-boundary rules governing evolutionary processes remain IEC-owned. An ICS profile cannot waive or weaken an applicable IEC constitutional requirement.
 
 ## Pantheon operating model
 Read the relevant skill under `.agents/skills/` before specialized work.
