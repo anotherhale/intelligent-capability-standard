@@ -18,7 +18,7 @@
   - **#68** `docs/ws04-realization-declaration-prior-art` @ `8613e81` — **gated this run** (no earlier verdict comment existed): APOLLO `7472025659`, THEMIS `7472026105`
   - **#67** `docs/ws03-spec-schema-prior-art` @ `93571e2` — current (gate comments present) ✓
   - **#66** `docs/ws06-assurance-prior-art` @ `a1573a3` — current ✓
-  - **#65** `docs/od02-identity-decision-brief` @ `257c3c8` — **re-gated this run**: APOLLO `7472023050`, THEMIS `7472023402`
+  - **#65** `docs/od02-identity-decision-brief` @ `915a6df` — **re-gated this run**: APOLLO `7472023050`, THEMIS `7472023402` at `257c3c8`; then D-015 coherence fix re-gated at `915a6df` by `7472092209`
   - **#57** `docs/ics-v0.1-backlog` @ `2ae769a` — current ✓
   - **#58** `docs/athena-checkpoint` — this checkpoint
 - **Work completed:**
@@ -26,7 +26,8 @@
   - Ran the mechanical gates per PR at its exact head: diff scope, `git diff --check`, relative-link resolution (13/8/9/8/15/1 links for #74/#65/#69/#71/#72/#68, zero broken), zero uppercase RFC 2119 keyword lines added, zero newly minted `ICS-<AREA>-<NNN>` identifiers, register-row consistency.
   - Established artifact identity for the five re-gated briefs: each brief's blob SHA is unchanged from the revision the earlier verdict covered (#74 `dec3dbc`, #65 `fd946ff`, #69 `fdd54e7`, #71 `6aa758e`, #72 `aee04df`). The rebase changed only the shared register file, so the new verdicts bind the same artifacts at the new heads.
   - Posted 12 verdict comments (APOLLO then THEMIS per PR), all bound to the exact head SHA and all disclosing same-harness review.
-  - Fixed the one defect the re-gate surfaced, in the two briefs that introduced it: #71 (`86f8611`) and #72 (`0e382ae`) now cite their research source by commit SHA (`93571e2`, `257770a`) instead of a branch name. Both pinned URLs return HTTP 200; both PRs re-gated and re-commented (`7472050430`, `7472050727`).
+  - Fixed the second defect the gate surfaced: #65's brief still read as if no OD-02 option were selected, while `main`'s register row reads `DECIDED — Q1-B, Q2-C, Q3-D, Q4-A` and D-015 records the owner's approval. The brief now names D-015 as governing, marks the four recommendations `(accepted as D-015)`, and repeats D-015's qualifications (grammar unspecified, vocabulary to be reconciled with #15, operational guarantees subject to OD-03). No recommendation text changed. Head `915a6df`, re-gated by `7472092209`.
+  - Fixed the first defect, in the two briefs that introduced it: #71 (`86f8611`) and #72 (`0e382ae`) now cite their research source by commit SHA (`93571e2`, `257770a`) instead of a branch name. Both pinned URLs return HTTP 200; both PRs re-gated and re-commented (`7472050430`, `7472050727`).
 - **Work left unfinished:** nothing partial in the working tree. No known PR is un-gated at its current head.
 - **Exact restart point:** re-verify each head against the table above; any push invalidates that PR's verdict and requires a fresh gate. If heads are unchanged, do not re-gate — the next substantive action needs an owner decision (OD-10 for merge, or any open OD for normative work).
 - **Dependencies and blockers:** every merge is blocked on OD-10 (owner). #13 acceptance blocked on OD-03 (#61) and the §7.1 token grammar / §7.4 version-identifier form. OD-03 Q3-B (`intelligentcapability.org` still unregistered) remains time-sensitive.
