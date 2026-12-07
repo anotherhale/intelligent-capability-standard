@@ -64,7 +64,7 @@ Durable handoff for the continuous ATHENA coordination agent. This file is opera
 
 ## Run report — `ATHENA-ICS-2026-12-07T18:55Z`
 
-**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` (head `30a448f`) and reconciled against GitHub: #73 did not exist; #57/#58/#65–#72 open and unmerged; PR #56 is already merged; owner has not answered OD-02 (#13), OD-03 (#61), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-09 (#48) or OD-10 (merge authorization). No coordination lock file existed at start; this run recorded `run_id=ATHENA-ICS-2026-12-07T18:55Z` and released at end of run.
+**Recovery.** `main` at `d83e78e`, unchanged. Read this checkpoint from branch `docs/athena-checkpoint` (head `30a448f`) and reconciled against GitHub: #73 did not exist; #57/#58/#65–#72 open and unmerged; PR #56 is already merged; owner has not answered OD-02 (#13), OD-03 (#61), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-09 (#48) or OD-10 (merge authorization). No coordination lock file existed at start and no competing ATHENA worktree activity was detected. No lock was left behind by this run.
 
 **UOW selected and completed.** Issue #52 / OD-08 (WS-06) — the next unstarted mandated owner-decision brief, named as recommended by the prior run. Dependency-safe: informative only, grounded in WS-06 research (#46, PR #66), and it does not draft the normative deliverable that #47 and #50 block.
 
@@ -810,8 +810,8 @@ observed in-repo. Overlap is prohibited by the directive.
   `docs/ics-v0.1-backlog` @ `2ae769a` (PR #57), and this checkpoint branch (PR #58).
 - **Elapsed:** ~22 minutes. Stopped at a safe boundary.
 - **Execution lock:** canonical path `~/.openhands/agent-canvas/maintenance/athena-coordination.lock`
-  (`<pid> <iso8601> <run-id>`). No lock existed at run start; this run recorded
-  `run_id=ATHENA-ICS-2026-12-07T18:55Z` and released it at run end.
+  (`<pid> <iso8601> <run-id>`). No lock existed at run start, no competing ATHENA
+  invocation was detected, and no lock is left behind.
 
 ## In progress / not finished
 
