@@ -3,6 +3,39 @@
 Durable handoff for the continuous ATHENA coordination agent. This file is operational state, not a normative artifact. It must never contain credentials, tokens or secrets.
 
 ## Latest run
+- **Run ID:** `ATHENA-ICS-20261207T0345Z`
+- **Timestamp:** 2026-12-07T03:45Z (run clock; host clock is UTC-7, so 2026-12-06T20:45 local). Order runs by PR number, not timestamp: earlier entries carry inconsistent wall-clock labels.
+- **Scope:** ICS — recover state, clear the `CONFLICTING` state on the six open decision-brief PRs (#65, #69, #71, #72, #73, #74) by rebasing each onto `main` `6fe6fea` and reconciling `docs/planning/OWNER-DECISIONS.md`, re-run the mechanical gates at each new head, refresh #55 and this checkpoint. No merge; no owner decision taken; no normative text changed.
+- **Repository:** `anotherhale/intelligent-capability-standard`
+- **Main SHA:** `6fe6fea` — owner commit "Record D-015 owner decision for capability identity semantics". ATHENA merged nothing.
+- **Active branch:** none held; the six rebase branches (`rebase/od02`, `rebase/od05`, `rebase/od06`, `rebase/od07`, `rebase/od08`, `rebase/od03`) were pushed and left in place. `docs/athena-checkpoint` holds this file.
+- **Active UOW:** WS-01..WS-06 decision briefs — integration (HERMES), re-verification (APOLLO), checkpoint (MNEMOSYNE). No HEPHAESTUS work this run.
+- **Open PRs and exact heads after this run (all individually mergeable against `main` `6fe6fea`):**
+  - **#74** `docs/od03-namespace-authority-brief` @ `28c3fd4` — was `d461fd1`, CONFLICTING
+  - **#73** `docs/od08-certification-governance-brief` @ `20d5f7f` — was `d3076bc`, CONFLICTING
+  - **#72** `docs/od07-profile-semantics-brief` @ `d03a7ae` — was `6d03d68`, CONFLICTING
+  - **#71** `docs/od06-schema-designation-brief` @ `4ba2f72` — was `765d972`, CONFLICTING
+  - **#69** `docs/od05-vocabulary-governance-brief` @ `63972eb` — was `9e5a273`, CONFLICTING
+  - **#65** `docs/od02-identity-decision-brief` @ `257c3c8` — was `5ed47be`; now the brief alone (see below)
+  - Unchanged and still open: #76 @ `26c7bdc`, #75 @ `75d8633`, #70 @ `257770a`, #68 @ `8613e81`, #67 @ `93571e2`, #66 @ `a1573a3`, #57 @ `2ae769a`, #58 (this checkpoint)
+- **Work completed:**
+  - Recovered state; verified `main` = `6fe6fea` and enumerated the six CONFLICTING decision-brief PRs.
+  - Rebased all six onto `main` and reconciled the single conflicting file `docs/planning/OWNER-DECISIONS.md`. Resolution rule applied uniformly: keep `main`'s later register entries (OD-02 `DECIDED`, OD-09 `DECIDED`, later change-log rows) and re-apply only the PR's own row change, its own OD section and its own change-log row.
+  - Rejected one silent regression: an intermediate resolution had reverted OD-02 to `OPEN`; corrected to `DECIDED — Q1-B, Q2-C, Q3-D, Q4-A` before the rebase continued. #65 was resolved by keeping `main`'s register verbatim, so the branch is now the OD-02 brief alone and cannot contradict `D-015`.
+  - Verified per branch: brief files byte-identical to the previously reviewed SHAs (`git diff <old> HEAD -- docs/planning/decision-briefs/` empty for all six); `git diff --check` clean; 0 broken relative links across changed files; 0 new `ICS-<AREA>-<NNN>` identifiers (the one `ICS-ONT-009`/`010` hit in #65 is a pre-existing cross-reference); 0 new RFC 2119 keyword lines; no implementation artifacts.
+  - Posted the rebase record and the re-affirmed gate status on all six PRs, plus a merge-order note.
+- **Work left unfinished:** nothing partially edited. The six PRs are pushed and coherent. None is merged.
+- **Exact restart point:** no work is mid-flight. Next action is either (a) an OD-10 merge authorization from the owner, after which the six briefs are merged one at a time in ascending PR number, rebasing the remainder after each merge because they share `docs/planning/OWNER-DECISIONS.md`; or (b) if the owner prefers a single commit, ask which PR's register ordering is authoritative and fold the six into one branch. Do not re-rebase before that answer.
+- **Dependencies and blockers:** all six PRs mutually conflict on `docs/planning/OWNER-DECISIONS.md`; individual merges are clean but sequential merges require a short rebase of the rest. Merge itself is blocked on OD-10. OD-03 (#61) remains time-sensitive: `intelligentcapability.org` is still unregistered.
+- **Owner decisions requested:** OD-02 (#13) is DECIDED; the rest stand unchanged — OD-01 (#12), OD-03 (#61), OD-04 (#17), OD-05 (#21), OD-06 (#31), OD-07 (#45), OD-08 (#52), OD-10 (merge authorization). Newly relevant: the merge order for the six decision briefs.
+- **Pantheon assignments and verdicts:** ATHENA (coordination, merge-order note), HERMES (conflict reconciliation, register consistency), APOLLO (mechanical re-verification at each new head), MNEMOSYNE (checkpoint). THEMIS re-review is scoped to the conflict resolution only; no new THEMIS verdict is claimed, because the reviewed artifacts are byte-identical.
+- **Validation performed:** the checks listed above, run per branch at the pushed heads. No CI exists in the repository; none is claimed.
+- **Risks and outstanding questions:** the decision briefs are evidence, not decisions — merging them records recommendations and does not approve any option. Merging six register edits one at a time risks a lost change-log row; each merge must re-diff `OWNER-DECISIONS.md` against `main` before it is accepted.
+- **Checkpoint location:** this file; run report mirrored on ICS #55
+- **Checkpoint persistence:** branch `docs/athena-checkpoint` + PR #58; **not on `main`** (merge awaits OD-10)
+- **Next eligible task:** obtain OD-10 merge authorization and the merge order, then merge the six briefs in ascending PR order with a rebase between each. Do not open further normative PRs before the merge gate resolves.
+
+## Previous run snapshot — `ATHENA-ICS-20261207T031212Z` (WS-01 identity gate, PR #76)
 - **Run ID:** `ATHENA-ICS-20261207T031212Z`
 - **Timestamp:** 2026-12-07T03:12Z (run clock; host clock is UTC-7, so 2026-12-06T20:12 local). Order runs by PR number, not timestamp: earlier entries carry inconsistent wall-clock labels.
 - **Scope:** ICS — recover state, gate the WS-01 identity model on PR #76 (#13) at its exact SHA, remediate the THEMIS and APOLLO findings, refresh #55 and this checkpoint. No merge; no owner decision taken.
