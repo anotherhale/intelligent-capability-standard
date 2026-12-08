@@ -48,7 +48,9 @@ class RepoInspector:
         )
         if result.returncode != 0:
             raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
-        return result.stdout.strip()
+        # Preserve leading whitespace: porcelain status lines begin with a
+        # significant space for unstaged changes.
+        return result.stdout.rstrip("\n")
 
     def capture(self) -> RepoState:
         state = RepoState(root=str(self.root), is_git=False)

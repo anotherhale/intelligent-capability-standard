@@ -1,0 +1,192 @@
+"""Single bounded run entrypoint.
+
+``RunController.run`` is the one entrypoint the automation invokes. It begins a
+UoW, reconciles external state, checks resources, probes dispatch to every
+Pantheon skill, dispatches at most one eligible task, and always finishes with a
+checkpoint before the watchdog expires.
+"""
+
+from __future__ import annotations
+
+from . import state as st
+from .clock import SystemClock
+from .config import PANTHEON_SKILLS
+from .delegation import DelegationContract
+from .errors import AthenaError, DeadlineExceeded
+from .observability import Observability
+from .reconcile import Reconciler
+from .uow import RUN, UnitOfWork
+from .watchdog import Watchdog
+
+
+class RunController:
+    def __init__(
+        self,
+        config,
+        clock=None,
+        uow=None,
+        observability=None,
+        reconciler=None,
+        watchdog=None,
+    ):
+        self.config = config
+        self.clock = clock or SystemClock()
+        self.uow = uow or UnitOfWork(config, clock=self.clock)
+        self.observability = observability or Observability(config, self.clock)
+        self.reconciler = reconciler or Reconciler(config, self.clock)
+        self.watchdog = watchdog or Watchdog(self.clock, config.max_uow_seconds)
+
+    def dispatch_probe(self, parent_deadline: str) -> list[dict]:
+        """Validate a dispatch contract for every required skill, without persisting."""
+        roster = set(self.config.required_skills)
+        results: list[dict] = []
+        for skill in PANTHEON_SKILLS:
+            contract = DelegationContract(
+                task_id=f"probe::{skill}",
+                skill=skill,
+                objective="capability probe: validate dispatch contract",
+                scope=["probe"],
+                inputs=[],
+                dependencies=[],
+                deliverables=["validated dispatch contract"],
+                acceptance_criteria=["contract validates against roster and deadline"],
+                deadline=parent_deadline,
+                required_evidence=["probe result"],
+                reporting_format="json",
+            )
+            problems = contract.missing()
+            if skill not in roster:
+                problems.append("skill not in roster")
+            results.append(
+                {"skill": skill, "dispatchable": not problems, "problems": problems}
+            )
+        return results
+
+    def _contract_for(self, task: st.Task, parent_deadline: str) -> DelegationContract:
+        return DelegationContract(
+            task_id=task.task_id,
+            skill=task.assigned_skill,
+            objective=task.description,
+            scope=task.acceptance_criteria or ["bounded task scope"],
+            inputs=list(task.dependencies),
+            dependencies=list(task.dependencies),
+            deliverables=[f"result for {task.task_id}"],
+            acceptance_criteria=task.acceptance_criteria or ["task objective met"],
+            deadline=parent_deadline,
+            required_evidence=["result report", "artifact reference"],
+            reporting_format="markdown",
+        )
+
+    def run(
+        self,
+        *,
+        objective: str = "",
+        slot: str | None = None,
+        budget_seconds: int | None = None,
+        pr_number: int = 81,
+    ) -> dict:
+        if budget_seconds is not None:
+            self.watchdog = Watchdog(self.clock, budget_seconds)
+        self.watchdog.start()
+        report: dict = {"status": "UNKNOWN", "objective": objective, "phases": []}
+        self.observability.emit(
+            "RUN_STARTED", objective=objective, budget_seconds=self.watchdog.budget_seconds
+        )
+
+        begin = self.uow.begin(slot=slot, objective=objective)
+        execution_id = begin.execution_id
+        report["execution_id"] = execution_id
+        report["begin_status"] = begin.status
+        report["phases"].append({"phase": "RECOVERY", "status": begin.status})
+
+        if begin.status != RUN:
+            self.observability.emit(
+                "RUN_NOT_RUNNABLE",
+                execution_id=execution_id,
+                status=begin.status,
+                reason=begin.reason,
+            )
+            report.update(
+                {
+                    "status": begin.status,
+                    "reason": begin.reason,
+                    "signals": self.observability.signals(
+                        execution_id=execution_id, watchdog=self.watchdog
+                    ),
+                }
+            )
+            return report
+
+        try:
+            self.watchdog.check("reconciliation")
+            reconciliation = self.reconciler.reconcile(pr_number=pr_number)
+            self.observability.emit(
+                "RECONCILED",
+                execution_id=execution_id,
+                github_available=reconciliation["github"]["available"],
+                open_owner_decisions=reconciliation["owner_decisions"]["open"],
+                dirty=reconciliation["repository"]["dirty"],
+            )
+            report["reconciliation"] = reconciliation
+        except DeadlineExceeded as exc:
+            report["reconciliation"] = {"skipped": str(exc)}
+        report["phases"].append({"phase": "PLANNING", "status": "done"})
+
+        resources = self.uow.resources.check(self.config.repo_root).to_dict()
+        report["resources"] = resources
+        if resources["blockers"]:
+            self.observability.emit(
+                "RESOURCE_BLOCKED", execution_id=execution_id, blockers=resources["blockers"]
+            )
+
+        probe = self.dispatch_probe(begin.state.uow_deadline)
+        report["dispatch_probe"] = probe
+        self.observability.emit(
+            "DISPATCH_PROBE",
+            execution_id=execution_id,
+            total=len(probe),
+            dispatchable=sum(item["dispatchable"] for item in probe),
+        )
+
+        task = self.uow.select_task()
+        report["task_selected"] = task.task_id if task else None
+        dispatched: dict | None = None
+        if task is not None and not resources["blockers"]:
+            try:
+                self.watchdog.check("dispatch")
+                self.uow.adopt_task(task.task_id)
+                contract = self._contract_for(task, begin.state.uow_deadline)
+                delegation = self.uow.delegate(contract)
+                dispatched = delegation.to_dict()
+                self.observability.emit(
+                    "DELEGATED",
+                    execution_id=execution_id,
+                    task_id=task.task_id,
+                    skill=contract.skill,
+                )
+            except (DeadlineExceeded, AthenaError) as exc:
+                dispatched = {"task_id": task.task_id, "skipped": str(exc)}
+                self.observability.emit(
+                    "DELEGATION_SKIPPED",
+                    execution_id=execution_id,
+                    task_id=task.task_id,
+                    reason=str(exc),
+                )
+        report["dispatched"] = dispatched
+        report["phases"].append({"phase": "EXECUTION", "status": "done"})
+
+        finish = self.uow.finish(
+            reason="bounded run complete",
+            next_action=(
+                f"collect result for {task.task_id}" if task else "select eligible work"
+            ),
+        )
+        report["finish"] = finish
+        report["phases"].append({"phase": "CHECKPOINT", "status": "done"})
+        report["status"] = "COMPLETE"
+        report["elapsed_seconds"] = round(self.watchdog.elapsed_seconds(), 3)
+        report["signals"] = self.observability.signals(
+            execution_id=execution_id, watchdog=self.watchdog
+        )
+        self.observability.emit("RUN_FINISHED", execution_id=execution_id, status="COMPLETE")
+        return report

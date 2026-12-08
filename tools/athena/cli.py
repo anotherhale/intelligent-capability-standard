@@ -17,8 +17,11 @@ from .authority import AuthorityGuard
 from .config import AthenaConfig
 from .delegation import DelegationContract
 from .errors import AthenaError
+from .observability import Observability
+from .reconcile import Reconciler
 from .recovery import RecoveryService
 from .repo import RepoInspector
+from .run import RunController
 from .scheduler import parse_cron, validate_schedule
 from .skills import SkillRegistry
 from .uow import UnitOfWork
@@ -317,6 +320,47 @@ def cmd_complete(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    config = _config(args)
+    payload = RunController(config).run(
+        objective=args.objective or "",
+        slot=args.slot,
+        budget_seconds=args.budget,
+        pr_number=args.pr,
+    )
+    _print(payload)
+    return 0 if payload.get("status") in ("COMPLETE", "DEFERRED", "BLOCKED") else 1
+
+
+def cmd_observe(args) -> int:
+    config = _config(args)
+    observability = Observability(config, _clock())
+    payload = observability.signals(execution_id=args.execution_id)
+    if args.events:
+        payload["events"] = observability.events(args.execution_id)
+    _print(payload)
+    return 0
+
+
+def cmd_reconcile(args) -> int:
+    config = _config(args)
+    _print(Reconciler(config, _clock()).reconcile(pr_number=args.pr))
+    return 0
+
+
+def cmd_experiment(args) -> int:
+    from .experiments.interruption_recovery import run_experiment
+    from .store import atomic_write_text
+
+    payload = run_experiment()
+    if args.out:
+        atomic_write_text(
+            Path(args.out), json.dumps(payload, indent=2, sort_keys=True) + "\n"
+        )
+    _print(payload)
+    return 0 if payload.get("passed") else 1
+
+
 def cmd_authority_check(args) -> int:
     config = _config(args)
     guard = AuthorityGuard(config)
@@ -466,6 +510,26 @@ def build_parser() -> argparse.ArgumentParser:
     complete.add_argument("--sha", required=True)
     complete.add_argument("--evidence", action="append")
     complete.set_defaults(func=cmd_complete)
+
+    run = sub.add_parser("run", help="single bounded run entrypoint with watchdog")
+    run.add_argument("--objective", default="")
+    run.add_argument("--slot", default=None)
+    run.add_argument("--budget", type=int, default=None, help="watchdog budget seconds")
+    run.add_argument("--pr", type=int, default=81)
+    run.set_defaults(func=cmd_run)
+
+    observe = sub.add_parser("observe", help="emit ARGUS signals")
+    observe.add_argument("--execution-id", default=None)
+    observe.add_argument("--events", action="store_true")
+    observe.set_defaults(func=cmd_observe)
+
+    reconcile = sub.add_parser("reconcile", help="reconcile GitHub and owner decisions")
+    reconcile.add_argument("--pr", type=int, default=81)
+    reconcile.set_defaults(func=cmd_reconcile)
+
+    experiment = sub.add_parser("experiment", help="run the interruption/recovery experiment")
+    experiment.add_argument("--out", default=None)
+    experiment.set_defaults(func=cmd_experiment)
 
     authority = sub.add_parser("authority-check", help="probe authority boundaries")
     authority.add_argument("--merge", action="store_true")

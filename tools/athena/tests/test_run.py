@@ -1,0 +1,78 @@
+import tempfile
+import unittest
+from datetime import timedelta
+from pathlib import Path
+
+from athena.clock import FakeClock
+from athena.config import PANTHEON_SKILLS
+from athena.experiments.interruption_recovery import _SafeResources, run_experiment
+from athena.run import RunController
+from athena.state import StateStore
+from athena.tests import StubRepo, make_config, make_task, seed_tasks
+from athena.uow import UnitOfWork
+
+
+class _FakeReconciler:
+    def reconcile(self, pr_number=81):
+        return {
+            "generated_at": "test",
+            "repository": {"dirty": False},
+            "owner_decisions": {"total": 0, "open": [], "decisions": []},
+            "github": {"available": False, "errors": ["offline"]},
+            "notes": [],
+            "authoritative": "working tree and durable state",
+        }
+
+
+class RunTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _controller(self) -> RunController:
+        uow = UnitOfWork(
+            self.config, clock=self.clock, repo=StubRepo(), resources=_SafeResources()
+        )
+        return RunController(
+            self.config, clock=self.clock, uow=uow, reconciler=_FakeReconciler()
+        )
+
+    def test_dispatch_probe_covers_all_nine_skills(self):
+        controller = self._controller()
+        deadline = (self.clock.now() + timedelta(minutes=10)).isoformat()
+        probe = controller.dispatch_probe(deadline)
+        self.assertEqual({item["skill"] for item in probe}, set(PANTHEON_SKILLS))
+        self.assertTrue(all(item["dispatchable"] for item in probe))
+
+    def test_run_dispatches_selected_task_and_checkpoints(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        report = self._controller().run(objective="bounded run", budget_seconds=600)
+        self.assertEqual(report["status"], "COMPLETE")
+        self.assertEqual(report["task_selected"], "T1")
+        self.assertEqual(report["dispatched"]["skill"], "hephaestus-engineering")
+        self.assertTrue(all(item["dispatchable"] for item in report["dispatch_probe"]))
+        self.assertTrue(Path(report["finish"]["checkpoint"]).exists())
+        self.assertEqual(report["signals"]["health"], "OK")
+
+    def test_run_defers_when_lock_is_held(self):
+        holder = UnitOfWork(
+            self.config, clock=self.clock, repo=StubRepo(), resources=_SafeResources()
+        )
+        first = holder.begin(slot="2026-01-01T00:00Z")
+        self.assertEqual(first.status, "RUN")
+        try:
+            report = self._controller().run(budget_seconds=600)
+            self.assertEqual(report["status"], "DEFERRED")
+        finally:
+            holder.lock.release()
+
+    def test_interruption_recovery_experiment_passes(self):
+        self.assertTrue(run_experiment()["passed"])
