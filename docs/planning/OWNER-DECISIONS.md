@@ -252,11 +252,10 @@ The authoritative record of a decision is the owner's written approval on the li
 - **Foundational constraint:** D-017 (Implementation Independence) applies to governance as
   well as technical semantics. OD-10 therefore defines governance functions and required
   properties, not named agents, products, AI harnesses, orchestration systems, or mandatory
-  topologies. See [D-017](../DECISIONS.md#d-017--implementation-independence) and
+  topologies. See [D-017 in the decision record](../DECISIONS.md) and
   [Foundational Principles](../FOUNDATIONAL-PRINCIPLES.md).
 - **Current repository context (2026-12-08):** `main` is at `5ec766f`. Fifteen PRs are open:
-  #57, #58, #65–#76, and #79. PR #75 has a merge conflict; PR #79 has outstanding review
-  findings. The remaining PRs have not thereby acquired merge authorization. This queue is a
+  #57, #58, #65–#76, and #79. PR #75 has been rebased onto current `main` and awaits fresh review; PR #79 has been repaired and also awaits fresh review and verification. No PR has thereby acquired merge authorization. This queue is a
   point-in-time coordination snapshot, not a grant of authority or a prescribed merge order.
 - **Proposed policy — change classes:**
   - **Class A — Informative and administrative changes:** May be integrated under an explicit,
