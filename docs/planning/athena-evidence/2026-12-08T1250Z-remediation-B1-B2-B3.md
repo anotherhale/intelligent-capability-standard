@@ -109,3 +109,12 @@ Regression tests: `test_uow.test_finish_releases_lock_when_checkpoint_write_fail
   before any `COMPLETE` transition and before any merge consideration.
 - OD-10 remains OPEN — NOT ADOPTED: there is no standing merge authority. Unattended integration
   remains disabled.
+
+## Caveat observed after this record was written
+
+- B3 is covered in-process by tests, but the live `athena finish` CLI run at `e57512f` left
+  `.athena/locks/ATHENA.lock` in status `HELD`: that process did not hold the lock fd, so
+  `Lock.release()` returned early. The cross-process path is an open finding, not a verified fix.
+- The lock was cleared through the documented recovery path (`athena release --force`, `ok: true`,
+  `released_at 2026-12-08T12:50:35Z`).
+- No THEMIS review or APOLLO verification ran at `e57512f`: the delegation backend was unreachable.
