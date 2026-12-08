@@ -1,20 +1,29 @@
 {
   "active_delegations": [],
-  "blockers": [],
+  "blockers": [
+    {
+      "task_id": "ATH-AC-05",
+      "reason": "independent review/verification at 50cde43 pending"
+    },
+    {
+      "task_id": "ATH-AC-09",
+      "reason": "ARGUS signals computed from unobserved lifecycle"
+    }
+  ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "8f522c227e130c4cb7cbe7b2ca5e362ca4a122d4",
-  "execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f2070a73-d0de-4da7-bb37-443a365e6166/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1133Z-b5d65a.md",
-  "next_recommended_action": "ATH-AC-08: enforce COMPLETE gating and verifier independence (F1/F2) with negative tests; ATH-AC-07: fix str-vs-dict blocker crash in state.py reconsider_blocked; then re-review and re-verify at the new SHA",
-  "notes": "11:45Z repair: cleared two phantom active_delegations (children 6de59d62, d038647a). Both completed at 11:35Z and their verdicts are recorded in docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md and in the delegation ledger. status/1 read a stale CURRENT.json snapshot instead of the ledger, so finished delegations kept appearing in flight and would have read as overdue at 11:52Z. See ATH-AC-10.",
-  "objective": "close remaining PR #81 acceptance gaps; obtain independent THEMIS review and APOLLO verification at ec1b1a7",
+  "end_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
+  "execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8c99bcf5-e158-4523-9304-63cc15480ff8/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1207Z-c4d1e0.md",
+  "next_recommended_action": "Obtain independent THEMIS review and APOLLO verification bound to 50cde43 (ATH-AC-05); then address ATH-AC-09 (ARGUS signals). OD-10 remains OPEN; no merge.",
+  "notes": "Implemented completion gate (ATH-AC-08), string-blocker normalization (ATH-AC-07), delegation selector (ATH-AC-10), lock force_release (ATH-AC-11) with 7 new regression tests. 128 tests OK. Reclaimed stale lock from dead PID 72740 (lease expired). No self-merge; no independent review run this UoW.",
+  "objective": "close remaining PR #81 acceptance gaps: implement ATH-AC-07/08/10/11 with regression tests, then independent THEMIS/APOLLO at new SHA",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "ec1b1a75f7c00b5ff48f6b3ae9142b21e105471a",
+  "start_sha": "8f522c227e130c4cb7cbe7b2ca5e362ca4a122d4",
   "status": "FINISHED",
   "task_status": null,
   "uow_deadline": "2026-12-08T11:58:31.395942+00:00",
   "uow_start": "2026-12-08T11:33:31.395942+00:00",
-  "updated_at": "2026-12-08T11:37:29.841459+00:00"
+  "updated_at": "2026-12-08T12:08:19.225824+00:00"
 }

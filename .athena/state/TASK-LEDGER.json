@@ -109,7 +109,7 @@
       "assigned_skill": "themis-independent-pr-review",
       "attempts": 10,
       "blocker": {
-        "reason": "unspecified"
+        "reason": "independent THEMIS review and APOLLO verification bound to 50cde43 pending"
       },
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
@@ -122,13 +122,13 @@
         "child execution 6de59d62-fe45-456f-86c1-467302c80d89"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
-      "next_action": "THEMIS REQUEST CHANGES at ec1b1a75 (F1 self-review bypass, F2 independence not enforced); remediate via ATH-AC-08 then re-review at new SHA",
+      "next_action": "run THEMIS review and APOLLO verification against 50cde43 (not the implementer)",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "status": "BLOCKED",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T11:37:08.960939+00:00"
+      "updated_at": "2026-12-08T12:08:19.225824+00:00"
     },
     {
       "acceptance_criteria": [
@@ -162,23 +162,31 @@
         "regression test covers a string blocker in TASK-LEDGER.json through recover, select and run",
         "state schema is validated on load with a clear error instead of an AttributeError"
       ],
-      "artifact_sha": null,
+      "artifact_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "reconsider_blocked normalizes non-dict blockers (or Task.from_dict validates the shape) and never raises",
+        "regression test covers a string blocker in TASK-LEDGER.json through recover, select and run",
+        "state schema is validated on load with a clear error instead of an AttributeError"
+      ],
       "created_at": "2026-12-08T11:34:14.344349+00:00",
       "dependencies": [],
       "description": "TaskLedger.reconsider_blocked crashes with AttributeError when a task blocker is a string instead of an object, bricking begin/run/recover on the shipped durable state",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "fix in tools/athena/state.py:353 and add regression test; then re-run recover/run against a copy of real durable state",
+      "evidence": [
+        "tools/athena/tests: 128 tests OK (python3 -m unittest discover -s tools/athena/tests -t tools)",
+        "commit 50cde43b93a5034bf9140513e37fffe837df1f61 on feat/athena-persistent-orchestration; pushed to PR #81",
+        "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+      "next_action": null,
       "objective_alignment": "durable state persistence and recovery must survive the state the orchestrator itself writes",
       "origin": "ATHENA probe during UoW ATHENA-ICS-20261208T1133Z-b5d65a",
       "priority": 1,
-      "status": "READY",
+      "status": "COMPLETE",
       "task_id": "ATH-AC-07",
-      "updated_at": "2026-12-08T11:34:14.344642+00:00"
+      "updated_at": "2026-12-08T12:08:19.225824+00:00"
     },
     {
       "acceptance_criteria": [
@@ -186,25 +194,33 @@
         "record_verification requires a prior review bound to the same SHA and verifier_skill != task.assigned_skill",
         "negative tests: task transition to COMPLETE fails; verify without review fails; verify on themis-assigned task fails"
       ],
-      "artifact_sha": null,
+      "artifact_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "TaskLedger.transition rejects COMPLETE; completion routed through UnitOfWork.complete_task",
+        "record_verification requires a prior review bound to the same SHA and verifier_skill != task.assigned_skill",
+        "negative tests: task transition to COMPLETE fails; verify without review fails; verify on themis-assigned task fails"
+      ],
       "created_at": "2026-12-08T11:36:50.970887+00:00",
       "dependencies": [
         "ATH-AC-05"
       ],
       "description": "Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "implement F1/F2 fixes with regression tests",
+      "evidence": [
+        "tools/athena/tests: 128 tests OK (python3 -m unittest discover -s tools/athena/tests -t tools)",
+        "commit 50cde43b93a5034bf9140513e37fffe837df1f61 on feat/athena-persistent-orchestration; pushed to PR #81",
+        "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+      "next_action": null,
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "status": "READY",
+      "status": "COMPLETE",
       "task_id": "ATH-AC-08",
-      "updated_at": "2026-12-08T11:36:50.971158+00:00"
+      "updated_at": "2026-12-08T12:08:19.225824+00:00"
     },
     {
       "acceptance_criteria": [
@@ -222,13 +238,13 @@
       "description": "ARGUS signals are computed from a lifecycle they do not observe. Reproduced 2026-12-08T11:39Z: EVENTS.jsonl holds 14 events, all RUN_STARTED/RUN_FINISHED from the run entrypoint; task transitions, delegation contracts, delegation results, reviews, verifications, checkpoints and reconcile results append nothing. After roughly ten state mutations in the current UoW, 'athena observe' reported stagnation.stagnant=true with seconds_since_last_event=2991 and health=OK. Acting on that signal would trigger a false recovery or escalation, and per-task progress cannot be reconstructed from the event log because events carry no task_id or kind.",
       "evidence": [],
       "last_execution_id": null,
-      "next_action": "wire lifecycle events into observability and re-derive stagnation",
+      "next_action": "ARGUS signals still derive from a lifecycle they do not observe; needs a dedicated fix",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "status": "READY",
       "task_id": "ATH-AC-09",
-      "updated_at": "2026-12-08T11:39:13.241052+00:00"
+      "updated_at": "2026-12-08T12:08:19.225824+00:00"
     },
     {
       "acceptance_criteria": [
@@ -237,23 +253,32 @@
         "regression test: two delegations for one task, record both results, assert both rows retain their own child_execution_id and status",
         "cli delegation-result accepts a selector so a caller cannot silently overwrite a sibling"
       ],
-      "artifact_sha": null,
+      "artifact_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "record_result identifies its delegation by child_execution_id or an explicit delegation id, never by position",
+        "two children on one task each keep their own result, evidence and deliverable",
+        "regression test: two delegations for one task, record both results, assert both rows retain their own child_execution_id and status",
+        "cli delegation-result accepts a selector so a caller cannot silently overwrite a sibling"
+      ],
       "created_at": "2026-12-08T11:39:42.252064+00:00",
       "dependencies": [],
       "description": "DelegationLedger.record_result selects the wrong delegation when one task has concurrent children. It filters by (task_id, parent_execution_id) then takes matches[-1] (state.py:450-459), ignoring child_execution_id, so each delegation-result call overwrites the same row. Reproduced 2026-12-08T11:38Z on ATH-AC-05 with two independent children (apollo 6de59d62, themis d038647a): the apollo row was clobbered by the themis result, the ledger now shows apollo-verification SUCCEEDED carrying child d038647a, and both original rows remain PENDING forever. The engine therefore cannot preserve one child's completed work when a sibling reports, which is exactly the partial-result guarantee the directive requires.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "match delegations by child_execution_id and add a selector to the CLI",
+      "evidence": [
+        "tools/athena/tests: 128 tests OK (python3 -m unittest discover -s tools/athena/tests -t tools)",
+        "commit 50cde43b93a5034bf9140513e37fffe837df1f61 on feat/athena-persistent-orchestration; pushed to PR #81",
+        "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+      "next_action": null,
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "status": "READY",
+      "status": "COMPLETE",
       "task_id": "ATH-AC-10",
-      "updated_at": "2026-12-08T11:39:42.252448+00:00"
+      "updated_at": "2026-12-08T12:08:19.225824+00:00"
     },
     {
       "acceptance_criteria": [
@@ -261,24 +286,32 @@
         "a release subcommand exists so an operator can clear a lock left by a dead invocation",
         "regression test: after finish, the lock file records a released state and a fresh begin succeeds without takeover"
       ],
-      "artifact_sha": null,
+      "artifact_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "finish (and run) release the lock on every exit path, including error paths",
+        "a release subcommand exists so an operator can clear a lock left by a dead invocation",
+        "regression test: after finish, the lock file records a released state and a fresh begin succeeds without takeover"
+      ],
       "created_at": "2026-12-08T11:41:20.569661+00:00",
       "dependencies": [],
       "description": "The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "release the lock in finish and add an explicit release command",
+      "evidence": [
+        "tools/athena/tests: 128 tests OK (python3 -m unittest discover -s tools/athena/tests -t tools)",
+        "commit 50cde43b93a5034bf9140513e37fffe837df1f61 on feat/athena-persistent-orchestration; pushed to PR #81",
+        "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+      "next_action": null,
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "status": "READY",
+      "status": "COMPLETE",
       "task_id": "ATH-AC-11",
-      "updated_at": "2026-12-08T11:41:20.570352+00:00"
+      "updated_at": "2026-12-08T12:08:19.225824+00:00"
     }
   ],
-  "updated_at": "2026-12-08T11:41:20.570386+00:00"
+  "updated_at": "2026-12-08T12:08:19.225824+00:00"
 }

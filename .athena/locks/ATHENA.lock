@@ -7,5 +7,8 @@
   "lease_seconds": 1800,
   "pid": 72740,
   "slot": "2026-12-08T11:30Z",
-  "status": "HELD"
+  "status": "RELEASED",
+  "released_at": "2026-12-08T12:08:19.225824+00:00",
+  "released_by": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+  "release_reason": "stale holder PID 72740 not running; lease expired; prior UoW FINISHED"
 }
