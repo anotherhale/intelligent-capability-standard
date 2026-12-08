@@ -1,22 +1,23 @@
 {
   "active_delegations": [],
   "blockers": [
-    "AC-05 blocked: local agent-server delegation backend unreachable (localhost:8001 -> 000); no independent THEMIS review or APOLLO verification could be started at e57512f",
-    "B3 residual: athena finish left .athena/locks/ATHENA.lock in status HELD (lease 2026-12-08T13:15:51Z) because the finish process did not hold the lock fd, so Lock.release() no-oped; in-process path is covered by tests, cross-process CLI path is not"
+    "ATH-AC-18 (B3): cross-process `athena begin` then `athena finish` leaves .athena/locks/ATHENA.lock HELD while finish prints released:true; READY",
+    "ATH-AC-19 (AC-09): ARGUS reports a blocked UoW as health OK; UOW_BLOCKED only in EXECUTION-HISTORY; RUN_DEADLINE_EXCEEDED/DELEGATION_FAILED never emitted; READY",
+    "Branch NOT approved: THEMIS REQUEST CHANGES at 3684f9f15db74d0820030654ab8b6714da667483; must not merge (OD-10 OPEN)"
   ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "e57512f9e59e04dba8702250f91dae4b93b015aa",
-  "execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c32ff24f-9a67-4848-9836-7594d883a165/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1245Z-76c317.md",
-  "next_recommended_action": "Run athena unlock --force to clear the expired ATHENA.lock, fix finish so the CLI acquires/releases the lock it reports on, then start THEMIS+APOLLO bound to e57512f",
-  "objective": "Close remaining PR #81 acceptance-criteria gaps: B1/B2/B3, ARGUS lifecycle observation, resource checks, durable state, recovery experiment; record evidence at 6c62f5c",
+  "end_sha": "3684f9f15db74d0820030654ab8b6714da667483",
+  "execution_id": "ATHENA-ICS-20261208T1305Z-a7c3",
+  "last_checkpoint": ".athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1305Z-a7c3.md",
+  "next_recommended_action": "Dispatch ATH-AC-18 (HEPHAESTUS) and ATH-AC-19 (ARGUS); on the new SHA run APOLLO verification then a fresh THEMIS review; only then record engine review+verification and complete.",
+  "objective": "Close remaining PR #81 acceptance-criteria gaps; obtain independent THEMIS review + APOLLO verification at 3684f9f; reconcile and persist durable state",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
+  "start_sha": "3684f9f15db74d0820030654ab8b6714da667483",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-08T13:10:51.391402+00:00",
-  "uow_start": "2026-12-08T12:45:51.391402+00:00",
-  "updated_at": "2026-12-08T12:49:16.083094+00:00"
+  "uow_deadline": "2026-12-08T13:21:42+00:00",
+  "uow_start": "2026-12-08T13:11:42+00:00",
+  "updated_at": "2026-12-08T13:11:42Z"
 }

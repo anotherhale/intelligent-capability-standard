@@ -114,8 +114,42 @@
         "APOLLO VERIFIED execution evidence for 50cde43; 128/128 tests; experiment 10/10; CLI 19 subcommands"
       ],
       "notes": "fresh conversation; SHA matched; .athena unmutated; gaps listed"
+    },
+    {
+      "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
+      "deadline": "2026-12-08T13:11:42Z",
+      "delegated_at": "2026-12-08T13:11:42Z",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md"
+      ],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md"
+      ],
+      "incorporated": true,
+      "notes": "Verdict REQUEST CHANGES: B1/B2/AC-15/16/17 PASS; B3 (ATH-AC-14) and AC-09 FAIL. Worktree /tmp/athena-themis-wt read-only.",
+      "objective": "Independent adversarial review of 3684f9f15db74d0820030654ab8b6714da667483",
+      "parent_execution_id": "ATHENA-ICS-20261208T1305Z-a7c3",
+      "result_status": "COMPLETE",
+      "skill": "themis-independent-pr-review"
+    },
+    {
+      "child_execution_id": "74ab57ba-8e8c-4d80-977c-bc73ffee8e4d",
+      "deadline": "2026-12-08T13:11:42Z",
+      "delegated_at": "2026-12-08T13:11:42Z",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md"
+      ],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md"
+      ],
+      "incorporated": true,
+      "notes": "Verdict VERIFIED (execution evidence only): 140/140 tests, 9/9 skills, schedule, experiment, run, observe, authority. Worktree /tmp/athena-apollo-wt read-only.",
+      "objective": "Independent execution verification of 3684f9f15db74d0820030654ab8b6714da667483",
+      "parent_execution_id": "ATHENA-ICS-20261208T1305Z-a7c3",
+      "result_status": "COMPLETE",
+      "skill": "apollo-verification"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T12:16:35.007335+00:00"
+  "updated_at": "2026-12-08T13:11:42Z"
 }
