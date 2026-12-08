@@ -236,7 +236,7 @@ class UnitOfWorkTests(unittest.TestCase):
                 assigned_skill="hephaestus-engineering",
             ),
         )
-        uow = make_uow(self.config, self.clock)
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
         uow.begin()
         uow.adopt_task("T1")
         delegation = uow.delegate(contract(self.clock))
@@ -273,6 +273,61 @@ class UnitOfWorkTests(unittest.TestCase):
         finished = uow.finish(themis="PASS sha-1", apollo="PASS sha-1")
         self.assertIsNone(finished["next_task"])
 
+    def test_completion_rejects_stale_sha_after_head_moves(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        repo = StubRepo(head_sha="a" * 40)
+        uow = make_uow(self.config, self.clock, repo=repo)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="a" * 40)
+        uow.record_review(
+            "T1",
+            artifact_sha="a" * 40,
+            reviewed_sha="a" * 40,
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: pass at a"],
+        )
+        uow.record_verification(
+            "T1",
+            artifact_sha="a" * 40,
+            verified_sha="a" * 40,
+            verifier_skill=VERIFY,
+            verdict="PASS",
+            evidence=["APOLLO: pass at a"],
+        )
+        # A new commit lands after the evidence was recorded at "a".
+        repo.set(head_sha="b" * 40)
+        with self.assertRaises(StateError):
+            uow.complete_task("T1", artifact_sha="a" * 40, evidence=["stale"])
+        self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
+        uow.finish()
+
+    def test_review_must_bind_to_the_live_head(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="a" * 40))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="b" * 40)
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha="b" * 40,
+                reviewed_sha="b" * 40,
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["THEMIS: reviewed an artifact that is not HEAD"],
+            )
+        uow.finish()
+
     def test_changed_artifact_invalidates_review(self):
         seed_tasks(self.store, make_task("T1", status=st.READY))
         uow = make_uow(self.config, self.clock)
@@ -300,7 +355,7 @@ class UnitOfWorkTests(unittest.TestCase):
                 acceptance_criteria=["a", "b"],
             ),
         )
-        uow = make_uow(self.config, self.clock)
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
@@ -483,7 +538,7 @@ class IndependentGateTests(unittest.TestCase):
     def test_completion_requires_a_recorded_verification(self):
         sha = "b" * 40
         seed_tasks(self.store, make_task("T1", status=st.READY))
-        uow = make_uow(self.config, self.clock)
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
         uow.begin()
         uow.adopt_task("T1")
         uow.record_review(

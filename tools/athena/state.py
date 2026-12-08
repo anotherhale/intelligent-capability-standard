@@ -162,6 +162,10 @@ def _assert_completion_evidence(
     author = task.artifact_author_skill or task.assigned_skill
     if review.get("reviewer_skill") == author:
         raise StateError("the reviewer must be independent of the artifact author")
+    if review.get("reviewer_skill") != "themis-independent-pr-review":
+        raise StateError(
+            "completion review must be performed by the independent THEMIS reviewer"
+        )
     if verification.get("verifier_skill") == author:
         raise StateError("the verifier must be independent of the artifact author")
     if verification.get("verifier_skill") != "apollo-verification":
@@ -457,6 +461,57 @@ class TaskLedger:
             execution_id=record.get("execution_id"),
         )
         return task
+
+    def invalidate_stale_evidence(
+        self, head_sha: str, now: datetime
+    ) -> list[dict[str, Any]]:
+        """Drop review/verification records that no longer bind to the live HEAD.
+
+        A prior verdict is a hint, not standing authority: once the repository has
+        advanced past the artifact an in-flight task was reviewed at, that
+        evidence must not be able to complete the task. Completed tasks are left
+        untouched because their evidence is bound to the artifact they settled at.
+        """
+        tasks = self.load()
+        invalidated: list[dict[str, Any]] = []
+        changed = False
+        for task in tasks.values():
+            if task.status in TERMINAL_STATUSES:
+                continue
+            stale_reviews = [
+                r for r in task.reviews if r.get("artifact_sha") != head_sha
+            ]
+            stale_verifications = [
+                v for v in task.verifications if v.get("artifact_sha") != head_sha
+            ]
+            if not stale_reviews and not stale_verifications:
+                continue
+            task.reviews = [
+                r for r in task.reviews if r.get("artifact_sha") == head_sha
+            ]
+            task.verifications = [
+                v for v in task.verifications if v.get("artifact_sha") == head_sha
+            ]
+            if task.status == AWAITING_VERIFICATION and not task.reviews:
+                task.status = IN_PROGRESS
+            if task.status in (AWAITING_REVIEW, AWAITING_VERIFICATION):
+                task.next_action = (
+                    "re-review and re-verify at the current HEAD; prior evidence was "
+                    "invalidated when the artifact changed"
+                )
+            task.updated_at = now.isoformat()
+            changed = True
+            invalidated.append(
+                {
+                    "task_id": task.task_id,
+                    "status": task.status,
+                    "stale_reviews": len(stale_reviews),
+                    "stale_verifications": len(stale_verifications),
+                }
+            )
+        if changed:
+            self.save(tasks)
+        return invalidated
 
     def reconsider_blocked(self, now: datetime) -> list[str]:
         """Move BLOCKED tasks back to READY when their retry condition is met.

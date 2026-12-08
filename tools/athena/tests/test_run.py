@@ -3,10 +3,12 @@ import unittest
 from datetime import timedelta
 from pathlib import Path
 
+from athena import state as st
 from athena.clock import FakeClock
 from athena.config import PANTHEON_SKILLS
 from athena.errors import DeadlineExceeded, DelegationError
 from athena.experiments.interruption_recovery import _SafeResources, run_experiment
+from athena.resources import ResourceReport
 from athena.run import RunController
 from athena.state import StateStore
 from athena.tests import StubRepo, make_config, make_task, seed_tasks
@@ -28,6 +30,37 @@ class _FakeReconciler:
 class _BrokenReconciler:
     def reconcile(self, pr_number=81):
         raise RuntimeError("github unreachable")
+
+
+class _LateBlockingResources:
+    """Safe at begin(), then blocked for the mid-run check."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def check(self, workspace=None, active_children=0):
+        self.calls += 1
+        return ResourceReport(
+            free_disk_mb=100_000,
+            workspace_mb=1,
+            memory_percent=99,
+            active_children=active_children,
+            blockers=["memory 99% above limit"] if self.calls > 1 else [],
+        )
+
+
+class _RecordingResources:
+    def __init__(self):
+        self.active_children: list[int] = []
+
+    def check(self, workspace=None, active_children=0):
+        self.active_children.append(active_children)
+        return ResourceReport(
+            free_disk_mb=100_000,
+            workspace_mb=1,
+            memory_percent=10,
+            active_children=active_children,
+        )
 
 
 class RunTests(unittest.TestCase):
@@ -127,6 +160,62 @@ class RunTests(unittest.TestCase):
             self.assertEqual(report["status"], "DEFERRED")
         finally:
             holder.lock.release()
+
+    def test_mid_run_resource_block_prevents_dispatch_and_reports_blocked(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        controller = RunController(
+            self.config,
+            clock=self.clock,
+            uow=UnitOfWork(
+                self.config,
+                clock=self.clock,
+                repo=StubRepo(),
+                resources=_LateBlockingResources(),
+            ),
+            reconciler=_FakeReconciler(),
+        )
+        report = controller.run(budget_seconds=600)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIsNone(report["dispatched"])
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("RESOURCE_BLOCKED", events)
+        self.assertIn("UOW_BLOCKED", events)
+        self.assertEqual(report["signals"]["health"], "BLOCKED")
+
+    def test_resource_check_receives_active_child_count(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        self.store.delegations.add(
+            st.Delegation(
+                parent_execution_id="EXEC-OLD",
+                task_id="T0",
+                skill="hephaestus-engineering",
+                delegated_at="2026-01-01T00:00:00+00:00",
+                deadline="2026-12-31T00:00:00+00:00",
+                result_status=st.RESULT_PENDING,
+            )
+        )
+        resources = _RecordingResources()
+        controller = RunController(
+            self.config,
+            clock=self.clock,
+            uow=UnitOfWork(
+                self.config, clock=self.clock, repo=StubRepo(), resources=resources
+            ),
+            reconciler=_FakeReconciler(),
+        )
+        controller.run(budget_seconds=600)
+        # begin() -> mid-run check -> finish(); the mid-run check must see the child.
+        self.assertGreaterEqual(len(resources.active_children), 2)
+        self.assertEqual(resources.active_children[1], 1)
 
     def test_interruption_recovery_experiment_passes(self):
         self.assertTrue(run_experiment()["passed"])

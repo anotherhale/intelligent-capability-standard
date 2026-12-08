@@ -85,6 +85,44 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(result["interrupted"])
         self.assertIsNone(result["previous_execution_id"])
 
+    def test_prepare_recovery_invalidates_evidence_at_a_stale_head(self):
+        seed_tasks(self.store, make_task("T1", status=st.AWAITING_VERIFICATION))
+        sha = "a" * 40
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": sha,
+                "reviewed_sha": sha,
+                "reviewer_skill": "themis-independent-pr-review",
+                "verdict": "PASS",
+                "evidence": ["THEMIS"],
+            },
+        )
+        self.store.tasks.append_verification(
+            "T1",
+            {
+                "artifact_sha": sha,
+                "verified_sha": sha,
+                "verifier_skill": "apollo-verification",
+                "verdict": "PASS",
+                "evidence": ["APOLLO"],
+            },
+        )
+        self.repo.set(head_sha="b" * 40)
+        self.store.save_current(current_state(self.clock, current_task_id="T1"))
+
+        result = self.service.prepare_recovery("E2")
+
+        self.assertTrue(result["invalidated_evidence"])
+        task = self.store.tasks.get("T1")
+        self.assertEqual(task.reviews, [])
+        self.assertEqual(task.verifications, [])
+        self.assertEqual(task.status, st.PARTIALLY_COMPLETE)
+        self.assertIn(
+            "EVIDENCE_INVALIDATED",
+            [row["event"] for row in self.store.history()],
+        )
+
     def test_prepare_recovery_expires_orphaned_delegations(self):
         seed_tasks(self.store, make_task("T1", status=st.DELEGATED))
         self.store.delegations.add(

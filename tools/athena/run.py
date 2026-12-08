@@ -191,11 +191,21 @@ class RunController:
             )
         report["phases"].append({"phase": "PLANNING", "status": "done"})
 
-        resources = self.uow.resources.check(self.config.repo_root).to_dict()
+        resources = self.uow.resources.check(
+            self.config.repo_root,
+            active_children=len(self.uow.store.delegations.active()),
+        ).to_dict()
         report["resources"] = resources
         if resources["blockers"]:
             self.observability.emit(
                 "RESOURCE_BLOCKED", execution_id=execution_id, blockers=resources["blockers"]
+            )
+            self.observability.emit(
+                "UOW_BLOCKED",
+                execution_id=execution_id,
+                kind="blocked",
+                reason="resource threshold exceeded mid-run",
+                blockers=resources["blockers"],
             )
 
         probe = self.dispatch_probe(begin.state.uow_deadline)
@@ -259,10 +269,15 @@ class RunController:
         )
         report["finish"] = finish
         report["phases"].append({"phase": "CHECKPOINT", "status": "done"})
-        report["status"] = "COMPLETE"
+        # A resource block detected mid-run must not be reported as a productive
+        # COMPLETE run; dispatch was skipped, so surface BLOCKED.
+        blocked = bool(resources["blockers"])
+        report["status"] = "BLOCKED" if blocked else "COMPLETE"
         report["elapsed_seconds"] = round(self.watchdog.elapsed_seconds(), 3)
         report["signals"] = self.observability.signals(
             execution_id=execution_id, watchdog=self.watchdog
         )
-        self.observability.emit("RUN_FINISHED", execution_id=execution_id, status="COMPLETE")
+        self.observability.emit(
+            "RUN_FINISHED", execution_id=execution_id, status=report["status"]
+        )
         return report

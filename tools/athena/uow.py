@@ -108,6 +108,31 @@ class UnitOfWork:
         except Exception:
             pass
 
+    def _live_head(self) -> str | None:
+        try:
+            state = self.repo.capture()
+        except Exception:
+            return None
+        return state.head_sha if state.is_git and state.head_sha else None
+
+    def _assert_artifact_is_live_head(self, artifact_sha: str, action: str) -> None:
+        """Bind review, verification and completion to the live repository HEAD.
+
+        The gate compares the artifact against the actual repository, not against
+        another caller-supplied string, so evidence recorded at commit A cannot be
+        reused after HEAD advances to B. When the repository cannot be inspected
+        (not a git checkout, or git unavailable) the check degrades to a no-op so
+        offline operation still works.
+        """
+        live = self._live_head()
+        if live is None:
+            return
+        if artifact_sha != live:
+            raise StateError(
+                f"{action} must bind to the live HEAD {live}; {artifact_sha} is not "
+                "the current artifact, so the evidence is stale and must be re-recorded"
+            )
+
     # -- phase / deadline --------------------------------------------------
     def current(self) -> st.CurrentState:
         current = self.store.load_current()
@@ -479,6 +504,7 @@ class UnitOfWork:
         self.authority.assert_independent_review(
             author, reviewer_skill, artifact_sha, reviewed_sha
         )
+        self._assert_artifact_is_live_head(artifact_sha, "review")
         if not evidence:
             raise StateError("review evidence is required")
         record = {
@@ -533,6 +559,7 @@ class UnitOfWork:
             raise StateError("independent verification must be performed by APOLLO")
         if artifact_sha != verified_sha:
             raise StateError("verified SHA does not match the artifact SHA")
+        self._assert_artifact_is_live_head(artifact_sha, "verification")
         if not evidence:
             raise StateError("verification evidence is required")
         task = self.store.tasks.get(task_id)
@@ -616,6 +643,7 @@ class UnitOfWork:
             raise StateError("completion requires an exact artifact SHA")
         if not evidence:
             raise StateError("completion requires evidence")
+        self._assert_artifact_is_live_head(artifact_sha, "completion")
         if task.status != st.AWAITING_VERIFICATION:
             raise StateError(
                 f"cannot complete {task_id} from {task.status}; independent review and "

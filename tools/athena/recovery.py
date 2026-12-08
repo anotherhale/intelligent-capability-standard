@@ -182,15 +182,39 @@ class RecoveryService:
             repo=repo_state.to_dict(),
         )
 
+    def _invalidate_stale_evidence(self, now: datetime) -> list[dict]:
+        """Invalidate task evidence that no longer binds to the live HEAD."""
+        try:
+            repo_state = self.repo.capture()
+        except Exception:
+            return []
+        if not repo_state.is_git or not repo_state.head_sha:
+            return []
+        invalidated = self.store.tasks.invalidate_stale_evidence(
+            repo_state.head_sha, now
+        )
+        if invalidated:
+            self.store.append_history(
+                {
+                    "event": "EVIDENCE_INVALIDATED",
+                    "at": now.isoformat(),
+                    "head_sha": repo_state.head_sha,
+                    "invalidated": invalidated,
+                }
+            )
+        return invalidated
+
     def prepare_recovery(self, execution_id: str) -> dict:
         """Mark a previous unfinished UoW as interrupted and preserve its task."""
         now = self.clock.now().astimezone(timezone.utc)
         current = self.store.load_current()
+        invalidated = self._invalidate_stale_evidence(now)
         if not current or current.status != "RUNNING" or current.execution_id == execution_id:
             return {
                 "interrupted": False,
                 "previous_execution_id": None,
                 "previous_status": current.status if current else None,
+                "invalidated_evidence": invalidated,
             }
 
         current.status = "INTERRUPTED"
@@ -239,4 +263,5 @@ class RecoveryService:
             "previous_status": "INTERRUPTED",
             "preserved_task": preserved,
             "expired_delegations": expired,
+            "invalidated_evidence": invalidated,
         }

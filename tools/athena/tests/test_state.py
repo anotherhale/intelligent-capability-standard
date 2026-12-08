@@ -60,6 +60,12 @@ class TaskTransitionTests(unittest.TestCase):
         task = mark_complete(self.store, "T1")
         self.assertEqual(task.status, st.COMPLETE)
 
+    def test_completion_requires_themis_reviewer(self):
+        seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
+        with self.assertRaises(StateError):
+            mark_complete(self.store, "T1", reviewer="hephaestus-engineering")
+        self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
+
     def test_string_blocker_is_normalized_and_reconsidered(self):
         seed_tasks(
             self.store,
