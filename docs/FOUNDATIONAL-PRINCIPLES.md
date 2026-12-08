@@ -1,8 +1,8 @@
 # Foundational Principles — Implementation Independence
 
-**Status:** Accepted foundational ICS principle, recorded as D-017 on 2026-12-07.  
-**Owner approval:** [ICS issue #78](https://github.com/anotherhale/intelligent-capability-standard/issues/78#issuecomment-7501423887).  
-**Relationship:** Builds on and clarifies D-003; applies across ICS, not only OD-10.
+- **Status:** Accepted foundational ICS principle, recorded as D-017 on 2026-12-07.
+- **Owner approval:** [ICS issue #78](https://github.com/anotherhale/intelligent-capability-standard/issues/78#issuecomment-7501423887).
+- **Relationship:** Builds on and clarifies D-003; applies across ICS, not only OD-10.
 
 ## 1. Principle
 
