@@ -412,7 +412,7 @@ instead.
 
 ## 16. Owner decision record (2026-12-07)
 
-**Owner approval:** [Issue #52 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462). See [D-022](../../DECISIONS.md).
+**Owner approval:** [Issue #52 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462). See [D-022 in the decision-record PR #80](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/owner-decisions-od03-05-08/docs/DECISIONS.md).
 
 The owner accepted the six OD-08 governance directions, aligned to the brief's existing question order:
 
