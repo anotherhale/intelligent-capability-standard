@@ -13,7 +13,7 @@
 > - **Depends on:** #47 (normative assurance concept model), #50 (verification independence and
 >   assessor separation), #49 (evidence quality, provenance, retention), #51 (test-specification
 >   semantics), #53 (ongoing assurance, suspension, revocation)
-> - **Grounded in:** [WS-06 conformance, assurance and certification prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/ws06-assurance-prior-art/docs/research/assurance-certification-prior-art.md)
+> - **Grounded in:** [WS-06 conformance, assurance and certification prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/a1573a3cad2b98906fc974396eafc476e74fbc71/docs/research/assurance-certification-prior-art.md)
 >   (#46; delivered on open PR #66, not yet on `main`)
 
 ## 1. Decision question
@@ -395,7 +395,7 @@ instead.
 
 ## 15. References
 
-- [WS-06 conformance, assurance and certification prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/ws06-assurance-prior-art/docs/research/assurance-certification-prior-art.md)
+- [WS-06 conformance, assurance and certification prior-art research](https://github.com/anotherhale/intelligent-capability-standard/blob/a1573a3cad2b98906fc974396eafc476e74fbc71/docs/research/assurance-certification-prior-art.md)
   (#46; delivered on open PR #66, not yet on `main`)
 - [Owner Decision Register](../OWNER-DECISIONS.md)
 - [D-003 — technology neutrality](../../DECISIONS.md), [D-006 — evidence over declaration](../../DECISIONS.md),
@@ -412,7 +412,7 @@ instead.
 
 ## 16. Owner decision record (2026-12-07)
 
-**Owner approval:** [Issue #52 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462). See [D-022 in the decision-record PR #80](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/owner-decisions-od03-05-08/docs/DECISIONS.md).
+**Owner approval:** [Issue #52 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462). See [D-022 in the decision record](../../DECISIONS.md).
 
 The owner accepted the six OD-08 governance directions, aligned to the brief's existing question order:
 
