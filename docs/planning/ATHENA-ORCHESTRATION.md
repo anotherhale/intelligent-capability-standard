@@ -15,7 +15,7 @@ The engine lives in `tools/athena` and is invoked by the OpenHands automation. T
 | Parameter | Value |
 |---|---|
 | Schedule | `*/30 * * * *` (every 30 minutes) |
-| Automation run budget | 600 s per invocation |
+| Automation run budget | 1800 s per invocation |
 | Maximum UoW | 1500 s (25 min), enforced by config validation |
 | Target UoW | 1200 s (20 min) |
 | Checkpoint reserve | 300 s (5 min), validated to stay within 180-300 s |
@@ -23,7 +23,7 @@ The engine lives in `tools/athena` and is invoked by the OpenHands automation. T
 | Concurrent ATHENA instances | 1 |
 | Overlapping execution | refused; the skipped invocation is recorded |
 
-The automation budget is shorter than the UoW deadline by design: the engine checkpoints and exits well inside the window the automation grants, and any work that does not fit is carried forward as `PARTIALLY_COMPLETE`.
+The automation budget exceeds the UoW deadline so the engine can always checkpoint and exit before the harness reclaims the run. The UoW itself is capped at 1500 s; the remaining budget is headroom for recovery, report writing and lock release. Any work that does not fit is carried forward as `PARTIALLY_COMPLETE`.
 
 ## Lifecycle phases
 
@@ -121,7 +121,7 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 |---|---|---|
 | 1 | Nine Pantheon skills discoverable | `skills.py`, `test_skills.py` |
 | 2 | ATHENA can dispatch to each skill | `uow.py` delegation, `test_uow.py`, `test_delegation.py` |
-| 3 | 30-minute schedule configured | `scheduler.py`, `test_scheduler.py`; automation `15,45 * * * *` |
+| 3 | 30-minute schedule configured | `scheduler.py`, `test_scheduler.py`; live automation `*/30 * * * *`, timeout 1800 s (see `tools/athena/automation.json`) |
 | 4 | UoW cannot exceed 25 minutes | `config.py` validation, `test_config.py` |
 | 5 | Concurrent invocations prevented | `locks.py`, `test_locks.py` |
 | 6 | Checkpoint after every invocation | `checkpoint.py`, `uow.finish`, `test_cli.py` |
