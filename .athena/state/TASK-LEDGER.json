@@ -105,26 +105,30 @@
       "acceptance_criteria": [
         "fresh review+verification bound to exact SHA"
       ],
-      "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
+      "artifact_sha": "ec1b1a75f7c00b5ff48f6b3ae9142b21e105471a",
       "assigned_skill": "themis-independent-pr-review",
-      "attempts": 7,
-      "blocker": "independent delegation unavailable: no agent-server at localhost:8001 (curl exit 7); only ATHENA self-review at 562fa9a",
+      "attempts": 10,
+      "blocker": {
+        "reason": "unspecified"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
       "dependencies": [],
       "description": "THEMIS independent review and APOLLO verification of a4544be",
       "evidence": [
         "Prior independent APOLLO conversation e4f660e1-3185-4332-8672-dda64934f85b verified a4544be (110 tests) \u2014 STALE for 562fa9a",
-        "Self-performed APOLLO verification + THEMIS review at 562fa9a; NOT independent: docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md"
+        "Self-performed APOLLO verification + THEMIS review at 562fa9a; NOT independent: docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md",
+        "docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md",
+        "child execution 6de59d62-fe45-456f-86c1-467302c80d89"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1049Z-f953c1",
-      "next_action": "delegate themis-independent-pr-review and apollo-verification from separate agents at 562fa9a; restructure AC-05 per finding F3",
+      "last_execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
+      "next_action": "THEMIS REQUEST CHANGES at ec1b1a75 (F1 self-review bypass, F2 independence not enforced); remediate via ATH-AC-08 then re-review at new SHA",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "status": "BLOCKED",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T10:49:32.315411+00:00"
+      "updated_at": "2026-12-08T11:37:08.960939+00:00"
     },
     {
       "acceptance_criteria": [
@@ -151,7 +155,57 @@
       "status": "COMPLETE",
       "task_id": "ATH-AC-06",
       "updated_at": "2026-12-08T10:49:35.584270+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "reconsider_blocked normalizes non-dict blockers (or Task.from_dict validates the shape) and never raises",
+        "regression test covers a string blocker in TASK-LEDGER.json through recover, select and run",
+        "state schema is validated on load with a clear error instead of an AttributeError"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T11:34:14.344349+00:00",
+      "dependencies": [],
+      "description": "TaskLedger.reconsider_blocked crashes with AttributeError when a task blocker is a string instead of an object, bricking begin/run/recover on the shipped durable state",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "fix in tools/athena/state.py:353 and add regression test; then re-run recover/run against a copy of real durable state",
+      "objective_alignment": "durable state persistence and recovery must survive the state the orchestrator itself writes",
+      "origin": "ATHENA probe during UoW ATHENA-ICS-20261208T1133Z-b5d65a",
+      "priority": 1,
+      "status": "READY",
+      "task_id": "ATH-AC-07",
+      "updated_at": "2026-12-08T11:34:14.344642+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "TaskLedger.transition rejects COMPLETE; completion routed through UnitOfWork.complete_task",
+        "record_verification requires a prior review bound to the same SHA and verifier_skill != task.assigned_skill",
+        "negative tests: task transition to COMPLETE fails; verify without review fails; verify on themis-assigned task fails"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T11:36:50.970887+00:00",
+      "dependencies": [
+        "ATH-AC-05"
+      ],
+      "description": "Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "implement F1/F2 fixes with regression tests",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "READY",
+      "task_id": "ATH-AC-08",
+      "updated_at": "2026-12-08T11:36:50.971158+00:00"
     }
   ],
-  "updated_at": "2026-12-08T11:06:28.562575+00:00"
+  "updated_at": "2026-12-08T11:37:08.961102+00:00"
 }
