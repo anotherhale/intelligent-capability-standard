@@ -103,22 +103,47 @@
       ],
       "artifact_sha": null,
       "assigned_skill": "themis-independent-pr-review",
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
       "dependencies": [],
       "description": "THEMIS independent review and APOLLO verification of a4544be",
-      "evidence": [],
+      "evidence": [
+        "APOLLO conversation e4f660e1-3185-4332-8672-dda64934f85b: 110 tests OK, athena skills 9/9, experiment 11/11, reconcile live+offline, run COMPLETE, observe health OK, resource BLOCKED path; gaps: watchdog budget {} when unset, AC-05 labels, cosmetic CLI"
+      ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
-      "next_action": "obtain THEMIS review and APOLLO verification against a4544be",
+      "next_action": "THEMIS review at a4544be in flight; delta review at cc7bb789 launched",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "status": "AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T10:07:39.733920+00:00"
+      "updated_at": "2026-12-08T10:39:38.550094+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "AthenaConfig.load raises ConfigError for merge_authority in .athena/config.json or env",
+        "regression tests cover env, config-file and explicit-false cases"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T10:39:35.463419+00:00",
+      "dependencies": [],
+      "description": "Close merge-authority bypass: config file and ATHENA_MERGE_AUTHORITY must not grant merge_authority",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "obtain THEMIS delta review at cc7bb789",
+      "objective_alignment": "OD-10 OPEN: execution never creates authority",
+      "origin": "independent probe during ATH-AC-05 verification",
+      "priority": 1,
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-06",
+      "updated_at": "2026-12-08T10:39:35.463671+00:00"
     }
   ],
-  "updated_at": "2026-12-08T10:07:39.734080+00:00"
+  "updated_at": "2026-12-08T10:39:38.550280+00:00"
 }

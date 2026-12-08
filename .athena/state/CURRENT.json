@@ -1,19 +1,32 @@
 {
-  "active_delegations": [],
+  "active_delegations": [
+    {
+      "conversation": "1353c14b-b70b-4a68-b36c-a8158e268a3d",
+      "sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "skill": "themis-independent-pr-review",
+      "state": "running"
+    },
+    {
+      "conversation": "27d2630a-5ac8-4f33-b416-a1be8bd0e8e3",
+      "sha": "cc7bb789a1e68b4cc2f8f916175305c043dafe36",
+      "skill": "themis-independent-pr-review",
+      "state": "running"
+    }
+  ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
-  "current_task_id": null,
-  "end_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
-  "execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/608a1b57-8199-49ac-9e48-e281a14cbcef/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1005Z-831f89.md",
-  "next_recommended_action": "obtain THEMIS review and APOLLO verification against a4544be",
+  "current_task_id": "ATH-AC-06",
+  "end_sha": "cc7bb789a1e68b4cc2f8f916175305c043dafe36",
+  "execution_id": "ATHENA-ICS-20261208T1045Z-b7c1e2",
+  "last_checkpoint": ".athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1045Z-b7c1e2.md",
+  "next_recommended_action": "collect THEMIS verdicts for a4544be and cc7bb789, then APOLLO verification at cc7bb789",
   "objective": "close PR #81 acceptance gaps",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "7b138edf7386c0e7ba5ad8d3c39d05f9cf915bd7",
+  "start_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
   "status": "FINISHED",
-  "task_status": null,
+  "task_status": "AWAITING_REVIEW",
   "uow_deadline": "2026-12-08T10:30:26.379873+00:00",
   "uow_start": "2026-12-08T10:05:26.379873+00:00",
-  "updated_at": "2026-12-08T10:07:51.072822+00:00"
+  "updated_at": "2026-12-08T10:41:33.483563+00:00"
 }
