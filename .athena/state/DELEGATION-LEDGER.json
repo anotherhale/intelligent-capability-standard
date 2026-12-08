@@ -196,6 +196,34 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-19"
+    },
+    {
+      "child_execution_id": "56c05371-e096-42df-b357-3fea597d363f",
+      "deadline": "2026-12-08T15:08:06.446958+00:00",
+      "delegated_at": "2026-12-08T15:07:06.446958+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "Spawned on agent-server 127.0.0.1:18000 with isolated worktree review-themis-6e663a0.",
+      "objective": "Independent adversarial re-review of ATH-AC-20 fix and B-1/B-2 re-verify at 6e663a0",
+      "parent_execution_id": "ATHENA-ICS-20261208T1507Z-16bd44",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-20"
+    },
+    {
+      "child_execution_id": "f5bb3803-c5c7-4731-b5ce-03b865434483",
+      "deadline": "2026-12-08T15:08:06.446958+00:00",
+      "delegated_at": "2026-12-08T15:07:06.446958+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "Spawned on agent-server 127.0.0.1:18000 with isolated worktree review-apollo-6e663a0.",
+      "objective": "Independent verification of ATH-AC-20 fix at 6e663a0 (tests, skills, legacy-row reproduction)",
+      "parent_execution_id": "ATHENA-ICS-20261208T1507Z-16bd44",
+      "result_status": "PENDING",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-20"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
