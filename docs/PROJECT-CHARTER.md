@@ -8,14 +8,14 @@ ICS is an independent, technology-neutral framework for defining, classifying, s
 ## Goals
 1. Establish implementation-independent semantics and conformance criteria that permit diverse conforming realizations.
 2. Establish a stable capability ontology and extensible taxonomy.
-2. Specify capabilities independently of implementation technology.
-3. Describe multiple realization approaches against a shared capability contract.
-4. Enable composability with traceable dependencies and constraints.
-5. Define profiles for requirements, context and autonomy limits.
-6. Make claims testable and evidence attributable to exact versions and conditions.
-7. Enable independent conformance assessment by implementation partners.
-8. Establish registry semantics and interoperable machine-readable artifacts.
-9. Provide reference tooling and a proving ground without making Orynth normative.
+3. Specify capabilities independently of implementation technology.
+4. Describe multiple realization approaches against a shared capability contract.
+5. Enable composability with traceable dependencies and constraints.
+6. Define profiles for requirements, context and autonomy limits.
+7. Make claims testable and evidence attributable to exact versions and conditions.
+8. Enable independent conformance assessment by implementation partners.
+9. Establish registry semantics and interoperable machine-readable artifacts.
+10. Provide reference tooling and a proving ground without making Orynth normative.
 
 ## Non-goals
 - Building a general-purpose execution runtime or model-provider API.
