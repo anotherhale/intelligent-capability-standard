@@ -6,7 +6,8 @@
 ICS is an independent, technology-neutral framework for defining, classifying, specifying, realizing, discovering and assuring capabilities across software, services and intelligent systems.
 
 ## Goals
-1. Establish a stable capability ontology and extensible taxonomy.
+1. Establish implementation-independent semantics and conformance criteria that permit diverse conforming realizations.
+2. Establish a stable capability ontology and extensible taxonomy.
 2. Specify capabilities independently of implementation technology.
 3. Describe multiple realization approaches against a shared capability contract.
 4. Enable composability with traceable dependencies and constraints.
@@ -31,7 +32,7 @@ Capability authors, vendors, implementation partners, integrators, runtime/harne
 Ontology, taxonomy, capability and implementation specifications, profiles, assurance model, conformance requirements/suites, registry/lifecycle semantics, interoperability contracts, reference tooling and governance.
 
 ## Success criteria
-An independent party can define a capability without a runtime; declare multiple realizations; resolve exact versions; determine dependencies/constraints; execute conformance tests; evaluate evidence; distinguish declaration, verification, operational assurance and certification; and integrate another runtime without semantic loss.
+Independent parties can implement the same capability through different architectures, technologies and agent/harness arrangements while satisfying the same applicable normative semantics and demonstrating conformance through attributable evidence. An independent party can define a capability without a runtime; declare multiple realizations; resolve exact versions; determine dependencies/constraints; execute conformance tests; evaluate evidence; distinguish declaration, verification, operational assurance and certification; and integrate another runtime without semantic loss.
 
 ## Governance
 Initially owner-maintained. Normative changes require rationale, review, examples and conformance impact. Independent governance, assessor qualification and accreditation are future work.
