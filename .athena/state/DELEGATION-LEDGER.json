@@ -379,10 +379,10 @@
         "APOLLO VERIFIED @2816700ee1eed0fe8280f7659e0ef62beaa99662: 165 tests OK; negative control FAIL pre-fix; run --budget 1 => RUN_DEADLINE_EXCEEDED"
       ],
       "incorporated": true,
-      "notes": "residuals: durable CURRENT.json status stays FINISHED while stdout verdict is RUN_DEADLINE_EXCEEDED (out of ATH-AC-24 stdout scope)",
+      "notes": "expired at finish: deadline passed before a result was collected",
       "objective": "Independent verification of ATH-AC-24 fix bound to live HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
       "parent_execution_id": "ATHENA-ICS-20261208T2100Z-a1b2c3",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-05"
     },
@@ -393,14 +393,50 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "expired at finish: deadline passed before a result was collected",
       "objective": "Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md (artifact 2816700ee1eed0fe8280f7659e0ef62beaa99662)",
       "parent_execution_id": "ATHENA-ICS-20261208T2034Z-630deb",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
       "skill": "hephaestus-engineering",
       "task_id": "ATH-AC-08"
+    },
+    {
+      "child_execution_id": "34b27fc7-a9ed-4274-ac48-29d46e543741",
+      "deadline": "2026-12-08T21:28:00+00:00",
+      "delegated_at": "2026-12-08T21:03:50.730980+00:00",
+      "deliverable_refs": [
+        "/tmp/THEMIS-VERDICT-8fd707b.md"
+      ],
+      "evidence": [
+        "THEMIS independent review @8fd707b -> REQUEST_CHANGES (blocking B1 independence bypass). 9/10 criteria PASS; criterion 9 FAIL."
+      ],
+      "incorporated": false,
+      "notes": "Review delivered; verdict is REQUEST_CHANGES, so PR is NOT approved. Bound to ATH-AC-31.",
+      "objective": "Independent read-only adversarial review of PR #81 at exact SHA 8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
+      "parent_execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-29"
+    },
+    {
+      "child_execution_id": "ade1802f-cf16-41cc-bfbd-a5f1270facee",
+      "deadline": "2026-12-08T21:28:00+00:00",
+      "delegated_at": "2026-12-08T21:03:50.775234+00:00",
+      "deliverable_refs": [
+        "/tmp/APOLLO-VERDICT-8fd707b.md"
+      ],
+      "evidence": [
+        "VERIFIED @8fd707b; 165 tests OK; 9/9 skills; run/watchdog/reconcile/observe/resource/experiment/authority all PASS; nuances: resource-block exits 0 with BLOCKED status; standalone observe budget empty"
+      ],
+      "incorporated": false,
+      "notes": "Independent APOLLO. Bound to ATH-AC-31 artifact task for review/verify gating.",
+      "objective": "Independent execution verification of PR #81 at exact SHA 8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
+      "parent_execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-30"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T20:34:31.148287+00:00"
+  "updated_at": "2026-12-08T21:13:41.978930+00:00"
 }

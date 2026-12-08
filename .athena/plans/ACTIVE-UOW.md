@@ -7,28 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261208T2036Z-2280cc` |
+| Execution ID | `ATHENA-ICS-20261208T2103Z-a25b30` |
 | Status | FINISHED |
-| Start | 2026-12-08T20:36:04.978450+00:00 |
-| Deadline | 2026-12-08T21:01:04.978450+00:00 |
-| Objective | Live-verify PR #81 objective ACs at HEAD 2816700; confirm independent THEMIS/APOLLO evidence authenticity; checkpoint |
+| Start | 2026-12-08T21:03:28.380226+00:00 |
+| Deadline | 2026-12-08T21:28:28.380226+00:00 |
+| Objective | Close remaining PR #81 objective AC gaps: fresh independent THEMIS+APOLLO at live HEAD 8fd707b; report final configuration and operational status |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `2816700ee1eed0fe8280f7659e0ef62beaa99662` |
-| End SHA | `2816700ee1eed0fe8280f7659e0ef62beaa99662` |
-| Finish reason | Live verification of PR #81 objective acceptance criteria at HEAD 2816700 complete |
+| Start SHA | `8fd707b7045dfcf9efa9d59740b94bbb1a4860bd` |
+| End SHA | `8fd707b7045dfcf9efa9d59740b94bbb1a4860bd` |
+| Finish reason | Independent evidence obtained at exact HEAD 8fd707b: THEMIS REQUEST_CHANGES (blocking B1 independence bypass), APOLLO VERIFIED its 8 checks. PR #81 NOT approved; remediation task ATH-AC-32 created. Feature branch left at 8fd707b (docs commit deferred to avoid invalidating live-HEAD evidence binding). |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/a6efcb69-b191-4c8e-bf44-ebe59544f437/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/e42e5c45-f357-4759-a3b9-f8b686191ec0/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `2816700ee1eed0fe8280f7659e0ef62beaa99662`
+- HEAD: `8fd707b7045dfcf9efa9d59740b94bbb1a4860bd`
 - Working tree dirty: True
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-29 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-30 | apollo-verification | SUCCEEDED | False |
 
 ## Unfinished work
 
@@ -49,6 +52,21 @@ None.
 - `ATH-AC-20` [AWAITING_REVIEW] P1 — Guard expire_stale deadline parse against empty/legacy deadlines so finish() always checkpoints
   - remaining: full suite green
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
+- `ATH-AC-29` [AWAITING_REVIEW] P1 — Fresh independent THEMIS review of PR #81 bound to live HEAD 8fd707b (tools/ byte-identical to reviewed 3c2b0a0)
+  - remaining: THEMIS verdict recorded and bound to 8fd707b
+  - next: Review delivered; verdict is REQUEST_CHANGES, so PR is NOT approved. Bound to ATH-AC-31.
+- `ATH-AC-30` [AWAITING_REVIEW] P1 — Fresh independent APOLLO verification of PR #81 bound to live HEAD 8fd707b
+  - remaining: APOLLO VERIFIED recorded and bound to 8fd707b
+  - next: Independent APOLLO. Bound to ATH-AC-31 artifact task for review/verify gating.
+- `ATH-AC-31` [IN_PROGRESS] P1 — PR #81 ATHENA durable orchestration engine artifact at live HEAD 8fd707b (tools/ byte-identical to 3c2b0a0)
+  - remaining: Engine at 8fd707b reviewed by THEMIS and verified by APOLLO
+  - next: address review findings: REQUEST_CHANGES
+- `ATH-AC-32` [DISCOVERED] P1 — Fix B1: independence gate bypassable via caller-supplied --author. Reject when reviewer_skill==task.assigned_skill or verifier_skill==task.assigned_skill regardless of declared author; require artifact_author_skill consistent with assigned_skill (or derive author from delegation record, not CLI); add regression tests for both mirror cases.
+  - remaining: B1 bypass reproductions fail closed; new regression tests pass; full suite green at new HEAD
+  - next: HEPHAESTUS: patch uow.py/state.py/cli.py independence check + tests; requires code commit on feature branch (out of this segment's docs-only scope)
+- `ATH-AC-34` [DISCOVERED] P1 — Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.
+  - remaining: THEMIS PASS and APOLLO VERIFIED both bound to the post-fix HEAD
+  - next: After ATH-AC-32 lands, dispatch fresh THEMIS + APOLLO against new HEAD
 - `ATH-AC-16` [AWAITING_REVIEW] P2 — ATH-AC-07 regression must exercise a raw string/int/list blocker in TASK-LEDGER.json through recover, select and run
   - remaining: test writes raw JSON blocker shapes and runs recover/select/run without raising, test fails against the pre-fix code
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
@@ -66,11 +84,14 @@ None.
   - next: Plan a focused commit that removes .athena from the feature branch index without deleting it on disk (git rm -r --cached .athena) after confirming athena/state is current; needs independent review
 - `ATH-AC-28` [DISCOVERED] P2 — Heredoc-written artifacts can be silently corrupted in harness; require file-based writes plus readback and diff
   - next: Add a note to ATHENA-ORCHESTRATION.md: write multi-line artifacts with a file tool, then read back and diff before commit/push; never trust bash heredoc for evidence documents or ledger payloads.
+- `ATH-AC-33` [DISCOVERED] P3 — Address THEMIS non-blocking findings: B2 task-add upsert must not reset status/erase reviews+verifications for non-terminal tasks; B4 validate protected_paths retains governance defaults and remove/use dead load_authority_config + _ENGINE_GRANTABLE_SCOPES; B5 populate budget in standalone observe, add RUN_ABORTED to SEVERE_EVENTS or remove unused ERROR, use config.required_skills in dispatch_probe; B6 remove trailing blank line test_run.py:331.
+  - remaining: Each finding has a fix or documented decision; suite green
+  - next: HEPHAESTUS: bundle with ATH-AC-32 code commit
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 9242, 'workspace_mb': 1, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7920, 'workspace_mb': 1, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

@@ -1,50 +1,19 @@
 {
-  "active_delegations": [
-    {
-      "child_execution_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
-      "deadline": "2026-12-08T20:36:34.594062+00:00",
-      "delegated_at": "2026-12-08T20:11:34.594062+00:00",
-      "deliverable_refs": [],
-      "evidence": [
-        "APOLLO VERIFIED @2816700ee1eed0fe8280f7659e0ef62beaa99662: 165 tests OK; negative control FAIL pre-fix; run --budget 1 => RUN_DEADLINE_EXCEEDED"
-      ],
-      "incorporated": true,
-      "notes": "residuals: durable CURRENT.json status stays FINISHED while stdout verdict is RUN_DEADLINE_EXCEEDED (out of ATH-AC-24 stdout scope)",
-      "objective": "Independent verification of ATH-AC-24 fix bound to live HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
-      "parent_execution_id": "ATHENA-ICS-20261208T2100Z-a1b2c3",
-      "result_status": "PENDING",
-      "skill": "apollo-verification",
-      "task_id": "ATH-AC-05"
-    },
-    {
-      "child_execution_id": null,
-      "deadline": "2026-12-08T20:59:29.132100+00:00",
-      "delegated_at": "2026-12-08T20:34:31.119855+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": null,
-      "objective": "Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md (artifact 2816700ee1eed0fe8280f7659e0ef62beaa99662)",
-      "parent_execution_id": "ATHENA-ICS-20261208T2034Z-630deb",
-      "result_status": "PENDING",
-      "skill": "hephaestus-engineering",
-      "task_id": "ATH-AC-08"
-    }
-  ],
+  "active_delegations": [],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
-  "execution_id": "ATHENA-ICS-20261208T2036Z-2280cc",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/a6efcb69-b191-4c8e-bf44-ebe59544f437/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T2036Z-2280cc.md",
-  "next_recommended_action": "Owner review of PR #81; merge/integration remains DISABLED (OD-10 OPEN). Carry forward ATH-AC-08/15 IN_PROGRESS and ATH-AC-11/14/16/17/19/20 AWAITING_REVIEW and ATH-AC-25-28 DISCOVERED.",
-  "objective": "Live-verify PR #81 objective ACs at HEAD 2816700; confirm independent THEMIS/APOLLO evidence authenticity; checkpoint",
+  "end_sha": "8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
+  "execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/e42e5c45-f357-4759-a3b9-f8b686191ec0/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T2103Z-a25b30.md",
+  "next_recommended_action": "HEPHAESTUS: fix B1 independence gate (reject reviewer/verifier == assigned_skill regardless of declared author; derive author from delegation record) + B2/B4/B5/B6, then fresh THEMIS+APOLLO at new HEAD (ATH-AC-32, ATH-AC-34)",
+  "objective": "Close remaining PR #81 objective AC gaps: fresh independent THEMIS+APOLLO at live HEAD 8fd707b; report final configuration and operational status",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
+  "start_sha": "8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-08T21:01:04.978450+00:00",
-  "uow_start": "2026-12-08T20:36:04.978450+00:00",
-  "updated_at": "2026-12-08T20:36:09.642779+00:00"
+  "uow_deadline": "2026-12-08T21:28:28.380226+00:00",
+  "uow_start": "2026-12-08T21:03:28.380226+00:00",
+  "updated_at": "2026-12-08T21:13:42.018900+00:00"
 }
