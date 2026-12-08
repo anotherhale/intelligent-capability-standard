@@ -7,23 +7,23 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261208T1940Z-44801e` |
+| Execution ID | `ATHENA-ICS-20261208T2005Z-fbfb72` |
 | Status | FINISHED |
-| Start | 2026-12-08T19:40:00.311095+00:00 |
-| Deadline | 2026-12-08T20:05:00.311095+00:00 |
-| Objective | Operational status reconciliation at HEAD 886558a: re-run evidence, record ATH-AC-24 reproduction, update ledgers and PR #81; no source change; fresh independent gates unavailable (no agent-server). |
+| Start | 2026-12-08T20:05:21.256279+00:00 |
+| Deadline | 2026-12-08T20:30:21.256279+00:00 |
+| Objective | Fix ATH-AC-24 watchdog completion verdict; delegate independent THEMIS/APOLLO at 3c2b0a0; persist state |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `886558a261cfb96a6dd0596c6b09e794c7020243` |
-| End SHA | `c77dc0447cfd6a86f3e1a9f9afdb5f6fed2ca3d8` |
-| Finish reason | Operational status reconciliation at HEAD 886558a: re-ran tests (164 OK), skills (9/9), reconcile --pr 81, authority-check --merge (correctly refuses, OD-10), interruption-recovery experiment (10/10), and bounded run in scratch state (COMPLETE, 9/9 dispatchable, lock released). Reproduced ATH-AC-24 (budget 1s -> COMPLETE at 3.442s, no deadline event). Added ATH-AC-24/25/26/27; annotated ATH-AC-05. No source change. Fresh independent THEMIS/APOLLO at this HEAD NOT obtained (agent-server unreachable). |
+| Start SHA | `2816700ee1eed0fe8280f7659e0ef62beaa99662` |
+| End SHA | `2816700ee1eed0fe8280f7659e0ef62beaa99662` |
+| Finish reason | ATH-AC-24 fixed and pushed; independent review delegated |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/748adeae-5838-4705-8fee-eb183d3b5bb7/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/31aee9ac-1451-4e4e-9cd9-cfa36feab1e1/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `c77dc0447cfd6a86f3e1a9f9afdb5f6fed2ca3d8`
+- HEAD: `2816700ee1eed0fe8280f7659e0ef62beaa99662`
 - Working tree dirty: True
 
 ## Delegations this UoW
@@ -70,11 +70,13 @@ None.
 - `ATH-AC-27` [DISCOVERED] P2 — Repository hygiene: durable state is committed twice (feature branch and athena/state). Untrack .athena from the feature branch so the PR carries only tools/tests/docs and the single durable copy lives on athena/state (or an exported bundle).
   - remaining: .athena no longer tracked on the feature branch, athena/state remains the authoritative durable copy, state restore path documented and exercised
   - next: Plan a focused commit that removes .athena from the feature branch index without deleting it on disk (git rm -r --cached .athena) after confirming athena/state is current; needs independent review
+- `ATH-AC-28` [DISCOVERED] P2 — Heredoc-written artifacts can be silently corrupted in harness; require file-based writes plus readback and diff
+  - next: Add a note to ATHENA-ORCHESTRATION.md: write multi-line artifacts with a file tool, then read back and diff before commit/push; never trust bash heredoc for evidence documents or ledger payloads.
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 10011, 'workspace_mb': 0, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 9532, 'workspace_mb': 1, 'memory_percent': 78, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

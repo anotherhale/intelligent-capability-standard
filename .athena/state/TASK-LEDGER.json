@@ -121,7 +121,7 @@
         "fresh review+verification bound to exact SHA"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "abd4c52f00bb06046888f9dd44d6f15113de3e49",
+      "artifact_sha": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
       "assigned_skill": "apollo-verification",
       "attempts": 16,
       "blocker": null,
@@ -153,17 +153,19 @@
         "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff.",
         "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05.",
         "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49",
-        "Independent THEMIS PASS (child ee0f0cdd) and APOLLO VERIFIED (child 5ad9df18) at abd4c52; evidence docs 2026-12-08T1745Z-* in docs/planning/athena-evidence/. Not completable this UoW: engine requires review/verification bound to LIVE HEAD (886558a) and no independent review channel is available (agent-server unreachable), so AC-21's own gate blocks transition to COMPLETE."
+        "Independent THEMIS PASS (child ee0f0cdd) and APOLLO VERIFIED (child 5ad9df18) at abd4c52; evidence docs 2026-12-08T1745Z-* in docs/planning/athena-evidence/. Not completable this UoW: engine requires review/verification bound to LIVE HEAD (886558a) and no independent review channel is available (agent-server unreachable), so AC-21's own gate blocks transition to COMPLETE.",
+        "delegated THEMIS conv df0d1d2d-b9c6-45b5-90bc-7b28fd105be8 @3c2b0a0",
+        "delegated APOLLO conv 3ac856f5-ae92-43ac-a7b9-5a406ef58d66 @3c2b0a0"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1732Z-07a183",
-      "next_action": "Obtain fresh independent THEMIS review + APOLLO verification at the live HEAD (currently an evidence-only commit over abd4c52), then route completion through UnitOfWork.complete_task",
+      "last_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
+      "next_action": "Collect THEMIS/APOLLO verdicts bound to 3c2b0a0; then UnitOfWork.complete_task",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T19:40:19.100992+00:00",
+      "updated_at": "2026-12-08T20:07:54.044978+00:00",
       "verifications": []
     },
     {
@@ -1110,24 +1112,31 @@
         "full suite green"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "run returns status RUN_DEADLINE_EXCEEDED (and emits the event) when the watchdog expired before the run reports COMPLETE/BLOCKED",
+        "regression test: a run whose elapsed exceeds its budget never reports COMPLETE",
+        "full suite green"
+      ],
       "created_at": "2026-12-08T19:40:05.106607+00:00",
       "dependencies": [],
       "description": "Budget overrun reports COMPLETE instead of RUN_DEADLINE_EXCEEDED. Reproduced at HEAD 886558a: 'athena run --budget 1' finished ALL phases in elapsed 3.442s (budget 1s) with status=COMPLETE, no RUN_DEADLINE_EXCEEDED event, lock released. Cause: run.py calls watchdog.check only at reconciliation and dispatch, and _execute sets report.status=COMPLETE unconditionally (except resource block); nothing compares watchdog.elapsed_seconds()/is_expired() to budget before returning COMPLETE.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Implement the deadline verdict in run.py (_execute) and add a regression test; requires fresh independent THEMIS review and APOLLO verification at the resulting SHA",
+      "evidence": [
+        "3c2b0a0: suite 165 OK",
+        "docs/planning/athena-evidence/UOW-2026-12-08-ATH-AC-24.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
+      "next_action": "Independent THEMIS+APOLLO review @3c2b0a0 then complete",
       "objective_alignment": "single bounded run entrypoint with watchdog",
       "origin": "THEMIS non-blocking finding at abd4c52; reproduced 2026-12-08T19:41Z at HEAD 886558a",
       "priority": 1,
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-24",
-      "updated_at": "2026-12-08T19:40:05.107210+00:00",
+      "updated_at": "2026-12-08T20:07:47.201302+00:00",
       "verifications": []
     },
     {
@@ -1234,5 +1243,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T19:43:37.736564+00:00"
+  "updated_at": "2026-12-08T20:07:54.045126+00:00"
 }

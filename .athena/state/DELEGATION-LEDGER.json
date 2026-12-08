@@ -337,8 +337,36 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-05"
+    },
+    {
+      "deadline": "2026-12-08T20:33:10.562392+00:00",
+      "delegated_at": "2026-12-08T20:08:10.562392+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "delegated for independent review of ATH-AC-24 fix @3c2b0a0; verdict pending",
+      "objective": "Independent review/verification of ATH-AC-24 watchdog completion-verdict fix bound to 3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
+      "parent_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
+      "result_status": "PENDING",
+      "task_id": "ATH-AC-05",
+      "child_execution_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
+      "skill": "themis-independent-pr-review"
+    },
+    {
+      "deadline": "2026-12-08T20:33:10.562392+00:00",
+      "delegated_at": "2026-12-08T20:08:10.562392+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "delegated for independent review of ATH-AC-24 fix @3c2b0a0; verdict pending",
+      "objective": "Independent review/verification of ATH-AC-24 watchdog completion-verdict fix bound to 3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
+      "parent_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
+      "result_status": "PENDING",
+      "task_id": "ATH-AC-05",
+      "child_execution_id": "3ac856f5-ae92-43ac-a7b9-5a406ef58d66",
+      "skill": "apollo-verification"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T17:40:58.325053+00:00"
+  "updated_at": "2026-12-08T20:08:10.562392+00:00"
 }
