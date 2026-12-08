@@ -32,5 +32,10 @@
    "status": "ACCEPTED",
    "note": "any source/test change needs fresh THEMIS + APOLLO"
   }
- ]
+ ],
+ "lock_state": {
+  "holder": null,
+  "cleared": "ATHENA-ICS-20261208T1442Z-a0d577",
+  "cleared_at": "2026-12-08T15:24:00+00:00"
+ }
 }
