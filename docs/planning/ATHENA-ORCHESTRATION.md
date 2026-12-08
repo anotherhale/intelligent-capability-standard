@@ -1,0 +1,136 @@
+# ATHENA Persistent Orchestration
+
+Status: implementation under review. Unattended execution stays disabled until THEMIS review and APOLLO verification of the acceptance criteria below are recorded.
+
+This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
+
+## Purpose
+
+ATHENA is one persistent, governed engineering operation composed of bounded, recoverable units of work (UoW). Each scheduled invocation continues an objective; it does not start an unrelated session.
+
+The engine lives in `tools/athena` and is invoked by the OpenHands automation. The scheduler does not depend on an agent staying alive between invocations: every invocation begins with recovery and ends with a durable checkpoint.
+
+## Invocation
+
+| Parameter | Value |
+|---|---|
+| Schedule | `*/30 * * * *` (every 30 minutes) |
+| Automation run budget | 600 s per invocation |
+| Maximum UoW | 1500 s (25 min), enforced by config validation |
+| Target UoW | 1200 s (20 min) |
+| Checkpoint reserve | 300 s (5 min), validated to stay within 180-300 s |
+| Execution lock lease | 1800 s with 60 s stale grace |
+| Concurrent ATHENA instances | 1 |
+| Overlapping execution | refused; the skipped invocation is recorded |
+
+The automation budget is shorter than the UoW deadline by design: the engine checkpoints and exits well inside the window the automation grants, and any work that does not fit is carried forward as `PARTIALLY_COMPLETE`.
+
+## Lifecycle phases
+
+Phase windows are fractions of `max_uow_seconds`, which map to the required wall-clock windows for a 25-minute UoW.
+
+| Phase | Window (1500 s UoW) | Required work |
+|---|---|---|
+| `RECOVERY` | 0-180 s | acquire lock, initialize observability, load checkpoint, reconcile against live repository state |
+| `PLANNING` | 180-300 s | eligible work, dependencies, blockers, priority, bounded plan |
+| `EXECUTION` | 300-1080 s | delegate to Pantheon skills under child deadlines |
+| `EVALUATION` | 1080-1260 s | reconcile results, review and verify against the exact artifact SHA |
+| `CHECKPOINT` | 1260-1500 s | persist work, partial state, blockers, SHAs, next action, release lock |
+
+Checkpointing is never traded for another implementation step. `finish` writes the checkpoint even when the UoW produced no completed task.
+
+## Durable state
+
+```text
+.athena/
+├── state/
+│   ├── CURRENT.json
+│   ├── TASK-LEDGER.json
+│   ├── EXECUTION-HISTORY.jsonl
+│   └── DELEGATION-LEDGER.json
+├── checkpoints/YYYY-MM-DD/UOW-<execution-id>.md
+├── plans/ACTIVE-UOW.md
+├── reports/YYYY-MM-DD/
+└── locks/ATHENA.lock
+```
+
+The state root is configurable, so a runtime with its own durable state mechanism can relocate it without changing engine semantics. `.athena/` is runtime state and is not tracked in git.
+
+Task statuses: `DISCOVERED`, `READY`, `IN_PROGRESS`, `DELEGATED`, `PARTIALLY_COMPLETE`, `BLOCKED`, `AWAITING_REVIEW`, `AWAITING_VERIFICATION`, `COMPLETE`, `CANCELLED`.
+
+## Recovery semantics
+
+A checkpoint is a recovery hint, not a source of truth. Every invocation:
+
+1. Loads the latest checkpoint and `CURRENT.json`.
+2. Inspects the actual repository branch and HEAD SHA.
+3. Compares the recorded artifact SHA with the live artifact; a changed SHA invalidates prior review and verification evidence for that task.
+4. Re-checks blockers for changed conditions, so a blocked task is not retried without new evidence.
+5. Resumes from the last verified state, or selects a different eligible task and preserves the interrupted one.
+
+Selection priority: resume interrupted eligible work, clear blockers for higher-priority work, continue approved work, take newly eligible work, then prepare research or decision briefs where implementation is blocked.
+
+## Delegation
+
+Each delegation records: assigned skill, objective, scope, inputs and dependencies, deliverables, acceptance criteria, deadline, required evidence and reporting format. A child deadline is always earlier than the parent UoW deadline.
+
+Rules the engine enforces:
+
+- A worker cannot approve its own work; review and verification are separate delegations bound to the artifact SHA.
+- Partial results are recorded even when a child fails, and one failed child does not discard another child's completed work.
+- Workers are capped by `max_concurrent_workers` (default 3, hard cap 4) and no new worker starts inside the checkpoint reserve.
+
+## Authority boundaries
+
+- Constitutional authority stays outside autonomous execution. `authority.py` refuses writes to constitutional markers and to protected governance paths (`.agents/skills/`, `.github/`, `CODEOWNERS`, `docs/adr/`, `AGENTS.md`, `.athena/config.json`, `.athena/authority.json`) without an attributable owner authorization.
+- OD-10 remains open and not adopted. The engine holds no standing merge authority, merges nothing, grants itself no integration permission and does not alter branch protection.
+- Claim classes are kept separate: recommendation, research finding, implementation proposal, owner decision, verified implementation, authorized integration.
+- A successful run creates no new authority.
+
+## Resource guards
+
+Thresholds are configuration, not machine assumptions: free disk (`min_free_disk_mb`), workspace size (`max_workspace_mb`), memory percent (`max_memory_percent`), active children (`max_active_children`). Exceeding a threshold stops new workers and persists a resource blocker so the next invocation resumes safely.
+
+Cleanup never removes uncommitted work, evidence, or checkpoints.
+
+## Usage
+
+```bash
+python3 -m athena init --write-config      # create durable state directories
+python3 -m athena skills                   # discover and validate Pantheon skills
+python3 -m athena schedule --validate      # validate the cron expression
+python3 -m athena begin --slot 2026-12-07T23:45Z
+python3 -m athena recover --markdown       # recovery brief for this invocation
+python3 -m athena status
+python3 -m athena finish --reason "UoW complete" --next-action "review PR #81"
+```
+
+`begin` acquires the lock or records a deferred invocation; `finish` writes the checkpoint, appends to `EXECUTION-HISTORY.jsonl`, releases the lock and renders the UoW report.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tools/athena/tests -t tools
+```
+
+## Acceptance criteria and evidence
+
+| # | Criterion | Evidence |
+|---|---|---|
+| 1 | Nine Pantheon skills discoverable | `skills.py`, `test_skills.py` |
+| 2 | ATHENA can dispatch to each skill | `uow.py` delegation, `test_uow.py`, `test_delegation.py` |
+| 3 | 30-minute schedule configured | `scheduler.py`, `test_scheduler.py`; automation `15,45 * * * *` |
+| 4 | UoW cannot exceed 25 minutes | `config.py` validation, `test_config.py` |
+| 5 | Concurrent invocations prevented | `locks.py`, `test_locks.py` |
+| 6 | Checkpoint after every invocation | `checkpoint.py`, `uow.finish`, `test_cli.py` |
+| 7 | Incomplete task resumes | `recovery.py`, `test_recovery.py` |
+| 8 | Completed task not repeated | `state.py` selection, `test_state.py` |
+| 9 | Blocked task reconsidered on change | `recovery.py` blocker re-evaluation |
+| 10 | Child results persisted and reconciled | `delegation.py`, `test_delegation.py` |
+| 11 | Exact artifact SHAs recorded | `uow.py` review/verification binding |
+| 12 | Authority boundaries enforced | `authority.py`, `test_authority.py` |
+| 13 | No PR merge without authorization | `authority.py` merge refusal, `test_authority.py` |
+| 14 | Resource exhaustion safe stop | `resources.py` |
+| 15 | Crash then recovery restores state | `test_recovery.py` simulated crash |
+
+THEMIS independent review and APOLLO verification are pending for the implementing commit. Until both are recorded against that SHA, this table reports test evidence only, not certification.
