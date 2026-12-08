@@ -167,11 +167,11 @@
       "priority": 1,
       "reviews": [
         {
+          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
           "by": "THEMIS",
           "conversation_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
-          "verdict": "PASS_WITH_NITS",
-          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
-          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662"
+          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
+          "verdict": "PASS_WITH_NITS"
         }
       ],
       "status": "COMPLETE",
@@ -179,10 +179,10 @@
       "updated_at": "2026-12-08T20:11:34.594062+00:00",
       "verifications": [
         {
+          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
           "by": "APOLLO",
           "conversation_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
-          "verdict": "VERIFIED",
-          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662"
+          "verdict": "VERIFIED"
         }
       ]
     },
@@ -260,7 +260,7 @@
       "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 3,
+      "attempts": 4,
       "blocker": null,
       "completed_criteria": [
         "TaskLedger.transition rejects COMPLETE; completion routed through UnitOfWork.complete_task",
@@ -281,15 +281,15 @@
         "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
         "THEMIS review at aa61eff (2026-12-08T1637Z) blocking finding: record_review/record_verification only compare caller-supplied strings; complete_task never compares artifact_sha to live HEAD; recovery does not invalidate stale evidence. See docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md."
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "Add SHA-binding enforcement: reject review/verify/complete when artifact_sha != live repo HEAD (or recorded artifact), and invalidate task review/verification on HEAD change during recovery; regression tests.",
+      "last_execution_id": "ATHENA-ICS-20261208T2034Z-630deb",
+      "next_action": "await result from hephaestus-engineering",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-08",
-      "updated_at": "2026-12-08T17:12:06.076261+00:00",
+      "updated_at": "2026-12-08T20:34:31.149285+00:00",
       "verifications": []
     },
     {
@@ -1153,11 +1153,11 @@
       "priority": 1,
       "reviews": [
         {
+          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
           "by": "THEMIS",
           "conversation_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
-          "verdict": "PASS_WITH_NITS",
-          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
-          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662"
+          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
+          "verdict": "PASS_WITH_NITS"
         }
       ],
       "status": "COMPLETE",
@@ -1165,10 +1165,10 @@
       "updated_at": "2026-12-08T20:11:34.594062+00:00",
       "verifications": [
         {
+          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
           "by": "APOLLO",
           "conversation_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
-          "verdict": "VERIFIED",
-          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662"
+          "verdict": "VERIFIED"
         }
       ]
     },
@@ -1276,5 +1276,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T20:11:34.594062+00:00"
+  "updated_at": "2026-12-08T20:34:31.149307+00:00"
 }
