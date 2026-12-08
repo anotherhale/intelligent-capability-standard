@@ -351,4 +351,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
-| 2026-12-07 | OD-10 constitutional boundary accepted: constitutional authority remains permanently outside autonomous execution authority. Remaining OD-10 policy remains OPEN — NOT ADOPTED. | Owner decision, #55 comment recorded with this update |
+| 2026-12-07 | OD-10 constitutional boundary accepted: constitutional authority remains permanently outside autonomous execution authority. Remaining OD-10 policy remains OPEN — NOT ADOPTED. | Owner decision, [#55 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7506187421) |
