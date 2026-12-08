@@ -125,7 +125,10 @@
       "assigned_skill": "apollo-verification",
       "attempts": 16,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "fresh independent THEMIS review bound to exact code SHA",
+        "fresh independent APOLLO verification bound to exact live HEAD"
+      ],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
       "dependencies": [],
       "description": "THEMIS independent review and APOLLO verification of a4544be",
@@ -158,15 +161,30 @@
         "delegated APOLLO conv 3ac856f5-ae92-43ac-a7b9-5a406ef58d66 @3c2b0a0"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-      "next_action": "Collect THEMIS/APOLLO verdicts bound to 3c2b0a0; then UnitOfWork.complete_task",
+      "next_action": "Evidence obtained. Merge/integration disabled (OD-10 OPEN); recommendation only.",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "by": "THEMIS",
+          "conversation_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
+          "verdict": "PASS_WITH_NITS",
+          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
+          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T20:07:54.044978+00:00",
-      "verifications": []
+      "updated_at": "2026-12-08T20:11:34.594062+00:00",
+      "verifications": [
+        {
+          "by": "APOLLO",
+          "conversation_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
+          "verdict": "VERIFIED",
+          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -1129,15 +1147,30 @@
         "docs/planning/athena-evidence/UOW-2026-12-08-ATH-AC-24.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-      "next_action": "Independent THEMIS+APOLLO review @3c2b0a0 then complete",
+      "next_action": "Complete. Merge/integration disabled (OD-10 OPEN).",
       "objective_alignment": "single bounded run entrypoint with watchdog",
       "origin": "THEMIS non-blocking finding at abd4c52; reproduced 2026-12-08T19:41Z at HEAD 886558a",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "by": "THEMIS",
+          "conversation_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
+          "verdict": "PASS_WITH_NITS",
+          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
+          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-24",
-      "updated_at": "2026-12-08T20:07:47.201302+00:00",
-      "verifications": []
+      "updated_at": "2026-12-08T20:11:34.594062+00:00",
+      "verifications": [
+        {
+          "by": "APOLLO",
+          "conversation_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
+          "verdict": "VERIFIED",
+          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -1243,5 +1276,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T20:07:54.045126+00:00"
+  "updated_at": "2026-12-08T20:11:34.594062+00:00"
 }

@@ -1,19 +1,24 @@
 {
   "active_delegations": [],
-  "blockers": [],
+  "blockers": [
+    "OD-10 OPEN: no standing merge authority; unattended integration disabled"
+  ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
-  "execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/31aee9ac-1451-4e4e-9cd9-cfa36feab1e1/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T2005Z-fbfb72.md",
-  "next_recommended_action": "Collect THEMIS/APOLLO verdicts @3c2b0a0 for ATH-AC-05",
-  "objective": "Fix ATH-AC-24 watchdog completion verdict; delegate independent THEMIS/APOLLO at 3c2b0a0; persist state",
+  "execution_id": "ATHENA-ICS-20261208T2100Z-a1b2c3",
+  "last_checkpoint": "/tmp/athena-state2/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T2100Z-a1b2c3.md",
+  "next_recommended_action": "PR #81 is evidence-complete for ATH-AC-05/24. Merge/integration remains DISABLED (OD-10 OPEN). Recommend owner review; do not negotiate merge authority.",
+  "objective": "Close ATH-AC-05 (review+verification evidence) and ATH-AC-24 (watchdog deadline verdict) for PR #81",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
   "status": "FINISHED",
-  "task_status": null,
+  "task_status": {
+    "ATH-AC-24": "COMPLETE",
+    "ATH-AC-05": "COMPLETE"
+  },
   "uow_deadline": "2026-12-08T20:30:21.256279+00:00",
   "uow_start": "2026-12-08T20:05:21.256279+00:00",
-  "updated_at": "2026-12-08T20:07:20.006852+00:00"
+  "updated_at": "2026-12-08T20:11:34.594062+00:00"
 }

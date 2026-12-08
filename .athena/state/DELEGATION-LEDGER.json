@@ -342,12 +342,14 @@
       "deadline": "2026-12-08T20:33:10.562392+00:00",
       "delegated_at": "2026-12-08T20:08:10.562392+00:00",
       "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
+      "evidence": [
+        "THEMIS verdict PASS_WITH_NITS @3c2b0a029b895b7cf667529dfbe43649fd1e3d39; tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662"
+      ],
+      "incorporated": true,
       "notes": "delegated for independent review of ATH-AC-24 fix @3c2b0a0; verdict pending",
       "objective": "Independent review/verification of ATH-AC-24 watchdog completion-verdict fix bound to 3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
       "parent_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-      "result_status": "PENDING",
+      "result_status": "PASS_WITH_NITS",
       "task_id": "ATH-AC-05",
       "child_execution_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
       "skill": "themis-independent-pr-review"
@@ -356,17 +358,35 @@
       "deadline": "2026-12-08T20:33:10.562392+00:00",
       "delegated_at": "2026-12-08T20:08:10.562392+00:00",
       "deliverable_refs": [],
-      "evidence": [],
+      "evidence": [
+        "APOLLO refused SHA mismatch (precondition gate); no tests run"
+      ],
       "incorporated": false,
-      "notes": "delegated for independent review of ATH-AC-24 fix @3c2b0a0; verdict pending",
+      "notes": "APOLLO refused: live HEAD 2816700 != requested 3c2b0a0; correct rigor. Re-dispatched as APOLLO v2.",
       "objective": "Independent review/verification of ATH-AC-24 watchdog completion-verdict fix bound to 3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
       "parent_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-      "result_status": "PENDING",
+      "result_status": "NOT_VERIFIED_PRECONDITION",
       "task_id": "ATH-AC-05",
       "child_execution_id": "3ac856f5-ae92-43ac-a7b9-5a406ef58d66",
       "skill": "apollo-verification"
+    },
+    {
+      "child_execution_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-05",
+      "objective": "Independent verification of ATH-AC-24 fix bound to live HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
+      "parent_execution_id": "ATHENA-ICS-20261208T2100Z-a1b2c3",
+      "delegated_at": "2026-12-08T20:11:34.594062+00:00",
+      "deadline": "2026-12-08T20:36:34.594062+00:00",
+      "deliverable_refs": [],
+      "incorporated": true,
+      "result_status": "VERIFIED",
+      "evidence": [
+        "APOLLO VERIFIED @2816700ee1eed0fe8280f7659e0ef62beaa99662: 165 tests OK; negative control FAIL pre-fix; run --budget 1 => RUN_DEADLINE_EXCEEDED"
+      ],
+      "notes": "residuals: durable CURRENT.json status stays FINISHED while stdout verdict is RUN_DEADLINE_EXCEEDED (out of ATH-AC-24 stdout scope)"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T20:08:10.562392+00:00"
+  "updated_at": "2026-12-08T20:11:34.594062+00:00"
 }
