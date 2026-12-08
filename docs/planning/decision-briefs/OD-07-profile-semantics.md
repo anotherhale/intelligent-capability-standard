@@ -373,7 +373,7 @@ dated deferral with a review trigger is recorded instead.
 
 ## 16. Owner decision record (2026-12-07)
 
-**Owner approval:** [Issue #45 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/45#issuecomment-7507254860). See [D-021 in the decision-record PR #80](https://github.com/anotherhale/intelligent-capability-standard/blob/docs/owner-decisions-od03-05-08/docs/DECISIONS.md).
+**Owner approval:** [Issue #45 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/45#issuecomment-7507254860). See [D-021 in the decision record](../../DECISIONS.md).
 
 The owner accepted all six sub-decisions:
 
