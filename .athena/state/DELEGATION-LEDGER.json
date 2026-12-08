@@ -158,14 +158,46 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "expired at finish: deadline passed before a result was collected",
       "objective": "Independent adversarial review of tools/athena at 3d25c75811b62a301573549f6aaae3fee3741364",
       "parent_execution_id": "ATHENA-ICS-20261208T1403Z-6658c0",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-05"
+    },
+    {
+      "child_execution_id": "66e163df-bebf-4511-881b-ea6cc31bab30",
+      "deadline": "2026-12-08T15:04:00Z",
+      "delegated_at": "2026-12-08T14:42:59.892657+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "review recorded at f17f4ab"
+      ],
+      "incorporated": false,
+      "notes": "THEMIS verdict REQUEST_CHANGES at f17f4ab (1 blocking + 7 non-blocking)",
+      "objective": "Independent adversarial review of tools/athena at f17f4ab",
+      "parent_execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-05"
+    },
+    {
+      "child_execution_id": "9c8360ce-c390-4709-b2eb-5a7ebc81317e",
+      "deadline": "2026-12-08T15:04:00Z",
+      "delegated_at": "2026-12-08T14:42:59.950107+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "verification report captured"
+      ],
+      "incorporated": false,
+      "notes": "APOLLO VERIFICATION PASS at f17f4ab (156 tests, 9 skills, experiment passed, B-1/B-2 confirmed)",
+      "objective": "Independent execution verification of tools/athena at f17f4ab",
+      "parent_execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-19"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T14:04:01.050569+00:00"
+  "updated_at": "2026-12-08T14:53:54.415109+00:00"
 }

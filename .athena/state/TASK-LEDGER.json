@@ -120,7 +120,7 @@
       "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "themis-independent-pr-review",
-      "attempts": 12,
+      "attempts": 14,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
@@ -134,10 +134,20 @@
         "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
         "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
         "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
-        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
+        "blocking: delegation.py:261 expire_stale unguarded _parse_iso(deadline) -> ValueError on legacy '' deadline aborts finish() (CURRENT stays RUNNING)",
+        "non-blocking: DELEGATION_RESULT cross-execution attribution uses CURRENT not --parent-execution-id (uow.py:447-453)",
+        "non-blocking: effective idempotency key includes child_execution_id (state.py:565-588)",
+        "non-blocking: test_cli.py:246 second begin DEFERRED so test does not exercise distinct CURRENT",
+        "non-blocking: no B-1 attribution tests for review/verify/complete/delegate; cmd_observe does not adopt CURRENT",
+        "non-blocking: adopt_active_execution does not require CURRENT.status==RUNNING (uow.py:118-132)",
+        "non-blocking: two consecutive runs re-dispatch same task (delegation.py:242-265)",
+        "non-blocking: find/add idempotency not atomic across read-modify-write (state.py:573-608)",
+        "156 tests OK at f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52; stdlib-only confirmed; no shell injection",
+        "review recorded at f17f4ab"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "address review findings: REQUEST CHANGES",
+      "last_execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
+      "next_action": "THEMIS verdict REQUEST_CHANGES at f17f4ab (1 blocking + 7 non-blocking)",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
@@ -163,11 +173,31 @@
           "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
           "reviewer_skill": "themis-independent-pr-review",
           "verdict": "REQUEST CHANGES"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52",
+          "evidence": [
+            "blocking: delegation.py:261 expire_stale unguarded _parse_iso(deadline) -> ValueError on legacy '' deadline aborts finish() (CURRENT stays RUNNING)",
+            "non-blocking: DELEGATION_RESULT cross-execution attribution uses CURRENT not --parent-execution-id (uow.py:447-453)",
+            "non-blocking: effective idempotency key includes child_execution_id (state.py:565-588)",
+            "non-blocking: test_cli.py:246 second begin DEFERRED so test does not exercise distinct CURRENT",
+            "non-blocking: no B-1 attribution tests for review/verify/complete/delegate; cmd_observe does not adopt CURRENT",
+            "non-blocking: adopt_active_execution does not require CURRENT.status==RUNNING (uow.py:118-132)",
+            "non-blocking: two consecutive runs re-dispatch same task (delegation.py:242-265)",
+            "non-blocking: find/add idempotency not atomic across read-modify-write (state.py:573-608)",
+            "156 tests OK at f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52; stdlib-only confirmed; no shell injection"
+          ],
+          "execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
+          "recorded_at": "2026-12-08T14:51:14.065652+00:00",
+          "reviewed_sha": "f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST_CHANGES"
         }
       ],
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T14:11:43.235831+00:00",
+      "updated_at": "2026-12-08T14:51:21.136046+00:00",
       "verifications": []
     },
     {
@@ -855,8 +885,8 @@
       ],
       "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": null,
-      "assigned_skill": "argus-observability",
-      "attempts": 1,
+      "assigned_skill": "apollo-verification",
+      "attempts": 2,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T13:11:02Z",
@@ -866,10 +896,11 @@
       "description": "Fix AC-09: ARGUS/observability must emit and observe UOW_BLOCKED, RESOURCE_BLOCKED, RUN_DEADLINE_EXCEEDED, DELEGATION_FAILED so a blocked UoW is not reported healthy.",
       "evidence": [
         "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
+        "verification report captured"
       ],
-      "last_execution_id": null,
-      "next_action": "address review findings: REQUEST CHANGES",
+      "last_execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
+      "next_action": "APOLLO VERIFICATION PASS at f17f4ab (156 tests, 9 skills, experiment passed, B-1/B-2 confirmed)",
       "objective_alignment": "Correctness and assurance integrity of the ATHENA engine",
       "origin": "THEMIS review 2026-12-08T1308Z at 3684f9f15db74d0820030654ab8b6714da667483",
       "priority": 1,
@@ -887,11 +918,38 @@
           "verdict": "REQUEST CHANGES"
         }
       ],
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-19",
-      "updated_at": "2026-12-08T14:11:47.821419+00:00",
+      "updated_at": "2026-12-08T14:51:21.173992+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "delegation.py expire_stale tolerates empty/invalid deadline without raising",
+        "regression test: legacy PENDING row with empty deadline does not abort finish()",
+        "full suite green"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T14:53:46.933786+00:00",
+      "dependencies": [],
+      "description": "Guard expire_stale deadline parse against empty/legacy deadlines so finish() always checkpoints",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "implement guarded parse + regression test, then re-review at new SHA",
+      "objective_alignment": "durable state persistence / finish-must-checkpoint contract",
+      "origin": "THEMIS review f17f4ab blocking finding",
+      "priority": 1,
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-20",
+      "updated_at": "2026-12-08T14:53:46.935469+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T14:12:25.458665+00:00"
+  "updated_at": "2026-12-08T14:53:46.935506+00:00"
 }

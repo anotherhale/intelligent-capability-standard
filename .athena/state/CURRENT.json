@@ -1,34 +1,19 @@
 {
-  "active_delegations": [
-    {
-      "child_execution_id": "06fdb40c-2415-4c65-9296-e3b3d951cd84",
-      "deadline": "2026-12-08T14:22:00Z",
-      "delegated_at": "2026-12-08T14:04:01.050049+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": null,
-      "objective": "Independent adversarial review of tools/athena at 3d25c75811b62a301573549f6aaae3fee3741364",
-      "parent_execution_id": "ATHENA-ICS-20261208T1403Z-6658c0",
-      "result_status": "PENDING",
-      "skill": "themis-independent-pr-review",
-      "task_id": "ATH-AC-05"
-    }
-  ],
+  "active_delegations": [],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "e196fbfbacb4828ad624646b91ef5eab0e2fc12b",
-  "execution_id": "ATHENA-ICS-20261208T1403Z-6658c0",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/94524b0d-a2e4-47e8-b29b-c748ac03d44a/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1403Z-6658c0.md",
-  "next_recommended_action": "Remediate B-1 (adopt CURRENT.execution_id in review/verify/complete and emit RECONCILED) and B-2 (delegation idempotency on task_id+parent_execution_id+skill), then re-run THEMIS and APOLLO at the new SHA",
-  "objective": "Close PR #81 acceptance gaps: independent THEMIS review + APOLLO verification at 3d25c75, run dispatch probe to all nine skills, reconciliation, ARGUS observability, resources, interruption/recovery experiment, durable state persistence",
+  "end_sha": "f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52",
+  "execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/062e4c64-e01f-4d98-be6d-435421c8c2b5/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1442Z-a0d577.md",
+  "next_recommended_action": "Next UoW: fix ATH-AC-20 then re-review/re-verify at new SHA",
+  "objective": "Close PR #81 acceptance gaps: remediate and re-review/re-verify B-1 and B-2 at f17f4ab",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+  "start_sha": "f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-08T14:28:16.443858+00:00",
-  "uow_start": "2026-12-08T14:03:16.443858+00:00",
-  "updated_at": "2026-12-08T14:15:23.623775+00:00"
+  "uow_deadline": "2026-12-08T15:07:42.771017+00:00",
+  "uow_start": "2026-12-08T14:42:42.771017+00:00",
+  "updated_at": "2026-12-08T14:53:54.451643+00:00"
 }
