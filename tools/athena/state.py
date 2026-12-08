@@ -241,8 +241,13 @@ class TaskLedger:
         self._lock = self.path.with_suffix(self.path.suffix + ".lock")
 
     def load(self) -> dict[str, Task]:
-        with advisory_lock(self._lock):
-            data = read_json(self.path, default={"tasks": []}) or {"tasks": []}
+        try:
+            with advisory_lock(self._lock):
+                data = read_json(self.path, default={"tasks": []}) or {"tasks": []}
+        except StateError:
+            stamp = _utc_iso().replace(":", "").replace("-", "").replace(".", "")
+            self.path.replace(self.path.with_name(f"{self.path.name}.corrupt-{stamp}"))
+            data = {"tasks": []}
         tasks: dict[str, Task] = {}
         for item in data.get("tasks", []):
             task = Task.from_dict(item)
@@ -546,6 +551,15 @@ class StateStore:
     def load_current(self) -> CurrentState | None:
         data = read_json(self.config.current_path)
         return CurrentState.from_dict(data) if data else None
+
+    def quarantine_corrupt(self, name: str) -> str | None:
+        path = self.config.state_dir / name
+        if not path.exists():
+            return None
+        stamp = _utc_iso().replace(":", "").replace("-", "").replace(".", "")
+        target = path.with_name(f"{path.name}.corrupt-{stamp}")
+        path.replace(target)
+        return str(target)
 
     def save_current(self, state: CurrentState) -> None:
         state.updated_at = _utc_iso()

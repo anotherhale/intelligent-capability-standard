@@ -50,6 +50,7 @@ class DelegationContract:
     deadline: str
     required_evidence: list[str]
     reporting_format: str = "markdown"
+    paths: list[str] = field(default_factory=list)
 
     def missing(self) -> list[str]:
         problems = []

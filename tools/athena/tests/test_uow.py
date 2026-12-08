@@ -7,7 +7,7 @@ from pathlib import Path
 from athena import state as st
 from athena.clock import FakeClock
 from athena.delegation import DelegationContract
-from athena.errors import DeadlineExceeded, StateError
+from athena.errors import AuthorityViolation, DeadlineExceeded, StateError
 from athena.state import StateStore
 from athena.tests import StubRepo, make_config, make_task, seed_tasks
 from athena.uow import UnitOfWork
@@ -184,6 +184,17 @@ class UnitOfWorkTests(unittest.TestCase):
         self.clock.advance(200)
         self.assertEqual(uow.refresh_phase(), "CHECKPOINT")
         uow.finish()
+
+    def test_delegation_rejects_protected_scope_paths(self):
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        with self.assertRaises(AuthorityViolation):
+            uow.delegate(
+                contract(
+                    self.clock,
+                    paths=["docs/specifications/ICS-1.md", "tools/athena/uow.py"],
+                )
+            )
 
     def test_delegation_review_verification_and_completion(self):
         seed_tasks(

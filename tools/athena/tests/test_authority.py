@@ -64,7 +64,8 @@ class MergeAuthorityTests(unittest.TestCase):
 class ProtectedPathTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.guard = AuthorityGuard(make_config(Path(self.tmp.name)))
+        self.config = make_config(Path(self.tmp.name))
+        self.guard = AuthorityGuard(self.config)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -85,6 +86,34 @@ class ProtectedPathTests(unittest.TestCase):
 
     def test_athena_durable_state_is_not_a_normative_artifact(self):
         self.guard.assert_paths_allowed([".athena/state/CURRENT.json"])
+
+    def test_dot_prefixed_and_traversal_paths_are_denied(self):
+        for path in (
+            "./docs/specifications/ICS-1.md",
+            "docs/./specifications/ICS-1.md",
+            "tools/../schemas/capability.schema.json",
+            "docs//specifications/ICS-1.md",
+        ):
+            with self.assertRaises(AuthorityViolation):
+                self.guard.assert_paths_allowed([path])
+
+    def test_absolute_paths_under_protected_dirs_are_denied(self):
+        protected = self.config.repo_root / "docs" / "specifications" / "ICS-1.md"
+        with self.assertRaises(AuthorityViolation):
+            self.guard.assert_paths_allowed([str(protected)])
+
+    def test_normative_artifact_directories_are_protected(self):
+        for path in (
+            "docs/ontology/capability-ontology.md",
+            "docs/taxonomy/dimensions.md",
+            "conformance/levels.json",
+            "catalog/entries/capability.json",
+            "schemas/capability.schema.json",
+            "docs/planning/OWNER-DECISIONS.md",
+        ):
+            with self.assertRaises(AuthorityViolation):
+                self.guard.assert_paths_allowed([path])
+
 
 
 class IndependentReviewTests(unittest.TestCase):

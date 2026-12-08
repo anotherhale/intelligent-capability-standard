@@ -162,7 +162,29 @@ class UnitOfWork:
             )
 
         self.execution_id = execution_id
-        recovery = self.recovery.prepare_recovery(execution_id)
+        try:
+            return self._begin_owned(
+                lock_result=lock_result,
+                execution_id=execution_id,
+                slot=slot,
+                objective=objective,
+                now=now,
+            )
+        except BaseException:
+            self.lock.release()
+            self.execution_id = None
+            raise
+
+    def _begin_owned(
+        self,
+        *,
+        lock_result,
+        execution_id: str,
+        slot: str,
+        objective: str,
+        now: datetime,
+    ) -> BeginResult:
+        recovery = self._prepare_recovery(execution_id)
         if lock_result.recovered:
             self.store.append_history(
                 {
@@ -255,6 +277,22 @@ class UnitOfWork:
             resources=report.to_dict(),
         )
 
+    def _prepare_recovery(self, execution_id: str) -> dict:
+        try:
+            return self.recovery.prepare_recovery(execution_id)
+        except StateError as exc:
+            quarantined = self.store.quarantine_corrupt("CURRENT.json")
+            self.store.append_history(
+                {
+                    "event": "STATE_CORRUPT",
+                    "at": self.clock.now().astimezone(timezone.utc).isoformat(),
+                    "execution_id": execution_id,
+                    "error": str(exc),
+                    "quarantined": quarantined,
+                }
+            )
+            return self.recovery.prepare_recovery(execution_id)
+
     # -- planning ----------------------------------------------------------
     def select_task(self) -> st.Task | None:
         return self.store.tasks.select_next(self.clock.now())
@@ -263,6 +301,13 @@ class UnitOfWork:
         current = self.current()
         self.assert_can_start_work()
         task = self.store.tasks.get(task_id)
+        if task.status == st.DISCOVERED:
+            task = self.store.tasks.transition(
+                task_id,
+                st.READY,
+                execution_id=current.execution_id,
+                next_action=next_action,
+            )
         if task.status == st.READY:
             task = self.store.tasks.transition(
                 task_id,
@@ -293,6 +338,8 @@ class UnitOfWork:
     def delegate(self, contract: DelegationContract, child_execution_id: str | None = None) -> st.Delegation:
         current = self.current()
         self.assert_can_start_work(min_seconds=60)
+        if contract.paths:
+            self.authority.assert_paths_allowed(contract.paths)
         roster = set(self.config.required_skills)
         delegation = self.delegations.delegate(
             contract,

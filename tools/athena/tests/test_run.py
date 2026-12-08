@@ -24,6 +24,11 @@ class _FakeReconciler:
         }
 
 
+class _BrokenReconciler:
+    def reconcile(self, pr_number=81):
+        raise RuntimeError("github unreachable")
+
+
 class RunTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -76,3 +81,61 @@ class RunTests(unittest.TestCase):
 
     def test_interruption_recovery_experiment_passes(self):
         self.assertTrue(run_experiment()["passed"])
+
+    def test_failure_still_checkpoints_and_releases_lock(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        controller = RunController(
+            self.config,
+            clock=self.clock,
+            uow=UnitOfWork(
+                self.config,
+                clock=self.clock,
+                repo=StubRepo(),
+                resources=_SafeResources(),
+            ),
+            reconciler=_BrokenReconciler(),
+        )
+        with self.assertRaises(RuntimeError):
+            controller.run(objective="aborted run", budget_seconds=600)
+
+        current = self.store.load_current()
+        self.assertEqual(current.status, "FINISHED")
+        self.assertEqual(current.phase, "CHECKPOINT")
+        self.assertTrue(current.last_checkpoint)
+        self.assertTrue(Path(current.last_checkpoint).exists())
+
+        successor = UnitOfWork(
+            self.config, clock=self.clock, repo=StubRepo(), resources=_SafeResources()
+        )
+        self.assertEqual(successor.begin().status, "RUN")
+        successor.finish(reason="release after recovery probe")
+
+    def test_discovered_task_is_promoted_and_dispatched(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="DISCOVERED"),
+        )
+        report = self._controller().run(budget_seconds=600)
+        self.assertEqual(report["status"], "COMPLETE")
+        self.assertEqual(report["task_selected"], "T1")
+        self.assertEqual(report["dispatched"]["skill"], "hephaestus-engineering")
+
+    def test_corrupt_current_state_is_quarantined_and_run_continues(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        self.config.current_path.write_text("{not json", encoding="utf-8")
+
+        report = self._controller().run(budget_seconds=600)
+
+        self.assertEqual(report["status"], "COMPLETE")
+        quarantined = list(self.config.state_dir.glob("CURRENT.json.corrupt-*"))
+        self.assertEqual(len(quarantined), 1)
+        self.assertIn(
+            "STATE_CORRUPT", [event["event"] for event in self.store.history()]
+        )
+

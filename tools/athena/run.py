@@ -118,6 +118,40 @@ class RunController:
             return report
 
         try:
+            return self._execute(
+                report=report,
+                execution_id=execution_id,
+                begin=begin,
+                pr_number=pr_number,
+            )
+        except BaseException as exc:
+            self.observability.emit(
+                "RUN_ABORTED", execution_id=execution_id, error=repr(exc)
+            )
+            report["status"] = "ERROR"
+            report["error"] = repr(exc)
+            report["phases"].append({"phase": "FAILURE", "status": "aborted"})
+            try:
+                report["finish"] = self.uow.finish(
+                    reason=f"aborted on {type(exc).__name__}: {exc}",
+                    next_action=(
+                        "inspect the recorded failure and resume from the checkpoint"
+                    ),
+                )
+                report["phases"].append({"phase": "CHECKPOINT", "status": "recovered"})
+            except Exception as finish_exc:  # recovery must not mask the cause
+                report["finish_error"] = repr(finish_exc)
+                self.uow.lock.release()
+            report["elapsed_seconds"] = round(self.watchdog.elapsed_seconds(), 3)
+            report["signals"] = self.observability.signals(
+                execution_id=execution_id, watchdog=self.watchdog
+            )
+            raise
+
+    def _execute(
+        self, *, report: dict, execution_id: str, begin, pr_number: int
+    ) -> dict:
+        try:
             self.watchdog.check("reconciliation")
             reconciliation = self.reconciler.reconcile(pr_number=pr_number)
             self.observability.emit(

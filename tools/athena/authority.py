@@ -8,6 +8,7 @@ one's own work raises unless explicit owner authorization is supplied.
 from __future__ import annotations
 
 import json
+import posixpath
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -112,9 +113,35 @@ class AuthorityGuard:
             raise AuthorityViolation("authorization scope does not cover merging")
 
     # -- protected and constitutional artifacts ----------------------------
+    def normalise_path(self, path: str) -> str:
+        raw = str(path).strip().replace("\\", "/")
+        if not raw:
+            return ""
+        candidate = Path(raw)
+        if candidate.is_absolute():
+            try:
+                raw = (
+                    candidate.resolve()
+                    .relative_to(Path(self.config.repo_root).resolve())
+                    .as_posix()
+                )
+            except ValueError:
+                return posixpath.normpath(raw)
+        while raw.startswith("./"):
+            raw = raw[2:]
+        return posixpath.normpath(raw)
+
     def _is_constitutional(self, path: str) -> bool:
-        upper = path.upper()
+        upper = self.normalise_path(path).upper()
         return any(marker in upper for marker in CONSTITUTIONAL_PATH_MARKERS)
+
+    def _is_protected(self, path: str) -> bool:
+        normalised = self.normalise_path(path)
+        for prefix in self.config.protected_paths:
+            prefix = prefix.replace("\\", "/").rstrip("/")
+            if normalised == prefix or normalised.startswith(prefix + "/"):
+                return True
+        return False
 
     def assert_paths_allowed(
         self,
@@ -134,14 +161,7 @@ class AuthorityGuard:
                     "constitutional authority is outside autonomous execution; an "
                     f"independent owner amendment is required: {sorted(constitutional)}"
                 )
-        protected = [
-            p
-            for p in paths
-            if any(
-                p == prefix or p.startswith(prefix)
-                for prefix in self.config.protected_paths
-            )
-        ]
+        protected = [p for p in paths if self._is_protected(p)]
         if protected:
             allowed = authorization is not None and authorization.is_complete() and (
                 authorization.covers("protected-path")
