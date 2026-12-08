@@ -205,9 +205,18 @@ class AthenaConfig:
                     data[key] = int(raw) if key != "schedule" else raw
                 except ValueError as exc:
                     raise ConfigError(f"{env_name} must be an integer") from exc
+        # Merge authority is never granted by a config file or the environment;
+        # it can only arrive through ``authority.load_authority_config``, which
+        # refuses a self-grant while OD-10 is OPEN / NOT ADOPTED.
         merge = env.get("ATHENA_MERGE_AUTHORITY")
-        if merge not in (None, ""):
-            data["merge_authority"] = merge.strip().lower() in ("1", "true", "yes")
+        requested = data.pop("merge_authority", False) or (
+            merge is not None and merge.strip().lower() in ("1", "true", "yes")
+        )
+        if requested:
+            raise ConfigError(
+                "merge authority cannot be granted by config file or environment: "
+                "OD-10 is OPEN / NOT ADOPTED and execution never creates authority"
+            )
 
         data.pop("repo_root", None)
         data.pop("state_root", None)

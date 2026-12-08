@@ -68,6 +68,41 @@ class ConfigTests(unittest.TestCase):
                     env={"ATHENA_MAX_UOW_SECONDS": "soon"},
                 )
 
+    def test_rejects_merge_authority_from_environment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            with self.assertRaises(ConfigError):
+                AthenaConfig.load(
+                    repo_root=repo,
+                    state_root=Path(tmp) / "state",
+                    env={"ATHENA_MERGE_AUTHORITY": "1"},
+                )
+
+    def test_rejects_merge_authority_from_config_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            (repo / ".athena").mkdir(parents=True)
+            (repo / ".athena" / "config.json").write_text(
+                '{"merge_authority": true}', encoding="utf-8"
+            )
+            with self.assertRaises(ConfigError):
+                AthenaConfig.load(repo_root=repo, state_root=Path(tmp) / "state", env={})
+
+    def test_explicit_false_merge_authority_is_not_a_grant(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            (repo / ".athena").mkdir(parents=True)
+            (repo / ".athena" / "config.json").write_text(
+                '{"merge_authority": false}', encoding="utf-8"
+            )
+            config = AthenaConfig.load(
+                repo_root=repo,
+                state_root=Path(tmp) / "state",
+                env={"ATHENA_MERGE_AUTHORITY": "false"},
+            )
+        self.assertFalse(config.merge_authority)
+
 
 if __name__ == "__main__":
     unittest.main()
