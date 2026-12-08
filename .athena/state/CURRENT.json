@@ -3,21 +3,33 @@
   "blockers": [
     {
       "task_id": "ATH-AC-05",
-      "reason": "independent review/verification at 50cde43 pending"
+      "reason": "THEMIS REQUEST CHANGES at 50cde43: B1/B2/B3"
+    },
+    {
+      "task_id": "ATH-AC-08",
+      "reason": "B1/B2"
+    },
+    {
+      "task_id": "ATH-AC-11",
+      "reason": "B3"
+    },
+    {
+      "task_id": "ATH-AC-10",
+      "reason": "task-status clobber + selector"
     },
     {
       "task_id": "ATH-AC-09",
-      "reason": "ARGUS signals computed from unobserved lifecycle"
+      "reason": "ARGUS signals unobserved lifecycle"
     }
   ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
+  "end_sha": "65d23959901a1b1f4933e6e220c91a4c95d3c357",
   "execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8c99bcf5-e158-4523-9304-63cc15480ff8/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1207Z-c4d1e0.md",
-  "next_recommended_action": "Obtain independent THEMIS review and APOLLO verification bound to 50cde43 (ATH-AC-05); then address ATH-AC-09 (ARGUS signals). OD-10 remains OPEN; no merge.",
-  "notes": "Implemented completion gate (ATH-AC-08), string-blocker normalization (ATH-AC-07), delegation selector (ATH-AC-10), lock force_release (ATH-AC-11) with 7 new regression tests. 128 tests OK. Reclaimed stale lock from dead PID 72740 (lease expired). No self-merge; no independent review run this UoW.",
-  "objective": "close remaining PR #81 acceptance gaps: implement ATH-AC-07/08/10/11 with regression tests, then independent THEMIS/APOLLO at new SHA",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8c99bcf5-e158-4523-9304-63cc15480ff8/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1207Z-c4d1e0-recheck.md",
+  "next_recommended_action": "Fix THEMIS blockers B1 (ATH-AC-12), B2 (ATH-AC-13), B3 (ATH-AC-14) with negative tests, then request a fresh THEMIS review and APOLLO verification at the new SHA. OD-10 OPEN; no merge.",
+  "notes": "Independent THEMIS (bb1ec28f) and APOLLO (56ec8043) ran at 50cde43. APOLLO: 128/128 tests, experiment 10/10. THEMIS: REQUEST CHANGES (B1/B2/B3 + majors). ATH-AC-08/10/11 reopened; ATH-AC-05 stays BLOCKED; ATH-AC-12..17 added. Evidence in docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
+  "objective": "implement ATH-AC-07/08/10/11; obtain independent THEMIS/APOLLO at the new SHA",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "8f522c227e130c4cb7cbe7b2ca5e362ca4a122d4",
@@ -25,5 +37,6 @@
   "task_status": null,
   "uow_deadline": "2026-12-08T11:58:31.395942+00:00",
   "uow_start": "2026-12-08T11:33:31.395942+00:00",
-  "updated_at": "2026-12-08T12:08:19.225824+00:00"
+  "updated_at": "2026-12-08T12:16:35.007335+00:00",
+  "reviewed_sha": "50cde43b93a5034bf9140513e37fffe837df1f61"
 }

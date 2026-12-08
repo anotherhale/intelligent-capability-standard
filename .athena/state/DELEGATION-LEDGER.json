@@ -78,8 +78,44 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-05"
+    },
+    {
+      "parent_execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+      "task_id": "ATH-AC-05",
+      "delegated_at": "2026-12-08T12:15:00+00:00",
+      "deadline": "2026-12-08T12:35:00+00:00",
+      "incorporated": true,
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md"
+      ],
+      "skill": "themis-independent-pr-review",
+      "child_execution_id": "bb1ec28f-2988-4888-a4d5-75d76e0fd872",
+      "objective": "independent adversarial review of 50cde43 against ATH-AC-07/08/10/11",
+      "result_status": "SUCCEEDED",
+      "deliverable_refs": [
+        "THEMIS verdict REQUEST CHANGES at 50cde43; blockers B1/B2/B3; 128 tests OK"
+      ],
+      "notes": "fresh conversation, not the implementer; read-only; reviewed SHA confirmed"
+    },
+    {
+      "parent_execution_id": "ATHENA-ICS-20261208T1207Z-c4d1e0",
+      "task_id": "ATH-AC-05",
+      "delegated_at": "2026-12-08T12:15:00+00:00",
+      "deadline": "2026-12-08T12:35:00+00:00",
+      "incorporated": true,
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md"
+      ],
+      "skill": "apollo-verification",
+      "child_execution_id": "56ec8043-98d0-4804-990c-0fc47abb7fb6",
+      "objective": "independent verification of 50cde43 against AC-01..AC-08",
+      "result_status": "SUCCEEDED",
+      "deliverable_refs": [
+        "APOLLO VERIFIED execution evidence for 50cde43; 128/128 tests; experiment 10/10; CLI 19 subcommands"
+      ],
+      "notes": "fresh conversation; SHA matched; .athena unmutated; gaps listed"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T11:37:08.926318+00:00"
+  "updated_at": "2026-12-08T12:16:35.007335+00:00"
 }
