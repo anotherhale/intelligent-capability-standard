@@ -254,7 +254,31 @@
       "status": "READY",
       "task_id": "ATH-AC-10",
       "updated_at": "2026-12-08T11:39:42.252448+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "finish (and run) release the lock on every exit path, including error paths",
+        "a release subcommand exists so an operator can clear a lock left by a dead invocation",
+        "regression test: after finish, the lock file records a released state and a fresh begin succeeds without takeover"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T11:41:20.569661+00:00",
+      "dependencies": [],
+      "description": "The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "release the lock in finish and add an explicit release command",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "READY",
+      "task_id": "ATH-AC-11",
+      "updated_at": "2026-12-08T11:41:20.570352+00:00"
     }
   ],
-  "updated_at": "2026-12-08T11:39:42.252483+00:00"
+  "updated_at": "2026-12-08T11:41:20.570386+00:00"
 }
