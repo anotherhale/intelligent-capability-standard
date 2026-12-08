@@ -113,7 +113,7 @@ recorded verification strategy. All are `proposed` pending ADR-0007 approval.
 | `SPC` | WS-03 Capability specification | 000 | none allocated yet |
 | `RLM` | WS-04 Realization and declaration | 000 | none allocated yet |
 | `PRF` | WS-05 Profiles and composition | 000 | none allocated yet |
-| `ASR` | WS-06 Assurance and conformance | 000 | none allocated yet |
+| `ASR` | WS-06 Assurance and conformance | 000 | none allocated yet; ICS capability-conformance scoped only (D-014 — IEC evolution-framework conformance requirements live in IEC, not here) |
 | `XC` | Cross-cutting | 010 | ICS-XC-001 to ICS-XC-010 defined above |
 
 The high-water mark is the highest number currently allocated in an area. New allocations
