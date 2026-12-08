@@ -1,20 +1,22 @@
 {
   "budget": {},
   "execution_id": null,
-  "generated_at": "2026-12-08T15:32:33.760463+00:00",
+  "generated_at": "2026-12-08T16:32:02.099111+00:00",
   "health": "BLOCKED",
   "progress": {
     "delegations": 4,
-    "events": 102,
+    "events": 115,
     "finished": 3,
     "phase_changes": 0
   },
   "severe_events": [
-    "DELEGATION_FAILED"
+    "DELEGATION_FAILED",
+    "RESOURCE_BLOCKED",
+    "UOW_BLOCKED"
   ],
   "stagnation": {
-    "last_event_at": "2026-12-08T15:32:33.174490+00:00",
-    "seconds_since_last_event": 0.586,
+    "last_event_at": "2026-12-08T16:32:02.017908+00:00",
+    "seconds_since_last_event": 0.081,
     "stagnant": false
   }
 }

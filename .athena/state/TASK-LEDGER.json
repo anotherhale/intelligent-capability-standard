@@ -148,77 +148,43 @@
     "156 tests OK at f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52; stdlib-only confirmed; no shell injection",
     "review recorded at f17f4ab",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff."
    ],
-   "last_execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
-   "next_action": "Complete; evidence bound to aa61eff.",
+   "last_execution_id": "ATHENA-ICS-20261208T1637Z-manual",
+   "next_action": "Address THEMIS blocking findings at aa61eff (enforce SHA binding in review/verify/complete; invalidate stale evidence on HEAD change), then fresh THEMIS + APOLLO at the new SHA.",
    "objective_alignment": "",
    "origin": "",
    "priority": 1,
    "reviews": [
     {
-     "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
-     "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
-     "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-     "note": "Overall THEMIS review of 3684f9f15db74d0820030654ab8b6714da667483: REQUEST CHANGES. B1/B2/AC-15/16/17 PASS; B3 (ATH-AC-14) and AC-09 FAIL. APOLLO VERIFIED (execution evidence). See docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-     "recorded_at": "2026-12-08T13:11:02Z",
-     "reviewer": "themis-independent-pr-review",
-     "skill": "themis-independent-pr-review",
-     "verdict": "CHANGES_REQUESTED"
-    },
-    {
      "artifact_author_skill": "hephaestus-engineering",
-     "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+     "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
      "evidence": [
-      "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+      "docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md"
      ],
-     "execution_id": null,
-     "recorded_at": "2026-12-08T14:11:43.233951+00:00",
-     "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+     "execution_id": "209e64b2-3105-42ba-887b-fd0072e53777",
+     "recorded_at": "2026-12-08T16:37:50.131898+00:00",
+     "reviewed_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
      "reviewer_skill": "themis-independent-pr-review",
      "verdict": "REQUEST CHANGES"
-    },
-    {
-     "artifact_author_skill": "hephaestus-engineering",
-     "artifact_sha": "f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52",
-     "evidence": [
-      "blocking: delegation.py:261 expire_stale unguarded _parse_iso(deadline) -> ValueError on legacy '' deadline aborts finish() (CURRENT stays RUNNING)",
-      "non-blocking: DELEGATION_RESULT cross-execution attribution uses CURRENT not --parent-execution-id (uow.py:447-453)",
-      "non-blocking: effective idempotency key includes child_execution_id (state.py:565-588)",
-      "non-blocking: test_cli.py:246 second begin DEFERRED so test does not exercise distinct CURRENT",
-      "non-blocking: no B-1 attribution tests for review/verify/complete/delegate; cmd_observe does not adopt CURRENT",
-      "non-blocking: adopt_active_execution does not require CURRENT.status==RUNNING (uow.py:118-132)",
-      "non-blocking: two consecutive runs re-dispatch same task (delegation.py:242-265)",
-      "non-blocking: find/add idempotency not atomic across read-modify-write (state.py:573-608)",
-      "156 tests OK at f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52; stdlib-only confirmed; no shell injection"
-     ],
-     "execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
-     "recorded_at": "2026-12-08T14:51:14.065652+00:00",
-     "reviewed_sha": "f17f4abd7da5b88b4e3a3c12ed57c6a593eaea52",
-     "reviewer_skill": "themis-independent-pr-review",
-     "verdict": "REQUEST_CHANGES"
-    },
-    {
-     "skill": "themis-independent-pr-review",
-     "execution_id": "8e887bb2-bd15-45e7-8811-b52f12c4d361",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent read-only review; 158 tests OK; no blocking findings."
     }
    ],
-   "status": "COMPLETE",
+   "status": "IN_PROGRESS",
    "task_id": "ATH-AC-05",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:37:50.131898+00:00",
    "verifications": [
     {
-     "skill": "apollo-verification",
-     "execution_id": "055420c5-d142-4b5a-848f-8793b1b16515",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "tests_run": 158,
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent verification; compileall exit 0; ATH-AC-20 legacy-empty-deadline harness 14/14; no absolute-path leakage."
+     "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
+     "completed_criteria": [],
+     "evidence": [
+      "docs/planning/athena-evidence/2026-12-08T1637Z-APOLLO-VERIFY-aa61eff.md"
+     ],
+     "execution_id": "a4160804-9754-4d6d-9f34-f6dfa5ec7067",
+     "recorded_at": "2026-12-08T16:37:50.131898+00:00",
+     "verdict": "VERIFIED",
+     "verified_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
+     "verifier_skill": "apollo-verification"
     }
    ]
   },
@@ -314,10 +280,11 @@
     "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)",
     "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
     "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
-    "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+    "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
+    "THEMIS review at aa61eff (2026-12-08T1637Z) blocking finding: record_review/record_verification only compare caller-supplied strings; complete_task never compares artifact_sha to live HEAD; recovery does not invalidate stale evidence. See docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-   "next_action": "address review findings: REQUEST CHANGES",
+   "next_action": "Add SHA-binding enforcement: reject review/verify/complete when artifact_sha != live repo HEAD (or recorded artifact), and invalidate task review/verification on HEAD change during recovery; regression tests.",
    "objective_alignment": "",
    "origin": "",
    "priority": 1,
@@ -337,7 +304,7 @@
    ],
    "status": "IN_PROGRESS",
    "task_id": "ATH-AC-08",
-   "updated_at": "2026-12-08T14:11:47.664898+00:00",
+   "updated_at": "2026-12-08T16:37:50.131898+00:00",
    "verifications": []
   },
   {
@@ -529,30 +496,12 @@
      "reviewer": "themis-independent-pr-review",
      "skill": "themis-independent-pr-review",
      "verdict": "PASS"
-    },
-    {
-     "skill": "themis-independent-pr-review",
-     "execution_id": "8e887bb2-bd15-45e7-8811-b52f12c4d361",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent read-only review; 158 tests OK; no blocking findings."
     }
    ],
    "status": "COMPLETE",
    "task_id": "ATH-AC-12",
    "updated_at": "2026-12-08T15:18:11.441580+00:00",
-   "verifications": [
-    {
-     "skill": "apollo-verification",
-     "execution_id": "055420c5-d142-4b5a-848f-8793b1b16515",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "tests_run": 158,
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent verification; compileall exit 0; ATH-AC-20 legacy-empty-deadline harness 14/14; no absolute-path leakage."
-    }
-   ]
+   "verifications": []
   },
   {
    "acceptance_criteria": [
@@ -592,30 +541,12 @@
      "reviewer": "themis-independent-pr-review",
      "skill": "themis-independent-pr-review",
      "verdict": "PASS"
-    },
-    {
-     "skill": "themis-independent-pr-review",
-     "execution_id": "8e887bb2-bd15-45e7-8811-b52f12c4d361",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent read-only review; 158 tests OK; no blocking findings."
     }
    ],
    "status": "COMPLETE",
    "task_id": "ATH-AC-13",
    "updated_at": "2026-12-08T15:18:11.441580+00:00",
-   "verifications": [
-    {
-     "skill": "apollo-verification",
-     "execution_id": "055420c5-d142-4b5a-848f-8793b1b16515",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "tests_run": 158,
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent verification; compileall exit 0; ATH-AC-20 legacy-empty-deadline harness 14/14; no absolute-path leakage."
-    }
-   ]
+   "verifications": []
   },
   {
    "acceptance_criteria": [
@@ -1014,38 +945,126 @@
     "Full suite: 158 tests OK (156 baseline + 2 regressions for legacy empty deadline).",
     "Independent re-review/re-verify requested: THEMIS 56c05371-e096-42df-b357-3fea597d363f, APOLLO f5bb3803-c5c7-4731-b5ce-03b865434483",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "AUDIT 2026-12-08T1637Z: prior COMPLETE relied on unsubstantiated review rows; demoted to AWAITING_REVIEW. APOLLO VERIFIED the engine at aa61eff independently."
    ],
-   "last_execution_id": "ATHENA-ICS-20261208T1507Z-16bd44",
-   "next_action": "Complete. Integration remains disabled (OD-10 open).",
+   "last_execution_id": "ATHENA-ICS-20261208T1637Z-manual",
+   "next_action": "APOLLO VERIFIED at aa61eff; a THEMIS review specific to this fix is still outstanding (overall THEMIS verdict at aa61eff is REQUEST CHANGES).",
    "objective_alignment": "durable state persistence / finish-must-checkpoint contract",
    "origin": "THEMIS review f17f4ab blocking finding",
    "priority": 1,
-   "reviews": [
-    {
-     "skill": "themis-independent-pr-review",
-     "execution_id": "8e887bb2-bd15-45e7-8811-b52f12c4d361",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent read-only review; 158 tests OK; no blocking findings."
-    }
-   ],
-   "status": "COMPLETE",
+   "reviews": [],
+   "status": "AWAITING_REVIEW",
    "task_id": "ATH-AC-20",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:37:50.131898+00:00",
    "verifications": [
     {
-     "skill": "apollo-verification",
-     "execution_id": "055420c5-d142-4b5a-848f-8793b1b16515",
-     "verdict": "PASS",
-     "sha": "aa61effd541af116ea61c1c063ef4549109f225c",
-     "tests_run": 158,
-     "at": "2026-12-08T15:18:11.441580+00:00",
-     "note": "Independent verification; compileall exit 0; ATH-AC-20 legacy-empty-deadline harness 14/14; no absolute-path leakage."
+     "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
+     "completed_criteria": [],
+     "evidence": [
+      "docs/planning/athena-evidence/2026-12-08T1637Z-APOLLO-VERIFY-aa61eff.md"
+     ],
+     "execution_id": "a4160804-9754-4d6d-9f34-f6dfa5ec7067",
+     "recorded_at": "2026-12-08T16:37:50.131898+00:00",
+     "verdict": "VERIFIED",
+     "verified_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
+     "verifier_skill": "apollo-verification"
     }
    ]
+  },
+  {
+   "acceptance_criteria": [
+    "record_review and record_verification reject artifact_sha that is not the live repo HEAD (or an explicitly recorded artifact SHA)",
+    "complete_task refuses when artifact_sha != live HEAD",
+    "recovery marks or expires task reviews/verifications when HEAD changed since they were recorded",
+    "regression tests reproduce the stale-SHA completion path and fail against the current code"
+   ],
+   "artifact_author_skill": null,
+   "artifact_sha": null,
+   "assigned_skill": "hephaestus-engineering",
+   "attempts": 0,
+   "blocker": null,
+   "completed_criteria": [],
+   "created_at": "2026-12-08T16:37:50.131898+00:00",
+   "dependencies": [
+    "ATH-AC-08"
+   ],
+   "description": "Enforce SHA binding: completion/review/verification must reject a SHA that is not the live HEAD, and recovery must invalidate stale evidence on HEAD change",
+   "evidence": [
+    "docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md"
+   ],
+   "last_execution_id": null,
+   "next_action": "Implement SHA-binding enforcement per THEMIS aa61eff blocking finding; regression tests.",
+   "objective_alignment": "SHA-bound assurance and truthful run status",
+   "origin": "THEMIS review aa61eff",
+   "priority": 1,
+   "reviews": [],
+   "status": "READY",
+   "task_id": "ATH-AC-21",
+   "updated_at": "2026-12-08T16:37:50.131898+00:00",
+   "verifications": []
+  },
+  {
+   "acceptance_criteria": [
+    "run exits with a non-success status when resources block mid-run",
+    "run-path resource check passes the active delegation count",
+    "regression tests cover mid-run block status and child-count enforcement"
+   ],
+   "artifact_author_skill": null,
+   "artifact_sha": null,
+   "assigned_skill": "hephaestus-engineering",
+   "attempts": 0,
+   "blocker": null,
+   "completed_criteria": [],
+   "created_at": "2026-12-08T16:37:50.131898+00:00",
+   "dependencies": [
+    "ATH-AC-08"
+   ],
+   "description": "A mid-run resource block must not report COMPLETE; run-path resource check must include active child count",
+   "evidence": [
+    "docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md"
+   ],
+   "last_execution_id": null,
+   "next_action": "Fix run status on mid-run resource block and child-count check per THEMIS aa61eff non-blocking findings.",
+   "objective_alignment": "SHA-bound assurance and truthful run status",
+   "origin": "THEMIS review aa61eff",
+   "priority": 2,
+   "reviews": [],
+   "status": "READY",
+   "task_id": "ATH-AC-22",
+   "updated_at": "2026-12-08T16:37:50.131898+00:00",
+   "verifications": []
+  },
+  {
+   "acceptance_criteria": [
+    "_assert_completion_evidence rejects a passing review whose reviewer_skill is not THEMIS",
+    "regression test appends a non-THEMIS passing review and asserts completion fails"
+   ],
+   "artifact_author_skill": null,
+   "artifact_sha": null,
+   "assigned_skill": "hephaestus-engineering",
+   "attempts": 0,
+   "blocker": null,
+   "completed_criteria": [],
+   "created_at": "2026-12-08T16:37:50.131898+00:00",
+   "dependencies": [
+    "ATH-AC-08"
+   ],
+   "description": "Completion evidence must require reviewer_skill == themis-independent-pr-review",
+   "evidence": [
+    "docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md"
+   ],
+   "last_execution_id": null,
+   "next_action": "Harden completion gate to require THEMIS as reviewer.",
+   "objective_alignment": "SHA-bound assurance and truthful run status",
+   "origin": "THEMIS review aa61eff",
+   "priority": 3,
+   "reviews": [],
+   "status": "READY",
+   "task_id": "ATH-AC-23",
+   "updated_at": "2026-12-08T16:37:50.131898+00:00",
+   "verifications": []
   }
  ],
- "updated_at": "2026-12-08T15:18:11.441580+00:00"
+ "updated_at": "2026-12-08T16:37:50.131898+00:00"
 }
