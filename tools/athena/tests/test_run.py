@@ -49,6 +49,30 @@ class _LateBlockingResources:
         )
 
 
+class _OverrunResources:
+    """Safe at begin(), then advances the clock past the budget on the mid-run check.
+
+    Simulates a run whose work overruns its watchdog budget before completion is
+    judged, without raising from check(): the deadline verdict must still trip.
+    """
+
+    def __init__(self, clock, budget_seconds):
+        self.clock = clock
+        self.budget_seconds = budget_seconds
+        self.calls = 0
+
+    def check(self, workspace=None, active_children=0):
+        self.calls += 1
+        if self.calls > 1:
+            self.clock.advance(self.budget_seconds + 1)
+        return ResourceReport(
+            free_disk_mb=100_000,
+            workspace_mb=1,
+            memory_percent=10,
+            active_children=active_children,
+        )
+
+
 class _RecordingResources:
     def __init__(self):
         self.active_children: list[int] = []
@@ -147,6 +171,34 @@ class RunTests(unittest.TestCase):
         ]
         self.assertIn("DELEGATION_FAILED", events)
         self.assertIn("failed", report["dispatched"])
+        self.assertEqual(report["signals"]["health"], "BLOCKED")
+
+    def test_budget_overrun_never_reports_complete(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        budget = 600
+        controller = RunController(
+            self.config,
+            clock=self.clock,
+            uow=UnitOfWork(
+                self.config,
+                clock=self.clock,
+                repo=StubRepo(),
+                resources=_OverrunResources(self.clock, budget),
+            ),
+            reconciler=_FakeReconciler(),
+        )
+        report = controller.run(objective="overrun", budget_seconds=budget)
+        self.assertNotEqual(report["status"], "COMPLETE")
+        self.assertEqual(report["status"], "RUN_DEADLINE_EXCEEDED")
+        self.assertGreaterEqual(report["elapsed_seconds"], budget)
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("RUN_DEADLINE_EXCEEDED", events)
         self.assertEqual(report["signals"]["health"], "BLOCKED")
 
     def test_run_defers_when_lock_is_held(self):

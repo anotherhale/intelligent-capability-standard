@@ -269,10 +269,26 @@ class RunController:
         )
         report["finish"] = finish
         report["phases"].append({"phase": "CHECKPOINT", "status": "done"})
-        # A resource block detected mid-run must not be reported as a productive
-        # COMPLETE run; dispatch was skipped, so surface BLOCKED.
+        # The completion verdict must reflect whether the bounded run stayed within
+        # its budget. A run whose watchdog expired must never report a productive
+        # status (COMPLETE, or even BLOCKED): the deadline breach is the more severe
+        # truth. Detect it here, at the single completion point, in addition to the
+        # earlier check() calls at reconciliation and dispatch.
         blocked = bool(resources["blockers"])
-        report["status"] = "BLOCKED" if blocked else "COMPLETE"
+        if self.watchdog.expired:
+            report["status"] = "RUN_DEADLINE_EXCEEDED"
+            self.observability.emit(
+                "RUN_DEADLINE_EXCEEDED",
+                execution_id=execution_id,
+                phase="completion",
+                reason="watchdog expired before the run reported completion",
+                elapsed_seconds=round(self.watchdog.elapsed_seconds(), 3),
+                budget_seconds=self.watchdog.budget_seconds,
+            )
+        elif blocked:
+            report["status"] = "BLOCKED"
+        else:
+            report["status"] = "COMPLETE"
         report["elapsed_seconds"] = round(self.watchdog.elapsed_seconds(), 3)
         report["signals"] = self.observability.signals(
             execution_id=execution_id, watchdog=self.watchdog
