@@ -1,11 +1,11 @@
 {
   "budget": {},
   "execution_id": null,
-  "generated_at": "2026-12-08T16:32:02.099111+00:00",
+  "generated_at": "2026-12-08T17:08:26.578942+00:00",
   "health": "BLOCKED",
   "progress": {
     "delegations": 4,
-    "events": 115,
+    "events": 116,
     "finished": 3,
     "phase_changes": 0
   },
@@ -15,8 +15,8 @@
     "UOW_BLOCKED"
   ],
   "stagnation": {
-    "last_event_at": "2026-12-08T16:32:02.017908+00:00",
-    "seconds_since_last_event": 0.081,
+    "last_event_at": "2026-12-08T17:08:26.499198+00:00",
+    "seconds_since_last_event": 0.08,
     "stagnant": false
   }
 }
