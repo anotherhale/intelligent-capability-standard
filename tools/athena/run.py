@@ -62,18 +62,31 @@ class RunController:
             )
         return results
 
-    def _contract_for(self, task: st.Task, parent_deadline: str) -> DelegationContract:
+    def _contract_for(
+        self,
+        task: st.Task,
+        parent_deadline: str,
+        artifact_sha: str | None = None,
+    ) -> DelegationContract:
+        objective = task.description
+        evidence = ["result report", "artifact reference"]
+        if artifact_sha:
+            objective = f"{task.description} (artifact {artifact_sha})"
+            evidence = [
+                f"result report bound to {artifact_sha}",
+                f"artifact reference {artifact_sha}",
+            ]
         return DelegationContract(
             task_id=task.task_id,
             skill=task.assigned_skill,
-            objective=task.description,
+            objective=objective,
             scope=task.acceptance_criteria or ["bounded task scope"],
             inputs=list(task.dependencies),
             dependencies=list(task.dependencies),
             deliverables=[f"result for {task.task_id}"],
             acceptance_criteria=task.acceptance_criteria or ["task objective met"],
             deadline=parent_deadline,
-            required_evidence=["result report", "artifact reference"],
+            required_evidence=evidence,
             reporting_format="markdown",
         )
 
@@ -189,7 +202,10 @@ class RunController:
             try:
                 self.watchdog.check("dispatch")
                 self.uow.adopt_task(task.task_id)
-                contract = self._contract_for(task, begin.state.uow_deadline)
+                artifact_sha = self.uow.repo.capture().head_sha
+                contract = self._contract_for(
+                    task, begin.state.uow_deadline, artifact_sha
+                )
                 delegation = self.uow.delegate(contract)
                 dispatched = delegation.to_dict()
                 self.observability.emit(

@@ -54,6 +54,15 @@ class RunTests(unittest.TestCase):
         self.assertEqual({item["skill"] for item in probe}, set(PANTHEON_SKILLS))
         self.assertTrue(all(item["dispatchable"] for item in probe))
 
+    def test_dispatch_contract_binds_artifact_sha(self):
+        controller = self._controller()
+        task = make_task("T1", assigned_skill="hephaestus-engineering", status="READY")
+        deadline = (self.clock.now() + timedelta(minutes=10)).isoformat()
+        sha = StubRepo().state.head_sha
+        contract = controller._contract_for(task, deadline, sha)
+        self.assertIn(sha, contract.objective)
+        self.assertTrue(any(sha in item for item in contract.required_evidence))
+
     def test_run_dispatches_selected_task_and_checkpoints(self):
         seed_tasks(
             self.store,
