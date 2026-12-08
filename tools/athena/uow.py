@@ -600,6 +600,15 @@ class UnitOfWork:
             ),
             None,
         )
+        if review is None:
+            raise StateError(
+                f"cannot complete {task_id}; no passing review is recorded for {artifact_sha}"
+            )
+        if verification is None:
+            raise StateError(
+                f"cannot complete {task_id}; no passing APOLLO verification is recorded "
+                f"for {artifact_sha}"
+            )
         updated = self.store.tasks.transition(
             task_id,
             st.COMPLETE,
