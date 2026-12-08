@@ -1,32 +1,48 @@
 {
   "active_delegations": [
     {
-      "conversation": "1353c14b-b70b-4a68-b36c-a8158e268a3d",
-      "sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "child_execution_id": null,
+      "deadline": "2026-12-08T11:12:58.023226+00:00",
+      "delegated_at": "2026-12-08T10:48:00.556651+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "THEMIS independent review and APOLLO verification of a4544be",
+      "parent_execution_id": "ATHENA-ICS-20261208T1047Z-7d5e6d",
+      "result_status": "PENDING",
       "skill": "themis-independent-pr-review",
-      "state": "running"
+      "task_id": "ATH-AC-05"
     },
     {
-      "conversation": "27d2630a-5ac8-4f33-b416-a1be8bd0e8e3",
-      "sha": "cc7bb789a1e68b4cc2f8f916175305c043dafe36",
+      "child_execution_id": null,
+      "deadline": "2026-12-08T11:14:06.727899+00:00",
+      "delegated_at": "2026-12-08T10:49:08.851857+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "THEMIS independent review and APOLLO verification of a4544be (artifact 562fa9a55c4e40c1552a0bb90962d97b0457d252)",
+      "parent_execution_id": "ATHENA-ICS-20261208T1049Z-f953c1",
+      "result_status": "PENDING",
       "skill": "themis-independent-pr-review",
-      "state": "running"
+      "task_id": "ATH-AC-05"
     }
   ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
-  "current_task_id": "ATH-AC-06",
-  "end_sha": "cc7bb789a1e68b4cc2f8f916175305c043dafe36",
-  "execution_id": "ATHENA-ICS-20261208T1045Z-b7c1e2",
-  "last_checkpoint": ".athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1045Z-b7c1e2.md",
-  "next_recommended_action": "collect THEMIS verdicts for a4544be and cc7bb789, then APOLLO verification at cc7bb789",
+  "current_task_id": "ATH-AC-05",
+  "end_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
+  "execution_id": "ATHENA-ICS-20261208T1049Z-f953c1",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/d193caf3-e821-4d1e-a83e-64ad9a10834f/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1049Z-f953c1.md",
+  "next_recommended_action": "await result from themis-independent-pr-review",
   "objective": "close PR #81 acceptance gaps",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+  "start_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
   "status": "FINISHED",
-  "task_status": "AWAITING_REVIEW",
-  "uow_deadline": "2026-12-08T10:30:26.379873+00:00",
-  "uow_start": "2026-12-08T10:05:26.379873+00:00",
-  "updated_at": "2026-12-08T10:41:33.483563+00:00"
+  "task_status": "PARTIALLY_COMPLETE",
+  "uow_deadline": "2026-12-08T11:14:06.727899+00:00",
+  "uow_start": "2026-12-08T10:49:06.727899+00:00",
+  "updated_at": "2026-12-08T10:49:08.912740+00:00"
 }

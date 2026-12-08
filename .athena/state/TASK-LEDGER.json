@@ -101,9 +101,9 @@
       "acceptance_criteria": [
         "fresh review+verification bound to exact SHA"
       ],
-      "artifact_sha": null,
+      "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "themis-independent-pr-review",
-      "attempts": 3,
+      "attempts": 7,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
@@ -112,38 +112,40 @@
       "evidence": [
         "APOLLO conversation e4f660e1-3185-4332-8672-dda64934f85b: 110 tests OK, athena skills 9/9, experiment 11/11, reconcile live+offline, run COMPLETE, observe health OK, resource BLOCKED path; gaps: watchdog budget {} when unset, AC-05 labels, cosmetic CLI"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
-      "next_action": "THEMIS review at a4544be in flight; delta review at cc7bb789 launched",
+      "last_execution_id": "ATHENA-ICS-20261208T1049Z-f953c1",
+      "next_action": "dispatch themis-independent-pr-review and apollo-verification against 562fa9a",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "status": "IN_PROGRESS",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T10:39:38.550094+00:00"
+      "updated_at": "2026-12-08T10:49:32.315411+00:00"
     },
     {
       "acceptance_criteria": [
         "AthenaConfig.load raises ConfigError for merge_authority in .athena/config.json or env",
         "regression tests cover env, config-file and explicit-false cases"
       ],
-      "artifact_sha": null,
+      "artifact_sha": "cc7bb789a1e68b4cc2f8f916175305c043dafe36",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:39:35.463419+00:00",
       "dependencies": [],
       "description": "Close merge-authority bypass: config file and ATHENA_MERGE_AUTHORITY must not grant merge_authority",
-      "evidence": [],
+      "evidence": [
+        "merge authority closed to config/env; 121 tests OK at 562fa9a"
+      ],
       "last_execution_id": null,
       "next_action": "obtain THEMIS delta review at cc7bb789",
       "objective_alignment": "OD-10 OPEN: execution never creates authority",
       "origin": "independent probe during ATH-AC-05 verification",
       "priority": 1,
-      "status": "DISCOVERED",
+      "status": "COMPLETE",
       "task_id": "ATH-AC-06",
-      "updated_at": "2026-12-08T10:39:35.463671+00:00"
+      "updated_at": "2026-12-08T10:49:35.584270+00:00"
     }
   ],
-  "updated_at": "2026-12-08T10:39:38.550280+00:00"
+  "updated_at": "2026-12-08T10:49:35.584292+00:00"
 }
