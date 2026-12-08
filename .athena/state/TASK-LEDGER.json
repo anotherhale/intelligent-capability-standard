@@ -5,7 +5,7 @@
       "acceptance_criteria": [
         "run enforces UoW deadline and checkpoints/releases"
       ],
-      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "athena-coordination",
       "attempts": 1,
       "blocker": null,
@@ -14,7 +14,8 @@
       "dependencies": [],
       "description": "Single bounded run entrypoint with budget watchdog",
       "evidence": [
-        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
+        "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -29,7 +30,7 @@
       "acceptance_criteria": [
         "reconcile reads PRs/issues/OD and degrades offline"
       ],
-      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "athena-coordination",
       "attempts": 1,
       "blocker": null,
@@ -38,7 +39,8 @@
       "dependencies": [],
       "description": "GitHub and owner-decision reconciliation",
       "evidence": [
-        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
+        "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -53,7 +55,7 @@
       "acceptance_criteria": [
         "observe reports health/progress/budget/stagnation"
       ],
-      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "argus-observability",
       "attempts": 1,
       "blocker": null,
@@ -62,7 +64,8 @@
       "dependencies": [],
       "description": "ARGUS observability signals and event history",
       "evidence": [
-        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
+        "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -77,7 +80,7 @@
       "acceptance_criteria": [
         "experiment proves recovery from interrupted UoW"
       ],
-      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "apollo-verification",
       "attempts": 1,
       "blocker": null,
@@ -86,7 +89,8 @@
       "dependencies": [],
       "description": "Controlled interruption/recovery experiment",
       "evidence": [
-        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
+        "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -104,20 +108,21 @@
       "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "themis-independent-pr-review",
       "attempts": 7,
-      "blocker": null,
+      "blocker": "independent delegation unavailable: no agent-server at localhost:8001 (curl exit 7); only ATHENA self-review at 562fa9a",
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
       "dependencies": [],
       "description": "THEMIS independent review and APOLLO verification of a4544be",
       "evidence": [
-        "APOLLO conversation e4f660e1-3185-4332-8672-dda64934f85b: 110 tests OK, athena skills 9/9, experiment 11/11, reconcile live+offline, run COMPLETE, observe health OK, resource BLOCKED path; gaps: watchdog budget {} when unset, AC-05 labels, cosmetic CLI"
+        "Prior independent APOLLO conversation e4f660e1-3185-4332-8672-dda64934f85b verified a4544be (110 tests) \u2014 STALE for 562fa9a",
+        "Self-performed APOLLO verification + THEMIS review at 562fa9a; NOT independent: docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1049Z-f953c1",
-      "next_action": "dispatch themis-independent-pr-review and apollo-verification against 562fa9a",
+      "next_action": "delegate themis-independent-pr-review and apollo-verification from separate agents at 562fa9a; restructure AC-05 per finding F3",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-05",
       "updated_at": "2026-12-08T10:49:32.315411+00:00"
     },
@@ -135,10 +140,11 @@
       "dependencies": [],
       "description": "Close merge-authority bypass: config file and ATHENA_MERGE_AUTHORITY must not grant merge_authority",
       "evidence": [
-        "merge authority closed to config/env; 121 tests OK at 562fa9a"
+        "merge authority closed to config/env; 121 tests OK at 562fa9a",
+        "delta a4544be..562fa9a self-reviewed (non-independent) at 562fa9a; independent delta review outstanding"
       ],
       "last_execution_id": null,
-      "next_action": "obtain THEMIS delta review at cc7bb789",
+      "next_action": "obtain independent THEMIS delta review for cc7bb789..562fa9a",
       "objective_alignment": "OD-10 OPEN: execution never creates authority",
       "origin": "independent probe during ATH-AC-05 verification",
       "priority": 1,
@@ -147,5 +153,5 @@
       "updated_at": "2026-12-08T10:49:35.584270+00:00"
     }
   ],
-  "updated_at": "2026-12-08T10:49:35.584292+00:00"
+  "updated_at": "2026-12-08T11:06:28.562575+00:00"
 }
