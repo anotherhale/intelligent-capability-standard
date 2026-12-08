@@ -1,23 +1,19 @@
 {
   "active_delegations": [],
-  "blockers": [
-    "ATH-AC-18 (B3): cross-process `athena begin` then `athena finish` leaves .athena/locks/ATHENA.lock HELD while finish prints released:true; READY",
-    "ATH-AC-19 (AC-09): ARGUS reports a blocked UoW as health OK; UOW_BLOCKED only in EXECUTION-HISTORY; RUN_DEADLINE_EXCEEDED/DELEGATION_FAILED never emitted; READY",
-    "Branch NOT approved: THEMIS REQUEST CHANGES at 3684f9f15db74d0820030654ab8b6714da667483; must not merge (OD-10 OPEN)"
-  ],
+  "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "3684f9f15db74d0820030654ab8b6714da667483",
-  "execution_id": "ATHENA-ICS-20261208T1305Z-a7c3",
-  "last_checkpoint": ".athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1305Z-a7c3.md",
-  "next_recommended_action": "Dispatch ATH-AC-18 (HEPHAESTUS) and ATH-AC-19 (ARGUS); on the new SHA run APOLLO verification then a fresh THEMIS review; only then record engine review+verification and complete.",
-  "objective": "Close remaining PR #81 acceptance-criteria gaps; obtain independent THEMIS review + APOLLO verification at 3684f9f; reconcile and persist durable state",
+  "end_sha": "f2951a9478b904032054a953a6fde9c6245a5abc",
+  "execution_id": "ATHENA-ICS-20261208T1340Z-61be2b",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/bfa755d1-a728-4155-966c-0e9cc8720965/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1340Z-61be2b.md",
+  "next_recommended_action": "Start independent THEMIS review and APOLLO verification against 1091b0c or later head",
+  "objective": "Remediate ATH-AC-18 (B3 cross-process lock release) and ATH-AC-19 (ARGUS observability) raised by THEMIS at 3684f9f",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "3684f9f15db74d0820030654ab8b6714da667483",
+  "start_sha": "f2951a9478b904032054a953a6fde9c6245a5abc",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-08T13:21:42+00:00",
-  "uow_start": "2026-12-08T13:11:42+00:00",
-  "updated_at": "2026-12-08T13:11:42Z"
+  "uow_deadline": "2026-12-08T14:05:52.679991+00:00",
+  "uow_start": "2026-12-08T13:40:52.679991+00:00",
+  "updated_at": "2026-12-08T13:40:59.274602+00:00"
 }
