@@ -192,7 +192,8 @@ def run_experiment() -> dict:
         )
 
         store.tasks.transition(
-            "EXP-1", st.COMPLETE, artifact_sha="b" * 40, evidence=["experiment evidence"]
+            "EXP-1", st.COMPLETE, artifact_sha="b" * 40, evidence=["experiment evidence"],
+            completion_gate=True,
         )
         check(
             "completed task is not repeated",

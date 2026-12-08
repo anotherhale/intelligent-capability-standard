@@ -246,3 +246,42 @@ class ExecutionLock:
             self._fd = None
             self._unregister()
         return info if owned else None
+
+    def force_release(self, *, reason: str = "operator release", force: bool = False) -> dict[str, Any]:
+        """Release a lock left behind by a dead invocation.
+
+        Safe by default: it refuses while a live process holds the advisory
+        lock or while the lease is still valid. ``force`` overrides the lease
+        check for a wedged holder that is known to be dead.
+        """
+        if fcntl is None:  # pragma: no cover - non-POSIX fallback
+            raise LockError("advisory locking is unavailable on this platform")
+        if not self.path.exists():
+            return {"status": "ABSENT"}
+        fd = os.open(str(self.path), os.O_RDWR)
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                if not force:
+                    raise LockError(
+                        "lock is held by a live process; refusing to release"
+                    )
+            info = self._read() or {}
+            if info.get("status") == "RELEASED":
+                return info
+            if not force and info and not self._is_stale(info, _utc(self.clock.now())):
+                raise LockError(
+                    "lock lease is still valid; pass force to override a known-dead holder"
+                )
+            info["status"] = "RELEASED"
+            info["released_at"] = _utc(self.clock.now()).isoformat()
+            info["release_reason"] = reason
+            self._write(fd, info)
+            return info
+        finally:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            except OSError:  # pragma: no cover - fd may already be unlocked
+                pass
+            os.close(fd)

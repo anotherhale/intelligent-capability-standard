@@ -153,6 +153,10 @@ class Task:
             raise StateError(f"unknown task status: {self.status}")
         if not (1 <= self.priority <= 5):
             raise StateError("priority must be between 1 (highest) and 5")
+        # Older or hand-edited ledgers may store a blocker as a bare string.
+        # Normalize on load so every consumer can treat blocker as a mapping.
+        if self.blocker is not None and not isinstance(self.blocker, dict):
+            self.blocker = {"reason": str(self.blocker)}
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -297,9 +301,15 @@ class TaskLedger:
         next_action: str | None = None,
         completed_criteria: Iterable[str] | None = None,
         assigned_skill: str | None = None,
+        completion_gate: bool = False,
     ) -> Task:
         if new_status not in TASK_STATUSES:
             raise StateError(f"unknown task status: {new_status}")
+        if new_status == COMPLETE and not completion_gate:
+            raise StateError(
+                "COMPLETE must be recorded through UnitOfWork.complete_task, which "
+                "requires an independent review and verification bound to the artifact SHA"
+            )
         tasks = self.load()
         if task_id not in tasks:
             raise StateError(f"unknown task: {task_id}")
@@ -349,7 +359,9 @@ class TaskLedger:
         for task in tasks.values():
             if task.status != BLOCKED or not task.blocker:
                 continue
-            blocker = task.blocker
+            blocker = task.blocker if isinstance(task.blocker, dict) else {
+                "reason": str(task.blocker)
+            }
             eligible = bool(blocker.get("cleared"))
             retry_after = blocker.get("retry_after")
             if retry_after:
@@ -447,16 +459,26 @@ class DelegationLedger:
         if result_status not in RESULT_STATUSES:
             raise StateError(f"unknown delegation result status: {result_status}")
         items = self.load()
-        matches = [
+        candidates = [
             d
             for d in items
             if d.task_id == task_id and d.parent_execution_id == parent_execution_id
         ]
-        if not matches:
+        if child_execution_id:
+            candidates = [
+                d for d in candidates if d.child_execution_id == child_execution_id
+            ]
+        else:
+            # Without an explicit selector, target the oldest still-pending child
+            # so recording one result never clobbers a sibling's completed row.
+            pending = [d for d in candidates if d.result_status == RESULT_PENDING]
+            candidates = pending or candidates
+        if not candidates:
             raise StateError(
                 f"no delegation for task {task_id} in execution {parent_execution_id}"
+                + (f" with child {child_execution_id}" if child_execution_id else "")
             )
-        delegation = matches[-1]
+        delegation = candidates[-1]
         delegation.result_status = result_status
         if deliverable_refs:
             delegation.deliverable_refs.extend(

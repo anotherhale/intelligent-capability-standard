@@ -426,6 +426,22 @@ class UnitOfWork:
             raise StateError("verified SHA does not match the artifact SHA")
         if not evidence:
             raise StateError("verification evidence is required")
+        task = self.store.tasks.get(task_id)
+        if verifier_skill == task.assigned_skill:
+            raise StateError(
+                f"{verifier_skill} cannot verify its own assigned task {task_id}; "
+                "the verifier must be independent of the assignee"
+            )
+        if task.status != st.AWAITING_VERIFICATION:
+            raise StateError(
+                f"cannot verify {task_id} from {task.status}; an independent review "
+                "bound to the same SHA must be recorded first"
+            )
+        if task.artifact_sha != artifact_sha:
+            raise StateError(
+                "verification must bind to the same SHA the review approved "
+                f"(reviewed {task.artifact_sha}, verifying {artifact_sha})"
+            )
         if verdict.upper() not in ("PASS", "VERIFIED", "APPROVED"):
             return self.store.tasks.transition(
                 task_id,
@@ -473,6 +489,7 @@ class UnitOfWork:
             artifact_sha=artifact_sha,
             evidence=evidence,
             next_action=None,
+            completion_gate=True,
         )
         for delegation in self.store.delegations.for_execution(self.execution_id or ""):
             if delegation.task_id == task_id and delegation.result_status == st.RESULT_SUCCEEDED:

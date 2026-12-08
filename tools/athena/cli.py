@@ -17,6 +17,7 @@ from .authority import AuthorityGuard
 from .config import AthenaConfig
 from .delegation import DelegationContract
 from .errors import AthenaError
+from .locks import ExecutionLock
 from .observability import Observability
 from .reconcile import Reconciler
 from .recovery import RecoveryService
@@ -160,6 +161,19 @@ def cmd_finish(args) -> int:
         resource_warnings=args.resource_warnings,
     )
     _print(result)
+    return 0
+
+
+def cmd_release(args) -> int:
+    config = _config(args)
+    lock = ExecutionLock(
+        config.lock_path,
+        clock=_clock(),
+        lease_seconds=config.lock_lease_seconds,
+        stale_grace_seconds=config.stale_lock_grace_seconds,
+    )
+    info = lock.force_release(reason=args.reason, force=args.force)
+    _print({"ok": True, "lock": info})
     return 0
 
 
@@ -418,6 +432,11 @@ def build_parser() -> argparse.ArgumentParser:
     finish.add_argument("--authority-exceptions", default="none")
     finish.add_argument("--resource-warnings", default="none")
     finish.set_defaults(func=cmd_finish)
+
+    release = sub.add_parser("release", help="release a lock left by a dead invocation")
+    release.add_argument("--reason", default="operator release")
+    release.add_argument("--force", action="store_true")
+    release.set_defaults(func=cmd_release)
 
     status = sub.add_parser("status", help="show current state")
     status.set_defaults(func=cmd_status)

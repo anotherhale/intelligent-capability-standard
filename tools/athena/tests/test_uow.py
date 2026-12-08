@@ -273,6 +273,16 @@ class UnitOfWorkTests(unittest.TestCase):
         uow = make_uow(self.config, self.clock)
         uow.begin()
         uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_review(
+            "T1",
+            artifact_sha="sha-1",
+            reviewed_sha="sha-1",
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: pass"],
+        )
         uow.record_verification(
             "T1",
             artifact_sha="sha-1",
@@ -284,6 +294,70 @@ class UnitOfWorkTests(unittest.TestCase):
         )
         with self.assertRaises(StateError):
             uow.complete_task("T1", artifact_sha="sha-1", evidence=["partial"])
+        uow.finish()
+
+    def test_verification_requires_prior_review(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1",
+                artifact_sha="sha-1",
+                verified_sha="sha-1",
+                verifier_skill=VERIFY,
+                verdict="PASS",
+                evidence=["no review recorded"],
+            )
+        uow.finish()
+
+    def test_assignee_cannot_verify_own_task(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                assigned_skill=VERIFY,
+                artifact_sha="sha-1",
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1",
+                artifact_sha="sha-1",
+                verified_sha="sha-1",
+                verifier_skill=VERIFY,
+                verdict="PASS",
+                evidence=["self verification"],
+            )
+        uow.finish()
+
+    def test_sibling_delegations_record_independently(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        first = uow.delegate(contract(self.clock), child_execution_id="child-1")
+        second = uow.delegate(contract(self.clock), child_execution_id="child-2")
+        self.assertNotEqual(first.child_execution_id, second.child_execution_id)
+        uow.record_delegation_result(
+            "T1", st.RESULT_SUCCEEDED, child_execution_id=first.child_execution_id
+        )
+        uow.record_delegation_result(
+            "T1", st.RESULT_FAILED, child_execution_id=second.child_execution_id
+        )
+        rows = {
+            d.child_execution_id: d.result_status
+            for d in self.store.delegations.for_execution(uow.execution_id)
+        }
+        self.assertEqual(rows[first.child_execution_id], st.RESULT_SUCCEEDED)
+        self.assertEqual(rows[second.child_execution_id], st.RESULT_FAILED)
         uow.finish()
 
     def test_finish_is_idempotent(self):

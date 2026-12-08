@@ -122,5 +122,12 @@ class CliTests(unittest.TestCase):
         self.assertIn("constitutional", payload["violation"])
 
 
+    def test_release_command_reports_absent_lock(self):
+        code, payload = self.run_cli("release", "--reason", "cli test")
+        self.assertEqual(code, 0)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["lock"]["status"], "ABSENT")
+
+
 if __name__ == "__main__":
     unittest.main()

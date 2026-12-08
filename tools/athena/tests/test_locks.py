@@ -190,6 +190,27 @@ class LockTests(unittest.TestCase):
             self.assertNotEqual(before, after)
             lock.release()
 
+    def test_force_release_clears_a_stale_dead_holder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            path.parent.mkdir(parents=True)
+            atomic_write_json(
+                path,
+                {
+                    "execution_id": "ATHENA-DEAD",
+                    "status": "HELD",
+                    "hostname": "host-a",
+                    "lease_expires_at": (
+                        clock.now() - timedelta(seconds=10)
+                    ).isoformat(),
+                },
+            )
+            lock = make_lock(path, clock, hostname="host-a")
+            released = lock.force_release(reason="test cleanup")
+            self.assertEqual(released["status"], "RELEASED")
+            self.assertEqual(lock.holder()["status"], "RELEASED")
+
 
 if __name__ == "__main__":
     unittest.main()

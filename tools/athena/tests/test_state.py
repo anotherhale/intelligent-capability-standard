@@ -32,7 +32,7 @@ class TaskTransitionTests(unittest.TestCase):
 
     def test_completed_task_cannot_be_reopened(self):
         seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
-        self.store.tasks.transition("T1", st.COMPLETE)
+        self.store.tasks.transition("T1", st.COMPLETE, completion_gate=True)
         with self.assertRaises(StateError):
             self.store.tasks.transition("T1", st.READY)
 
@@ -40,6 +40,24 @@ class TaskTransitionTests(unittest.TestCase):
         seed_tasks(self.store, make_task("T1", status=st.COMPLETE))
         with self.assertRaises(StateError):
             self.store.tasks.upsert(make_task("T1", status=st.READY))
+
+    def test_transition_to_complete_is_rejected_without_completion_gate(self):
+        seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
+        with self.assertRaises(StateError):
+            self.store.tasks.transition("T1", st.COMPLETE)
+        task = self.store.tasks.transition("T1", st.COMPLETE, completion_gate=True)
+        self.assertEqual(task.status, st.COMPLETE)
+
+    def test_string_blocker_is_normalized_and_reconsidered(self):
+        seed_tasks(
+            self.store,
+            make_task("B", status=st.BLOCKED, blocker="waiting on owner"),
+        )
+        self.assertEqual(
+            self.store.tasks.get("B").blocker, {"reason": "waiting on owner"}
+        )
+        self.assertEqual(self.store.tasks.reconsider_blocked(FakeClock().now()), [])
+        self.assertIsNone(self.store.tasks.select_next(FakeClock().now()))
 
     def test_unknown_status_is_rejected(self):
         with self.assertRaises(StateError):
@@ -64,7 +82,7 @@ class EligibilityAndSelectionTests(unittest.TestCase):
         )
         selected = self.store.tasks.select_next(self.clock.now())
         self.assertEqual(selected.task_id, "DEP")
-        self.store.tasks.transition("DEP", st.COMPLETE)
+        self.store.tasks.transition("DEP", st.COMPLETE, completion_gate=True)
         selected = self.store.tasks.select_next(self.clock.now())
         self.assertEqual(selected.task_id, "CHILD")
 
@@ -121,7 +139,7 @@ class EligibilityAndSelectionTests(unittest.TestCase):
             ),
         )
         self.clock.advance(60)
-        self.store.tasks.transition("DEP", st.COMPLETE)
+        self.store.tasks.transition("DEP", st.COMPLETE, completion_gate=True)
         revived = self.store.tasks.reconsider_blocked(self.clock.now())
         self.assertIn("WAITER", revived)
 
