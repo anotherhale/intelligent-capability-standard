@@ -1,10 +1,7 @@
 # OD-05 Decision Brief — Controlled-Vocabulary Governance, Extension and Deprecation
 
 > **Status:** Informative decision brief. Prepared by METIS (planning) with PROMETHEUS
-> (research) input during an ATHENA coordination run. **This document does not take a
-> decision.** It records options and a recorded recommendation so the owner can choose. No
-> text here is an ICS requirement, and no option is selected until the owner records a choice
-> on issue #21 and a dated `D-nnn` entry is added to [`docs/DECISIONS.md`](../../DECISIONS.md).
+> (research) input during an ATHENA coordination run. **This document remains an informative decision brief and is not itself normative. The owner recorded decisions on issue #21 on 2026-12-07; the accepted directions and remaining open items are summarized in §16 and recorded in D-019. These decisions authorize only the drafting and governance work explicitly described in §16.
 >
 > - **Decision owner:** ICS project owner
 > - **Decision issue:** #21 (WS-02)
@@ -272,7 +269,22 @@ dated deferral with a review trigger is recorded instead.
 - Issue #21 (vocabulary governance), #20 (dimensions), #22 (classification rules),
   #23 (evolution and mapping), #61 (namespace authority), #31 (schema designation)
 
-## 16. Provenance and limitations
+## 16. Owner decision record (2026-12-07)
+
+**Owner approval:** [Issue #21 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/21#issuecomment-7507253861). See [D-019](../../DECISIONS.md).
+
+The owner accepted all six sub-decisions:
+
+1. **Q1 — Closed authoritative core with governed namespaced extensions.** Only the designated ICS authority may add or change core values. Separately namespaced extensions remain outside the authoritative ICS vocabulary and cannot independently satisfy ICS conformance requirements.
+2. **Q2 — Reverse-DNS extension identifiers.** Extensions must be distinguishable from ICS identifiers and identify a responsible namespace owner. Namespace ownership does not confer ICS authority. Published identifiers and meanings remain stable; domain changes or loss of control do not silently transfer ownership. Reverse-DNS is a naming convention, not proof of continuing authority.
+3. **Q3 — Retain and annotate.** Published identifiers are never reused. Historical meanings remain interpretable. Deprecation does not invalidate historical use; future-use restrictions are explicit. Deprecation, supersession, withdrawal, and prohibition are distinct states.
+4. **Q4 — Explicit per-release change sets.** Each release has a unique version/date and records additions, modifications, deprecations, supersessions, withdrawals, compatibility implications, migration guidance where applicable, and the governing ICS standard/vocabulary baseline. Compatibility is distinguished for historical interpretation, new declarations, and conformance assessment.
+5. **Q5 — Graded external mappings by reference.** Support exact, broader, narrower, and related mappings. Each mapping identifies source/target vocabularies and versions, mapping authority, and rationale. External mappings do not redefine ICS semantics or independently establish conformance.
+6. **Q6 — Governed dimension extensibility.** The initial five dimensions are the authoritative baseline, not an immutable ceiling. Adding, removing, or materially changing dimensions requires formal governance and a versioned standards change. New dimensions require definitions, relationships, normative semantics, and conformance implications; extensions cannot silently introduce authoritative dimensions.
+
+**Authority and implementation boundary:** OD-03 still governs permanent namespace authority. This decision creates no registry and does not authorize catalog, validator, or runtime implementation. It authorizes normative drafting and reconciliation only. Where this section differs from the earlier recorded recommendations, this owner decision controls.
+
+## 17. Provenance and limitations
 
 - **Prepared by:** METIS (planning) with PROMETHEUS (research) input, coordinated by ATHENA.
 - **Nature:** informative decision support. It takes no decision and creates no requirement.
