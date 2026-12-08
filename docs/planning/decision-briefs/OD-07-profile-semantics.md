@@ -1,10 +1,7 @@
 # OD-07 Decision Brief — Profile Inheritance and Composition Semantics
 
 > **Status:** Informative decision brief. Prepared by METIS (planning) with PROMETHEUS
-> (research) input during an ATHENA coordination run. **This document does not take a
-> decision.** It records options and a recorded recommendation so the owner can choose. No
-> text here is an ICS requirement, and no option is selected until the owner records a choice
-> on issue #45 and a dated `D-nnn` entry is added to [`docs/DECISIONS.md`](../../DECISIONS.md).
+> (research) input during an ATHENA coordination run. **This document remains an informative decision brief and is not itself normative. The owner recorded decisions on issue #45 on 2026-12-07; the accepted directions and remaining open items are summarized in §16 and recorded in D-021. These decisions authorize only the drafting and governance work explicitly described in §16.
 >
 > - **Decision owner:** ICS project owner
 > - **Decision issue:** #45 (WS-05)
@@ -374,7 +371,22 @@ dated deferral with a review trigger is recorded instead.
   #43 (conflict and compatibility), #44 (examples), #45 (this decision), #48–#54 (WS-06),
   #13 (identity), #21 (vocabulary governance), #31 (schema designation)
 
-## 16. Provenance and limitations
+## 16. Owner decision record (2026-12-07)
+
+**Owner approval:** [Issue #45 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/45#issuecomment-7507254860). See [D-021](../../DECISIONS.md).
+
+The owner accepted all six sub-decisions:
+
+1. **Q1 — Single-parent, restriction-only inheritance.** A child may narrow, strengthen, or further constrain inherited requirements but cannot silently weaken, remove, or override them. Inheritance remains traceable to originating requirements.
+2. **Q2 — Conflicts invalidate composition unless an explicit normative ICS rule resolves them.** Conflicts are detected, not silently resolved. Mandatory inherited requirements cannot be overridden through informal precedence. Validation identifies conflicting requirements and origins.
+3. **Q3 — Partial profiles within declared scope.** Profiles identify their intended scope, dimensions, and requirements. Unaddressed dimensions are not implicitly satisfied. Partial profiles cannot claim comprehensive conformance; claims identify the exact profile and scope assessed.
+4. **Q4 — Conjunctive composition by default.** All applicable requirements from participating profiles apply. Composition cannot silently discard or weaken requirements. The result retains traceability to all contributing profiles and requirements.
+5. **Q5 — ICS defines enforcement obligations; implementations choose mechanisms.** ICS defines required outcomes, not a prescribed architecture. Implementations provide verifiable evidence. Conformance evaluates outcomes and evidence, not adherence to a preferred architecture. Undemonstrated enforcement cannot support the corresponding assurance or conformance claim.
+6. **Q6 — Globally unique identifiers and immutable versioned definitions.** Every profile has a persistent globally unique identifier and immutable published version. Normative changes require a new version. Composed profiles identify exact contributing versions; historical assessments retain exact profile-version references. Identity follows ICS governance and remains subject to OD-03.
+
+**Authority and implementation boundary:** These decisions authorize normative drafting and reconciliation with the profile model and composition work. They do not select a runtime implementation or authorize catalog/runtime implementation. Where this section differs from the earlier recorded recommendations, this owner decision controls.
+
+## 17. Provenance and limitations
 
 - **Prepared by:** METIS (planning) with PROMETHEUS (research) input, coordinated by ATHENA.
 - **Nature:** informative decision support. It takes no decision and creates no requirement.
