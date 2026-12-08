@@ -1209,7 +1209,30 @@
       "task_id": "ATH-AC-27",
       "updated_at": "2026-12-08T19:41:08.647899+00:00",
       "verifications": []
+    },
+    {
+      "acceptance_criteria": [],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "mnemosyne-memory",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T19:43:37.735855+00:00",
+      "dependencies": [],
+      "description": "Heredoc-written artifacts can be silently corrupted in harness; require file-based writes plus readback and diff",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Add a note to ATHENA-ORCHESTRATION.md: write multi-line artifacts with a file tool, then read back and diff before commit/push; never trust bash heredoc for evidence documents or ledger payloads.",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 2,
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-28",
+      "updated_at": "2026-12-08T19:43:37.736531+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T19:41:08.647933+00:00"
+  "updated_at": "2026-12-08T19:43:37.736564+00:00"
 }
