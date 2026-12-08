@@ -238,6 +238,31 @@ class LedgerIntegrityTests(unittest.TestCase):
         self.assertFalse(by_child["C2"].incorporated)
         self.assertEqual([row.child_execution_id for row in self.store.delegations.active()], ["C2"])
 
+    def test_delegation_row_without_task_id_survives_load(self):
+        self.store.delegations.path.write_text(
+            json.dumps(
+                {
+                    "schema": "athena.delegation-ledger.v1",
+                    "delegations": [
+                        {
+                            "parent_execution_id": "E1",
+                            "skill": "themis-independent-pr-review",
+                            "delegated_at": "2026-01-01T00:00:00+00:00",
+                            "deadline": "2026-01-01T00:20:00+00:00",
+                            "child_execution_id": "C1",
+                            "result_status": "COMPLETE",
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        rows = self.store.delegations.load()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].task_id, "")
+        self.assertEqual(rows[0].child_execution_id, "C1")
+        self.assertEqual(rows[0].result_status, st.RESULT_SUCCEEDED)
+
     def test_raw_json_blocker_shapes_survive_recovery(self):
         raw = {
             "schema": "athena.task-ledger.v1",

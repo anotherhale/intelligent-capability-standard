@@ -283,7 +283,18 @@ class Delegation:
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Delegation":
         known = {f for f in cls.__dataclass_fields__}  # type: ignore[attr-defined]
-        return cls(**{k: v for k, v in data.items() if k in known})
+        fields = {k: v for k, v in data.items() if k in known}
+        # Review-only delegations carry no task scope, and older rows used
+        # COMPLETE for a settled child. Keep the row and normalize it rather
+        # than letting one legacy record break every later state load.
+        for name in ("parent_execution_id", "task_id", "skill", "delegated_at", "deadline"):
+            fields.setdefault(name, "")
+        status = fields.get("result_status")
+        if status == "COMPLETE":
+            fields["result_status"] = RESULT_SUCCEEDED
+        elif status is not None and status not in RESULT_STATUSES:
+            fields["result_status"] = RESULT_PENDING
+        return cls(**fields)
 
 
 class TaskLedger:
