@@ -149,6 +149,35 @@ class LockTests(unittest.TestCase):
                 lock.heartbeat()
             lock.release()
 
+    def test_stale_recovery_keeps_lock_path_intact(self):
+        """Recovering stale metadata must not replace the lock file.
+
+        Unlinking the path would let a second orchestrator lock a fresh inode
+        while a live process still holds the old one, defeating overlap
+        prevention entirely.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            first = make_lock(path, clock, hostname="host-a")
+            self.assertTrue(first.acquire("ATHENA-ICS-20261208T1000Z-aaaaaa", "s1"))
+            inode_before = path.stat().st_ino
+
+            clock.advance(7200)
+            second = make_lock(path, clock, hostname="host-a")
+            # The live holder still owns the flock, so the second acquire is
+            # refused and nothing is archived or rewritten.
+            blocked = second.acquire("ATHENA-ICS-20261208T1200Z-bbbbbb", "s2")
+            self.assertFalse(blocked.acquired)
+            self.assertEqual(blocked.reason, "active")
+            self.assertTrue(path.exists())
+            self.assertEqual(path.stat().st_ino, inode_before)
+            self.assertEqual(
+                json.loads(path.read_text())["execution_id"],
+                "ATHENA-ICS-20261208T1000Z-aaaaaa",
+            )
+            first.release()
+
     def test_heartbeat_extends_lease(self):
         with tempfile.TemporaryDirectory() as tmp:
             clock = FakeClock()

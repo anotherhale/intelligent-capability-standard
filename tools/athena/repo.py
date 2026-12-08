@@ -14,6 +14,7 @@ class RepoState:
     branch: str | None = None
     head_sha: str | None = None
     upstream_sha: str | None = None
+    repository: str | None = None
     dirty: bool = False
     changed_paths: list[str] = field(default_factory=list)
     error: str | None = None
@@ -25,6 +26,7 @@ class RepoState:
             "branch": self.branch,
             "head_sha": self.head_sha,
             "upstream_sha": self.upstream_sha,
+            "repository": self.repository,
             "dirty": self.dirty,
             "changed_paths": list(self.changed_paths),
             "error": self.error,
@@ -66,9 +68,29 @@ class RepoInspector:
                 state.upstream_sha = self._git("rev-parse", "@{upstream}")
             except RuntimeError:
                 state.upstream_sha = None
+            state.repository = self._repository_slug()
         except (RuntimeError, subprocess.TimeoutExpired) as exc:
             state.error = str(exc)
         return state
+
+    def _repository_slug(self) -> str | None:
+        """Return ``owner/name`` for origin, or the directory name without a remote."""
+        try:
+            url = self._git("remote", "get-url", "origin")
+        except (RuntimeError, subprocess.TimeoutExpired):
+            return self.root.name or None
+        url = url.strip()
+        for prefix in ("https://", "http://", "ssh://", "git@"):
+            if url.startswith(prefix):
+                url = url[len(prefix):]
+                break
+        if url.endswith(".git"):
+            url = url[: -len(".git")]
+        if ":" in url:
+            # scp-style remote: ``host:owner/name``
+            url = url.split(":", 1)[1]
+        parts = [part for part in url.split("/") if part]
+        return "/".join(parts[-2:]) if len(parts) >= 2 else (self.root.name or None)
 
     def changed_since(self, base_sha: str) -> list[str]:
         try:

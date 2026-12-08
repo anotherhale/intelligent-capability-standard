@@ -153,10 +153,9 @@ class ExecutionLock:
         holder = (info or {}).get("execution_id", "unknown")
         target = self.stale_dir / f"ATHENA.lock.{stamp}.{holder}.json"
         atomic_write_json(target, {"archived_at": self.clock.now().isoformat(), "lock": info})
-        try:
-            self.path.unlink()
-        except FileNotFoundError:
-            pass
+        # The path is deliberately left in place. Unlinking it would let a later
+        # opener lock a fresh inode while this process still holds the lock on
+        # the old one, which is exactly the overlap the lock must prevent.
         return {"archived_to": str(target), "holder": info}
 
     def holder(self) -> dict[str, Any] | None:

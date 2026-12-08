@@ -210,7 +210,7 @@ def render_report(
         themis=themis,
         apollo=apollo,
         hermes=hermes,
-        repository=str(current.branch or "unknown"),
+        repository=str(current.repository or current.branch or "unknown"),
         branch=current.branch or "unknown",
         start_sha=current.start_sha or "unknown",
         end_sha=current.end_sha or "unknown",

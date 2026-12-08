@@ -496,6 +496,7 @@ class CurrentState:
     current_task_id: str | None = None
     task_status: str | None = None
     branch: str | None = None
+    repository: str | None = None
     start_sha: str | None = None
     end_sha: str | None = None
     phase: str = "RECOVERY"
@@ -515,6 +516,7 @@ class CurrentState:
             "current_task_id": self.current_task_id,
             "task_status": self.task_status,
             "branch": self.branch,
+            "repository": self.repository,
             "start_sha": self.start_sha,
             "end_sha": self.end_sha,
             "phase": self.phase,

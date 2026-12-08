@@ -185,6 +185,7 @@ class UnitOfWork:
             uow_deadline=uow_deadline.isoformat(),
             objective=objective,
             branch=repo_state.branch,
+            repository=repo_state.repository,
             start_sha=repo_state.head_sha,
             phase=PHASE_RECOVERY,
             status="RUNNING",

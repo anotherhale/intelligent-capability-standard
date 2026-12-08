@@ -56,6 +56,8 @@ Checkpointing is never traded for another implementation step. `finish` writes t
 
 The state root is configurable, so a runtime with its own durable state mechanism can relocate it without changing engine semantics. `.athena/` is runtime state and is not tracked in git.
 
+`locks/ATHENA.lock` is a `flock` target, not just a marker file. Stale-lock recovery copies the expired lease metadata into `locks/stale/` and leaves the lock path in place: unlinking or replacing it would let the next invocation lock a fresh inode while the previous holder still owns the old one, which is the overlap the lock exists to prevent. A stale lease is therefore reclaimed only through the file lock itself, never by removing the path.
+
 Task statuses: `DISCOVERED`, `READY`, `IN_PROGRESS`, `DELEGATED`, `PARTIALLY_COMPLETE`, `BLOCKED`, `AWAITING_REVIEW`, `AWAITING_VERIFICATION`, `COMPLETE`, `CANCELLED`.
 
 ## Recovery semantics
