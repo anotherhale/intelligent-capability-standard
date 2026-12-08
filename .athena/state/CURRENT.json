@@ -1,34 +1,5 @@
 {
-  "active_delegations": [
-    {
-      "child_execution_id": "6de59d62-fe45-456f-86c1-467302c80d89",
-      "deadline": "2026-12-08T11:52:00+00:00",
-      "delegated_at": "2026-12-08T11:34:20.628578+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": null,
-      "objective": "independent APOLLO verification of ec1b1a7 against AC-01..AC-08",
-      "parent_execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
-      "result_status": "PENDING",
-      "skill": "apollo-verification",
-      "task_id": "ATH-AC-05"
-    },
-    {
-      "child_execution_id": "d038647a-351f-4239-ab57-28316995d115",
-      "deadline": "2026-12-08T11:52:00+00:00",
-      "delegated_at": "2026-12-08T11:34:20.669069+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": null,
-      "objective": "independent adversarial THEMIS review of ec1b1a7 (read-only)",
-      "parent_execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
-      "result_status": "PENDING",
-      "skill": "themis-independent-pr-review",
-      "task_id": "ATH-AC-05"
-    }
-  ],
+  "active_delegations": [],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
@@ -36,6 +7,7 @@
   "execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
   "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f2070a73-d0de-4da7-bb37-443a365e6166/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1133Z-b5d65a.md",
   "next_recommended_action": "ATH-AC-08: enforce COMPLETE gating and verifier independence (F1/F2) with negative tests; ATH-AC-07: fix str-vs-dict blocker crash in state.py reconsider_blocked; then re-review and re-verify at the new SHA",
+  "notes": "11:45Z repair: cleared two phantom active_delegations (children 6de59d62, d038647a). Both completed at 11:35Z and their verdicts are recorded in docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md and in the delegation ledger. status/1 read a stale CURRENT.json snapshot instead of the ledger, so finished delegations kept appearing in flight and would have read as overdue at 11:52Z. See ATH-AC-10.",
   "objective": "close remaining PR #81 acceptance gaps; obtain independent THEMIS review and APOLLO verification at ec1b1a7",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",

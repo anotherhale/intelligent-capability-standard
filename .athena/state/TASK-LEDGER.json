@@ -205,7 +205,56 @@
       "status": "READY",
       "task_id": "ATH-AC-08",
       "updated_at": "2026-12-08T11:36:50.971158+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "Every state mutation that matters (task transition, delegation, delegation result, review, verification, checkpoint, reconcile) appends an ARGUS event with execution_id, task_id and kind",
+        "stagnation is derived from those events, so a UoW that mutates state is never reported stagnant",
+        "regression test asserts observe reports stagnant=false after task and delegation activity"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "argus-observability",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T11:39:13.240523+00:00",
+      "dependencies": [],
+      "description": "ARGUS signals are computed from a lifecycle they do not observe. Reproduced 2026-12-08T11:39Z: EVENTS.jsonl holds 14 events, all RUN_STARTED/RUN_FINISHED from the run entrypoint; task transitions, delegation contracts, delegation results, reviews, verifications, checkpoints and reconcile results append nothing. After roughly ten state mutations in the current UoW, 'athena observe' reported stagnation.stagnant=true with seconds_since_last_event=2991 and health=OK. Acting on that signal would trigger a false recovery or escalation, and per-task progress cannot be reconstructed from the event log because events carry no task_id or kind.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "wire lifecycle events into observability and re-derive stagnation",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "READY",
+      "task_id": "ATH-AC-09",
+      "updated_at": "2026-12-08T11:39:13.241052+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "record_result identifies its delegation by child_execution_id or an explicit delegation id, never by position",
+        "two children on one task each keep their own result, evidence and deliverable",
+        "regression test: two delegations for one task, record both results, assert both rows retain their own child_execution_id and status",
+        "cli delegation-result accepts a selector so a caller cannot silently overwrite a sibling"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T11:39:42.252064+00:00",
+      "dependencies": [],
+      "description": "DelegationLedger.record_result selects the wrong delegation when one task has concurrent children. It filters by (task_id, parent_execution_id) then takes matches[-1] (state.py:450-459), ignoring child_execution_id, so each delegation-result call overwrites the same row. Reproduced 2026-12-08T11:38Z on ATH-AC-05 with two independent children (apollo 6de59d62, themis d038647a): the apollo row was clobbered by the themis result, the ledger now shows apollo-verification SUCCEEDED carrying child d038647a, and both original rows remain PENDING forever. The engine therefore cannot preserve one child's completed work when a sibling reports, which is exactly the partial-result guarantee the directive requires.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "match delegations by child_execution_id and add a selector to the CLI",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "READY",
+      "task_id": "ATH-AC-10",
+      "updated_at": "2026-12-08T11:39:42.252448+00:00"
     }
   ],
-  "updated_at": "2026-12-08T11:37:08.961102+00:00"
+  "updated_at": "2026-12-08T11:39:42.252483+00:00"
 }

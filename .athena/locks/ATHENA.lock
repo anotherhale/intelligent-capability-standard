@@ -1,0 +1,11 @@
+{
+  "acquired_at": "2026-12-08T11:33:31.396165+00:00",
+  "execution_id": "ATHENA-ICS-20261208T1133Z-b5d65a",
+  "heartbeat_at": "2026-12-08T11:33:31.396165+00:00",
+  "hostname": "Andrews-Mac-mini.local",
+  "lease_expires_at": "2026-12-08T12:03:31.396165+00:00",
+  "lease_seconds": 1800,
+  "pid": 72740,
+  "slot": "2026-12-08T11:30Z",
+  "status": "HELD"
+}
