@@ -1,41 +1,19 @@
 {
- "active_delegations": [],
- "blockers": [],
- "branch": "feat/athena-persistent-orchestration",
- "current_task_id": "ATH-AC-20",
- "end_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
- "execution_id": "ATHENA-ICS-20261208T1520Z-aa61ef",
- "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c578a4a4-8ad8-441a-9dfa-697dd7b60ab1/athena-state/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1520Z-aa61ef.md",
- "next_recommended_action": "PR #81 acceptance criteria now have bound PASS evidence at aa61eff (THEMIS PASS, APOLLO PASS, 158 tests). Human review required; do not merge (OD-10 open, unattended integration disabled).",
- "objective": "Close PR #81 acceptance gaps; record independent review+verification at aa61eff",
- "phase": "CHECKPOINT",
- "repository": "anotherhale/intelligent-capability-standard",
- "start_sha": "6e663a08ad6b4b10746d59b14605a876ed40c018",
- "status": "FINISHED",
- "task_status": "COMPLETE",
- "uow_deadline": "2026-12-08T15:43:11.441580+00:00",
- "uow_start": "2026-12-08T15:18:11.441580+00:00",
- "updated_at": "2026-12-08T15:24:00+00:00",
- "non_blocking": [
-  {
-   "id": "NB-athena-tracking",
-   "status": "RESOLVED",
-   "note": "generated .athena state untracked at aa61eff"
-  },
-  {
-   "id": "ATH-AC-08",
-   "status": "OPEN",
-   "note": "authorship self-declared; non-blocking"
-  },
-  {
-   "id": "SHA-binding",
-   "status": "ACCEPTED",
-   "note": "any source/test change needs fresh THEMIS + APOLLO"
-  }
- ],
- "lock_state": {
-  "holder": null,
-  "cleared": "ATHENA-ICS-20261208T1442Z-a0d577",
-  "cleared_at": "2026-12-08T15:24:00+00:00"
- }
+  "active_delegations": [],
+  "blockers": [],
+  "branch": "feat/athena-persistent-orchestration",
+  "current_task_id": null,
+  "end_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
+  "execution_id": "ATHENA-ICS-20261208T1535Z-094ce6",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/802a2aed-1620-4af4-8dae-27241c8741e7/intelligent-capability-standard/.athena/checkpoints/2026-12-08/UOW-ATHENA-ICS-20261208T1535Z-094ce6.md",
+  "next_recommended_action": "Dispatch fresh THEMIS + APOLLO bound to exact SHA with committed evidence; reconcile 7 open tasks; do not merge (OD-10 OPEN)",
+  "objective": "Independent verification of PR #81 at aa61eff: functional acceptance criteria plus audit of SHA-bound THEMIS/APOLLO evidence integrity",
+  "phase": "CHECKPOINT",
+  "repository": "anotherhale/intelligent-capability-standard",
+  "start_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
+  "status": "FINISHED",
+  "task_status": null,
+  "uow_deadline": "2026-12-08T16:00:08.545756+00:00",
+  "uow_start": "2026-12-08T15:35:08.545756+00:00",
+  "updated_at": "2026-12-08T15:35:41.152751+00:00"
 }
