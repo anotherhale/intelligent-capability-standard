@@ -5,6 +5,7 @@ from pathlib import Path
 
 from athena.clock import FakeClock
 from athena.config import PANTHEON_SKILLS
+from athena.errors import DeadlineExceeded, DelegationError
 from athena.experiments.interruption_recovery import _SafeResources, run_experiment
 from athena.run import RunController
 from athena.state import StateStore
@@ -75,6 +76,45 @@ class RunTests(unittest.TestCase):
         self.assertTrue(all(item["dispatchable"] for item in report["dispatch_probe"]))
         self.assertTrue(Path(report["finish"]["checkpoint"]).exists())
         self.assertEqual(report["signals"]["health"], "OK")
+
+    def test_run_emits_deadline_signal_when_the_watchdog_expires(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        controller = self._controller()
+
+        def expired(phase):
+            raise DeadlineExceeded(f"no time left for {phase}")
+
+        controller.watchdog.check = expired
+        report = controller.run(budget_seconds=None)
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("RUN_DEADLINE_EXCEEDED", events)
+        self.assertEqual(report["signals"]["health"], "BLOCKED")
+
+    def test_run_emits_delegation_failed_when_dispatch_fails(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        controller = self._controller()
+
+        def refuse(contract, child_execution_id=None):
+            raise DelegationError("worker limit 1 reached")
+
+        controller.uow.delegate = refuse
+        report = controller.run(budget_seconds=600)
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("DELEGATION_FAILED", events)
+        self.assertIn("failed", report["dispatched"])
+        self.assertEqual(report["signals"]["health"], "BLOCKED")
 
     def test_run_defers_when_lock_is_held(self):
         holder = UnitOfWork(

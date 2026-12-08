@@ -231,6 +231,49 @@ class LockTests(unittest.TestCase):
                 lock.force_release(reason="cleanup")
             self.assertEqual(lock.holder()["execution_id"], "ATHENA-LIVE-REMOTE")
 
+    def test_release_owned_releases_a_dead_process_lease(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            holder = make_lock(path, clock, hostname="host-a")
+            self.assertTrue(holder.acquire("E1", "slot"))
+            # A separate process finishing later has no fd: closing the fd here
+            # models the kernel dropping the flock when the begin process exits.
+            os.close(holder._fd)
+            holder._fd = None
+            finisher = make_lock(path, clock, hostname="host-a")
+            result = finisher.release_owned("E1")
+            self.assertTrue(result["released"])
+            self.assertEqual(result["status"], "RELEASED")
+            self.assertEqual(json.loads(path.read_text())["status"], "RELEASED")
+
+    def test_release_owned_refuses_while_a_live_process_holds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            holder = make_lock(path, clock, hostname="host-a")
+            self.assertTrue(holder.acquire("E1", "slot"))
+            finisher = make_lock(path, clock, hostname="host-a")
+            result = finisher.release_owned("E1")
+            self.assertFalse(result["released"])
+            self.assertEqual(result["status"], "HELD_BY_LIVE_PROCESS")
+            self.assertEqual(holder.holder()["status"], "HELD")
+            holder.release()
+
+    def test_release_owned_refuses_a_foreign_execution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            holder = make_lock(path, clock, hostname="host-a")
+            self.assertTrue(holder.acquire("E1", "slot"))
+            os.close(holder._fd)
+            holder._fd = None
+            finisher = make_lock(path, clock, hostname="host-a")
+            result = finisher.release_owned("E2")
+            self.assertFalse(result["released"])
+            self.assertEqual(result["status"], "HELD")
+            self.assertEqual(json.loads(path.read_text())["status"], "HELD")
+
     def test_force_release_refuses_a_live_local_process(self):
         with tempfile.TemporaryDirectory() as tmp:
             clock = FakeClock()

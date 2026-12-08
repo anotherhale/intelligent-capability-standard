@@ -93,6 +93,46 @@ class CliTests(unittest.TestCase):
         self.assertTrue(Path(finished["checkpoint"]).is_file())
         self.assertIn("ATHENA UoW REPORT", finished["report_text"])
 
+    def test_cross_process_begin_then_finish_releases_the_lock(self):
+        import os
+        import subprocess
+        import sys
+
+        tools_dir = str(Path(__file__).resolve().parents[2])
+        env = dict(os.environ)
+        env["PYTHONPATH"] = tools_dir + os.pathsep + env.get("PYTHONPATH", "")
+
+        def run_process(*argv):
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "athena",
+                    "--repo",
+                    str(self.repo),
+                    "--state-dir",
+                    str(self.state),
+                    *argv,
+                ],
+                capture_output=True,
+                text=True,
+                env=env,
+                cwd=tools_dir,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            return json.loads(proc.stdout)
+
+        started = run_process("begin", "--objective", "cross-process")
+        self.assertEqual(started["status"], "RUN")
+        lock_file = self.state / "locks" / "ATHENA.lock"
+        self.assertEqual(json.loads(lock_file.read_text())["status"], "HELD")
+
+        finished = run_process("finish", "--reason", "cross-process finish")
+        self.assertEqual(finished["status"], "FINISHED")
+        self.assertTrue(finished["released"])
+        self.assertEqual(finished["release"]["status"], "RELEASED")
+        self.assertEqual(json.loads(lock_file.read_text())["status"], "RELEASED")
+
     def test_second_begin_is_deferred_while_the_first_holds_the_lock(self):
         code, _ = self.run_cli("begin")
         self.assertEqual(code, 0)

@@ -260,6 +260,15 @@ class UnitOfWork:
                     "checkpoint": str(checkpoint),
                 }
             )
+            # ARGUS must observe the same block the ledger records; otherwise a
+            # blocked UoW is reported healthy.
+            self._emit("RESOURCE_BLOCKED", kind="resource", blockers=report.blockers)
+            self._emit(
+                "UOW_BLOCKED",
+                kind="blocked",
+                reason="resource threshold exceeded",
+                blockers=report.blockers,
+            )
             self.lock.release()
             self._finished = True
             return BeginResult(
@@ -416,6 +425,13 @@ class UnitOfWork:
             result_status=result_status,
             child_execution_id=delegation.child_execution_id,
         )
+        if result_status == st.RESULT_FAILED:
+            self._emit(
+                "DELEGATION_FAILED",
+                task_id=task_id,
+                kind="delegation",
+                child_execution_id=delegation.child_execution_id,
+            )
         return delegation
 
     # -- evidence-bound review and verification ----------------------------
@@ -665,19 +681,31 @@ class UnitOfWork:
         )
 
     def finish(self, **kwargs) -> dict:
+        result: dict | None = None
         try:
-            return self._finish_body(**kwargs)
+            result = self._finish_body(**kwargs)
         finally:
-            self._release_lock_safely()
+            release = self._release_lock_safely()
+            if result is not None:
+                result["released"] = release.get("released", False)
+                result["release"] = release
+        return result
 
-    def _release_lock_safely(self) -> None:
-        if self._finished:
-            return
+    def _release_lock_safely(self) -> dict:
+        if self.execution_id is None:
+            # Nothing was begun, so there is no lease this UoW may release.
+            self._finished = True
+            return {
+                "released": False,
+                "status": "NO_EXECUTION_ID",
+                "reason": "finish ran without an execution identity",
+            }
         try:
-            self.lock.release()
-        except Exception:
-            pass
+            release = self.lock.release_owned(self.execution_id)
+        except Exception as exc:  # cleanup must not mask the finish result
+            release = {"released": False, "status": "ERROR", "reason": repr(exc)}
         self._finished = True
+        return release
 
     def _finish_body(
         self,
@@ -694,6 +722,11 @@ class UnitOfWork:
         resource_warnings: str = "none",
     ) -> dict:
         current = self.current()
+        # A separate-process finish must adopt the durable execution identity so
+        # events and the lock release are attributed to the right execution.
+        if self.execution_id is None:
+            self.execution_id = current.execution_id
+            self.store.execution_id = current.execution_id
         if current.status == FINISHED or self._finished:
             return {
                 "status": FINISHED,
@@ -719,6 +752,12 @@ class UnitOfWork:
                     "execution_id": current.execution_id,
                     "task_id": task_id,
                 }
+            )
+            self._emit(
+                "DELEGATION_FAILED",
+                task_id=task_id,
+                kind="delegation",
+                reason="delegation deadline passed before a result was collected",
             )
 
         if current.current_task_id:
@@ -790,7 +829,6 @@ class UnitOfWork:
                 "next_task": next_task.task_id if next_task else None,
             }
         )
-        released = True
         return {
             "status": FINISHED,
             "execution_id": current.execution_id,
@@ -799,7 +837,6 @@ class UnitOfWork:
             "report_text": report_text,
             "next_task": next_task.task_id if next_task else None,
             "next_reason": next_reason,
-            "released": released,
             "state": current.to_dict(),
         }
 

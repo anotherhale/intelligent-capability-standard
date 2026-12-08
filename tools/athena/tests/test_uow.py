@@ -156,6 +156,36 @@ class UnitOfWorkTests(unittest.TestCase):
         self.assertEqual(store.lock_state()["status"], "RELEASED")
         events = [row["event"] for row in store.history()]
         self.assertIn("UOW_BLOCKED", events)
+        # ARGUS must not report a blocked UoW as healthy.
+        signals = uow.observability.signals(execution_id=result.execution_id)
+        self.assertEqual(signals["health"], "BLOCKED")
+        self.assertIn("UOW_BLOCKED", signals["severe_events"])
+        self.assertIn("RESOURCE_BLOCKED", signals["severe_events"])
+
+    def test_finish_reports_the_real_release_outcome(self):
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        # A live holder in this process keeps the advisory lock; the finish must
+        # not claim it released a lease it could not.
+        live = UnitOfWork(self.config, clock=self.clock, repo=StubRepo())
+        live.execution_id = uow.execution_id
+        release = live._release_lock_safely()
+        self.assertFalse(release["released"])
+        self.assertEqual(release["status"], "HELD_BY_LIVE_PROCESS")
+        finished = uow.finish()
+        self.assertTrue(finished["released"])
+        self.assertEqual(finished["release"]["status"], "RELEASED")
+
+    def test_failed_child_result_emits_delegation_failed(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_FAILED, notes="child crashed")
+        events = [event["event"] for event in uow.observability.events(uow.execution_id)]
+        self.assertIn("DELEGATION_FAILED", events)
+        uow.finish()
 
     def test_deadline_enforcement_and_phase_progression(self):
         uow = make_uow(self.config, self.clock)

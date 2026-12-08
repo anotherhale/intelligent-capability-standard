@@ -138,6 +138,12 @@ class RunController:
                 pr_number=pr_number,
             )
         except BaseException as exc:
+            if isinstance(exc, DeadlineExceeded):
+                self.observability.emit(
+                    "RUN_DEADLINE_EXCEEDED",
+                    execution_id=execution_id,
+                    reason=str(exc),
+                )
             self.observability.emit(
                 "RUN_ABORTED", execution_id=execution_id, error=repr(exc)
             )
@@ -177,6 +183,12 @@ class RunController:
             report["reconciliation"] = reconciliation
         except DeadlineExceeded as exc:
             report["reconciliation"] = {"skipped": str(exc)}
+            self.observability.emit(
+                "RUN_DEADLINE_EXCEEDED",
+                execution_id=execution_id,
+                phase="reconciliation",
+                reason=str(exc),
+            )
         report["phases"].append({"phase": "PLANNING", "status": "done"})
 
         resources = self.uow.resources.check(self.config.repo_root).to_dict()
@@ -214,10 +226,24 @@ class RunController:
                     task_id=task.task_id,
                     skill=contract.skill,
                 )
-            except (DeadlineExceeded, AthenaError) as exc:
+            except DeadlineExceeded as exc:
                 dispatched = {"task_id": task.task_id, "skipped": str(exc)}
                 self.observability.emit(
                     "DELEGATION_SKIPPED",
+                    execution_id=execution_id,
+                    task_id=task.task_id,
+                    reason=str(exc),
+                )
+                self.observability.emit(
+                    "RUN_DEADLINE_EXCEEDED",
+                    execution_id=execution_id,
+                    phase="dispatch",
+                    reason=str(exc),
+                )
+            except AthenaError as exc:
+                dispatched = {"task_id": task.task_id, "failed": str(exc)}
+                self.observability.emit(
+                    "DELEGATION_FAILED",
                     execution_id=execution_id,
                     task_id=task.task_id,
                     reason=str(exc),

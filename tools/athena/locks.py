@@ -264,6 +264,74 @@ class ExecutionLock:
             self._unregister()
         return info if owned else None
 
+    def release_owned(self, execution_id: str | None) -> dict[str, Any]:
+        """Release a lease owned by ``execution_id`` from any process.
+
+        ``begin`` and ``finish`` normally run in separate processes, so
+        ``finish`` has no in-memory fd. In that case it takes the advisory lock
+        to prove the prior process is gone, then marks the durable lease
+        RELEASED only when this execution owns it. It never clobbers a live
+        process or a foreign holder. The returned mapping states the real
+        outcome so callers can report it honestly.
+        """
+        if self._fd is not None:
+            info = self.release()
+            if info is None:
+                return {
+                    "released": False,
+                    "status": "NOT_OWNED",
+                    "reason": "lock ownership changed; not released",
+                }
+            return {
+                "released": True,
+                "status": info.get("status"),
+                "released_at": info.get("released_at"),
+            }
+        if fcntl is None:  # pragma: no cover - non-POSIX fallback
+            return {"released": False, "status": "UNSUPPORTED", "reason": "advisory locking unavailable"}
+        if not self.path.exists():
+            return {"released": True, "status": "ABSENT", "reason": "no lock file"}
+        fd = os.open(str(self.path), os.O_RDWR)
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                return {
+                    "released": False,
+                    "status": "HELD_BY_LIVE_PROCESS",
+                    "reason": "another process holds the advisory lock; refusing to release",
+                }
+            info = self._read() or {}
+            if execution_id is not None and info.get("execution_id") not in (None, execution_id):
+                return {
+                    "released": False,
+                    "status": info.get("status", "UNKNOWN"),
+                    "reason": "lock belongs to a different execution",
+                    "holder": info,
+                }
+            if info.get("status") == "RELEASED":
+                return {
+                    "released": True,
+                    "status": "RELEASED",
+                    "released_at": info.get("released_at"),
+                    "already": True,
+                }
+            info["status"] = "RELEASED"
+            info["released_at"] = _utc(self.clock.now()).isoformat()
+            info.setdefault("release_reason", "finish released the lease")
+            self._write(fd, info)
+            return {
+                "released": True,
+                "status": "RELEASED",
+                "released_at": info["released_at"],
+            }
+        finally:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            except OSError:  # pragma: no cover - fd may already be unlocked
+                pass
+            os.close(fd)
+
     def force_release(self, *, reason: str = "operator release", force: bool = False) -> dict[str, Any]:
         """Release a lock left behind by a dead invocation.
 
