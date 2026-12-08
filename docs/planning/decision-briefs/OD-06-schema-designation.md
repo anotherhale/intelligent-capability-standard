@@ -1,10 +1,7 @@
 # OD-06 Decision Brief — Normative Schema Designation and Serialization
 
 > **Status:** Informative decision brief. Prepared by METIS (planning) with PROMETHEUS
-> (research) input during an ATHENA coordination run. **This document does not take a
-> decision.** It records options and a recorded recommendation so the owner can choose. No
-> text here is an ICS requirement, and no option is selected until the owner records a choice
-> on issue #31 and a dated `D-nnn` entry is added to [`docs/DECISIONS.md`](../../DECISIONS.md).
+> (research) input during an ATHENA coordination run. **This document remains an informative decision brief and is not itself normative. The owner recorded decisions on issue #31 on 2026-12-07; the accepted directions and remaining open items are summarized in §16 and recorded in D-020. These decisions authorize only the drafting and governance work explicitly described in §16.
 >
 > - **Decision owner:** ICS project owner
 > - **Decision issue:** #31 (WS-03)
@@ -324,7 +321,24 @@ that choice is recorded.
   #29 (examples and validation), #30 (schema evolution), #31 (this decision),
   #21 (vocabulary governance), #13 (identity), #17 (requirement identifiers)
 
-## 16. Provenance and limitations
+## 16. Owner decision record (2026-12-07)
+
+**Owner approval:** [Issue #31 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/31#issuecomment-7507254412). See [D-020](../../DECISIONS.md).
+
+The owner accepted the following schema and validation directions:
+
+1. **Q1 — Prose authority with explicitly designated normative schemas.** Normative prose establishes ICS semantics and requirements. A schema is normative only when ICS explicitly designates the exact artifact and version; it cannot contradict or silently redefine governing prose.
+2. **Q2 — JSON canonical; YAML generated mirror.** JSON is the canonical machine-readable representation. YAML is a generated convenience representation and must not introduce independent semantics. Other formats require governed, meaning-preserving transformations.
+3. **Q3 — JSON Schema 2020-12.** Every normative schema declares its dialect. Validators must support it; implementations cannot silently substitute different dialect semantics.
+4. **Q4 — Prose-first schema development.** Establish normative semantics in prose first, then derive schemas. Schema constraints map to normative source requirements. Structural validation cannot establish requirements that cannot be represented structurally. Changes to either artifact trigger semantic-alignment review.
+5. **Q5 — Closed authoritative core with governed extensions.** Extensions occupy distinguishable, namespaced locations and cannot override, replace, or redefine core fields. Unknown extensions follow explicit processing rules and cannot independently satisfy ICS requirements unless recognized by ICS.
+6. **Additional accepted validation policy — strict normative validation.** Enforce normative required fields, types, constraints, and enumerations; reject unknown core fields; retain/pass through unknown extensions only where processing rules permit. Validation outcomes distinguish invalid, valid, and valid-with-unrecognized-extensions. Full conformance cannot be claimed where required semantics remain unrecognized or unverified. Schema validity alone is not complete ICS conformance.
+
+**Still to specify:** The original brief's validator reproducibility details—including the precise validation-environment declaration and repeatability protocol—remain to be completed in normative drafting. ICS must publish conformance test vectors and interoperable validation expectations. No validator implementation is selected.
+
+**Authority and implementation boundary:** This decision does not designate any existing schema normative or authorize validator/runtime implementation. It authorizes normative drafting and schema/prose reconciliation only. Where this section differs from the earlier recorded recommendations, this owner decision controls.
+
+## 17. Provenance and limitations
 
 - **Prepared by:** METIS (planning) with PROMETHEUS (research) input, coordinated by ATHENA.
 - **Nature:** informative decision support. It takes no decision and creates no requirement.
