@@ -30,3 +30,8 @@
 ## Next concrete action
 - Human review of PR #81 at aa61eff. Do not merge (unattended integration disabled).
 - Optional non-blocking: ATH-AC-08 authorship self-declaration hardening.
+
+## Completion
+- Durable state committed and pushed to `athena/state` (commit ffe891c).
+- PR #81 body updated to status at aa61eff (OPEN, draft; head aa61eff). Not merged.
+- Non-blocking triage: (1) `.athena/` feature-branch tracking RESOLVED at aa61eff; (2) ATH-AC-08 authorship self-declared OPEN, non-blocking; (3) SHA binding accepted: any source/test change needs fresh THEMIS + APOLLO.

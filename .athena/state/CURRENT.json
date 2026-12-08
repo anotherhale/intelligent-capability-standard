@@ -15,5 +15,22 @@
  "task_status": "COMPLETE",
  "uow_deadline": "2026-12-08T15:43:11.441580+00:00",
  "uow_start": "2026-12-08T15:18:11.441580+00:00",
- "updated_at": "2026-12-08T15:18:11.441580+00:00"
+ "updated_at": "2026-12-08T15:24:00+00:00",
+ "non_blocking": [
+  {
+   "id": "NB-athena-tracking",
+   "status": "RESOLVED",
+   "note": "generated .athena state untracked at aa61eff"
+  },
+  {
+   "id": "ATH-AC-08",
+   "status": "OPEN",
+   "note": "authorship self-declared; non-blocking"
+  },
+  {
+   "id": "SHA-binding",
+   "status": "ACCEPTED",
+   "note": "any source/test change needs fresh THEMIS + APOLLO"
+  }
+ ]
 }
