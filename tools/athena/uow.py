@@ -115,6 +115,22 @@ class UnitOfWork:
             raise StateError("no active UoW; call begin() first")
         return current
 
+    def adopt_active_execution(self) -> str | None:
+        """Attribute a separate-process command to the durable active UoW.
+
+        ``review``/``verify``/``complete``/``delegate``/``delegation-result`` and
+        ``observe`` run in their own process with no in-memory execution identity.
+        Without adopting ``CURRENT.execution_id`` the ARGUS events they emit carry
+        ``execution_id: null`` and cannot be correlated to the UoW that owns the
+        artifact.
+        """
+        if self.execution_id is None:
+            current = self.store.load_current()
+            if current is not None:
+                self.execution_id = current.execution_id
+                self.store.execution_id = current.execution_id
+        return self.execution_id
+
     def remaining_seconds(self) -> float:
         current = self.current()
         deadline = datetime.fromisoformat(current.uow_deadline.replace("Z", "+00:00"))
@@ -408,15 +424,25 @@ class UnitOfWork:
         )
         return delegation
 
-    def record_delegation_result(self, task_id: str, result_status: str, **kwargs) -> st.Delegation:
-        current = self.current()
+    def record_delegation_result(
+        self,
+        task_id: str,
+        result_status: str,
+        *,
+        parent_execution_id: str | None = None,
+        **kwargs,
+    ) -> st.Delegation:
+        if parent_execution_id is None:
+            parent_execution_id = self.current().execution_id
         delegation = self.delegations.record_result(
-            task_id, current.execution_id, result_status, **kwargs
+            task_id, parent_execution_id, result_status, **kwargs
         )
-        current.active_delegations = [
-            d.to_dict() for d in self.store.delegations.active()
-        ]
-        self.store.save_current(current)
+        current = self.store.load_current()
+        if current is not None:
+            current.active_delegations = [
+                d.to_dict() for d in self.store.delegations.active()
+            ]
+            self.store.save_current(current)
         self._heartbeat()
         self._emit(
             "DELEGATION_RESULT",
@@ -758,6 +784,25 @@ class UnitOfWork:
                 task_id=task_id,
                 kind="delegation",
                 reason="delegation deadline passed before a result was collected",
+            )
+
+        for stale in self.delegations.expire_stale(
+            now, exclude_parent=current.execution_id
+        ):
+            self.store.append_history(
+                {
+                    "event": "DELEGATION_TIMED_OUT",
+                    "at": now.isoformat(),
+                    "execution_id": stale.parent_execution_id,
+                    "task_id": stale.task_id,
+                }
+            )
+            self._emit(
+                "DELEGATION_FAILED",
+                task_id=stale.task_id,
+                kind="delegation",
+                parent_execution_id=stale.parent_execution_id,
+                reason="stale pending delegation expired at finish",
             )
 
         if current.current_task_id:

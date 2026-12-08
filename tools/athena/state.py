@@ -561,16 +561,40 @@ class DelegationLedger:
                 },
             )
 
+    @staticmethod
+    def _same_delegation(left: Delegation, right: Delegation) -> bool:
+        return (
+            left.task_id == right.task_id
+            and left.parent_execution_id == right.parent_execution_id
+            and left.skill == right.skill
+            and left.child_execution_id == right.child_execution_id
+        )
+
+    def find(
+        self,
+        task_id: str,
+        parent_execution_id: str,
+        skill: str,
+        child_execution_id: str | None = None,
+    ) -> Delegation | None:
+        for existing in self.load():
+            if (
+                existing.task_id == task_id
+                and existing.parent_execution_id == parent_execution_id
+                and existing.skill == skill
+                and existing.child_execution_id == child_execution_id
+            ):
+                return existing
+        return None
+
     def add(self, delegation: Delegation) -> Delegation:
         items = self.load()
-        if delegation.child_execution_id:
-            for existing in items:
-                if (
-                    existing.child_execution_id == delegation.child_execution_id
-                    and existing.parent_execution_id == delegation.parent_execution_id
-                    and existing.task_id == delegation.task_id
-                ):
-                    return existing
+        # Idempotency key is (task_id, parent_execution_id, skill) for the run
+        # loop, which delegates without a child id. Distinct child ids remain
+        # distinct rows so concurrent children keep their own results.
+        for existing in items:
+            if self._same_delegation(existing, delegation):
+                return existing
         items.append(delegation)
         self.save(items)
         self._notify(
@@ -654,6 +678,34 @@ class DelegationLedger:
             execution_id=parent_execution_id,
         )
         return delegation
+
+    def mark_timed_out(self, delegation: Delegation) -> Delegation | None:
+        """Expire a pending row left behind by an earlier execution.
+
+        Ledger-level only: the task status belongs to the execution that owns the
+        task, so a later execution's task is never regressed here.
+        """
+        items = self.load()
+        for existing in items:
+            if (
+                self._same_delegation(existing, delegation)
+                and existing.result_status == RESULT_PENDING
+            ):
+                existing.result_status = RESULT_TIMED_OUT
+                existing.notes = (
+                    "expired at finish: deadline passed before a result was collected"
+                )
+                self.save(items)
+                self._notify(
+                    "DELEGATION_RESULT",
+                    task_id=existing.task_id,
+                    kind="delegation",
+                    result_status=RESULT_TIMED_OUT,
+                    child_execution_id=existing.child_execution_id,
+                    execution_id=existing.parent_execution_id,
+                )
+                return existing
+        return None
 
     def mark_incorporated(self, task_id: str, parent_execution_id: str) -> list[Delegation]:
         """Mark every completed delegation for the task as incorporated.

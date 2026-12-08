@@ -185,5 +185,85 @@ class MultiChildResultTests(unittest.TestCase):
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
 
 
+class DelegationIdempotencyTests(unittest.TestCase):
+    """B-2: repeated dispatch is idempotent and results target the owning run."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name), max_concurrent_workers=2)
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+        self.service = DelegationService(self.config, self.store, self.clock)
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY),
+            make_task("T2", status=st.READY),
+            make_task("T3", status=st.READY),
+        )
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def parent_deadline(self, minutes: int = 20) -> str:
+        return (self.clock.now() + timedelta(minutes=minutes)).isoformat()
+
+    def test_repeat_delegation_returns_the_same_row(self):
+        first = self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        second = self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        self.assertEqual(first.delegated_at, second.delegated_at)
+        rows = [d for d in self.store.delegations.load() if d.task_id == "T1"]
+        self.assertEqual(len(rows), 1)
+
+    def test_repeat_delegation_at_capacity_does_not_raise(self):
+        self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        self.service.delegate(
+            contract("T2", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        again = self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        self.assertEqual(again.task_id, "T1")
+        with self.assertRaises(DelegationError):
+            self.service.delegate(
+                contract("T3", self.parent_deadline()),
+                "E1",
+                self.parent_deadline(),
+                ROSTER,
+            )
+
+    def test_result_targets_the_owning_execution(self):
+        self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        self.service.delegate(
+            contract("T1", self.parent_deadline()), "E2", self.parent_deadline(), ROSTER
+        )
+        self.service.record_result("T1", "E1", st.RESULT_SUCCEEDED, evidence=["e1"])
+        rows = {
+            d.parent_execution_id: d
+            for d in self.store.delegations.load()
+            if d.task_id == "T1"
+        }
+        self.assertEqual(rows["E1"].result_status, st.RESULT_SUCCEEDED)
+        self.assertEqual(rows["E2"].result_status, st.RESULT_PENDING)
+
+    def test_stale_pending_row_is_expired_without_regressing_the_task(self):
+        deadline = (self.clock.now() + timedelta(minutes=5)).isoformat()
+        self.service.delegate(
+            contract("T1", deadline), "E1", self.parent_deadline(), ROSTER
+        )
+        self.clock.advance(600)
+        expired = self.service.expire_stale(self.clock.now(), exclude_parent="E2")
+        self.assertEqual([d.task_id for d in expired], ["T1"])
+        self.assertEqual(self.store.delegations.load()[0].result_status, st.RESULT_TIMED_OUT)
+        self.assertEqual(self.store.tasks.get("T1").status, st.DELEGATED)
+
+
 if __name__ == "__main__":
     unittest.main()

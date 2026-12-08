@@ -103,6 +103,14 @@ class DelegationService:
         now = self.clock.now()
         if _parse_iso(contract.deadline) <= now.astimezone(timezone.utc):
             raise DeadlineExceeded("delegation deadline has already passed")
+        # A repeated dispatch of the same bounded work must return the row that
+        # already owns the result slot, even at worker capacity, so a retry never
+        # raises or creates an unrecordable duplicate.
+        existing = self.store.delegations.find(
+            contract.task_id, parent_execution_id, contract.skill, child_execution_id
+        )
+        if existing is not None:
+            return existing
         if len(self._active(parent_execution_id)) >= self.config.max_concurrent_workers:
             raise DelegationError(
                 f"worker limit {self.config.max_concurrent_workers} reached for "
@@ -229,4 +237,29 @@ class DelegationService:
                     notes="delegation deadline passed before a result was collected",
                 )
                 expired.append(delegation.task_id)
+        return expired
+
+    def expire_stale(
+        self, now: datetime, exclude_parent: str | None = None
+    ) -> list[st.Delegation]:
+        """Expire overdue pending rows left by other executions.
+
+        Rows owned by the finishing execution are handled by ``expire_overdue``
+        so its task can move to PARTIALLY_COMPLETE. Rows from an earlier
+        execution whose deadline has passed are expired at the ledger level only,
+        so a newer execution's task status is never regressed.
+        """
+        expired: list[st.Delegation] = []
+        for delegation in self.store.delegations.load():
+            if delegation.result_status != st.RESULT_PENDING:
+                continue
+            if (
+                exclude_parent is not None
+                and delegation.parent_execution_id == exclude_parent
+            ):
+                continue
+            if _parse_iso(delegation.deadline) <= now.astimezone(timezone.utc):
+                marked = self.store.delegations.mark_timed_out(delegation)
+                if marked is not None:
+                    expired.append(marked)
         return expired

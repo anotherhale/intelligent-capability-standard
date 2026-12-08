@@ -3,6 +3,7 @@ import io
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from athena.cli import main
@@ -167,6 +168,100 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(payload["ok"])
         self.assertEqual(payload["lock"]["status"], "ABSENT")
+
+
+class StandaloneAttributionTests(unittest.TestCase):
+    """B-1: separate-process commands attribute ARGUS events to the active UoW."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        (self.repo / ".agents" / "skills").mkdir(parents=True)
+        self.state = self.root / "state"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_cli(self, *argv):
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            code = main(
+                ["--repo", str(self.repo), "--state-dir", str(self.state), *argv]
+            )
+        return code, json.loads(buffer.getvalue())
+
+    def events(self, name):
+        path = self.state / "observability" / "EVENTS.jsonl"
+        rows = [
+            json.loads(line) for line in path.read_text().splitlines() if line.strip()
+        ]
+        return [row for row in rows if row.get("event") == name]
+
+    def deadline(self, minutes=10):
+        return (datetime.now(timezone.utc) + timedelta(minutes=minutes)).isoformat()
+
+    def delegate(self, deadline):
+        return self.run_cli(
+            "delegate",
+            "--task-id",
+            "T1",
+            "--skill",
+            "hephaestus-engineering",
+            "--objective",
+            "implement",
+            "--scope",
+            "tools/athena",
+            "--deliverable",
+            "commit",
+            "--criterion",
+            "tests pass",
+            "--deadline",
+            deadline,
+            "--evidence",
+            "pytest",
+        )
+
+    def test_delegation_result_attributes_to_the_active_uow(self):
+        code, begun = self.run_cli("begin", "--objective", "attribution")
+        self.assertEqual(code, 0)
+        execution_id = begun["execution_id"]
+        self.run_cli("task", "add", "--task-id", "T1", "--description", "t", "--ready")
+        self.assertEqual(self.delegate(self.deadline())[0], 0)
+        code, _ = self.run_cli(
+            "delegation-result",
+            "--task-id",
+            "T1",
+            "--result",
+            "SUCCEEDED",
+            "--evidence",
+            "pytest: 12 passed",
+        )
+        self.assertEqual(code, 0)
+        events = self.events("DELEGATION_RESULT")
+        self.assertTrue(events)
+        self.assertEqual(events[-1].get("execution_id"), execution_id)
+
+    def test_delegation_result_can_target_the_owning_execution(self):
+        _, first = self.run_cli("begin", "--objective", "first")
+        owner = first["execution_id"]
+        self.run_cli("task", "add", "--task-id", "T1", "--description", "t", "--ready")
+        self.assertEqual(self.delegate(self.deadline())[0], 0)
+        self.assertEqual(self.run_cli("finish")[0], 0)
+        _, second = self.run_cli("begin", "--objective", "second")
+        self.assertNotEqual(second["execution_id"], owner)
+        code, payload = self.run_cli(
+            "delegation-result",
+            "--task-id",
+            "T1",
+            "--result",
+            "SUCCEEDED",
+            "--parent-execution-id",
+            owner,
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["delegation"]["parent_execution_id"], owner)
 
 
 if __name__ == "__main__":

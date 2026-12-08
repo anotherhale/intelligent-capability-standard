@@ -390,6 +390,26 @@ class UnitOfWorkTests(unittest.TestCase):
         self.assertEqual(rows[second.child_execution_id], st.RESULT_FAILED)
         uow.finish()
 
+    def test_finish_expires_stale_pending_delegations_from_earlier_executions(self):
+        from athena.delegation import DelegationService
+
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        service = DelegationService(self.config, self.store, self.clock)
+        service.delegate(
+            contract(self.clock, minutes=5),
+            "E1",
+            (self.clock.now() + timedelta(minutes=20)).isoformat(),
+            set(self.config.required_skills),
+        )
+        self.clock.advance(600)
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.finish()
+        rows = [
+            d for d in self.store.delegations.load() if d.parent_execution_id == "E1"
+        ]
+        self.assertEqual(rows[0].result_status, st.RESULT_TIMED_OUT)
+
     def test_finish_is_idempotent(self):
         uow = make_uow(self.config, self.clock)
         uow.begin()

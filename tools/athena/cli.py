@@ -37,7 +37,9 @@ def _config(args) -> AthenaConfig:
 
 
 def _uow(config: AthenaConfig) -> UnitOfWork:
-    return UnitOfWork(config)
+    uow = UnitOfWork(config)
+    uow.adopt_active_execution()
+    return uow
 
 
 def _print(data: dict) -> None:
@@ -285,6 +287,7 @@ def cmd_delegation_result(args) -> int:
     delegation = uow.record_delegation_result(
         args.task_id,
         args.result,
+        parent_execution_id=args.parent_execution_id,
         deliverable_refs=args.deliverable or [],
         evidence=args.evidence or [],
         child_execution_id=args.child_execution_id,
@@ -359,7 +362,15 @@ def cmd_observe(args) -> int:
 
 def cmd_reconcile(args) -> int:
     config = _config(args)
-    _print(Reconciler(config, _clock()).reconcile(pr_number=args.pr))
+    result = Reconciler(config, _clock()).reconcile(pr_number=args.pr)
+    Observability(config, _clock()).emit(
+        "RECONCILED",
+        execution_id=_uow(config).execution_id,
+        github_available=result["github"]["available"],
+        open_owner_decisions=result["owner_decisions"]["open"],
+        dirty=result["repository"]["dirty"],
+    )
+    _print(result)
     return 0
 
 
@@ -502,6 +513,11 @@ def build_parser() -> argparse.ArgumentParser:
     result.add_argument("--deliverable", action="append")
     result.add_argument("--evidence", action="append")
     result.add_argument("--child-execution-id", default=None)
+    result.add_argument(
+        "--parent-execution-id",
+        default=None,
+        help="owning execution id (default: the current UoW)",
+    )
     result.add_argument("--notes", default=None)
     result.add_argument("--sha", default=None)
     result.set_defaults(func=cmd_delegation_result)
