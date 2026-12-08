@@ -74,7 +74,8 @@
     "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
     "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
    "next_action": "Complete; B-1/B-2 remediation confirmed at aa61eff.",
@@ -84,7 +85,7 @@
    "reviews": [],
    "status": "COMPLETE",
    "task_id": "ATH-AC-03",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": []
   },
   {
@@ -149,7 +150,8 @@
     "review recorded at f17f4ab",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
     "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
-    "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff."
+    "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff.",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1637Z-manual",
    "next_action": "Address THEMIS blocking findings at aa61eff (enforce SHA binding in review/verify/complete; invalidate stale evidence on HEAD change), then fresh THEMIS + APOLLO at the new SHA.",
@@ -172,7 +174,7 @@
    ],
    "status": "IN_PROGRESS",
    "task_id": "ATH-AC-05",
-   "updated_at": "2026-12-08T16:37:50.131898+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": [
     {
      "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
@@ -328,7 +330,8 @@
     "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
     "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
    "next_action": "Complete; B-1/B-2 remediation confirmed at aa61eff.",
@@ -361,7 +364,7 @@
    ],
    "status": "COMPLETE",
    "task_id": "ATH-AC-09",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": []
   },
   {
@@ -393,7 +396,8 @@
     "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
     "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
    "next_action": "Complete; B-1/B-2 remediation confirmed at aa61eff.",
@@ -416,7 +420,7 @@
    ],
    "status": "COMPLETE",
    "task_id": "ATH-AC-10",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": []
   },
   {
@@ -479,7 +483,8 @@
     "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
     "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
    "next_action": "Complete; B-1 attribution remediation confirmed at aa61eff.",
@@ -500,7 +505,7 @@
    ],
    "status": "COMPLETE",
    "task_id": "ATH-AC-12",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": []
   },
   {
@@ -524,7 +529,8 @@
     "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
     "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
-    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515"
+    "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
    "next_action": "Complete; B-2 delegation idempotency remediation confirmed at aa61eff.",
@@ -545,7 +551,7 @@
    ],
    "status": "COMPLETE",
    "task_id": "ATH-AC-13",
-   "updated_at": "2026-12-08T15:18:11.441580+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": []
   },
   {
@@ -946,7 +952,8 @@
     "Independent re-review/re-verify requested: THEMIS 56c05371-e096-42df-b357-3fea597d363f, APOLLO f5bb3803-c5c7-4731-b5ce-03b865434483",
     "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
     "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
-    "AUDIT 2026-12-08T1637Z: prior COMPLETE relied on unsubstantiated review rows; demoted to AWAITING_REVIEW. APOLLO VERIFIED the engine at aa61eff independently."
+    "AUDIT 2026-12-08T1637Z: prior COMPLETE relied on unsubstantiated review rows; demoted to AWAITING_REVIEW. APOLLO VERIFIED the engine at aa61eff independently.",
+    "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
    ],
    "last_execution_id": "ATHENA-ICS-20261208T1637Z-manual",
    "next_action": "APOLLO VERIFIED at aa61eff; a THEMIS review specific to this fix is still outstanding (overall THEMIS verdict at aa61eff is REQUEST CHANGES).",
@@ -956,7 +963,7 @@
    "reviews": [],
    "status": "AWAITING_REVIEW",
    "task_id": "ATH-AC-20",
-   "updated_at": "2026-12-08T16:37:50.131898+00:00",
+   "updated_at": "2026-12-08T16:45:00+00:00",
    "verifications": [
     {
      "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
