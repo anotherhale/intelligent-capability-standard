@@ -1,10 +1,7 @@
 # OD-08 Decision Brief — Certification Scheme and Governance
 
 > **Status:** Informative decision brief. Prepared by METIS (planning) with PROMETHEUS
-> (research) input during an ATHENA coordination run. **This document does not take a
-> decision.** It records options and a recorded recommendation so the owner can choose. No text
-> here is an ICS requirement, and no option is selected until the owner records a choice on
-> issue #52 and a dated `D-nnn` entry is added to [`docs/DECISIONS.md`](../../DECISIONS.md).
+> (research) input during an ATHENA coordination run. **This document remains an informative decision brief and is not itself normative. The owner recorded decisions on issue #52 on 2026-12-07; the accepted directions and remaining open items are summarized in §16 and recorded in D-022. These decisions authorize only the drafting and governance work explicitly described in §16.
 >
 > **No certification scheme exists.** This repository does not confer, recognize or operate
 > certification or accreditation. Nothing in this brief establishes a scheme, an assessor body
@@ -413,7 +410,24 @@ instead.
   #51 (test specifications), #52 (this decision), #53 (revocation), #54 (assurance levels),
   #10 (WS-06)
 
-## 16. Provenance and limitations
+## 16. Owner decision record (2026-12-07)
+
+**Owner approval:** [Issue #52 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462). See [D-022](../../DECISIONS.md).
+
+The owner accepted the six OD-08 governance directions, aligned to the brief's existing question order:
+
+1. **Q1 — Defer a certification scheme.** Define conformance requirements now; establish no scheme until the standard, assessment methodology, institutional governance, and independence prerequisites are mature.
+2. **Q2 — Separate standards ownership from certification operations.** The standards authority controls normative requirements and amendments; a separate scheme operator administers any future scheme and cannot unilaterally reinterpret or amend ICS.
+3. **Q3 — Mandatory impartiality controls.** Require documented policies, separation of assessment/certification from materially responsible implementation or consulting work, management of financial/commercial/employment/ownership conflicts, auditable controls, and independent dispute oversight.
+4. **Q4 — Accreditation and assessor qualification prerequisites.** Before formal certification, certification bodies demonstrate competence, impartiality, and operational capability; assessors demonstrate qualifications appropriate to the domains and assurance dimensions assessed; methods are documented, repeatable, and evidence-based; accreditation is performed by a competent independent organization. Relevant conformity-assessment standards may be used as references; ICS is not automatically the accreditor.
+5. **Q5 — Lifecycle-managed certification.** Any future certificates are version- and scope-bound, time-limited, and subject to renewal. Material changes affecting certified requirements trigger reassessment. Suspension, withdrawal, expiry, public verification, historical status, and independent appeals are governed and auditable.
+6. **Q6 — Controlled records and public-claim vocabulary.** Distinguish self-assessed conformance, independently assessed conformance, and certified conformance. The last category is reserved for certification under an authorized scheme. Claims identify exact ICS version, profile, scope, assessment date, evidence, and limitations. Unauthorized certification marks or representations are prohibited; unsupported claims must be corrected or withdrawn.
+
+**Still unresolved:** Detailed records/retention requirements, licensing, liability, and the complete legal model remain subject to further governance and legal work. No certification scheme, scheme operator, accredited body, qualified assessor, or certificate is created or authorized by this decision.
+
+**Authority and implementation boundary:** This authorizes normative drafting of conformance/certification boundaries and governance prerequisites only. It does not authorize certification operations. Where this section differs from the earlier recorded recommendations, this owner decision controls.
+
+## 17. Provenance and limitations
 
 - **Prepared by:** METIS (planning) with PROMETHEUS (research) input, coordinated by ATHENA.
 - **Nature:** informative decision support. It takes no decision and creates no requirement. It
