@@ -1,0 +1,4 @@
+{"at": "2026-12-08T10:05:26.379550+00:00", "budget_seconds": 600, "event": "RUN_STARTED", "objective": "close PR #81 acceptance gaps"}
+{"at": "2026-12-08T10:05:28.556019+00:00", "dirty": true, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261208T1005Z-831f89", "github_available": true, "open_owner_decisions": ["OD-01", "OD-03", "OD-04", "OD-05", "OD-06", "OD-07", "OD-08", "OD-10"]}
+{"at": "2026-12-08T10:05:28.582426+00:00", "dispatchable": 9, "event": "DISPATCH_PROBE", "execution_id": "ATHENA-ICS-20261208T1005Z-831f89", "total": 9}
+{"at": "2026-12-08T10:05:28.660673+00:00", "event": "RUN_FINISHED", "execution_id": "ATHENA-ICS-20261208T1005Z-831f89", "status": "COMPLETE"}
