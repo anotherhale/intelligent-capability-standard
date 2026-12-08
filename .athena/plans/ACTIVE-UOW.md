@@ -7,55 +7,71 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261208T1133Z-b5d65a` |
+| Execution ID | `ATHENA-ICS-20261208T1245Z-76c317` |
 | Status | FINISHED |
-| Start | 2026-12-08T11:33:31.395942+00:00 |
-| Deadline | 2026-12-08T11:58:31.395942+00:00 |
-| Objective | close remaining PR #81 acceptance gaps; obtain independent THEMIS review and APOLLO verification at ec1b1a7 |
+| Start | 2026-12-08T12:45:51.391402+00:00 |
+| Deadline | 2026-12-08T13:10:51.391402+00:00 |
+| Objective | Close remaining PR #81 acceptance-criteria gaps: B1/B2/B3, ARGUS lifecycle observation, resource checks, durable state, recovery experiment; record evidence at 6c62f5c |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `ec1b1a75f7c00b5ff48f6b3ae9142b21e105471a` |
-| End SHA | `8f522c227e130c4cb7cbe7b2ca5e362ca4a122d4` |
-| Finish reason | Independent THEMIS and APOLLO evidence obtained at ec1b1a75 and recorded; review returned blockers |
+| Start SHA | `6c62f5cee2bde638b00994deb4141c278339e98c` |
+| End SHA | `e57512f9e59e04dba8702250f91dae4b93b015aa` |
+| Finish reason | B1/B2/B3 remediated with explicit completion guards; remediation evidence recorded; tasks moved to AWAITING_REVIEW |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f2070a73-d0de-4da7-bb37-443a365e6166/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c32ff24f-9a67-4848-9836-7594d883a165/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `8f522c227e130c4cb7cbe7b2ca5e362ca4a122d4`
+- HEAD: `e57512f9e59e04dba8702250f91dae4b93b015aa`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-05 | apollo-verification | PENDING | False |
-| ATH-AC-05 | themis-independent-pr-review | PENDING | False |
-| ATH-AC-05 | apollo-verification | SUCCEEDED | False |
+None.
 
 ## Unfinished work
 
-- `ATH-AC-05` [BLOCKED] P1 — THEMIS independent review and APOLLO verification of a4544be
+- `ATH-AC-05` [AWAITING_REVIEW] P1 — THEMIS independent review and APOLLO verification of a4544be
   - remaining: fresh review+verification bound to exact SHA
-  - next: THEMIS REQUEST CHANGES at ec1b1a75 (F1 self-review bypass, F2 independence not enforced); remediate via ATH-AC-08 then re-review at new SHA
-  - blocker: {'reason': 'unspecified'}
-- `ATH-AC-07` [READY] P1 — TaskLedger.reconsider_blocked crashes with AttributeError when a task blocker is a string instead of an object, bricking begin/run/recover on the shipped durable state
-  - remaining: reconsider_blocked normalizes non-dict blockers (or Task.from_dict validates the shape) and never raises, regression test covers a string blocker in TASK-LEDGER.json through recover, select and run, state schema is validated on load with a clear error instead of an AttributeError
-  - next: fix in tools/athena/state.py:353 and add regression test; then re-run recover/run against a copy of real durable state
-- `ATH-AC-08` [READY] P1 — Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
-  - remaining: TaskLedger.transition rejects COMPLETE; completion routed through UnitOfWork.complete_task, record_verification requires a prior review bound to the same SHA and verifier_skill != task.assigned_skill, negative tests: task transition to COMPLETE fails; verify without review fails; verify on themis-assigned task fails
-  - next: implement F1/F2 fixes with regression tests
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-08` [AWAITING_REVIEW] P1 — Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-09` [AWAITING_REVIEW] P1 — ARGUS signals are computed from a lifecycle they do not observe. Reproduced 2026-12-08T11:39Z: EVENTS.jsonl holds 14 events, all RUN_STARTED/RUN_FINISHED from the run entrypoint; task transitions, delegation contracts, delegation results, reviews, verifications, checkpoints and reconcile results append nothing. After roughly ten state mutations in the current UoW, 'athena observe' reported stagnation.stagnant=true with seconds_since_last_event=2991 and health=OK. Acting on that signal would trigger a false recovery or escalation, and per-task progress cannot be reconstructed from the event log because events carry no task_id or kind.
+  - remaining: Every state mutation that matters (task transition, delegation, delegation result, review, verification, checkpoint, reconcile) appends an ARGUS event with execution_id, task_id and kind, stagnation is derived from those events, so a UoW that mutates state is never reported stagnant, regression test asserts observe reports stagnant=false after task and delegation activity
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-10` [AWAITING_REVIEW] P1 — DelegationLedger.record_result selects the wrong delegation when one task has concurrent children. It filters by (task_id, parent_execution_id) then takes matches[-1] (state.py:450-459), ignoring child_execution_id, so each delegation-result call overwrites the same row. Reproduced 2026-12-08T11:38Z on ATH-AC-05 with two independent children (apollo 6de59d62, themis d038647a): the apollo row was clobbered by the themis result, the ledger now shows apollo-verification SUCCEEDED carrying child d038647a, and both original rows remain PENDING forever. The engine therefore cannot preserve one child's completed work when a sibling reports, which is exactly the partial-result guarantee the directive requires.
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-11` [AWAITING_REVIEW] P1 — The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished.
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-12` [AWAITING_REVIEW] P1 — B1: record review as durable evidence and stop inferring it from mutable status; make completion_gate non-bypassable via CLI
+  - remaining: record_review writes a review record bound to SHA+skill, transition to COMPLETE is refused without a recorded review and verification for the same SHA, task transition CLI cannot reach COMPLETE by status alone, negative test: IN_PROGRESS -> AWAITING_VERIFICATION -> verify -> complete without review is refused
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-13` [AWAITING_REVIEW] P1 — B2: completion requires APOLLO verification evidence bound to the same SHA, not only a review PASS
+  - remaining: complete_task refuses when no verification record exists for the SHA, negative test: review PASS then complete without verify is refused
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-14` [AWAITING_REVIEW] P1 — B3: release the execution lock on every finish path including exceptions
+  - remaining: finish wraps checkpoint/report writes in try/finally and releases the lock, negative test: forced checkpoint write error leaves lock RELEASED
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-15` [AWAITING_REVIEW] P1 — Delegation: idempotent add by child_execution_id; per-task status not last-writer-wins; deterministic selector
+  - remaining: DelegationLedger.add returns the existing row for a repeated child_execution_id, sibling results do not clobber an already-succeeded task status, no-selector path is deterministic and documented (oldest pending), regression tests cover duplicate delegation and sibling status
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-16` [AWAITING_REVIEW] P2 — ATH-AC-07 regression must exercise a raw string/int/list blocker in TASK-LEDGER.json through recover, select and run
+  - remaining: test writes raw JSON blocker shapes and runs recover/select/run without raising, test fails against the pre-fix code
+  - next: fresh independent THEMIS review at 6c62f5c
+- `ATH-AC-17` [AWAITING_REVIEW] P2 — Lock safety: release --force must not clear a valid lease held by a foreign live host; wire heartbeat into long steps
+  - remaining: force_release refuses or requires liveness proof for a foreign valid lease, heartbeat is called during long UoW steps and extends the lease, regression tests for foreign valid lease and heartbeat extension
+  - next: fresh independent THEMIS review at 6c62f5c
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 11364, 'workspace_mb': 0, 'memory_percent': 76, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 11384, 'workspace_mb': 0, 'memory_percent': 76, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-07`: TaskLedger.reconsider_blocked crashes with AttributeError when a task blocker is a string instead of an object, bricking begin/run/recover on the shipped durable state
-- Reason: resolve a blocker preventing higher-priority work
+- Task `ATH-AC-05`: THEMIS independent review and APOLLO verification of a4544be
+- Reason: complete evaluation and verification of delegated work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
