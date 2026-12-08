@@ -92,10 +92,10 @@ class UnitOfWork:
         self._finished = False
 
     # -- observability / liveness -----------------------------------------
-    def _emit(self, event: str, **fields) -> None:
+    def _emit(self, event: str, *, execution_id: str | None = None, **fields) -> None:
         try:
             self.observability.emit(
-                event, execution_id=self.execution_id, **fields
+                event, execution_id=execution_id or self.execution_id, **fields
             )
         except Exception:
             # Telemetry is observation; it must never abort orchestration.
@@ -126,7 +126,7 @@ class UnitOfWork:
         """
         if self.execution_id is None:
             current = self.store.load_current()
-            if current is not None:
+            if current is not None and current.status == "RUNNING":
                 self.execution_id = current.execution_id
                 self.store.execution_id = current.execution_id
         return self.execution_id
@@ -446,6 +446,7 @@ class UnitOfWork:
         self._heartbeat()
         self._emit(
             "DELEGATION_RESULT",
+            execution_id=parent_execution_id,
             task_id=task_id,
             kind="delegation",
             result_status=result_status,
@@ -454,6 +455,7 @@ class UnitOfWork:
         if result_status == st.RESULT_FAILED:
             self._emit(
                 "DELEGATION_FAILED",
+                execution_id=parent_execution_id,
                 task_id=task_id,
                 kind="delegation",
                 child_execution_id=delegation.child_execution_id,

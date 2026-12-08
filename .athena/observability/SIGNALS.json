@@ -1,0 +1,18 @@
+{
+  "budget": {},
+  "execution_id": null,
+  "generated_at": "2026-12-08T14:04:39.146801+00:00",
+  "health": "OK",
+  "progress": {
+    "delegations": 2,
+    "events": 41,
+    "finished": 3,
+    "phase_changes": 0
+  },
+  "severe_events": [],
+  "stagnation": {
+    "last_event_at": "2026-12-08T14:04:01.051024+00:00",
+    "seconds_since_last_event": 38.096,
+    "stagnant": false
+  }
+}

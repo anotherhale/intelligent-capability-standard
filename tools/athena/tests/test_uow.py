@@ -410,6 +410,26 @@ class UnitOfWorkTests(unittest.TestCase):
         ]
         self.assertEqual(rows[0].result_status, st.RESULT_TIMED_OUT)
 
+    def test_finish_tolerates_legacy_pending_row_with_empty_deadline(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        self.store.delegations.add(
+            st.Delegation(
+                parent_execution_id="E0",
+                task_id="T1",
+                skill="apollo-verification",
+                delegated_at=self.clock.now().isoformat(),
+                deadline="",
+            )
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.finish()
+        self.assertEqual(self.store.load_current().status, "FINISHED")
+        rows = [
+            d for d in self.store.delegations.load() if d.parent_execution_id == "E0"
+        ]
+        self.assertEqual(rows[0].result_status, st.RESULT_TIMED_OUT)
+
     def test_finish_is_idempotent(self):
         uow = make_uow(self.config, self.clock)
         uow.begin()

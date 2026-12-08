@@ -264,6 +264,24 @@ class DelegationIdempotencyTests(unittest.TestCase):
         self.assertEqual(self.store.delegations.load()[0].result_status, st.RESULT_TIMED_OUT)
         self.assertEqual(self.store.tasks.get("T1").status, st.DELEGATED)
 
+    def test_stale_pending_row_with_empty_deadline_is_expired_not_fatal(self):
+        # Legacy rows normalize a missing deadline to "". Expiring them at
+        # finish must not raise and abort checkpointing.
+        self.store.delegations.add(
+            st.Delegation(
+                parent_execution_id="E0",
+                task_id="T1",
+                skill="apollo-verification",
+                delegated_at=self.clock.now().isoformat(),
+                deadline="",
+            )
+        )
+        expired = self.service.expire_stale(self.clock.now(), exclude_parent="E2")
+        self.assertEqual([d.task_id for d in expired], ["T1"])
+        self.assertEqual(
+            self.store.delegations.load()[0].result_status, st.RESULT_TIMED_OUT
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

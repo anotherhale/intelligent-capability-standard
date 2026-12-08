@@ -1,0 +1,14 @@
+test_force_release_refuses_a_live_foreign_holder (tools.athena.tests.test_locks.LockTests.test_force_release_refuses_a_live_foreign_holder) ... ok
+test_heartbeat_extends_lease (tools.athena.tests.test_locks.LockTests.test_heartbeat_extends_lease) ... ok
+test_live_foreign_holder_is_not_stolen (tools.athena.tests.test_locks.LockTests.test_live_foreign_holder_is_not_stolen) ... ok
+test_cross_process_begin_then_finish_releases_the_lock (tools.athena.tests.test_cli.CliTests.test_cross_process_begin_then_finish_releases_the_lock) ... ok
+test_finish_reports_the_real_release_outcome (tools.athena.tests.test_uow.UnitOfWorkTests.test_finish_reports_the_real_release_outcome) ... ok
+test_finish_releases_lock_when_checkpoint_write_fails (tools.athena.tests.test_uow.IndependentGateTests.test_finish_releases_lock_when_checkpoint_write_fails) ... ok
+test_run_emits_deadline_signal_when_the_watchdog_expires (tools.athena.tests.test_run.RunTests.test_run_emits_deadline_signal_when_the_watchdog_expires) ... ok
+test_run_emits_delegation_failed_when_dispatch_fails (tools.athena.tests.test_run.RunTests.test_run_emits_delegation_failed_when_dispatch_fails) ... ok
+test_resource_exhaustion_blocks_and_checkpoints (tools.athena.tests.test_uow.UnitOfWorkTests.test_resource_exhaustion_blocks_and_checkpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.197s
+
+OK

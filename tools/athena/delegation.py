@@ -37,6 +37,18 @@ def _parse_iso(value: str) -> datetime:
     )
 
 
+def _parse_iso_opt(value: str) -> datetime | None:
+    """Parse a persisted deadline, returning None when it is empty or malformed.
+
+    Legacy delegation rows normalize a missing deadline to ``""``. A stale row
+    must be expireable at finish time, not abort checkpointing.
+    """
+    try:
+        return _parse_iso(value)
+    except (TypeError, ValueError):
+        return None
+
+
 @dataclass
 class DelegationContract:
     task_id: str
@@ -228,7 +240,8 @@ class DelegationService:
         """
         expired = []
         for delegation in self._active(parent_execution_id):
-            if _parse_iso(delegation.deadline) <= now.astimezone(timezone.utc):
+            deadline = _parse_iso_opt(delegation.deadline)
+            if deadline is None or deadline <= now.astimezone(timezone.utc):
                 self.record_result(
                     delegation.task_id,
                     parent_execution_id,
@@ -258,7 +271,8 @@ class DelegationService:
                 and delegation.parent_execution_id == exclude_parent
             ):
                 continue
-            if _parse_iso(delegation.deadline) <= now.astimezone(timezone.utc):
+            deadline = _parse_iso_opt(delegation.deadline)
+            if deadline is None or deadline <= now.astimezone(timezone.utc):
                 marked = self.store.delegations.mark_timed_out(delegation)
                 if marked is not None:
                     expired.append(marked)
