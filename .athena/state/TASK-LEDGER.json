@@ -117,10 +117,10 @@
       "acceptance_criteria": [
         "fresh review+verification bound to exact SHA"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "themis-independent-pr-review",
-      "attempts": 11,
+      "attempts": 12,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
@@ -133,28 +133,41 @@
         "docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md",
         "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
         "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9"
+        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "Clear blocking defects ATH-AC-18 (B3) and ATH-AC-19 (AC-09), then request fresh THEMIS review at new SHA.",
+      "next_action": "address review findings: REQUEST CHANGES",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "reviews": [
         {
-          "verdict": "CHANGES_REQUESTED",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "Overall THEMIS review of 3684f9f15db74d0820030654ab8b6714da667483: REQUEST CHANGES. B1/B2/AC-15/16/17 PASS; B3 (ATH-AC-14) and AC-09 FAIL. APOLLO VERIFIED (execution evidence). See docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "CHANGES_REQUESTED"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:43.233951+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST CHANGES"
         }
       ],
-      "status": "AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T13:11:02Z",
+      "updated_at": "2026-12-08T14:11:43.235831+00:00",
       "verifications": []
     },
     {
@@ -228,10 +241,10 @@
         "record_verification requires a prior review bound to the same SHA and verifier_skill != task.assigned_skill",
         "negative tests: task transition to COMPLETE fails; verify without review fails; verify on themis-assigned task fails"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "completed_criteria": [
         "TaskLedger.transition rejects COMPLETE; completion routed through UnitOfWork.complete_task",
@@ -248,17 +261,31 @@
         "commit 50cde43b93a5034bf9140513e37fffe837df1f61 on feat/athena-persistent-orchestration; pushed to PR #81",
         "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)",
         "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
-        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9"
+        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "fresh independent THEMIS review at 6c62f5c",
+      "next_action": "address review findings: REQUEST CHANGES",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:47.663336+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST CHANGES"
+        }
+      ],
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-08",
-      "updated_at": "2026-12-08T12:46:07.759047+00:00",
+      "updated_at": "2026-12-08T14:11:47.664898+00:00",
       "verifications": []
     },
     {
@@ -267,16 +294,11 @@
         "stagnation is derived from those events, so a UoW that mutates state is never reported stagnant",
         "regression test asserts observe reports stagnant=false after task and delegation activity"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "argus-observability",
-      "attempts": 1,
-      "blocker": {
-        "reason": "THEMIS REQUEST CHANGES at 3684f9f15db74d0820030654ab8b6714da667483",
-        "by": "themis-independent-pr-review",
-        "child": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
-        "recorded_at": "2026-12-08T13:11:02Z"
-      },
+      "attempts": 2,
+      "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T11:39:13.240523+00:00",
       "dependencies": [],
@@ -284,28 +306,41 @@
       "evidence": [
         "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md (THEMIS confirmed still unaddressed)",
         "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9"
+        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "Blocked pending fix; see dependent READY task. Re-review required after new SHA.",
+      "next_action": "address review findings: REQUEST CHANGES",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "reviews": [
         {
-          "verdict": "CHANGES_REQUESTED",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "AC-09 ARGUS observes lifecycle it reports: FAIL. begin=BLOCKED but signals()=OK/severe=[]; UOW_BLOCKED only in EXECUTION-HISTORY; RUN_DEADLINE_EXCEEDED/DELEGATION_FAILED never emitted. See ATH-AC-19.",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "CHANGES_REQUESTED"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:47.702449+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST CHANGES"
         }
       ],
-      "status": "AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-09",
-      "updated_at": "2026-12-08T13:11:02Z",
+      "updated_at": "2026-12-08T14:11:47.703754+00:00",
       "verifications": []
     },
     {
@@ -315,10 +350,10 @@
         "regression test: two delegations for one task, record both results, assert both rows retain their own child_execution_id and status",
         "cli delegation-result accepts a selector so a caller cannot silently overwrite a sibling"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "completed_criteria": [
         "record_result identifies its delegation by child_execution_id or an explicit delegation id, never by position",
@@ -334,17 +369,31 @@
         "commit 50cde43b93a5034bf9140513e37fffe837df1f61 on feat/athena-persistent-orchestration; pushed to PR #81",
         "interruption/recovery experiment: 10/10 checks passed (PYTHONPATH=tools python3 -m athena.experiments.interruption_recovery --out ...)",
         "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
-        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9"
+        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "fresh independent THEMIS review at 6c62f5c",
+      "next_action": "address review findings: REQUEST CHANGES",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:47.741743+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST CHANGES"
+        }
+      ],
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-10",
-      "updated_at": "2026-12-08T12:46:07.900958+00:00",
+      "updated_at": "2026-12-08T14:11:47.742940+00:00",
       "verifications": []
     },
     {
@@ -414,14 +463,14 @@
       "priority": 1,
       "reviews": [
         {
-          "verdict": "PASS",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "B1 completion gate not CLI-bypassable: PASS (state.py:133-168,370-372; cli.py:234-251; uow.py:563-620)",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "PASS"
         }
       ],
       "status": "AWAITING_REVIEW",
@@ -457,14 +506,14 @@
       "priority": 1,
       "reviews": [
         {
-          "verdict": "PASS",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "B2 completion requires APOLLO verification for same SHA: PASS (uow.py:594-611,477-560; state.py:167-168)",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "PASS"
         }
       ],
       "status": "AWAITING_REVIEW",
@@ -482,9 +531,9 @@
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "blocker": {
-        "reason": "THEMIS REQUEST CHANGES at 3684f9f15db74d0820030654ab8b6714da667483",
         "by": "themis-independent-pr-review",
         "child": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
+        "reason": "THEMIS REQUEST CHANGES at 3684f9f15db74d0820030654ab8b6714da667483",
         "recorded_at": "2026-12-08T13:11:02Z"
       },
       "completed_criteria": [],
@@ -505,14 +554,14 @@
       "priority": 1,
       "reviews": [
         {
-          "verdict": "CHANGES_REQUESTED",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "B3 lock release on every finish path: FAIL. Cross-process begin->finish leaves lock HELD while finish prints released:true (locks.py:249-251; _finish_body hard-codes released:true). See ATH-AC-18.",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "CHANGES_REQUESTED"
         }
       ],
       "status": "AWAITING_REVIEW",
@@ -527,10 +576,10 @@
         "no-selector path is deterministic and documented (oldest pending)",
         "regression tests cover duplicate delegation and sibling status"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T12:16:35.007335+00:00",
@@ -541,28 +590,41 @@
       "evidence": [
         "docs/planning/athena-evidence/2026-12-08T1220Z-THEMIS-APOLLO-50cde43.md",
         "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
-        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9"
+        "remediation at 6c62f5c: 140 tests pass; interruption/recovery experiment passed; skills 9/9",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
-      "next_action": "THEMIS PASS + APOLLO VERIFIED at 3684f9f15db74d0820030654ab8b6714da667483; record engine review+verification bound to SHA, then complete.",
+      "next_action": "address review findings: REQUEST CHANGES",
       "objective_alignment": "",
       "origin": "THEMIS/APOLLO 50cde43",
       "priority": 1,
       "reviews": [
         {
-          "verdict": "PASS",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "AC-15 delegation idempotency/no-clobber/selector: PASS scoped (state.py:553-573,575-645,647-670; delegation.py:132-180); residual: worker-limit checked before dedupe",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:47.780957+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST CHANGES"
         }
       ],
-      "status": "AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-15",
-      "updated_at": "2026-12-08T13:11:02Z",
+      "updated_at": "2026-12-08T14:11:47.782160+00:00",
       "verifications": []
     },
     {
@@ -593,14 +655,14 @@
       "priority": 2,
       "reviews": [
         {
-          "verdict": "PASS",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "AC-16 raw string/int/list blocker regression: PASS (state.py:195-202,450-478)",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "PASS"
         }
       ],
       "status": "AWAITING_REVIEW",
@@ -637,14 +699,14 @@
       "priority": 2,
       "reviews": [
         {
-          "verdict": "PASS",
-          "skill": "themis-independent-pr-review",
-          "reviewer": "themis-independent-pr-review",
           "artifact_sha": "3684f9f15db74d0820030654ab8b6714da667483",
           "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
           "evidence": "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
           "note": "AC-17 force-release refuses valid foreign lease + heartbeat wired: PASS (locks.py:267-309,114-127,235-247)",
-          "recorded_at": "2026-12-08T13:11:02Z"
+          "recorded_at": "2026-12-08T13:11:02Z",
+          "reviewer": "themis-independent-pr-review",
+          "skill": "themis-independent-pr-review",
+          "verdict": "PASS"
         }
       ],
       "status": "AWAITING_REVIEW",
@@ -653,69 +715,183 @@
       "verifications": []
     },
     {
-      "task_id": "ATH-AC-18",
-      "description": "Fix B3: cross-process `athena begin` then `athena finish` must actually release the lease, and finish must report the real release outcome (not a hard-coded released:true).",
-      "assigned_skill": "hephaestus-engineering",
-      "artifact_author_skill": "hephaestus-engineering",
-      "priority": 1,
-      "status": "READY",
-      "dependencies": [
-        "ATH-AC-14"
-      ],
-      "blocker": null,
-      "attempts": 0,
-      "artifact_sha": null,
-      "evidence": [
-        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md"
-      ],
-      "completed_criteria": [],
-      "reviews": [],
-      "verifications": [],
-      "origin": "THEMIS review 2026-12-08T1308Z at 3684f9f15db74d0820030654ab8b6714da667483",
-      "objective_alignment": "Correctness and assurance integrity of the ATHENA engine",
       "acceptance_criteria": [
         "Separate-process begin then finish leaves lock RELEASED",
         "finish output reflects actual lock.release() result",
         "regression test for cross-process finish",
         "full suite green"
       ],
-      "last_execution_id": null,
-      "next_action": "Implement fix; APOLLO verify; then fresh THEMIS review.",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [
+        "finish releases the cross-process lease on the happy path",
+        "finish releases the lease when checkpoint or report writing raises",
+        "finish reports the real release outcome with no hard-coded released=true",
+        "existing lock, recovery and interruption tests remain green",
+        "Separate-process begin then finish leaves lock RELEASED",
+        "finish output reflects actual lock.release() result",
+        "regression test for cross-process finish",
+        "full suite green"
+      ],
       "created_at": "2026-12-08T13:11:02Z",
-      "updated_at": "2026-12-08T13:11:02Z"
+      "dependencies": [
+        "ATH-AC-14"
+      ],
+      "description": "Fix B3: cross-process `athena begin` then `athena finish` must actually release the lease, and finish must report the real release outcome (not a hard-coded released:true).",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-APOLLO-VERIFY-3d25c75811b62a301573549f6aaae3fee3741364.md"
+      ],
+      "last_execution_id": null,
+      "next_action": "record completion with evidence",
+      "objective_alignment": "Correctness and assurance integrity of the ATHENA engine",
+      "origin": "THEMIS review 2026-12-08T1308Z at 3684f9f15db74d0820030654ab8b6714da667483",
+      "priority": 1,
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:59.946159+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:12:04.652882+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:12:13.497604+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-18",
+      "updated_at": "2026-12-08T14:12:25.458494+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "completed_criteria": [
+            "finish releases the cross-process lease on the happy path",
+            "finish releases the lease when checkpoint or report writing raises",
+            "finish reports the real release outcome with no hard-coded released=true",
+            "existing lock, recovery and interruption tests remain green"
+          ],
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-APOLLO-VERIFY-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:12:13.533214+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "completed_criteria": [
+            "finish releases the cross-process lease on the happy path",
+            "finish releases the lease when checkpoint or report writing raises",
+            "finish reports the real release outcome with no hard-coded released=true",
+            "existing lock, recovery and interruption tests remain green"
+          ],
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-APOLLO-VERIFY-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:12:17.641183+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "completed_criteria": [
+            "Separate-process begin then finish leaves lock RELEASED",
+            "finish output reflects actual lock.release() result",
+            "regression test for cross-process finish",
+            "full suite green"
+          ],
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-APOLLO-VERIFY-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:12:25.421944+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
-      "task_id": "ATH-AC-19",
-      "description": "Fix AC-09: ARGUS/observability must emit and observe UOW_BLOCKED, RESOURCE_BLOCKED, RUN_DEADLINE_EXCEEDED, DELEGATION_FAILED so a blocked UoW is not reported healthy.",
-      "assigned_skill": "argus-observability",
-      "artifact_author_skill": "argus-observability",
-      "priority": 1,
-      "status": "READY",
-      "dependencies": [
-        "ATH-AC-09"
-      ],
-      "blocker": null,
-      "attempts": 0,
-      "artifact_sha": null,
-      "evidence": [
-        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md"
-      ],
-      "completed_criteria": [],
-      "reviews": [],
-      "verifications": [],
-      "origin": "THEMIS review 2026-12-08T1308Z at 3684f9f15db74d0820030654ab8b6714da667483",
-      "objective_alignment": "Correctness and assurance integrity of the ATHENA engine",
       "acceptance_criteria": [
         "UOW_BLOCKED emitted to observability EVENTS",
         "blocked UoW yields health != OK",
         "RUN_DEADLINE_EXCEEDED and DELEGATION_FAILED emitted on their paths",
         "regression test: blocked begin -> signals unhealthy"
       ],
-      "last_execution_id": null,
-      "next_action": "Implement fix; APOLLO verify; then fresh THEMIS review.",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": null,
+      "assigned_skill": "argus-observability",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [],
       "created_at": "2026-12-08T13:11:02Z",
-      "updated_at": "2026-12-08T13:11:02Z"
+      "dependencies": [
+        "ATH-AC-09"
+      ],
+      "description": "Fix AC-09: ARGUS/observability must emit and observe UOW_BLOCKED, RESOURCE_BLOCKED, RUN_DEADLINE_EXCEEDED, DELEGATION_FAILED so a blocked UoW is not reported healthy.",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-08T1308Z-THEMIS-APOLLO-3684f9f.md",
+        "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+      ],
+      "last_execution_id": null,
+      "next_action": "address review findings: REQUEST CHANGES",
+      "objective_alignment": "Correctness and assurance integrity of the ATHENA engine",
+      "origin": "THEMIS review 2026-12-08T1308Z at 3684f9f15db74d0820030654ab8b6714da667483",
+      "priority": 1,
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md"
+          ],
+          "execution_id": null,
+          "recorded_at": "2026-12-08T14:11:47.820266+00:00",
+          "reviewed_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST CHANGES"
+        }
+      ],
+      "status": "IN_PROGRESS",
+      "task_id": "ATH-AC-19",
+      "updated_at": "2026-12-08T14:11:47.821419+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T13:11:02Z"
+  "updated_at": "2026-12-08T14:12:25.458665+00:00"
 }
