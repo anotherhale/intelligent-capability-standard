@@ -1,10 +1,7 @@
 # OD-03 Decision Brief — Namespace Authority and Administrative Prerequisites
 
 > **Status:** Informative decision brief. Prepared by METIS (planning) with PROMETHEUS
-> (research) input during an ATHENA coordination run. **This document does not take a
-> decision.** It records options and a recorded recommendation so the owner can choose. No text
-> here is an ICS requirement, and no option is selected until the owner records a choice on
-> issue #61 and a dated `D-nnn` entry is added to [`docs/DECISIONS.md`](../../DECISIONS.md).
+> (research) input during an ATHENA coordination run. **This document remains an informative decision brief and is not itself normative. The owner recorded decisions on issue #61 on 2026-12-07; the accepted directions and remaining open items are summarized in §16 and recorded in D-018. These decisions authorize only the drafting and governance work explicitly described in §16.
 >
 > **No namespace authority has been designated and no domain control is asserted.** This
 > repository does not claim that ICS owns, controls or has registered
@@ -511,7 +508,24 @@ or resolution.
 - Issues #11 (research), #13 (identity semantics), #16 (identity separation), #61 (this
   decision), #5 (WS-01)
 
-## 16. Provenance and limitations
+## 16. Owner decision record (2026-12-07)
+
+**Owner approval:** [Issue #61 owner-decision record](https://github.com/anotherhale/intelligent-capability-standard/issues/61#issuecomment-7507253212). See [D-018](../../DECISIONS.md).
+
+The owner accepted the following governance directions:
+
+1. **Permanent authority:** An independent, dedicated namespace authority is the target. The founding organization may serve only as a temporary, formally constrained custodian until a qualified independent authority exists.
+2. **Succession:** A governed succession process must define triggers, successor eligibility, independent review, public documentation, and narrowly scoped emergency custodianship. Succession transfers custodial authority, not the meanings of identifiers.
+3. **Separation of responsibilities:** Namespace authority is distinct from legal ownership of domains/infrastructure and delegated operational control. Domain registration, hosting, or registry operation does not itself confer authority over ICS identifiers.
+4. **Interim custody:** Custody must be formally documented, legally reviewed, periodically reviewed, explicitly limited, transferable, and supported by a transition plan. The custodian cannot unilaterally change namespace semantics or allocation policy.
+5. **Resolution:** Authoritative identifiers are intended to use a persistent, publicly resolvable HTTPS namespace with human- and machine-readable records, versioned historical records, and continuity across migration or succession. Resolution failure does not invalidate an identifier.
+6. **Allocation:** No authoritative identifiers are allocated until the permanent namespace authority is designated. Provisional identifiers must be unmistakable and non-authoritative; conversion requires ratification by the permanent authority.
+
+**Still unresolved:** The original Q3 choice concerning registration of intelligentcapability.org is not selected. This decision does not register that domain or assert legal ownership/control. The full scope and timing of legal review for domain, trademark, liability, privacy, and permanence commitments also remain open. Legal review of the interim custody instrument is required.
+
+**Authority and implementation boundary:** No permanent namespace authority is designated; no authoritative identifier is allocated or published; no registry/resolver implementation is authorized. The accepted directions authorize governance and normative drafting only. Where this section differs from the earlier recorded recommendations, this owner decision controls.
+
+## 17. Provenance and limitations
 
 - **Prepared by:** METIS (planning) with PROMETHEUS (research) input, coordinated by ATHENA.
 - **Nature:** informative decision support. It takes no decision, creates no requirement, and
