@@ -1389,9 +1389,9 @@
       "origin": "THEMIS REQUEST_CHANGES @8fd707b (/tmp/THEMIS-VERDICT-8fd707b.md)",
       "priority": 1,
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "READY",
       "task_id": "ATH-AC-32",
-      "updated_at": "2026-12-08T21:13:20.855452+00:00",
+      "updated_at": "2026-12-08T21:15:17.194850+00:00",
       "verifications": []
     },
     {
@@ -1414,9 +1414,9 @@
       "origin": "THEMIS @8fd707b non-blocking B2/B4/B5/B6",
       "priority": 3,
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "READY",
       "task_id": "ATH-AC-33",
-      "updated_at": "2026-12-08T21:13:20.890844+00:00",
+      "updated_at": "2026-12-08T21:15:17.234208+00:00",
       "verifications": []
     },
     {
@@ -1441,11 +1441,11 @@
       "origin": "THEMIS B1 remediation loop",
       "priority": 1,
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "READY",
       "task_id": "ATH-AC-34",
-      "updated_at": "2026-12-08T21:13:20.927715+00:00",
+      "updated_at": "2026-12-08T21:15:17.269934+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T21:13:20.927748+00:00"
+  "updated_at": "2026-12-08T21:15:17.270139+00:00"
 }
