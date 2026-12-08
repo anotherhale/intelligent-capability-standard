@@ -1,0 +1,124 @@
+{
+  "schema": "athena.task-ledger.v1",
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "run enforces UoW deadline and checkpoints/releases"
+      ],
+      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "assigned_skill": "athena-coordination",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T10:07:35.342868+00:00",
+      "dependencies": [],
+      "description": "Single bounded run entrypoint with budget watchdog",
+      "evidence": [
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
+      "next_action": null,
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-01",
+      "updated_at": "2026-12-08T10:07:35.550808+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "reconcile reads PRs/issues/OD and degrades offline"
+      ],
+      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "assigned_skill": "athena-coordination",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T10:07:35.376849+00:00",
+      "dependencies": [],
+      "description": "GitHub and owner-decision reconciliation",
+      "evidence": [
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
+      "next_action": null,
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-02",
+      "updated_at": "2026-12-08T10:07:35.620329+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "observe reports health/progress/budget/stagnation"
+      ],
+      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "assigned_skill": "argus-observability",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T10:07:35.411420+00:00",
+      "dependencies": [],
+      "description": "ARGUS observability signals and event history",
+      "evidence": [
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
+      "next_action": null,
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-03",
+      "updated_at": "2026-12-08T10:07:35.688645+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "experiment proves recovery from interrupted UoW"
+      ],
+      "artifact_sha": "a4544be8e8e6ffacbbd9fe05857d091dda666d45",
+      "assigned_skill": "apollo-verification",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T10:07:35.445902+00:00",
+      "dependencies": [],
+      "description": "Controlled interruption/recovery experiment",
+      "evidence": [
+        "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
+      "next_action": null,
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-04",
+      "updated_at": "2026-12-08T10:07:35.762496+00:00"
+    },
+    {
+      "acceptance_criteria": [
+        "fresh review+verification bound to exact SHA"
+      ],
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T10:07:35.482150+00:00",
+      "dependencies": [],
+      "description": "THEMIS independent review and APOLLO verification of a4544be",
+      "evidence": [],
+      "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
+      "next_action": "obtain THEMIS review and APOLLO verification against a4544be",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-05",
+      "updated_at": "2026-12-08T10:07:39.733920+00:00"
+    }
+  ],
+  "updated_at": "2026-12-08T10:07:39.734080+00:00"
+}
