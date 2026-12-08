@@ -27,7 +27,7 @@ The authoritative record of a decision is the owner's written approval on the li
 | OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
-| OD-10 | Merge authorization for open pull requests | #55 | OPEN — NOT ADOPTED | integration of open PRs #57, #58, #65–#76 and #79 |
+| OD-10 | Merge authorization and bounded delegation | #55 | OPEN — NOT ADOPTED (constitutional boundary accepted) | integration of open PRs #57, #58, #65–#76 and #79 |
 
 ## OD-01 — Canonical capability granularity level
 
@@ -249,6 +249,15 @@ The authoritative record of a decision is the owner's written approval on the li
 - **Decision question:** Define whether, when, and under what bounded conditions changes may be
   integrated into `main`, including the authority source, independent evaluation, verification,
   evidence requirements, and treatment of different change classes.
+- **Owner-approved constitutional constraint (2026-12-07):** Constitutional authority is
+  permanently outside autonomous execution authority, including if IEC eventually achieves
+  fully autonomous evolution or governance. No autonomous system, agent, implementation, or
+  governance mechanism may unilaterally modify, suspend, reinterpret, or expand the authority,
+  constraints, or constitutional protections governing its own operation. Any such change must
+  be authorized through the applicable independent constitutional governance and amendment
+  process. This is a constitutional boundary accepted by the owner; it does not itself settle
+  the complete constitutional amendment/succession model, adopt the remaining OD-10 policy,
+  create an integration delegation, or authorize any PR merge.
 - **Foundational constraint:** D-017 (Implementation Independence) applies to governance as
   well as technical semantics. OD-10 therefore defines governance functions and required
   properties, not named agents, products, AI harnesses, orchestration systems, or mandatory
@@ -267,11 +276,14 @@ The authoritative record of a decision is the owner's written approval on the li
     evaluation and verification must then pass against the exact proposed artifact. A
     delegated execution function may integrate it only where the owner decision and standing
     delegation explicitly authorize that action.
-  - **Class C — Constitutional, governance, or authority changes:** Require explicit owner
-    approval through the applicable governance or constitutional amendment process, together
-    with independent adversarial evaluation, verification, impact analysis, and a versioned
-    approval/effective date. These changes are not covered by ordinary standing merge
-    delegation.
+  - **Class C — Constitutional, governance, or authority changes:** Require authorization
+    through the applicable independent constitutional governance and amendment process,
+    together with independent adversarial evaluation, verification, impact analysis, and a
+    versioned approval/effective date. Constitutional authority remains permanently outside
+    autonomous execution authority, regardless of the autonomy achieved by an IEC system.
+    The process or system whose authority is constrained MUST NOT authorize a change to that
+    authority, its constraints, or its constitutional protections on its own behalf. These
+    changes are not covered by ordinary standing merge delegation.
   - **Mixed changes inherit the highest applicable class.** Classification is based on actual
     impact and authority exercised, not the submitting party's self-classification.
 - **Required safeguards for any delegated integration:**
@@ -339,3 +351,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-07 | OD-10 constitutional boundary accepted: constitutional authority remains permanently outside autonomous execution authority. Remaining OD-10 policy remains OPEN — NOT ADOPTED. | Owner decision, #55 comment recorded with this update |
