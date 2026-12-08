@@ -152,17 +152,18 @@
         "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
         "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff.",
         "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05.",
-        "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49"
+        "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49",
+        "Independent THEMIS PASS (child ee0f0cdd) and APOLLO VERIFIED (child 5ad9df18) at abd4c52; evidence docs 2026-12-08T1745Z-* in docs/planning/athena-evidence/. Not completable this UoW: engine requires review/verification bound to LIVE HEAD (886558a) and no independent review channel is available (agent-server unreachable), so AC-21's own gate blocks transition to COMPLETE."
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1732Z-07a183",
-      "next_action": "APOLLO verification at exact HEAD abd4c52",
+      "next_action": "Obtain fresh independent THEMIS review + APOLLO verification at the live HEAD (currently an evidence-only commit over abd4c52), then route completion through UnitOfWork.complete_task",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T17:40:30.670707+00:00",
+      "updated_at": "2026-12-08T19:40:19.100992+00:00",
       "verifications": []
     },
     {
@@ -1101,7 +1102,114 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "acceptance_criteria": [
+        "run returns status RUN_DEADLINE_EXCEEDED (and emits the event) when the watchdog expired before the run reports COMPLETE/BLOCKED",
+        "regression test: a run whose elapsed exceeds its budget never reports COMPLETE",
+        "full suite green"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T19:40:05.106607+00:00",
+      "dependencies": [],
+      "description": "Budget overrun reports COMPLETE instead of RUN_DEADLINE_EXCEEDED. Reproduced at HEAD 886558a: 'athena run --budget 1' finished ALL phases in elapsed 3.442s (budget 1s) with status=COMPLETE, no RUN_DEADLINE_EXCEEDED event, lock released. Cause: run.py calls watchdog.check only at reconciliation and dispatch, and _execute sets report.status=COMPLETE unconditionally (except resource block); nothing compares watchdog.elapsed_seconds()/is_expired() to budget before returning COMPLETE.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Implement the deadline verdict in run.py (_execute) and add a regression test; requires fresh independent THEMIS review and APOLLO verification at the resulting SHA",
+      "objective_alignment": "single bounded run entrypoint with watchdog",
+      "origin": "THEMIS non-blocking finding at abd4c52; reproduced 2026-12-08T19:41Z at HEAD 886558a",
+      "priority": 1,
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-24",
+      "updated_at": "2026-12-08T19:40:05.107210+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "TaskLedger.transition to COMPLETE refuses when evidence is not bound to live HEAD",
+        "experiment completes through the gated path, not raw transition",
+        "regression test covers the transition-level rejection"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T19:40:10.702452+00:00",
+      "dependencies": [],
+      "description": "TaskLedger.transition does not itself enforce the live-HEAD gate on COMPLETE; only UnitOfWork.complete_task does, and the shipped interruption-recovery experiment completes through transition. Not reachable via 'athena complete', 'athena task transition' or 'athena run', but a defence-in-depth gap.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Implement the transition-level gate; needs fresh independent review/verification",
+      "objective_alignment": "completion gating / SHA binding",
+      "origin": "THEMIS MEDIUM finding at abd4c52",
+      "priority": 2,
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-25",
+      "updated_at": "2026-12-08T19:40:10.716177+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "default observe scopes severe-event health to the current/most-recent execution (or clearly separates historical from current)",
+        "regression test: a healthy execution is OK despite older blocked executions"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "argus-observability",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T19:40:10.762138+00:00",
+      "dependencies": [],
+      "description": "observe() aggregates severe events across all executions, so repository health is sticky BLOCKED on historical UOW_BLOCKED events even when the current execution is healthy. Scoping by --execution-id returns health OK; the unscoped default does not.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Scope severe-event aggregation; needs fresh independent review/verification",
+      "objective_alignment": "ARGUS observability signals",
+      "origin": "Observed 2026-12-08T19:39Z: bounded run reported COMPLETE but signals.health=BLOCKED",
+      "priority": 2,
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-26",
+      "updated_at": "2026-12-08T19:40:10.762507+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        ".athena no longer tracked on the feature branch",
+        "athena/state remains the authoritative durable copy",
+        "state restore path documented and exercised"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-08T19:41:08.647299+00:00",
+      "dependencies": [],
+      "description": "Repository hygiene: durable state is committed twice (feature branch and athena/state). Untrack .athena from the feature branch so the PR carries only tools/tests/docs and the single durable copy lives on athena/state (or an exported bundle).",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Plan a focused commit that removes .athena from the feature branch index without deleting it on disk (git rm -r --cached .athena) after confirming athena/state is current; needs independent review",
+      "objective_alignment": "durable state persistence without PR churn",
+      "origin": "Observed 2026-12-08T19:45Z: '.athena/' is listed in .gitignore but 64 files are force-tracked on feat/athena-persistent-orchestration and duplicated on athena/state",
+      "priority": 2,
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-27",
+      "updated_at": "2026-12-08T19:41:08.647899+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T17:41:43.047530+00:00"
+  "updated_at": "2026-12-08T19:41:08.647933+00:00"
 }
