@@ -374,5 +374,89 @@ class UnitOfWorkTests(unittest.TestCase):
             uow.finish()
 
 
+class IndependentGateTests(unittest.TestCase):
+    """AC-12..14/17: completion gates, lock release and lease renewal."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _awaiting_verification(self, sha: str = "a" * 40) -> UnitOfWork:
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        self.store.tasks.transition(
+            "T1", st.AWAITING_VERIFICATION, execution_id=uow.execution_id, artifact_sha=sha
+        )
+        return uow
+
+    def test_verification_requires_a_recorded_passing_review(self):
+        # A status label alone is not review evidence.
+        uow = self._awaiting_verification()
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1",
+                artifact_sha="a" * 40,
+                verified_sha="a" * 40,
+                verifier_skill=VERIFY,
+                verdict="PASS",
+                evidence=["pytest: 128 passed"],
+            )
+        uow.finish()
+
+    def test_completion_requires_a_recorded_verification(self):
+        sha = "b" * 40
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.record_review(
+            "T1",
+            artifact_sha=sha,
+            reviewed_sha=sha,
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["themis review"],
+        )
+        with self.assertRaises(StateError):
+            uow.complete_task("T1", artifact_sha=sha, evidence=["done"])
+        uow.finish()
+
+    def test_finish_releases_lock_when_checkpoint_write_fails(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+
+        def explode(*args, **kwargs):
+            raise OSError("disk full")
+
+        uow._write_checkpoint = explode  # type: ignore[method-assign]
+        with self.assertRaises(OSError):
+            uow.finish()
+        self.assertEqual(self.store.lock_state()["status"], "RELEASED")
+
+        successor = make_uow(self.config, self.clock)
+        self.assertEqual(successor.begin().status, "RUN")
+        successor.finish()
+
+    def test_adopt_extends_the_lock_lease(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        before = uow.lock.holder()["lease_expires_at"]
+        self.clock.advance(600)
+        uow.adopt_task("T1")
+        after = uow.lock.holder()["lease_expires_at"]
+        self.assertNotEqual(before, after)
+        uow.finish()
+
+
 if __name__ == "__main__":
     unittest.main()

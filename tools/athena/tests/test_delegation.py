@@ -131,5 +131,59 @@ class DelegationContractTests(unittest.TestCase):
         self.assertEqual(self.store.tasks.get("T1").status, st.PARTIALLY_COMPLETE)
 
 
+class MultiChildResultTests(unittest.TestCase):
+    """AC-08/15: concurrent children keep independent, non-regressing results."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name), max_concurrent_workers=2)
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+        self.service = DelegationService(self.config, self.store, self.clock)
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def parent_deadline(self, minutes: int = 20) -> str:
+        return (self.clock.now() + timedelta(minutes=minutes)).isoformat()
+
+    def _two_children(self):
+        for child in ("C1", "C2"):
+            self.service.delegate(
+                contract("T1", self.parent_deadline()),
+                "E1",
+                self.parent_deadline(),
+                ROSTER,
+                child_execution_id=child,
+            )
+
+    def test_two_children_keep_their_own_results(self):
+        self._two_children()
+        self.service.record_result(
+            "T1", "E1", st.RESULT_SUCCEEDED, child_execution_id="C1", evidence=["c1"]
+        )
+        self.service.record_result(
+            "T1", "E1", st.RESULT_FAILED, child_execution_id="C2", notes="boom"
+        )
+        rows = {d.child_execution_id: d for d in self.store.delegations.load()}
+        self.assertEqual(rows["C1"].result_status, st.RESULT_SUCCEEDED)
+        self.assertEqual(rows["C1"].evidence, ["c1"])
+        self.assertEqual(rows["C2"].result_status, st.RESULT_FAILED)
+        self.assertEqual(rows["C2"].notes, "boom")
+        self.assertEqual(rows["C2"].evidence, [])
+
+    def test_late_sibling_result_does_not_regress_task_status(self):
+        self._two_children()
+        self.service.record_result(
+            "T1", "E1", st.RESULT_SUCCEEDED, child_execution_id="C1", evidence=["c1"]
+        )
+        self.store.tasks.transition("T1", st.AWAITING_VERIFICATION, artifact_sha="a" * 40)
+        self.service.record_result(
+            "T1", "E1", st.RESULT_FAILED, child_execution_id="C2", notes="boom"
+        )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+
+
 if __name__ == "__main__":
     unittest.main()

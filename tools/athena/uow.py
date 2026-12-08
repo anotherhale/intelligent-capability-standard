@@ -21,6 +21,7 @@ from .errors import DeadlineExceeded, StateError
 from .ids import execution_id as new_execution_id
 from .ids import schedule_slot
 from .locks import ExecutionLock
+from .observability import Observability
 from .recovery import RecoveryService
 from .repo import RepoInspector
 from .resources import ResourceMonitor
@@ -74,7 +75,7 @@ class UnitOfWork:
     ):
         self.config = config
         self.clock = clock or SystemClock()
-        self.store = store or st.StateStore(config)
+        self.store = store or st.StateStore(config, clock=self.clock)
         self.lock = lock or ExecutionLock(
             config.lock_path,
             clock=self.clock,
@@ -86,8 +87,26 @@ class UnitOfWork:
         self.authority = AuthorityGuard(config)
         self.delegations = DelegationService(config, self.store, self.clock)
         self.recovery = RecoveryService(config, self.store, self.clock, self.repo)
+        self.observability = Observability(config, self.clock)
         self.execution_id: str | None = None
         self._finished = False
+
+    # -- observability / liveness -----------------------------------------
+    def _emit(self, event: str, **fields) -> None:
+        try:
+            self.observability.emit(
+                event, execution_id=self.execution_id, **fields
+            )
+        except Exception:
+            # Telemetry is observation; it must never abort orchestration.
+            pass
+
+    def _heartbeat(self) -> None:
+        try:
+            if self.lock._fd is not None:
+                self.lock.heartbeat()
+        except Exception:
+            pass
 
     # -- phase / deadline --------------------------------------------------
     def current(self) -> st.CurrentState:
@@ -162,6 +181,7 @@ class UnitOfWork:
             )
 
         self.execution_id = execution_id
+        self.store.execution_id = execution_id
         try:
             return self._begin_owned(
                 lock_result=lock_result,
@@ -327,6 +347,13 @@ class UnitOfWork:
         current.objective = current.objective or task.objective_alignment or task.description
         current.phase = PHASE_EXECUTION
         self.store.save_current(current)
+        self._heartbeat()
+        self._emit(
+            "TASK_ADOPTED",
+            task_id=task_id,
+            kind="task",
+            status=task.status,
+        )
         return task
 
     def set_phase(self, phase: str) -> None:
@@ -362,6 +389,14 @@ class UnitOfWork:
                 "deadline": contract.deadline,
             }
         )
+        self._heartbeat()
+        self._emit(
+            "DELEGATED",
+            task_id=contract.task_id,
+            kind="delegation",
+            skill=contract.skill,
+            deadline=contract.deadline,
+        )
         return delegation
 
     def record_delegation_result(self, task_id: str, result_status: str, **kwargs) -> st.Delegation:
@@ -373,6 +408,14 @@ class UnitOfWork:
             d.to_dict() for d in self.store.delegations.active()
         ]
         self.store.save_current(current)
+        self._heartbeat()
+        self._emit(
+            "DELEGATION_RESULT",
+            task_id=task_id,
+            kind="delegation",
+            result_status=result_status,
+            child_execution_id=delegation.child_execution_id,
+        )
         return delegation
 
     # -- evidence-bound review and verification ----------------------------
@@ -385,13 +428,35 @@ class UnitOfWork:
         reviewer_skill: str,
         verdict: str,
         evidence: list[str],
+        artifact_author_skill: str | None = None,
     ) -> st.Task:
         task = self.store.tasks.get(task_id)
+        author = artifact_author_skill or task.artifact_author_skill or task.assigned_skill
         self.authority.assert_independent_review(
-            task.assigned_skill, reviewer_skill, artifact_sha, reviewed_sha
+            author, reviewer_skill, artifact_sha, reviewed_sha
         )
         if not evidence:
             raise StateError("review evidence is required")
+        record = {
+            "artifact_sha": artifact_sha,
+            "reviewed_sha": reviewed_sha,
+            "reviewer_skill": reviewer_skill,
+            "artifact_author_skill": author,
+            "verdict": verdict.upper(),
+            "evidence": list(evidence),
+            "execution_id": self.execution_id,
+            "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
+        }
+        self.store.tasks.append_review(task_id, record)
+        self._heartbeat()
+        self._emit(
+            "REVIEW_RECORDED",
+            task_id=task_id,
+            kind="review",
+            artifact_sha=artifact_sha,
+            reviewer_skill=reviewer_skill,
+            verdict=verdict.upper(),
+        )
         if verdict.upper() in ("PASS", "APPROVED"):
             return self.store.tasks.transition(
                 task_id,
@@ -427,21 +492,56 @@ class UnitOfWork:
         if not evidence:
             raise StateError("verification evidence is required")
         task = self.store.tasks.get(task_id)
-        if verifier_skill == task.assigned_skill:
+        author = task.artifact_author_skill or task.assigned_skill
+        if verifier_skill == author:
             raise StateError(
-                f"{verifier_skill} cannot verify its own assigned task {task_id}; "
-                "the verifier must be independent of the assignee"
+                f"{verifier_skill} cannot verify its own artifact for {task_id}; "
+                "the verifier must be independent of the artifact author"
             )
         if task.status != st.AWAITING_VERIFICATION:
             raise StateError(
                 f"cannot verify {task_id} from {task.status}; an independent review "
                 "bound to the same SHA must be recorded first"
             )
+        review = next(
+            (
+                r
+                for r in reversed(task.reviews)
+                if r.get("artifact_sha") == artifact_sha
+                and str(r.get("verdict", "")).upper() in st.PASS_VERDICTS
+            ),
+            None,
+        )
+        if review is None:
+            raise StateError(
+                f"cannot verify {task_id}; no passing independent review bound to "
+                f"{artifact_sha} is recorded (status alone is not review evidence)"
+            )
         if task.artifact_sha != artifact_sha:
             raise StateError(
                 "verification must bind to the same SHA the review approved "
                 f"(reviewed {task.artifact_sha}, verifying {artifact_sha})"
             )
+        record = {
+            "artifact_sha": artifact_sha,
+            "verified_sha": verified_sha,
+            "verifier_skill": verifier_skill,
+            "verdict": verdict.upper(),
+            "evidence": list(evidence),
+            "completed_criteria": list(completed_criteria or []),
+            "execution_id": self.execution_id,
+            "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
+        }
+        self.store.tasks.append_verification(task_id, record)
+        self._heartbeat()
+        self._emit(
+            "VERIFICATION_RECORDED",
+            task_id=task_id,
+            kind="verification",
+            artifact_sha=artifact_sha,
+            verifier_skill=verifier_skill,
+            verdict=verdict.upper(),
+        )
         if verdict.upper() not in ("PASS", "VERIFIED", "APPROVED"):
             return self.store.tasks.transition(
                 task_id,
@@ -482,6 +582,24 @@ class UnitOfWork:
             raise StateError(
                 f"cannot complete {task_id}; acceptance criteria unmet: {remaining}"
             )
+        review = next(
+            (
+                r
+                for r in reversed(task.reviews)
+                if r.get("artifact_sha") == artifact_sha
+                and str(r.get("verdict", "")).upper() in st.PASS_VERDICTS
+            ),
+            None,
+        )
+        verification = next(
+            (
+                v
+                for v in reversed(task.verifications)
+                if v.get("artifact_sha") == artifact_sha
+                and str(v.get("verdict", "")).upper() in st.PASS_VERDICTS
+            ),
+            None,
+        )
         updated = self.store.tasks.transition(
             task_id,
             st.COMPLETE,
@@ -489,11 +607,19 @@ class UnitOfWork:
             artifact_sha=artifact_sha,
             evidence=evidence,
             next_action=None,
-            completion_gate=True,
+            completion_evidence={"review": review, "verification": verification},
         )
         for delegation in self.store.delegations.for_execution(self.execution_id or ""):
             if delegation.task_id == task_id and delegation.result_status == st.RESULT_SUCCEEDED:
                 self.store.delegations.mark_incorporated(task_id, self.execution_id or "")
+        self._heartbeat()
+        self._emit(
+            "TASK_COMPLETED",
+            task_id=task_id,
+            kind="task",
+            artifact_sha=artifact_sha,
+            status=updated.status,
+        )
         return updated
 
     # -- checkpoint / finish ----------------------------------------------
@@ -519,11 +645,32 @@ class UnitOfWork:
             next_task=next_task,
             next_reason=next_reason,
         )
+        self._emit(
+            "CHECKPOINT_WRITTEN",
+            kind="checkpoint",
+            reason=reason,
+            next_task=next_task.task_id if next_task else None,
+        )
         return write_checkpoint(
             self.config, current.execution_id, markdown, self.clock.now()
         )
 
-    def finish(
+    def finish(self, **kwargs) -> dict:
+        try:
+            return self._finish_body(**kwargs)
+        finally:
+            self._release_lock_safely()
+
+    def _release_lock_safely(self) -> None:
+        if self._finished:
+            return
+        try:
+            self.lock.release()
+        except Exception:
+            pass
+        self._finished = True
+
+    def _finish_body(
         self,
         *,
         reason: str = "UoW complete",
@@ -634,8 +781,7 @@ class UnitOfWork:
                 "next_task": next_task.task_id if next_task else None,
             }
         )
-        released = self.lock.release()
-        self._finished = True
+        released = True
         return {
             "status": FINISHED,
             "execution_id": current.execution_id,

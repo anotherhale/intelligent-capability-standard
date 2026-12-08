@@ -63,8 +63,13 @@ def read_json(path: Path, default: Any = None) -> Any:
         raise StateError(f"corrupt JSON at {path}: {exc}") from exc
 
 
+MAX_JSONL_BYTES = 8 * 1024 * 1024
+
+
 def append_jsonl(path: Path, record: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.stat().st_size >= MAX_JSONL_BYTES:
+        path.replace(path.with_name(path.name + ".1"))
     line = json.dumps(record, sort_keys=True) + "\n"
     with open(path, "a", encoding="utf-8") as handle:
         handle.write(line)

@@ -211,6 +211,46 @@ class LockTests(unittest.TestCase):
             self.assertEqual(released["status"], "RELEASED")
             self.assertEqual(lock.holder()["status"], "RELEASED")
 
+    def test_force_release_refuses_a_live_foreign_holder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            path.parent.mkdir(parents=True)
+            atomic_write_json(
+                path,
+                {
+                    "execution_id": "ATHENA-LIVE-REMOTE",
+                    "pid": 1234,
+                    "hostname": "host-b",
+                    "lease_expires_at": (clock.now() + timedelta(hours=1)).isoformat(),
+                    "status": "HELD",
+                },
+            )
+            lock = make_lock(path, clock, hostname="host-a")
+            with self.assertRaises(LockError):
+                lock.force_release(reason="cleanup")
+            self.assertEqual(lock.holder()["execution_id"], "ATHENA-LIVE-REMOTE")
+
+    def test_force_release_refuses_a_live_local_process(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            path.parent.mkdir(parents=True)
+            atomic_write_json(
+                path,
+                {
+                    "execution_id": "ATHENA-LIVE-LOCAL",
+                    "pid": 4321,
+                    "hostname": "host-a",
+                    "lease_expires_at": (clock.now() + timedelta(hours=1)).isoformat(),
+                    "status": "HELD",
+                },
+            )
+            lock = make_lock(path, clock, hostname="host-a", pid_alive=lambda pid: True)
+            with self.assertRaises(LockError):
+                lock.force_release(reason="cleanup")
+            self.assertEqual(lock.holder()["status"], "HELD")
+
 
 if __name__ == "__main__":
     unittest.main()

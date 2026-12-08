@@ -111,6 +111,19 @@ class ExecutionLock:
         return False
 
     # -- file helpers ------------------------------------------------------
+    def _holder_provably_dead(self, info: dict[str, Any] | None) -> bool:
+        """True only when the recorded holder is on this host and its pid is gone."""
+        if not info:
+            return True
+        if info.get("hostname") not in (None, self.hostname):
+            return False
+        pid = info.get("pid")
+        if not isinstance(pid, int) or pid <= 0:
+            return False
+        if pid == os.getpid():
+            return False
+        return self._pid_alive(pid) is False
+
     def _read(self) -> dict[str, Any] | None:
         if not self.path.exists():
             return None
@@ -188,7 +201,11 @@ class ExecutionLock:
                 fcntl.flock(fd, fcntl.LOCK_UN)
                 os.close(fd)
                 return LockResult(False, "active_remote", holder=existing)
-            if self._is_stale(existing, now) or existing.get("hostname") == self.hostname:
+            already_released = existing.get("status") == "RELEASED"
+            if not already_released and (
+                self._is_stale(existing, now)
+                or existing.get("hostname") == self.hostname
+            ):
                 recovered = self._archive_stale(existing)
 
         info = {
@@ -251,8 +268,9 @@ class ExecutionLock:
         """Release a lock left behind by a dead invocation.
 
         Safe by default: it refuses while a live process holds the advisory
-        lock or while the lease is still valid. ``force`` overrides the lease
-        check for a wedged holder that is known to be dead.
+        lock or while the lease is still valid. ``force`` only overrides the
+        lease when the recorded holder is provably dead on this host; it never
+        releases a live process or a foreign holder it cannot inspect.
         """
         if fcntl is None:  # pragma: no cover - non-POSIX fallback
             raise LockError("advisory locking is unavailable on this platform")
@@ -263,17 +281,22 @@ class ExecutionLock:
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError:
-                if not force:
-                    raise LockError(
-                        "lock is held by a live process; refusing to release"
-                    )
+                raise LockError(
+                    "lock is held by a live process; refusing to release"
+                )
             info = self._read() or {}
             if info.get("status") == "RELEASED":
                 return info
-            if not force and info and not self._is_stale(info, _utc(self.clock.now())):
-                raise LockError(
-                    "lock lease is still valid; pass force to override a known-dead holder"
-                )
+            if info and not self._is_stale(info, _utc(self.clock.now())):
+                if not force:
+                    raise LockError(
+                        "lock lease is still valid; pass force to override a known-dead holder"
+                    )
+                if not self._holder_provably_dead(info):
+                    raise LockError(
+                        "cannot prove the lock holder is dead (foreign host or live pid); "
+                        "refusing forced release"
+                    )
             info["status"] = "RELEASED"
             info["released_at"] = _utc(self.clock.now()).isoformat()
             info["release_reason"] = reason

@@ -150,31 +150,51 @@ class DelegationService:
             child_execution_id=child_execution_id,
             notes=notes,
         )
-        mapping = {
-            st.RESULT_SUCCEEDED: st.AWAITING_REVIEW,
-            st.RESULT_PARTIAL: st.PARTIALLY_COMPLETE,
-            st.RESULT_FAILED: st.BLOCKED,
-            st.RESULT_TIMED_OUT: st.PARTIALLY_COMPLETE,
-            st.RESULT_CANCELLED: st.PARTIALLY_COMPLETE,
-        }
-        new_status = mapping.get(result_status)
         task = self.store.tasks.get(task_id)
-        if new_status and task.status not in st.TERMINAL_STATUSES:
-            blocker = None
-            if new_status == st.BLOCKED:
-                blocker = {
-                    "reason": notes or f"{delegation.skill} reported failure",
-                    "since": self.clock.now().astimezone(timezone.utc).isoformat(),
-                    "attempts": task.attempts,
-                }
-            self.store.tasks.transition(
+        if task.status in st.TERMINAL_STATUSES:
+            return delegation
+        # A task already past review is settled; a late sibling cannot regress it.
+        if task.status in (st.AWAITING_VERIFICATION, st.COMPLETE):
+            return delegation
+        siblings = [
+            row
+            for row in self.store.delegations.load()
+            if row.task_id == task_id and row.parent_execution_id == parent_execution_id
+        ]
+        statuses = [row.result_status for row in siblings]
+        # Aggregate every child result: a later sibling must never clobber the
+        # status a sibling's outcome earned.
+        if st.RESULT_SUCCEEDED in statuses:
+            new_status = st.AWAITING_REVIEW
+        elif st.RESULT_PENDING in statuses:
+            new_status = None
+        elif statuses and all(status == st.RESULT_FAILED for status in statuses):
+            new_status = st.BLOCKED
+        elif statuses:
+            new_status = st.PARTIALLY_COMPLETE
+        else:
+            new_status = None
+        if new_status is None or new_status == task.status:
+            return delegation
+        blocker = None
+        if new_status == st.BLOCKED:
+            blocker = {
+                "reason": notes or f"{delegation.skill} reported failure",
+                "since": self.clock.now().astimezone(timezone.utc).isoformat(),
+                "attempts": task.attempts,
+            }
+        path = [new_status]
+        if task.status == st.BLOCKED and new_status != st.PARTIALLY_COMPLETE:
+            path.insert(0, st.PARTIALLY_COMPLETE)
+        for status in path:
+            task = self.store.tasks.transition(
                 task_id,
-                new_status,
+                status,
                 execution_id=parent_execution_id,
                 artifact_sha=artifact_sha,
                 evidence=evidence,
-                blocker=blocker,
-                next_action=notes,
+                blocker=blocker if status == st.BLOCKED else None,
+                next_action=notes if status == new_status else None,
             )
         return delegation
 
@@ -205,6 +225,7 @@ class DelegationService:
                     delegation.task_id,
                     parent_execution_id,
                     st.RESULT_TIMED_OUT,
+                    child_execution_id=delegation.child_execution_id,
                     notes="delegation deadline passed before a result was collected",
                 )
                 expired.append(delegation.task_id)

@@ -191,9 +191,35 @@ def run_experiment() -> dict:
             finished.get("checkpoint"),
         )
 
+        sha = "b" * 40
+        recorded_at = clock.now().astimezone(timezone.utc).isoformat()
+        review = {
+            "artifact_sha": sha,
+            "reviewed_sha": sha,
+            "reviewer_skill": "themis-independent-pr-review",
+            "verdict": "PASS",
+            "evidence": ["experiment review"],
+            "execution_id": recovered.execution_id,
+            "recorded_at": recorded_at,
+        }
+        verification = {
+            "artifact_sha": sha,
+            "verified_sha": sha,
+            "verifier_skill": "apollo-verification",
+            "verdict": "PASS",
+            "evidence": ["experiment verification"],
+            "completed_criteria": [],
+            "execution_id": recovered.execution_id,
+            "recorded_at": recorded_at,
+        }
+        store.tasks.append_review("EXP-1", review)
+        store.tasks.append_verification("EXP-1", verification)
         store.tasks.transition(
-            "EXP-1", st.COMPLETE, artifact_sha="b" * 40, evidence=["experiment evidence"],
-            completion_gate=True,
+            "EXP-1",
+            st.COMPLETE,
+            artifact_sha=sha,
+            evidence=["experiment evidence"],
+            completion_evidence={"review": review, "verification": verification},
         )
         check(
             "completed task is not repeated",

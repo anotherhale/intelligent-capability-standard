@@ -44,3 +44,23 @@ class ObservabilityTests(unittest.TestCase):
         self.clock.advance(25)
         signals = self.obs.signals(watchdog=watchdog)
         self.assertAlmostEqual(signals["budget"]["remaining_seconds"], 75)
+
+    def test_signals_observe_the_ledger_lifecycle(self):
+        from athena.state import StateStore, Task
+
+        store = StateStore(self.config, self.clock)
+        store.tasks.save(
+            {
+                "T1": Task(
+                    task_id="T1",
+                    description="t",
+                    status="READY",
+                    assigned_skill="hephaestus-engineering",
+                )
+            }
+        )
+        store.tasks.transition("T1", "IN_PROGRESS", execution_id="E1")
+        events = self.obs.events("E1")
+        self.assertEqual(events[0]["source"], "state")
+        self.assertEqual(events[0]["status"], "IN_PROGRESS")
+        self.assertEqual(self.obs.signals(execution_id="E1")["progress"]["events"], 1)

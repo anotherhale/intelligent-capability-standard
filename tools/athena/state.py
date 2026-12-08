@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from .errors import StateError
 from .store import advisory_lock, append_jsonl, atomic_write_json, read_json, read_jsonl
@@ -127,6 +127,47 @@ def parse_time(value: str) -> datetime:
     )
 
 
+PASS_VERDICTS = {"PASS", "APPROVED", "VERIFIED"}
+
+
+def _assert_completion_evidence(
+    task: "Task", artifact_sha: str | None, evidence: dict[str, Any] | None
+) -> None:
+    """Refuse COMPLETE unless durable review and verification records back it.
+
+    The check reads the task's own append-only records, not its mutable status,
+    so ``task transition --status COMPLETE`` cannot manufacture a completion.
+    """
+    if not artifact_sha:
+        raise StateError("completion requires an exact artifact SHA")
+    if not isinstance(evidence, dict):
+        raise StateError(
+            "COMPLETE must be recorded through UnitOfWork.complete_task with durable "
+            "review and verification records bound to the artifact SHA"
+        )
+    review = evidence.get("review")
+    verification = evidence.get("verification")
+    if review not in task.reviews:
+        raise StateError("completion evidence must reference a recorded review")
+    if verification not in task.verifications:
+        raise StateError("completion evidence must reference a recorded verification")
+    if review.get("artifact_sha") != artifact_sha:
+        raise StateError("the recorded review is not bound to the artifact SHA")
+    if verification.get("artifact_sha") != artifact_sha:
+        raise StateError("the recorded verification is not bound to the artifact SHA")
+    if str(review.get("verdict", "")).upper() not in PASS_VERDICTS:
+        raise StateError("the recorded review did not pass")
+    if str(verification.get("verdict", "")).upper() not in PASS_VERDICTS:
+        raise StateError("the recorded verification did not pass")
+    author = task.artifact_author_skill or task.assigned_skill
+    if review.get("reviewer_skill") == author:
+        raise StateError("the reviewer must be independent of the artifact author")
+    if verification.get("verifier_skill") == author:
+        raise StateError("the verifier must be independent of the artifact author")
+    if verification.get("verifier_skill") != "apollo-verification":
+        raise StateError("independent verification must be performed by APOLLO")
+
+
 @dataclass
 class Task:
     task_id: str
@@ -141,6 +182,9 @@ class Task:
     completed_criteria: list[str] = field(default_factory=list)
     evidence: list[str] = field(default_factory=list)
     artifact_sha: str | None = None
+    artifact_author_skill: str | None = None
+    reviews: list[dict[str, Any]] = field(default_factory=list)
+    verifications: list[dict[str, Any]] = field(default_factory=list)
     blocker: dict[str, Any] | None = None
     next_action: str | None = None
     last_execution_id: str | None = None
@@ -172,6 +216,9 @@ class Task:
             "completed_criteria": list(self.completed_criteria),
             "evidence": list(self.evidence),
             "artifact_sha": self.artifact_sha,
+            "artifact_author_skill": self.artifact_author_skill,
+            "reviews": [dict(r) for r in self.reviews],
+            "verifications": [dict(v) for v in self.verifications],
             "blocker": self.blocker,
             "next_action": self.next_action,
             "last_execution_id": self.last_execution_id,
@@ -243,6 +290,16 @@ class TaskLedger:
     def __init__(self, path: Path):
         self.path = Path(path)
         self._lock = self.path.with_suffix(self.path.suffix + ".lock")
+        self.on_event: Callable[..., None] | None = None
+
+    def _notify(self, event: str, **fields: Any) -> None:
+        if self.on_event is None:
+            return
+        try:
+            self.on_event(event, **fields)
+        except Exception:
+            # Telemetry is observation; it must never abort a state mutation.
+            pass
 
     def load(self) -> dict[str, Task]:
         try:
@@ -301,19 +358,19 @@ class TaskLedger:
         next_action: str | None = None,
         completed_criteria: Iterable[str] | None = None,
         assigned_skill: str | None = None,
-        completion_gate: bool = False,
+        completion_evidence: dict[str, Any] | None = None,
     ) -> Task:
         if new_status not in TASK_STATUSES:
             raise StateError(f"unknown task status: {new_status}")
-        if new_status == COMPLETE and not completion_gate:
-            raise StateError(
-                "COMPLETE must be recorded through UnitOfWork.complete_task, which "
-                "requires an independent review and verification bound to the artifact SHA"
-            )
         tasks = self.load()
         if task_id not in tasks:
             raise StateError(f"unknown task: {task_id}")
         task = tasks[task_id]
+        previous_status = task.status
+        if new_status == COMPLETE:
+            _assert_completion_evidence(
+                task, artifact_sha or task.artifact_sha, completion_evidence
+            )
         if new_status != task.status and new_status not in ALLOWED_TRANSITIONS[task.status]:
             raise StateError(
                 f"illegal transition for {task_id}: {task.status} -> {new_status}"
@@ -344,6 +401,50 @@ class TaskLedger:
             task.attempts += 1
         tasks[task_id] = task
         self.save(tasks)
+        self._notify(
+            "TASK_TRANSITION",
+            task_id=task_id,
+            kind="task",
+            status=new_status,
+            previous=previous_status,
+            execution_id=execution_id,
+        )
+        return task
+
+    def append_review(self, task_id: str, record: dict[str, Any]) -> Task:
+        tasks = self.load()
+        task = tasks[task_id]
+        task.reviews.append(dict(record))
+        if record.get("artifact_author_skill"):
+            task.artifact_author_skill = record["artifact_author_skill"]
+        task.updated_at = _utc_iso()
+        self.save(tasks)
+        self._notify(
+            "REVIEW_APPENDED",
+            task_id=task_id,
+            kind="review",
+            artifact_sha=record.get("artifact_sha"),
+            reviewer_skill=record.get("reviewer_skill"),
+            verdict=record.get("verdict"),
+            execution_id=record.get("execution_id"),
+        )
+        return task
+
+    def append_verification(self, task_id: str, record: dict[str, Any]) -> Task:
+        tasks = self.load()
+        task = tasks[task_id]
+        task.verifications.append(dict(record))
+        task.updated_at = _utc_iso()
+        self.save(tasks)
+        self._notify(
+            "VERIFICATION_APPENDED",
+            task_id=task_id,
+            kind="verification",
+            artifact_sha=record.get("artifact_sha"),
+            verifier_skill=record.get("verifier_skill"),
+            verdict=record.get("verdict"),
+            execution_id=record.get("execution_id"),
+        )
         return task
 
     def reconsider_blocked(self, now: datetime) -> list[str]:
@@ -374,7 +475,7 @@ class TaskLedger:
             for dep in task.dependencies:
                 dep_task = tasks.get(dep)
                 if dep_task and dep_task.status == COMPLETE:
-                    if not since or dep_task.updated_at >= str(since):
+                    if not since or (dep_task.updated_at or "") >= str(since):
                         eligible = True
             if eligible:
                 task.status = READY
@@ -396,7 +497,7 @@ class TaskLedger:
         tasks = self.load()
         eligible = [t for t in tasks.values() if t.is_eligible(tasks)]
 
-        def rank(task: Task) -> tuple[int, int, str]:
+        def rank(task: Task) -> tuple[int, int, str, str]:
             if task.status == PARTIALLY_COMPLETE:
                 bucket = 0
             elif task.status == IN_PROGRESS:
@@ -411,7 +512,7 @@ class TaskLedger:
                 bucket = 5
             else:
                 bucket = 6
-            return (bucket, task.priority, task.updated_at)
+            return (bucket, task.priority, task.updated_at, task.task_id)
 
         if not eligible:
             return None
@@ -422,6 +523,16 @@ class DelegationLedger:
     def __init__(self, path: Path):
         self.path = Path(path)
         self._lock = self.path.with_suffix(self.path.suffix + ".lock")
+        self.on_event: Callable[..., None] | None = None
+
+    def _notify(self, event: str, **fields: Any) -> None:
+        if self.on_event is None:
+            return
+        try:
+            self.on_event(event, **fields)
+        except Exception:
+            # Telemetry is observation; it must never abort a state mutation.
+            pass
 
     def load(self) -> list[Delegation]:
         with advisory_lock(self._lock):
@@ -441,8 +552,24 @@ class DelegationLedger:
 
     def add(self, delegation: Delegation) -> Delegation:
         items = self.load()
+        if delegation.child_execution_id:
+            for existing in items:
+                if (
+                    existing.child_execution_id == delegation.child_execution_id
+                    and existing.parent_execution_id == delegation.parent_execution_id
+                    and existing.task_id == delegation.task_id
+                ):
+                    return existing
         items.append(delegation)
         self.save(items)
+        self._notify(
+            "DELEGATION_CREATED",
+            task_id=delegation.task_id,
+            kind="delegation",
+            skill=delegation.skill,
+            child_execution_id=delegation.child_execution_id,
+            execution_id=delegation.parent_execution_id,
+        )
         return delegation
 
     def record_result(
@@ -465,20 +592,34 @@ class DelegationLedger:
             if d.task_id == task_id and d.parent_execution_id == parent_execution_id
         ]
         if child_execution_id:
-            candidates = [
+            matched = [
                 d for d in candidates if d.child_execution_id == child_execution_id
             ]
+            if not matched:
+                # Legacy rows predate child ids; bind an unambiguous null row.
+                legacy = [d for d in candidates if d.child_execution_id is None]
+                if len(legacy) == 1:
+                    matched = legacy
+            candidates = matched
         else:
-            # Without an explicit selector, target the oldest still-pending child
-            # so recording one result never clobbers a sibling's completed row.
             pending = [d for d in candidates if d.result_status == RESULT_PENDING]
+            if len(pending) > 1:
+                raise StateError(
+                    f"{len(pending)} pending delegations for task {task_id}; "
+                    "pass child_execution_id to select one"
+                )
             candidates = pending or candidates
+            if len(candidates) > 1:
+                raise StateError(
+                    f"{len(candidates)} delegations for task {task_id}; "
+                    "pass child_execution_id to select one"
+                )
         if not candidates:
             raise StateError(
                 f"no delegation for task {task_id} in execution {parent_execution_id}"
                 + (f" with child {child_execution_id}" if child_execution_id else "")
             )
-        delegation = candidates[-1]
+        delegation = candidates[0]
         delegation.result_status = result_status
         if deliverable_refs:
             delegation.deliverable_refs.extend(
@@ -493,19 +634,48 @@ class DelegationLedger:
         if notes:
             delegation.notes = notes
         self.save(items)
+        self._notify(
+            "DELEGATION_RESULT",
+            task_id=task_id,
+            kind="delegation",
+            result_status=result_status,
+            child_execution_id=delegation.child_execution_id,
+            execution_id=parent_execution_id,
+        )
         return delegation
 
-    def mark_incorporated(self, task_id: str, parent_execution_id: str) -> Delegation:
+    def mark_incorporated(self, task_id: str, parent_execution_id: str) -> list[Delegation]:
+        """Mark every completed delegation for the task as incorporated.
+
+        Returns all rows that belong to the task so a sibling's finished work is
+        never left pending behind the row that happened to be visited last.
+        """
         items = self.load()
-        for delegation in reversed(items):
-            if (
-                delegation.task_id == task_id
-                and delegation.parent_execution_id == parent_execution_id
-            ):
+        marked = [
+            delegation
+            for delegation in items
+            if delegation.task_id == task_id
+            and delegation.parent_execution_id == parent_execution_id
+        ]
+        if not marked:
+            raise StateError(f"no delegation for task {task_id}")
+        changed = False
+        for delegation in marked:
+            # A pending sibling has no result to incorporate yet; marking it
+            # would silently drop outstanding work.
+            if delegation.result_status != RESULT_PENDING and not delegation.incorporated:
                 delegation.incorporated = True
-                self.save(items)
-                return delegation
-        raise StateError(f"no delegation for task {task_id}")
+                changed = True
+        if changed:
+            self.save(items)
+            self._notify(
+                "DELEGATION_INCORPORATED",
+                task_id=task_id,
+                kind="delegation",
+                count=len(marked),
+                execution_id=parent_execution_id,
+            )
+        return marked
 
     def for_execution(self, execution_id: str) -> list[Delegation]:
         return [d for d in self.load() if d.parent_execution_id == execution_id]
@@ -564,11 +734,36 @@ class CurrentState:
 class StateStore:
     """Facade over the durable state files."""
 
-    def __init__(self, config):
+    def __init__(self, config, clock=None):
         self.config = config
+        self.clock = clock
         self.config.ensure_dirs()
+        self.execution_id: str | None = None
+        self._events_path = Path(config.state_root) / "observability" / "EVENTS.jsonl"
         self.tasks = TaskLedger(config.task_ledger_path)
         self.delegations = DelegationLedger(config.delegation_ledger_path)
+        # Every durable mutation that matters is observable from the ledger that
+        # owns it, so ARGUS derives progress from the real lifecycle rather than
+        # only from the run entrypoint.
+        self.tasks.on_event = self.record_event
+        self.delegations.on_event = self.record_event
+
+    def record_event(self, event: str, *, execution_id: str | None = None, **fields: Any) -> dict:
+        at = (
+            self.clock.now().astimezone(timezone.utc).isoformat()
+            if self.clock is not None
+            else _utc_iso()
+        )
+        record: dict[str, Any] = {"event": event, "at": at, "source": "state"}
+        execution = execution_id or self.execution_id
+        if execution:
+            record["execution_id"] = execution
+        record.update(fields)
+        try:
+            append_jsonl(self._events_path, record)
+        except OSError:
+            pass
+        return record
 
     def load_current(self) -> CurrentState | None:
         data = read_json(self.config.current_path)

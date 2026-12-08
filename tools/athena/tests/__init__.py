@@ -70,3 +70,37 @@ def seed_tasks(store, *tasks: Task) -> None:
 
 def fixed_clock() -> FakeClock:
     return FakeClock()
+
+
+def mark_complete(store, task_id: str, sha: str = "a" * 40, reviewer: str = "themis-independent-pr-review"):
+    """Record durable review and verification, then complete the task."""
+    from athena import state as st
+
+    review = {
+        "artifact_sha": sha,
+        "reviewed_sha": sha,
+        "reviewer_skill": reviewer,
+        "verdict": "PASS",
+        "evidence": ["review evidence"],
+        "execution_id": "E1",
+        "recorded_at": "2026-01-01T00:00:00+00:00",
+    }
+    verification = {
+        "artifact_sha": sha,
+        "verified_sha": sha,
+        "verifier_skill": "apollo-verification",
+        "verdict": "PASS",
+        "evidence": ["verification evidence"],
+        "completed_criteria": [],
+        "execution_id": "E1",
+        "recorded_at": "2026-01-01T00:00:00+00:00",
+    }
+    store.tasks.append_review(task_id, review)
+    store.tasks.append_verification(task_id, verification)
+    return store.tasks.transition(
+        task_id,
+        st.COMPLETE,
+        artifact_sha=sha,
+        evidence=["completion evidence"],
+        completion_evidence={"review": review, "verification": verification},
+    )

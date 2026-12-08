@@ -305,6 +305,7 @@ def cmd_review(args) -> int:
         reviewer_skill=args.skill,
         verdict=args.verdict,
         evidence=args.evidence or [],
+        artifact_author_skill=args.author,
     )
     _print({"ok": True, "task": task.to_dict()})
     return 0
@@ -510,6 +511,7 @@ def build_parser() -> argparse.ArgumentParser:
     review.add_argument("--sha", required=True)
     review.add_argument("--reviewed-sha", required=True)
     review.add_argument("--skill", default="themis-independent-pr-review")
+    review.add_argument("--author", default=None, help="skill that produced the artifact")
     review.add_argument("--verdict", required=True)
     review.add_argument("--evidence", action="append")
     review.set_defaults(func=cmd_review)

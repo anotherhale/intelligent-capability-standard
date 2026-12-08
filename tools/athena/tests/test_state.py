@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from datetime import timedelta
@@ -7,7 +8,7 @@ from athena import state as st
 from athena.clock import FakeClock
 from athena.errors import StateError
 from athena.state import StateStore
-from athena.tests import make_config, make_task, seed_tasks
+from athena.tests import make_config, make_task, mark_complete, seed_tasks
 
 
 class TaskTransitionTests(unittest.TestCase):
@@ -32,7 +33,7 @@ class TaskTransitionTests(unittest.TestCase):
 
     def test_completed_task_cannot_be_reopened(self):
         seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
-        self.store.tasks.transition("T1", st.COMPLETE, completion_gate=True)
+        mark_complete(self.store, "T1")
         with self.assertRaises(StateError):
             self.store.tasks.transition("T1", st.READY)
 
@@ -41,11 +42,22 @@ class TaskTransitionTests(unittest.TestCase):
         with self.assertRaises(StateError):
             self.store.tasks.upsert(make_task("T1", status=st.READY))
 
-    def test_transition_to_complete_is_rejected_without_completion_gate(self):
+    def test_transition_to_complete_is_rejected_without_durable_evidence(self):
         seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
         with self.assertRaises(StateError):
             self.store.tasks.transition("T1", st.COMPLETE)
-        task = self.store.tasks.transition("T1", st.COMPLETE, completion_gate=True)
+        # A caller-supplied dict cannot fabricate records the task does not have.
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1",
+                st.COMPLETE,
+                artifact_sha="a" * 40,
+                completion_evidence={
+                    "review": {"artifact_sha": "a" * 40, "verdict": "PASS"},
+                    "verification": {"artifact_sha": "a" * 40, "verdict": "PASS"},
+                },
+            )
+        task = mark_complete(self.store, "T1")
         self.assertEqual(task.status, st.COMPLETE)
 
     def test_string_blocker_is_normalized_and_reconsidered(self):
@@ -82,7 +94,7 @@ class EligibilityAndSelectionTests(unittest.TestCase):
         )
         selected = self.store.tasks.select_next(self.clock.now())
         self.assertEqual(selected.task_id, "DEP")
-        self.store.tasks.transition("DEP", st.COMPLETE, completion_gate=True)
+        mark_complete(self.store, "DEP")
         selected = self.store.tasks.select_next(self.clock.now())
         self.assertEqual(selected.task_id, "CHILD")
 
@@ -139,7 +151,7 @@ class EligibilityAndSelectionTests(unittest.TestCase):
             ),
         )
         self.clock.advance(60)
-        self.store.tasks.transition("DEP", st.COMPLETE, completion_gate=True)
+        mark_complete(self.store, "DEP")
         revived = self.store.tasks.reconsider_blocked(self.clock.now())
         self.assertIn("WAITER", revived)
 
@@ -184,6 +196,81 @@ class DelegationLedgerTests(unittest.TestCase):
         self.assertEqual(items[0].result_status, st.RESULT_SUCCEEDED)
         self.assertEqual(items[0].evidence, ["pytest: 12 passed"])
         self.assertFalse(items[0].incorporated)
+
+
+class LedgerIntegrityTests(unittest.TestCase):
+    """AC-08/15/16: raw-JSON recovery and multi-child delegation integrity."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _delegation(self, child: str) -> st.Delegation:
+        return st.Delegation(
+            parent_execution_id="E1",
+            task_id="T1",
+            skill="hephaestus-engineering",
+            delegated_at="2026-01-01T00:00:00+00:00",
+            deadline="2026-01-01T00:20:00+00:00",
+            child_execution_id=child,
+        )
+
+    def test_repeated_child_delegation_does_not_duplicate_the_row(self):
+        self.store.delegations.add(self._delegation("C1"))
+        again = self.store.delegations.add(self._delegation("C1"))
+        self.assertEqual(again.child_execution_id, "C1")
+        self.assertEqual(len(self.store.delegations.load()), 1)
+
+    def test_pending_sibling_is_not_marked_incorporated(self):
+        self.store.delegations.add(self._delegation("C1"))
+        self.store.delegations.add(self._delegation("C2"))
+        self.store.delegations.record_result(
+            "T1", "E1", st.RESULT_SUCCEEDED, child_execution_id="C1", evidence=["c1"]
+        )
+        marked = self.store.delegations.mark_incorporated("T1", "E1")
+        by_child = {row.child_execution_id: row for row in marked}
+        self.assertTrue(by_child["C1"].incorporated)
+        self.assertFalse(by_child["C2"].incorporated)
+        self.assertEqual([row.child_execution_id for row in self.store.delegations.active()], ["C2"])
+
+    def test_raw_json_blocker_shapes_survive_recovery(self):
+        raw = {
+            "schema": "athena.task-ledger.v1",
+            "tasks": [
+                {
+                    "task_id": "T1",
+                    "description": "string blocker",
+                    "priority": 2,
+                    "status": "BLOCKED",
+                    "blocker": "needs an owner decision",
+                },
+                {
+                    "task_id": "T2",
+                    "description": "structured retry",
+                    "priority": 3,
+                    "status": "BLOCKED",
+                    "blocker": {"reason": "waiting", "retry_after": "2026-01-01T00:05:00+00:00"},
+                },
+            ],
+        }
+        self.config.task_ledger_path.write_text(json.dumps(raw))
+        loaded = self.store.tasks.load()
+        self.assertEqual(loaded["T1"].blocker, {"reason": "needs an owner decision"})
+        self.assertEqual(loaded["T2"].blocker["retry_after"], "2026-01-01T00:05:00+00:00")
+
+        revived = self.store.tasks.reconsider_blocked(
+            st.parse_time("2026-01-01T00:06:00+00:00")
+        )
+        self.assertEqual(revived, ["T2"])
+        selected = self.store.tasks.select_next(
+            st.parse_time("2026-01-01T00:06:00+00:00")
+        )
+        self.assertEqual(selected.task_id, "T2")
 
 
 if __name__ == "__main__":
