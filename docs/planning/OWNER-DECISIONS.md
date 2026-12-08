@@ -9,7 +9,7 @@ The authoritative record of a decision is the owner's written approval on the li
 - **Maintained by:** delegated coordination/documentation functions; research and evaluation functions may prepare evidence and decision briefs
 - **Status values:** `OPEN` (no brief yet) · `OPTIONS PREPARED` (brief exists, awaiting owner)
   · `DECIDED` (owner approval recorded and linked) · `DEFERRED` (owner chose to defer, with a
-  recorded date and rationale)
+  recorded date and rationale) · `OPEN — NOT ADOPTED` (OD-10 proposal pending explicit owner approval)
 - **Scope note:** OD-10 is an authorization gate rather than a standards decision. It is
   included because it is the owner action currently gating integration, and it is labelled as
   such so it is not mistaken for a normative choice.
@@ -305,8 +305,8 @@ The authoritative record of a decision is the owner's written approval on the li
   if later found invalid.
 - **Downstream work affected:** all pull requests seeking integration, all future delegated
   integration workflows, and any policy that claims authority to change the normative baseline.
-- **Consequence of deferral:** all PR integration remains a human-owner-controlled action under
-  existing explicit authorization; no automated or standing integration authority may operate.
+- **Consequence of deferral:** PR integration remains on hold unless the owner explicitly authorizes an individual merge;
+  no automated or standing integration authority may operate before OD-10 is adopted.
 - **Owner approval requested:** choose (a), (b), (c), or (d) on #55. If amending, state the
   required changes. Until the owner records an explicit decision, OD-10 remains OPEN and
   NOT ADOPTED.
