@@ -34,6 +34,6 @@
 
 ## Blockers and next action
 
-- Blocker: none technical. The remaining gap is independent review and verification capacity.
+- Blocker (concrete): no delegation channel is reachable from this host. `curl http://localhost:8001/api/conversations/search` fails with exit 7 (connection refused), so THEMIS and APOLLO cannot be started as child conversations. Both `ATH-AC-05` delegations in `ATHENA-ICS-20261208T1047Z-7d5e6d` and `ATHENA-ICS-20261208T1049Z-f953c1` are recorded `FAILED` with that note; no review and no verification was produced, and none is claimed.
 - Next concrete action: dispatch `themis-independent-pr-review` then `apollo-verification` against `562fa9a55c4e40c1552a0bb90962d97b0457d252`, record results in the delegation ledger, and only then report final configuration.
-- Delegation `ATH-AC-05` is recorded as `PENDING` in `CURRENT.json.active_delegations`; the prior "running" child conversations from earlier sessions are dead and must be treated as failed attempts, not results.
+- Delegations for `ATH-AC-05` are now recorded `FAILED` in the delegation ledger; the "running" child conversations from earlier sessions are dead and must be treated as failed attempts, not results.

@@ -7,10 +7,10 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "delegation channel unavailable: no agent-server at http://localhost:8001 (curl exit 7). Nothing was delegated; no review or verification was produced. Retry when a backend is reachable.",
       "objective": "THEMIS independent review and APOLLO verification of a4544be",
       "parent_execution_id": "ATHENA-ICS-20261208T1047Z-7d5e6d",
-      "result_status": "PENDING",
+      "result_status": "FAILED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-05"
     },
@@ -21,14 +21,14 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "delegation channel unavailable: no agent-server at http://localhost:8001 (curl exit 7). Nothing was delegated; no review or verification was produced. Retry when a backend is reachable.",
       "objective": "THEMIS independent review and APOLLO verification of a4544be (artifact 562fa9a55c4e40c1552a0bb90962d97b0457d252)",
       "parent_execution_id": "ATHENA-ICS-20261208T1049Z-f953c1",
-      "result_status": "PENDING",
+      "result_status": "FAILED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-05"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T10:49:08.852065+00:00"
+  "updated_at": "2026-12-08T10:53:24.232016+00:00"
 }
