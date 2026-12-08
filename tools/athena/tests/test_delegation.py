@@ -1,0 +1,135 @@
+import tempfile
+import unittest
+from datetime import timedelta
+from pathlib import Path
+
+from athena import state as st
+from athena.clock import FakeClock
+from athena.delegation import DelegationContract, DelegationService
+from athena.errors import DeadlineExceeded, DelegationError
+from athena.state import StateStore
+from athena.tests import make_config, make_task, seed_tasks
+
+ROSTER = {
+    "athena-coordination",
+    "themis-independent-pr-review",
+    "hephaestus-engineering",
+    "apollo-verification",
+    "metis-planning",
+    "hermes-integration",
+    "argus-observability",
+    "mnemosyne-memory",
+    "prometheus-research",
+}
+
+
+def contract(task_id: str, deadline: str, **overrides) -> DelegationContract:
+    data = {
+        "task_id": task_id,
+        "skill": "hephaestus-engineering",
+        "objective": "implement the change",
+        "scope": ["tools/athena"],
+        "inputs": ["docs/planning/BACKLOG.md"],
+        "dependencies": [],
+        "deliverables": ["commit"],
+        "acceptance_criteria": ["tests pass"],
+        "deadline": deadline,
+        "required_evidence": ["pytest output"],
+        "reporting_format": "markdown",
+    }
+    data.update(overrides)
+    return DelegationContract(**data)
+
+
+class DelegationContractTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name), max_concurrent_workers=2)
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+        self.service = DelegationService(self.config, self.store, self.clock)
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY),
+            make_task("T2", status=st.READY),
+            make_task("T3", status=st.READY),
+        )
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def parent_deadline(self, minutes: int = 20) -> str:
+        return (self.clock.now() + timedelta(minutes=minutes)).isoformat()
+
+    def test_missing_contract_fields_are_rejected(self):
+        bad = contract("T1", self.parent_deadline(), scope=[])
+        with self.assertRaises(DelegationError):
+            self.service.delegate(bad, "E1", self.parent_deadline(), ROSTER)
+
+    def test_unknown_skill_is_rejected(self):
+        bad = contract("T1", self.parent_deadline(), skill="zeus")
+        with self.assertRaises(DelegationError):
+            self.service.delegate(bad, "E1", self.parent_deadline(), ROSTER)
+
+    def test_deadline_beyond_parent_is_rejected(self):
+        bad = contract("T1", self.parent_deadline(30))
+        with self.assertRaises(DelegationError):
+            self.service.delegate(bad, "E1", self.parent_deadline(20), ROSTER)
+
+    def test_expired_deadline_is_rejected(self):
+        past = (self.clock.now() - timedelta(minutes=1)).isoformat()
+        with self.assertRaises(DeadlineExceeded):
+            self.service.delegate(contract("T1", past), "E1", self.parent_deadline(), ROSTER)
+
+    def test_worker_limit_is_enforced(self):
+        self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+        self.service.delegate(contract("T2", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+        with self.assertRaises(DelegationError):
+            self.service.delegate(contract("T3", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+
+    def test_successful_result_moves_task_to_review(self):
+        self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+        self.service.record_result(
+            "T1",
+            "E1",
+            st.RESULT_SUCCEEDED,
+            evidence=["pytest: 12 passed"],
+            deliverable_refs=["commit:abc123"],
+            artifact_sha="abc123",
+        )
+        task = self.store.tasks.get("T1")
+        self.assertEqual(task.status, st.AWAITING_REVIEW)
+        self.assertEqual(task.artifact_sha, "abc123")
+        self.assertIn("pytest: 12 passed", task.evidence)
+
+    def test_failed_worker_is_preserved_as_blocked(self):
+        self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+        self.service.record_result("T1", "E1", st.RESULT_FAILED, notes="compile error")
+        task = self.store.tasks.get("T1")
+        self.assertEqual(task.status, st.BLOCKED)
+        self.assertEqual(task.blocker["reason"], "compile error")
+
+    def test_partial_results_survive_another_worker_failure(self):
+        self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+        self.service.delegate(contract("T2", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
+        self.service.record_result("T1", "E1", st.RESULT_SUCCEEDED, evidence=["done"])
+        self.service.record_result("T2", "E1", st.RESULT_FAILED, notes="boom")
+        summary = self.service.reconcile("E1")
+        self.assertEqual(summary["total"], 2)
+        self.assertEqual(summary["succeeded"], 1)
+        self.assertEqual(summary["failed"], 1)
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
+        self.assertEqual(self.store.tasks.get("T2").status, st.BLOCKED)
+
+    def test_overdue_delegation_times_out_and_preserves_work(self):
+        deadline = (self.clock.now() + timedelta(minutes=5)).isoformat()
+        self.service.delegate(contract("T1", deadline), "E1", self.parent_deadline(), ROSTER)
+        self.clock.advance(600)
+        expired = self.service.expire_overdue("E1", self.clock.now())
+        self.assertEqual(expired, ["T1"])
+        self.assertEqual(self.store.delegations.load()[0].result_status, st.RESULT_TIMED_OUT)
+        self.assertEqual(self.store.tasks.get("T1").status, st.PARTIALLY_COMPLETE)
+
+
+if __name__ == "__main__":
+    unittest.main()

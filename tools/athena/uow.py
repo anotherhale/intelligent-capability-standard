@@ -1,0 +1,615 @@
+"""The ATHENA Unit of Work lifecycle.
+
+A UoW is a bounded, independently recoverable execution window. ``begin``
+acquires the lock, recovers the previous window, checks resources and records
+CURRENT. ``finish`` is mandatory and always checkpoints, even when work is
+incomplete.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+from . import state as st
+from .authority import AuthorityGuard
+from .checkpoint import render_checkpoint, render_report, write_checkpoint, write_report
+from .clock import Clock, SystemClock
+from .config import AthenaConfig
+from .delegation import DelegationContract, DelegationService
+from .errors import DeadlineExceeded, StateError
+from .ids import execution_id as new_execution_id
+from .ids import schedule_slot
+from .locks import ExecutionLock
+from .recovery import RecoveryService
+from .repo import RepoInspector
+from .resources import ResourceMonitor
+from .scheduler import decide_overlap, record_deferred
+
+RUN = "RUN"
+DEFERRED = "DEFERRED"
+BLOCKED = "BLOCKED"
+FINISHED = "FINISHED"
+
+PHASE_RECOVERY = "RECOVERY"
+PHASE_PLANNING = "PLANNING"
+PHASE_EXECUTION = "EXECUTION"
+PHASE_EVALUATION = "EVALUATION"
+PHASE_CHECKPOINT = "CHECKPOINT"
+
+
+@dataclass
+class BeginResult:
+    status: str
+    execution_id: str
+    slot: str
+    reason: str
+    state: st.CurrentState | None = None
+    recovery: dict | None = None
+    holder: dict | None = None
+    resources: dict | None = None
+
+    def to_dict(self) -> dict:
+        return {
+            "status": self.status,
+            "execution_id": self.execution_id,
+            "slot": self.slot,
+            "reason": self.reason,
+            "state": self.state.to_dict() if self.state else None,
+            "recovery": self.recovery,
+            "holder": self.holder,
+            "resources": self.resources,
+        }
+
+
+class UnitOfWork:
+    def __init__(
+        self,
+        config: AthenaConfig,
+        clock: Clock | None = None,
+        store: st.StateStore | None = None,
+        lock: ExecutionLock | None = None,
+        resources: ResourceMonitor | None = None,
+        repo: RepoInspector | None = None,
+    ):
+        self.config = config
+        self.clock = clock or SystemClock()
+        self.store = store or st.StateStore(config)
+        self.lock = lock or ExecutionLock(
+            config.lock_path,
+            clock=self.clock,
+            lease_seconds=config.lock_lease_seconds,
+            stale_grace_seconds=config.stale_lock_grace_seconds,
+        )
+        self.resources = resources or ResourceMonitor(config)
+        self.repo = repo or RepoInspector(config.repo_root)
+        self.authority = AuthorityGuard(config)
+        self.delegations = DelegationService(config, self.store, self.clock)
+        self.recovery = RecoveryService(config, self.store, self.clock, self.repo)
+        self.execution_id: str | None = None
+        self._finished = False
+
+    # -- phase / deadline --------------------------------------------------
+    def current(self) -> st.CurrentState:
+        current = self.store.load_current()
+        if current is None:
+            raise StateError("no active UoW; call begin() first")
+        return current
+
+    def remaining_seconds(self) -> float:
+        current = self.current()
+        deadline = datetime.fromisoformat(current.uow_deadline.replace("Z", "+00:00"))
+        return (deadline - self.clock.now().astimezone(timezone.utc)).total_seconds()
+
+    def checkpoint_window_open(self) -> bool:
+        return self.remaining_seconds() <= self.config.checkpoint_reserve_seconds
+
+    def can_start_work(self, min_seconds: int = 120) -> bool:
+        return self.remaining_seconds() > (
+            self.config.checkpoint_reserve_seconds + min_seconds
+        )
+
+    def assert_can_start_work(self, min_seconds: int = 120) -> None:
+        if not self.can_start_work(min_seconds):
+            raise DeadlineExceeded(
+                "remaining time is inside the checkpoint reserve; persist state and "
+                "stop starting new work"
+            )
+
+    def phase_for_elapsed(self, elapsed: float) -> str:
+        max_uow = self.config.max_uow_seconds
+        if elapsed < 0.12 * max_uow:
+            return PHASE_RECOVERY
+        if elapsed < 0.20 * max_uow:
+            return PHASE_PLANNING
+        if elapsed < 0.72 * max_uow:
+            return PHASE_EXECUTION
+        if elapsed < 0.84 * max_uow:
+            return PHASE_EVALUATION
+        return PHASE_CHECKPOINT
+
+    def refresh_phase(self) -> str:
+        current = self.current()
+        start = datetime.fromisoformat(current.uow_start.replace("Z", "+00:00"))
+        elapsed = (self.clock.now().astimezone(timezone.utc) - start).total_seconds()
+        current.phase = self.phase_for_elapsed(elapsed)
+        self.store.save_current(current)
+        return current.phase
+
+    # -- begin -------------------------------------------------------------
+    def begin(self, slot: str | None = None, objective: str = "") -> BeginResult:
+        now = self.clock.now().astimezone(timezone.utc)
+        slot = slot or schedule_slot(now)
+        execution_id = new_execution_id(now)
+        lock_result = self.lock.acquire(execution_id, slot)
+
+        if not lock_result.acquired:
+            decision = decide_overlap(lock_result)
+            record_deferred(
+                self.store,
+                execution_id=execution_id,
+                slot=slot,
+                reason=decision.reason,
+                holder=decision.holder,
+                now=now,
+            )
+            return BeginResult(
+                DEFERRED,
+                execution_id,
+                slot,
+                decision.reason,
+                holder=decision.holder,
+            )
+
+        self.execution_id = execution_id
+        recovery = self.recovery.prepare_recovery(execution_id)
+        if lock_result.recovered:
+            self.store.append_history(
+                {
+                    "event": "STALE_LOCK_RECOVERED",
+                    "at": now.isoformat(),
+                    "execution_id": execution_id,
+                    "recovered": lock_result.recovered,
+                }
+            )
+
+        active_children = len(self.store.delegations.active())
+        report = self.resources.check(self.config.repo_root, active_children=active_children)
+        deadline = now.timestamp() + self.config.max_uow_seconds
+        uow_deadline = datetime.fromtimestamp(deadline, tz=timezone.utc)
+        repo_state = self.repo.capture()
+
+        current = st.CurrentState(
+            execution_id=execution_id,
+            uow_start=now.isoformat(),
+            uow_deadline=uow_deadline.isoformat(),
+            objective=objective,
+            branch=repo_state.branch,
+            start_sha=repo_state.head_sha,
+            phase=PHASE_RECOVERY,
+            status="RUNNING",
+            active_delegations=[
+                d.to_dict() for d in self.store.delegations.active()
+            ],
+        )
+
+        if not report.safe:
+            current.status = "BLOCKED"
+            current.blockers = [
+                {"kind": "RESOURCE", "reason": blocker} for blocker in report.blockers
+            ]
+            current.next_recommended_action = (
+                "free resources, then resume the highest-priority eligible task"
+            )
+            self.store.save_current(current)
+            checkpoint = self._write_checkpoint(
+                current, reason="resource threshold exceeded", next_reason="resource blocker"
+            )
+            current.last_checkpoint = str(checkpoint)
+            self.store.save_current(current)
+            self.store.append_history(
+                {
+                    "event": "UOW_BLOCKED",
+                    "at": now.isoformat(),
+                    "execution_id": execution_id,
+                    "slot": slot,
+                    "blockers": report.blockers,
+                    "checkpoint": str(checkpoint),
+                }
+            )
+            self.lock.release()
+            self._finished = True
+            return BeginResult(
+                BLOCKED,
+                execution_id,
+                slot,
+                "; ".join(report.blockers),
+                state=current,
+                recovery=recovery,
+                resources=report.to_dict(),
+            )
+
+        self.store.save_current(current)
+        self.store.append_history(
+            {
+                "event": "UOW_STARTED",
+                "at": now.isoformat(),
+                "execution_id": execution_id,
+                "slot": slot,
+                "deadline": uow_deadline.isoformat(),
+                "objective": objective,
+                "branch": repo_state.branch,
+                "start_sha": repo_state.head_sha,
+                "recovery": recovery,
+                "resources": report.to_dict(),
+            }
+        )
+        return BeginResult(
+            RUN,
+            execution_id,
+            slot,
+            "lock acquired",
+            state=current,
+            recovery=recovery,
+            resources=report.to_dict(),
+        )
+
+    # -- planning ----------------------------------------------------------
+    def select_task(self) -> st.Task | None:
+        return self.store.tasks.select_next(self.clock.now())
+
+    def adopt_task(self, task_id: str, next_action: str | None = None) -> st.Task:
+        current = self.current()
+        self.assert_can_start_work()
+        task = self.store.tasks.get(task_id)
+        if task.status == st.READY:
+            task = self.store.tasks.transition(
+                task_id,
+                st.IN_PROGRESS,
+                execution_id=current.execution_id,
+                next_action=next_action,
+            )
+        elif task.status in (st.PARTIALLY_COMPLETE, st.DELEGATED):
+            task = self.store.tasks.transition(
+                task_id,
+                st.IN_PROGRESS,
+                execution_id=current.execution_id,
+                next_action=next_action,
+            )
+        current.current_task_id = task_id
+        current.task_status = task.status
+        current.objective = current.objective or task.objective_alignment or task.description
+        current.phase = PHASE_EXECUTION
+        self.store.save_current(current)
+        return task
+
+    def set_phase(self, phase: str) -> None:
+        current = self.current()
+        current.phase = phase
+        self.store.save_current(current)
+
+    # -- delegation --------------------------------------------------------
+    def delegate(self, contract: DelegationContract, child_execution_id: str | None = None) -> st.Delegation:
+        current = self.current()
+        self.assert_can_start_work(min_seconds=60)
+        roster = set(self.config.required_skills)
+        delegation = self.delegations.delegate(
+            contract,
+            parent_execution_id=current.execution_id,
+            parent_deadline=current.uow_deadline,
+            roster=roster,
+            child_execution_id=child_execution_id,
+        )
+        current.active_delegations = [
+            d.to_dict() for d in self.store.delegations.active()
+        ]
+        self.store.save_current(current)
+        self.store.append_history(
+            {
+                "event": "DELEGATED",
+                "at": self.clock.now().isoformat(),
+                "execution_id": current.execution_id,
+                "task_id": contract.task_id,
+                "skill": contract.skill,
+                "deadline": contract.deadline,
+            }
+        )
+        return delegation
+
+    def record_delegation_result(self, task_id: str, result_status: str, **kwargs) -> st.Delegation:
+        current = self.current()
+        delegation = self.delegations.record_result(
+            task_id, current.execution_id, result_status, **kwargs
+        )
+        current.active_delegations = [
+            d.to_dict() for d in self.store.delegations.active()
+        ]
+        self.store.save_current(current)
+        return delegation
+
+    # -- evidence-bound review and verification ----------------------------
+    def record_review(
+        self,
+        task_id: str,
+        *,
+        artifact_sha: str,
+        reviewed_sha: str,
+        reviewer_skill: str,
+        verdict: str,
+        evidence: list[str],
+    ) -> st.Task:
+        task = self.store.tasks.get(task_id)
+        self.authority.assert_independent_review(
+            task.assigned_skill, reviewer_skill, artifact_sha, reviewed_sha
+        )
+        if not evidence:
+            raise StateError("review evidence is required")
+        if verdict.upper() in ("PASS", "APPROVED"):
+            return self.store.tasks.transition(
+                task_id,
+                st.AWAITING_VERIFICATION,
+                execution_id=self.execution_id,
+                artifact_sha=artifact_sha,
+                evidence=evidence,
+                next_action="APOLLO verification",
+            )
+        return self.store.tasks.transition(
+            task_id,
+            st.IN_PROGRESS,
+            execution_id=self.execution_id,
+            evidence=evidence,
+            next_action=f"address review findings: {verdict}",
+        )
+
+    def record_verification(
+        self,
+        task_id: str,
+        *,
+        artifact_sha: str,
+        verified_sha: str,
+        verifier_skill: str,
+        verdict: str,
+        evidence: list[str],
+        completed_criteria: list[str] | None = None,
+    ) -> st.Task:
+        if verifier_skill != "apollo-verification":
+            raise StateError("independent verification must be performed by APOLLO")
+        if artifact_sha != verified_sha:
+            raise StateError("verified SHA does not match the artifact SHA")
+        if not evidence:
+            raise StateError("verification evidence is required")
+        if verdict.upper() not in ("PASS", "VERIFIED", "APPROVED"):
+            return self.store.tasks.transition(
+                task_id,
+                st.IN_PROGRESS,
+                execution_id=self.execution_id,
+                evidence=evidence,
+                next_action=f"address verification findings: {verdict}",
+            )
+        return self.store.tasks.transition(
+            task_id,
+            st.AWAITING_VERIFICATION,
+            execution_id=self.execution_id,
+            artifact_sha=artifact_sha,
+            evidence=evidence,
+            completed_criteria=completed_criteria,
+            next_action="record completion with evidence",
+        )
+
+    def complete_task(
+        self,
+        task_id: str,
+        *,
+        artifact_sha: str,
+        evidence: list[str],
+    ) -> st.Task:
+        task = self.store.tasks.get(task_id)
+        if not artifact_sha:
+            raise StateError("completion requires an exact artifact SHA")
+        if not evidence:
+            raise StateError("completion requires evidence")
+        if task.status != st.AWAITING_VERIFICATION:
+            raise StateError(
+                f"cannot complete {task_id} from {task.status}; independent review and "
+                "verification must be recorded first"
+            )
+        remaining = task.remaining_criteria()
+        if remaining:
+            raise StateError(
+                f"cannot complete {task_id}; acceptance criteria unmet: {remaining}"
+            )
+        updated = self.store.tasks.transition(
+            task_id,
+            st.COMPLETE,
+            execution_id=self.execution_id,
+            artifact_sha=artifact_sha,
+            evidence=evidence,
+            next_action=None,
+        )
+        for delegation in self.store.delegations.for_execution(self.execution_id or ""):
+            if delegation.task_id == task_id and delegation.result_status == st.RESULT_SUCCEEDED:
+                self.store.delegations.mark_incorporated(task_id, self.execution_id or "")
+        return updated
+
+    # -- checkpoint / finish ----------------------------------------------
+    def _write_checkpoint(
+        self,
+        current: st.CurrentState,
+        *,
+        reason: str,
+        next_reason: str,
+    ):
+        tasks = self.store.tasks.load()
+        delegations = self.store.delegations.for_execution(current.execution_id)
+        repo_state = self.repo.capture().to_dict()
+        resources = self.resources.check(self.config.repo_root).to_dict()
+        next_task = self.store.tasks.select_next(self.clock.now())
+        markdown = render_checkpoint(
+            current=current,
+            tasks=tasks,
+            delegations=delegations,
+            repo=repo_state,
+            resources=resources,
+            reason=reason,
+            next_task=next_task,
+            next_reason=next_reason,
+        )
+        return write_checkpoint(
+            self.config, current.execution_id, markdown, self.clock.now()
+        )
+
+    def finish(
+        self,
+        *,
+        reason: str = "UoW complete",
+        end_sha: str | None = None,
+        branch: str | None = None,
+        next_action: str | None = None,
+        evidence: str = "-",
+        themis: str = "not run this UoW",
+        apollo: str = "not run this UoW",
+        hermes: str = "not run this UoW",
+        authority_exceptions: str = "none",
+        resource_warnings: str = "none",
+    ) -> dict:
+        current = self.current()
+        if current.status == FINISHED or self._finished:
+            return {
+                "status": FINISHED,
+                "execution_id": current.execution_id,
+                "already_finished": True,
+                "checkpoint": current.last_checkpoint,
+            }
+
+        now = self.clock.now().astimezone(timezone.utc)
+        repo_state = self.repo.capture()
+        current.phase = PHASE_CHECKPOINT
+        current.status = FINISHED
+        current.end_sha = end_sha or repo_state.head_sha
+        current.branch = branch or repo_state.branch
+        if next_action:
+            current.next_recommended_action = next_action
+
+        for task_id in self.delegations.expire_overdue(current.execution_id, now):
+            self.store.append_history(
+                {
+                    "event": "DELEGATION_TIMED_OUT",
+                    "at": now.isoformat(),
+                    "execution_id": current.execution_id,
+                    "task_id": task_id,
+                }
+            )
+
+        if current.current_task_id:
+            try:
+                task = self.store.tasks.get(current.current_task_id)
+            except StateError:
+                task = None
+            if task and task.status in (st.IN_PROGRESS, st.DELEGATED):
+                task = self.store.tasks.transition(
+                    task.task_id,
+                    st.PARTIALLY_COMPLETE,
+                    execution_id=current.execution_id,
+                    next_action=task.next_action
+                    or "resume from the last verified checkpoint state",
+                )
+            if task:
+                current.task_status = task.status
+                if task.next_action:
+                    current.next_recommended_action = task.next_action
+
+        current.active_delegations = [
+            d.to_dict() for d in self.store.delegations.active()
+        ]
+        tasks = self.store.tasks.load()
+        next_task = self.store.tasks.select_next(now)
+        next_reason = self._selection_reason(next_task)
+        current.next_recommended_action = (
+            current.next_recommended_action
+            or (next_task.next_action if next_task and next_task.next_action else None)
+            or (f"continue {next_task.task_id}" if next_task else "no eligible work")
+        )
+
+        checkpoint = self._write_checkpoint(
+            current, reason=reason, next_reason=next_reason
+        )
+        current.last_checkpoint = str(checkpoint)
+        current.updated_at = now.isoformat()
+        self.store.save_current(current)
+
+        report_text = render_report(
+            current=current,
+            tasks=tasks,
+            delegations=self.store.delegations.for_execution(current.execution_id),
+            checkpoint_path=str(checkpoint),
+            next_task=next_task,
+            next_reason=next_reason,
+            themis=themis,
+            apollo=apollo,
+            hermes=hermes,
+            evidence=evidence,
+            authority_exceptions=authority_exceptions,
+            resource_warnings=resource_warnings,
+        )
+        report_path = write_report(
+            self.config, current.execution_id, report_text, now
+        )
+        self.store.append_history(
+            {
+                "event": "UOW_FINISHED",
+                "at": now.isoformat(),
+                "execution_id": current.execution_id,
+                "reason": reason,
+                "branch": current.branch,
+                "start_sha": current.start_sha,
+                "end_sha": current.end_sha,
+                "task_status": current.task_status,
+                "checkpoint": str(checkpoint),
+                "report": str(report_path),
+                "next_task": next_task.task_id if next_task else None,
+            }
+        )
+        released = self.lock.release()
+        self._finished = True
+        return {
+            "status": FINISHED,
+            "execution_id": current.execution_id,
+            "checkpoint": str(checkpoint),
+            "report": str(report_path),
+            "report_text": report_text,
+            "next_task": next_task.task_id if next_task else None,
+            "next_reason": next_reason,
+            "released": released,
+            "state": current.to_dict(),
+        }
+
+    def _selection_reason(self, task: st.Task | None) -> str:
+        if task is None:
+            return "no eligible task remains"
+        if task.status == st.PARTIALLY_COMPLETE:
+            return "resume interrupted work before starting new work"
+        if task.status == st.IN_PROGRESS:
+            return "continue previously approved work"
+        if task.status in (st.AWAITING_REVIEW, st.AWAITING_VERIFICATION, st.DELEGATED):
+            return "complete evaluation and verification of delegated work"
+        if task.priority == 1:
+            return "resolve a blocker preventing higher-priority work"
+        if task.assigned_skill == "prometheus-research":
+            return "implementation is blocked; prepare a research or decision brief"
+        return "newly discovered eligible work"
+
+    def status(self) -> dict:
+        current = self.store.load_current()
+        return {
+            "current": current.to_dict() if current else None,
+            "remaining_seconds": (
+                self.remaining_seconds() if current and current.status == "RUNNING" else None
+            ),
+            "checkpoint_window_open": (
+                self.checkpoint_window_open()
+                if current and current.status == "RUNNING"
+                else None
+            ),
+            "tasks": [t.to_dict() for t in self.store.tasks.load().values()],
+            "delegations": [d.to_dict() for d in self.store.delegations.load()],
+        }

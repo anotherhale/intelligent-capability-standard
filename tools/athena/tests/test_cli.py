@@ -1,0 +1,126 @@
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from athena.cli import main
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        (self.repo / ".agents" / "skills").mkdir(parents=True)
+        self.state = self.root / "state"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_cli(self, *argv):
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            code = main(
+                [
+                    "--repo",
+                    str(self.repo),
+                    "--state-dir",
+                    str(self.state),
+                    *argv,
+                ]
+            )
+        return code, json.loads(buffer.getvalue())
+
+    def test_schedule_validation_accepts_every_thirty_minutes(self):
+        code, payload = self.run_cli(
+            "schedule", "--validate", "--expression", "*/30 * * * *"
+        )
+        self.assertEqual(code, 0)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["schedule"]["expression"], "*/30 * * * *")
+        self.assertIn("next", payload)
+
+    def test_schedule_validation_rejects_a_different_interval(self):
+        code, payload = self.run_cli(
+            "schedule", "--validate", "--expression", "*/15 * * * *"
+        )
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+
+    def test_task_add_list_and_select(self):
+        code, _ = self.run_cli(
+            "task",
+            "add",
+            "--task-id",
+            "T1",
+            "--description",
+            "persist ATHENA",
+            "--priority",
+            "1",
+            "--ready",
+        )
+        self.assertEqual(code, 0)
+        code, listed = self.run_cli("task", "list")
+        self.assertEqual(code, 0)
+        self.assertEqual([t["task_id"] for t in listed["tasks"]], ["T1"])
+        code, selected = self.run_cli("task", "select")
+        self.assertEqual(code, 0)
+        self.assertEqual(selected["task"]["task_id"], "T1")
+
+    def test_status_reports_no_current_unit_of_work(self):
+        code, payload = self.run_cli("status")
+        self.assertEqual(code, 0)
+        self.assertIsNone(payload["current"])
+
+    def test_begin_and_finish_round_trip(self):
+        code, started = self.run_cli("begin", "--objective", "persist ATHENA")
+        self.assertEqual(code, 0)
+        self.assertEqual(started["status"], "RUN")
+        execution_id = started["execution_id"]
+        self.assertGreater(started["remaining_seconds"], 0)
+
+        code, status = self.run_cli("status")
+        self.assertEqual(code, 0)
+        self.assertEqual(status["current"]["execution_id"], execution_id)
+        self.assertEqual(status["current"]["status"], "RUNNING")
+
+        code, finished = self.run_cli("finish", "--reason", "cli test")
+        self.assertEqual(code, 0)
+        self.assertEqual(finished["status"], "FINISHED")
+        self.assertTrue(Path(finished["checkpoint"]).is_file())
+        self.assertIn("ATHENA UoW REPORT", finished["report_text"])
+
+    def test_second_begin_is_deferred_while_the_first_holds_the_lock(self):
+        code, _ = self.run_cli("begin")
+        self.assertEqual(code, 0)
+        code, second = self.run_cli("begin")
+        self.assertEqual(code, 0)
+        self.assertEqual(second["status"], "DEFERRED")
+        self.run_cli("finish")
+
+    def test_authority_check_denies_merge_without_authorization(self):
+        code, payload = self.run_cli("authority-check", "--merge")
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        self.assertIn("OD-10", payload["violation"])
+
+    def test_authority_check_denies_protected_paths(self):
+        code, payload = self.run_cli(
+            "authority-check", "--paths", "AGENTS.md", "docs/adr/ADR-0001.md"
+        )
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        self.assertIn("owner authorization", payload["violation"])
+
+    def test_authority_check_denies_constitutional_amendments(self):
+        code, payload = self.run_cli("authority-check", "--paths", "docs/CONSTITUTION.md")
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        self.assertIn("constitutional", payload["violation"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,293 @@
+import os
+import tempfile
+import unittest
+from datetime import timedelta
+from pathlib import Path
+
+from athena import state as st
+from athena.clock import FakeClock
+from athena.delegation import DelegationContract
+from athena.errors import DeadlineExceeded, StateError
+from athena.state import StateStore
+from athena.tests import StubRepo, make_config, make_task, seed_tasks
+from athena.uow import UnitOfWork
+
+REVIEW = "themis-independent-pr-review"
+VERIFY = "apollo-verification"
+
+
+def make_uow(config, clock, repo=None) -> UnitOfWork:
+    return UnitOfWork(config, clock=clock, repo=repo or StubRepo())
+
+
+def contract(clock, task_id="T1", minutes=10, **overrides) -> DelegationContract:
+    data = {
+        "task_id": task_id,
+        "skill": "hephaestus-engineering",
+        "objective": "implement the engine",
+        "scope": ["tools/athena"],
+        "inputs": ["docs/planning/BACKLOG.md"],
+        "dependencies": [],
+        "deliverables": ["commit"],
+        "acceptance_criteria": ["tests pass"],
+        "deadline": (clock.now() + timedelta(minutes=minutes)).isoformat(),
+        "required_evidence": ["pytest output"],
+        "reporting_format": "markdown",
+    }
+    data.update(overrides)
+    return DelegationContract(**data)
+
+
+class UnitOfWorkTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_begin_and_finish_write_current_checkpoint_and_report(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        result = uow.begin(objective="advance ATHENA")
+        self.assertEqual(result.status, "RUN")
+        current = self.store.load_current()
+        self.assertEqual(current.status, "RUNNING")
+        self.assertEqual(current.execution_id, result.execution_id)
+        self.assertEqual(current.phase, "RECOVERY")
+
+        start = st.parse_time(current.uow_start)
+        deadline = st.parse_time(current.uow_deadline)
+        self.assertEqual((deadline - start).total_seconds(), 1500)
+
+        uow.adopt_task("T1", next_action="write the engine")
+        finished = uow.finish(reason="window closed")
+        self.assertEqual(finished["status"], "FINISHED")
+        self.assertTrue(Path(finished["checkpoint"]).is_file())
+        self.assertTrue(Path(finished["report"]).is_file())
+        self.assertIn("ATHENA UoW REPORT", finished["report_text"])
+        self.assertIn("Next recommended task", finished["report_text"])
+        self.assertIn("Start SHA", finished["report_text"])
+
+        saved = self.store.load_current()
+        self.assertEqual(saved.status, "FINISHED")
+        self.assertEqual(saved.task_status, st.PARTIALLY_COMPLETE)
+        events = [row["event"] for row in self.store.history()]
+        self.assertIn("UOW_STARTED", events)
+        self.assertIn("UOW_FINISHED", events)
+        self.assertEqual(self.config.lock_path.exists(), True)
+        self.assertEqual(self.store.lock_state()["status"], "RELEASED")
+
+    def test_incomplete_task_is_preserved_not_completed(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.finish()
+        self.assertEqual(self.store.tasks.get("T1").status, st.PARTIALLY_COMPLETE)
+
+    def test_duplicate_invocation_is_deferred_not_competing(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        first = make_uow(self.config, self.clock)
+        first.begin()
+        second = make_uow(self.config, self.clock)
+        deferred = second.begin()
+        self.assertEqual(deferred.status, "DEFERRED")
+        self.assertIn("execution lock", deferred.reason)
+        rows = self.store.deferred()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["event"], "UOW_DEFERRED")
+        self.assertIn("next_opportunity", rows[0])
+        first.finish()
+
+    def test_stale_lock_is_recovered_on_begin(self):
+        from athena.store import atomic_write_json
+
+        self.config.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(
+            self.config.lock_path,
+            {
+                "execution_id": "ATHENA-ICS-20260101T0000Z-stale0",
+                "pid": 424242,
+                "hostname": "some-other-host",
+                "lease_expires_at": "2025-12-31T23:00:00+00:00",
+                "status": "HELD",
+            },
+        )
+        uow = make_uow(self.config, self.clock)
+        result = uow.begin()
+        self.assertEqual(result.status, "RUN")
+        events = [row["event"] for row in self.store.history()]
+        self.assertIn("STALE_LOCK_RECOVERED", events)
+        uow.finish()
+
+    def test_crash_then_next_invocation_recovers_interrupted_task(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        crashed = make_uow(self.config, self.clock)
+        begin = crashed.begin(objective="persist ATHENA")
+        crashed.adopt_task("T1", next_action="write the engine")
+        first_execution = begin.execution_id
+
+        os.close(crashed.lock._fd)
+        crashed.lock._fd = None
+
+        resumed = make_uow(self.config, self.clock)
+        result = resumed.begin(objective="persist ATHENA")
+        self.assertEqual(result.status, "RUN")
+        self.assertEqual(result.recovery["previous_execution_id"], first_execution)
+        self.assertEqual(result.recovery["previous_status"], "INTERRUPTED")
+        self.assertEqual(self.store.tasks.get("T1").status, st.PARTIALLY_COMPLETE)
+        self.assertEqual(self.store.tasks.select_next(self.clock.now()).task_id, "T1")
+        resumed.adopt_task("T1")
+        finished = resumed.finish()
+        self.assertEqual(finished["status"], "FINISHED")
+
+    def test_resource_exhaustion_blocks_and_checkpoints(self):
+        config = make_config(Path(self.tmp.name) / "exhausted", min_free_disk_mb=10**9)
+        store = StateStore(config)
+        seed_tasks(store, make_task("T1", status=st.READY))
+        uow = make_uow(config, self.clock)
+        result = uow.begin()
+        self.assertEqual(result.status, "BLOCKED")
+        self.assertTrue(result.state.blockers)
+        self.assertTrue(Path(result.state.last_checkpoint).is_file())
+        self.assertEqual(store.lock_state()["status"], "RELEASED")
+        events = [row["event"] for row in store.history()]
+        self.assertIn("UOW_BLOCKED", events)
+
+    def test_deadline_enforcement_and_phase_progression(self):
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        self.assertTrue(uow.can_start_work())
+        self.clock.advance(self.config.max_uow_seconds - 100)
+        self.assertTrue(uow.checkpoint_window_open())
+        self.assertFalse(uow.can_start_work())
+        with self.assertRaises(DeadlineExceeded):
+            uow.assert_can_start_work()
+        self.assertEqual(uow.refresh_phase(), "CHECKPOINT")
+        uow.finish(reason="deadline reached")
+
+    def test_phase_progression_across_lifecycle(self):
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        self.assertEqual(uow.refresh_phase(), "RECOVERY")
+        # 1500s UoW: recovery <180s, planning <300s, execution <1080s,
+        # evaluation <1260s, checkpoint to the deadline.
+        self.clock.advance(200)
+        self.assertEqual(uow.refresh_phase(), "PLANNING")
+        self.clock.advance(200)
+        self.assertEqual(uow.refresh_phase(), "EXECUTION")
+        self.clock.advance(700)
+        self.assertEqual(uow.refresh_phase(), "EVALUATION")
+        self.clock.advance(200)
+        self.assertEqual(uow.refresh_phase(), "CHECKPOINT")
+        uow.finish()
+
+    def test_delegation_review_verification_and_completion(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.READY,
+                acceptance_criteria=["tests pass"],
+                assigned_skill="hephaestus-engineering",
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        delegation = uow.delegate(contract(self.clock))
+        self.assertEqual(delegation.result_status, st.RESULT_PENDING)
+        uow.record_delegation_result(
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 40 passed"], artifact_sha="sha-1"
+        )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
+
+        uow.record_review(
+            "T1",
+            artifact_sha="sha-1",
+            reviewed_sha="sha-1",
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: no blocking findings"],
+        )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+
+        with self.assertRaises(StateError):
+            uow.complete_task("T1", artifact_sha="sha-1", evidence=["ok"])
+
+        uow.record_verification(
+            "T1",
+            artifact_sha="sha-1",
+            verified_sha="sha-1",
+            verifier_skill=VERIFY,
+            verdict="PASS",
+            evidence=["APOLLO: 40 tests pass"],
+            completed_criteria=["tests pass"],
+        )
+        task = uow.complete_task("T1", artifact_sha="sha-1", evidence=["verified"])
+        self.assertEqual(task.status, st.COMPLETE)
+        finished = uow.finish(themis="PASS sha-1", apollo="PASS sha-1")
+        self.assertIsNone(finished["next_task"])
+
+    def test_changed_artifact_invalidates_review(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        with self.assertRaises(Exception):
+            uow.record_review(
+                "T1",
+                artifact_sha="sha-2",
+                reviewed_sha="sha-1",
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["reviewed the old artifact"],
+            )
+        uow.finish()
+
+    def test_completion_requires_all_acceptance_criteria(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.READY,
+                acceptance_criteria=["a", "b"],
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.record_verification(
+            "T1",
+            artifact_sha="sha-1",
+            verified_sha="sha-1",
+            verifier_skill=VERIFY,
+            verdict="PASS",
+            evidence=["verified a only"],
+            completed_criteria=["a"],
+        )
+        with self.assertRaises(StateError):
+            uow.complete_task("T1", artifact_sha="sha-1", evidence=["partial"])
+        uow.finish()
+
+    def test_finish_is_idempotent(self):
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        first = uow.finish()
+        second = uow.finish()
+        self.assertTrue(second["already_finished"])
+        self.assertEqual(first["checkpoint"], second["checkpoint"])
+
+    def test_finish_without_begin_is_refused(self):
+        uow = make_uow(self.config, self.clock)
+        with self.assertRaises(StateError):
+            uow.finish()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,210 @@
+"""Delegation contracts, worker limits and result reconciliation.
+
+A delegation is a bounded task with an explicit contract. The contract is
+validated before dispatch, and the result is persisted even when the child
+fails, so completed work is never lost because another worker failed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+from . import state as st
+from .errors import DeadlineExceeded, DelegationError
+
+REQUIRED_FIELDS = (
+    "task_id",
+    "skill",
+    "objective",
+    "scope",
+    "inputs",
+    "dependencies",
+    "deliverables",
+    "acceptance_criteria",
+    "deadline",
+    "required_evidence",
+    "reporting_format",
+)
+
+# Fields that must be declared but may legitimately be empty ("no dependencies").
+MAY_BE_EMPTY = {"dependencies", "inputs"}
+
+
+def _parse_iso(value: str) -> datetime:
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(
+        timezone.utc
+    )
+
+
+@dataclass
+class DelegationContract:
+    task_id: str
+    skill: str
+    objective: str
+    scope: list[str]
+    inputs: list[str]
+    dependencies: list[str]
+    deliverables: list[str]
+    acceptance_criteria: list[str]
+    deadline: str
+    required_evidence: list[str]
+    reporting_format: str = "markdown"
+
+    def missing(self) -> list[str]:
+        problems = []
+        for name in REQUIRED_FIELDS:
+            value = getattr(self, name)
+            if value is None:
+                problems.append(name)
+            elif name not in MAY_BE_EMPTY and isinstance(value, (str, list)) and len(value) == 0:
+                problems.append(name)
+        return problems
+
+    def validate(self, parent_deadline: str, roster: set[str]) -> None:
+        problems = self.missing()
+        if problems:
+            raise DelegationError(
+                "delegation contract is missing: " + ", ".join(problems)
+            )
+        if self.skill not in roster:
+            raise DelegationError(
+                f"unknown skill {self.skill!r}; roster is {sorted(roster)}"
+            )
+        if _parse_iso(self.deadline) > _parse_iso(parent_deadline):
+            raise DelegationError(
+                "delegation deadline must not exceed the parent UoW deadline"
+            )
+
+
+class DelegationService:
+    def __init__(self, config, store, clock):
+        self.config = config
+        self.store = store
+        self.clock = clock
+
+    def _active(self, parent_execution_id: str) -> list[st.Delegation]:
+        return [
+            d
+            for d in self.store.delegations.for_execution(parent_execution_id)
+            if d.result_status == st.RESULT_PENDING
+        ]
+
+    def delegate(
+        self,
+        contract: DelegationContract,
+        parent_execution_id: str,
+        parent_deadline: str,
+        roster: set[str],
+        child_execution_id: str | None = None,
+    ) -> st.Delegation:
+        contract.validate(parent_deadline, roster)
+        now = self.clock.now()
+        if _parse_iso(contract.deadline) <= now.astimezone(timezone.utc):
+            raise DeadlineExceeded("delegation deadline has already passed")
+        if len(self._active(parent_execution_id)) >= self.config.max_concurrent_workers:
+            raise DelegationError(
+                f"worker limit {self.config.max_concurrent_workers} reached for "
+                f"{parent_execution_id}"
+            )
+        delegation = st.Delegation(
+            parent_execution_id=parent_execution_id,
+            task_id=contract.task_id,
+            skill=contract.skill,
+            delegated_at=now.astimezone(timezone.utc).isoformat(),
+            deadline=contract.deadline,
+            objective=contract.objective,
+            child_execution_id=child_execution_id,
+        )
+        self.store.delegations.add(delegation)
+        task = self.store.tasks.get(contract.task_id)
+        if task.status not in st.TERMINAL_STATUSES:
+            self.store.tasks.transition(
+                contract.task_id,
+                st.DELEGATED,
+                execution_id=parent_execution_id,
+                assigned_skill=contract.skill,
+                next_action=f"await result from {contract.skill}",
+            )
+        return delegation
+
+    def record_result(
+        self,
+        task_id: str,
+        parent_execution_id: str,
+        result_status: str,
+        *,
+        deliverable_refs: list[str] | None = None,
+        evidence: list[str] | None = None,
+        child_execution_id: str | None = None,
+        notes: str | None = None,
+        artifact_sha: str | None = None,
+    ) -> st.Delegation:
+        delegation = self.store.delegations.record_result(
+            task_id,
+            parent_execution_id,
+            result_status,
+            deliverable_refs=deliverable_refs,
+            evidence=evidence,
+            child_execution_id=child_execution_id,
+            notes=notes,
+        )
+        mapping = {
+            st.RESULT_SUCCEEDED: st.AWAITING_REVIEW,
+            st.RESULT_PARTIAL: st.PARTIALLY_COMPLETE,
+            st.RESULT_FAILED: st.BLOCKED,
+            st.RESULT_TIMED_OUT: st.PARTIALLY_COMPLETE,
+            st.RESULT_CANCELLED: st.PARTIALLY_COMPLETE,
+        }
+        new_status = mapping.get(result_status)
+        task = self.store.tasks.get(task_id)
+        if new_status and task.status not in st.TERMINAL_STATUSES:
+            blocker = None
+            if new_status == st.BLOCKED:
+                blocker = {
+                    "reason": notes or f"{delegation.skill} reported failure",
+                    "since": self.clock.now().astimezone(timezone.utc).isoformat(),
+                    "attempts": task.attempts,
+                }
+            self.store.tasks.transition(
+                task_id,
+                new_status,
+                execution_id=parent_execution_id,
+                artifact_sha=artifact_sha,
+                evidence=evidence,
+                blocker=blocker,
+                next_action=notes,
+            )
+        return delegation
+
+    def reconcile(self, parent_execution_id: str) -> dict:
+        delegations = self.store.delegations.for_execution(parent_execution_id)
+        return {
+            "total": len(delegations),
+            "pending": sum(d.result_status == st.RESULT_PENDING for d in delegations),
+            "succeeded": sum(d.result_status == st.RESULT_SUCCEEDED for d in delegations),
+            "failed": sum(d.result_status == st.RESULT_FAILED for d in delegations),
+            "partial": sum(d.result_status == st.RESULT_PARTIAL for d in delegations),
+            "cancelled": sum(d.result_status == st.RESULT_CANCELLED for d in delegations),
+            "timed_out": sum(d.result_status == st.RESULT_TIMED_OUT for d in delegations),
+            "incorporated": sum(d.incorporated for d in delegations),
+            "items": [d.to_dict() for d in delegations],
+        }
+
+    def expire_overdue(self, parent_execution_id: str, now: datetime) -> list[str]:
+        """Mark pending delegations whose deadline passed as TIMED_OUT.
+
+        The result is recorded rather than discarded, and the task is kept as
+        PARTIALLY_COMPLETE so the next invocation can resume it.
+        """
+        expired = []
+        for delegation in self._active(parent_execution_id):
+            if _parse_iso(delegation.deadline) <= now.astimezone(timezone.utc):
+                self.record_result(
+                    delegation.task_id,
+                    parent_execution_id,
+                    st.RESULT_TIMED_OUT,
+                    notes="delegation deadline passed before a result was collected",
+                )
+                expired.append(delegation.task_id)
+        return expired
