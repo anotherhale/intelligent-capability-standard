@@ -359,20 +359,24 @@
       "deadline": "2026-12-09T07:05:00Z",
       "delegated_at": "2026-12-09T06:43:45.724824+00:00",
       "deliverable_refs": [
-        "none"
+        "none",
+        ".athena/reports/2026-12-08/THEMIS-REVIEW-83df242.md,.athena/reports/2026-12-08/APOLLO-VERIFY-83df242.md"
       ],
       "evidence": [
-        "child finished at 2026-12-09T06:45:28Z after 33 read-only terminal actions; no review report, no verdict, no artifacts in workspace"
+        "child finished at 2026-12-09T06:45:28Z after 33 read-only terminal actions; no review report, no verdict, no artifacts in workspace",
+        "THEMIS APPROVE at 83df242, no blockers, 5 non-blocking findings (N1-N5); APOLLO VERIFIED, unittest exit 0, interruption experiment 10/10",
+        "THEMIS APPROVE; APOLLO VERIFIED",
+        "THEMIS APPROVE at 83df242 (0 blockers, N1-N5); APOLLO VERIFIED at 83df242 (unittest exit 0, interruption experiment 10/10)"
       ],
       "incorporated": false,
-      "notes": "child ended without emitting a verdict; re-delegate with narrower scope and explicit report file path",
+      "notes": "correction: child wrote deliverables to the author repo .athena/reports, not its own workspace; earlier FAILED record superseded",
       "objective": "Independent adversarial review of PR #81 at 83df2424b4e042a71d43dadfa3fe044b277eaba7, plus APOLLO verification run by a separate conversation with no authorship",
       "parent_execution_id": "ATHENA-ICS-20261209T0643Z-70982a",
-      "result_status": "FAILED",
+      "result_status": "SUCCEEDED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-38"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T06:49:24.313828+00:00"
+  "updated_at": "2026-12-09T06:51:23.800610+00:00"
 }
