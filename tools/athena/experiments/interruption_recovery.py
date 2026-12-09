@@ -192,9 +192,17 @@ def run_experiment() -> dict:
         # distinct-child gate is actually exercised, not bypassed.
         artifact_sha = second.repo.capture().head_sha
         parent_deadline = recovered.state.uow_deadline
-        for skill, child in (
-            ("themis-independent-pr-review", "themis-child-0001"),
-            ("apollo-verification", "apollo-child-0001"),
+        for skill, child, evidence_item in (
+            (
+                "themis-independent-pr-review",
+                "themis-child-0001",
+                "themis review from a distinct child",
+            ),
+            (
+                "apollo-verification",
+                "apollo-child-0001",
+                "apollo verification from a distinct child",
+            ),
         ):
             store.delegations.add(
                 st.Delegation(
@@ -212,7 +220,7 @@ def run_experiment() -> dict:
                 recovered.execution_id,
                 st.RESULT_SUCCEEDED,
                 child_execution_id=child,
-                evidence=[f"{skill} verdict"],
+                evidence=[evidence_item],
                 deliverable_refs=[f"{skill}-report"],
             )
 

@@ -327,6 +327,101 @@ class UnitOfWorkTests(unittest.TestCase):
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
         uow.finish()
 
+    def _seed_delegation(self, parent, task_id, skill, child, evidence=None):
+        self.store.delegations.add(
+            st.Delegation(
+                parent_execution_id=parent,
+                task_id=task_id,
+                skill=skill,
+                delegated_at="2026-01-01T00:00:00+00:00",
+                deadline="2026-01-01T01:00:00+00:00",
+                child_execution_id=child,
+                result_status=st.RESULT_SUCCEEDED,
+                evidence=list(evidence or []),
+            )
+        )
+
+    def test_review_rejects_delegation_bound_to_another_task(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        self._seed_delegation(uow.execution_id, "T2", REVIEW, "rev-2")
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha="sha-1",
+                reviewed_sha="sha-1",
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["THEMIS: pass"],
+                reviewer_execution_id="rev-2",
+            )
+        uow.finish()
+
+    def test_review_rejects_delegation_from_another_execution(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        self._seed_delegation("other-execution", "T1", REVIEW, "rev-3")
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha="sha-1",
+                reviewed_sha="sha-1",
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["THEMIS: pass"],
+                reviewer_execution_id="rev-3",
+            )
+        uow.finish()
+
+    def test_review_rejects_evidence_absent_from_delegation_result(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        self._seed_delegation(
+            uow.execution_id, "T1", REVIEW, "rev-4", evidence=["THEMIS: returned finding F1"]
+        )
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha="sha-1",
+                reviewed_sha="sha-1",
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["THEMIS: pass"],
+                reviewer_execution_id="rev-4",
+            )
+        uow.record_review(
+            "T1",
+            artifact_sha="sha-1",
+            reviewed_sha="sha-1",
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: returned finding F1"],
+            reviewer_execution_id="rev-4",
+        )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+        uow.finish()
+
     def test_completion_rejects_stale_sha_after_head_moves(self):
         seed_tasks(
             self.store,

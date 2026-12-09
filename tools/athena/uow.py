@@ -134,14 +134,24 @@ class UnitOfWork:
             )
 
     def _require_independent_delegated_execution(
-        self, skill: str, child_execution_id: str | None, role: str
+        self,
+        skill: str,
+        child_execution_id: str | None,
+        role: str,
+        *,
+        task_id: str | None = None,
+        evidence: list[str] | None = None,
     ) -> None:
-        """ATH-AC-37: a verdict must come from a distinct delegated child.
+        """ATH-AC-37 / ATH-AC-46: a verdict must come from a distinct delegated child.
 
         The execution that records review/verification evidence cannot be the
         execution that produced the verdict, and the verdict must be traceable to
-        a SUCCEEDED delegation of the reviewer/verifier skill. This blocks ATHENA
-        from self-attesting a THEMIS or APOLLO verdict.
+        a SUCCEEDED delegation of the reviewer/verifier skill that belongs to the
+        same task and the current parent execution. When the delegation recorded
+        its own result evidence, the recorded verdict must cite at least one of
+        those evidence items so the verdict is bound to what the child actually
+        returned. This blocks ATHENA from self-attesting a THEMIS or APOLLO
+        verdict, or reusing another task's or execution's child.
         """
         if not child_execution_id:
             raise StateError(
@@ -153,21 +163,41 @@ class UnitOfWork:
                 f"{role} execution {child_execution_id} is the recording execution; "
                 "self-attested evidence is not independent"
             )
+        same_child = [
+            d
+            for d in self.store.delegations.load()
+            if d.child_execution_id == child_execution_id
+            and d.skill == skill
+            and d.result_status == st.RESULT_SUCCEEDED
+        ]
+        if not same_child:
+            raise StateError(
+                f"{role} execution {child_execution_id!r} is not traceable to a "
+                f"SUCCEEDED delegation of {skill}"
+            )
         match = next(
             (
                 d
-                for d in self.store.delegations.load()
-                if d.child_execution_id == child_execution_id
-                and d.skill == skill
-                and d.result_status == st.RESULT_SUCCEEDED
+                for d in same_child
+                if d.parent_execution_id == self.execution_id
+                and (task_id is None or d.task_id == task_id)
             ),
             None,
         )
         if match is None:
             raise StateError(
-                f"{role} execution {child_execution_id!r} is not traceable to a "
-                f"SUCCEEDED delegation of {skill}"
+                f"{role} execution {child_execution_id!r} is not a {skill} delegation "
+                f"of task {task_id!r} under parent execution {self.execution_id!r}; "
+                "the verdict must be traceable to this task and execution"
             )
+        if evidence and match.evidence:
+            overlap = set(evidence) & set(match.evidence)
+            if not overlap:
+                raise StateError(
+                    f"{role} evidence for {child_execution_id!r} does not match the "
+                    f"delegation's recorded evidence; the verdict must cite what "
+                    f"{skill} actually returned"
+                )
 
     # -- phase / deadline --------------------------------------------------
     def current(self) -> st.CurrentState:
@@ -547,7 +577,7 @@ class UnitOfWork:
         if not evidence:
             raise StateError("review evidence is required")
         self._require_independent_delegated_execution(
-            reviewer_skill, reviewer_execution_id, "reviewer"
+            reviewer_skill, reviewer_execution_id, "reviewer", task_id=task_id, evidence=evidence
         )
         record = {
             "artifact_sha": artifact_sha,
@@ -643,7 +673,7 @@ class UnitOfWork:
                 f"(reviewed {task.artifact_sha}, verifying {artifact_sha})"
             )
         self._require_independent_delegated_execution(
-            verifier_skill, verifier_execution_id, "verifier"
+            verifier_skill, verifier_execution_id, "verifier", task_id=task_id, evidence=evidence
         )
         record = {
             "artifact_sha": artifact_sha,
