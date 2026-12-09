@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
-  "execution_id": "ATHENA-ICS-20261209T1334Z-2390cd",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/7a5c9acf-8b4c-4abf-a37b-96cb54145d62/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1334Z-2390cd.md",
-  "next_recommended_action": "Await owner decision on OD-10 (ATH-AC-28) and ATH-AC-45 option; no new engine work eligible without them",
-  "objective": "Reconcile and verify PR #81 acceptance criteria at e0aff53 (nine-skill dispatch, bounded run+watchdog, GitHub/owner reconcile, ARGUS observe, resources, durable state, interruption/recovery, THEMIS+APOLLO at e0aff53); publish state; update PR #81 (no merge; OD-10 OPEN)",
+  "execution_id": "ATHENA-ICS-20261209T1403Z-64cddf",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/7e22ded7-15e5-4132-a3de-9de6eafbee40/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1403Z-64cddf.md",
+  "next_recommended_action": "Owner decides ATH-AC-45 and OD-10; ATHENA does not retry blocked tasks without new evidence; keep PR #81 DRAFT, do not merge",
+  "objective": "Reconcile and verify PR #81 acceptance criteria at e0aff53; escalate ATH-AC-45 as decision-ready; report final configuration and operational status; publish durable state; no SHA change, no merge (OD-10 OPEN)",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T13:59:11.739370+00:00",
-  "uow_start": "2026-12-09T13:34:11.739370+00:00",
-  "updated_at": "2026-12-09T13:34:20.365382+00:00"
+  "uow_deadline": "2026-12-09T14:28:35.279517+00:00",
+  "uow_start": "2026-12-09T14:03:35.279517+00:00",
+  "updated_at": "2026-12-09T14:06:52.511617+00:00"
 }

@@ -2429,14 +2429,14 @@
         "an apollo-authored artifact can reach COMPLETE through a distinct independent verifier or an explicitly reviewed review-only completion rule"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "9397f7a57587a5b5670721cc10480d3bb8601e17",
+      "artifact_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
       "blocker": {
-        "detail": "independent-verification path for APOLLO/THEMIS-authored assurance artifacts requires an owner/THEMIS decision; options A-D recorded in brief",
+        "detail": "assurance-artifact independence rule is undecided; gate change requires owner + THEMIS",
         "id": "ATH-AC-45",
-        "state": "AWAITING_DECISION",
+        "state": "AWAITING_OWNER_AND_THEMIS",
         "type": "owner_decision"
       },
       "completed_criteria": [],
@@ -2444,10 +2444,11 @@
       "dependencies": [],
       "description": "Define independent verification path for artifacts authored by apollo-verification",
       "evidence": [
-        "Decision brief written at docs/planning/athena-evidence/2026-12-09T1015Z-ATH-AC-45-brief.md (options A-D, undecided). No gate change implemented."
+        "Decision brief written at docs/planning/athena-evidence/2026-12-09T1015Z-ATH-AC-45-brief.md (options A-D, undecided). No gate change implemented.",
+        "Escalated decision-ready 2026-12-09T14:10Z: .athena/reports/2026-12-09/ATH-AC-45-ESCALATION.md (recommends Option C; recommendation only, not a decision). Existing brief: docs/planning/athena-evidence/2026-12-09T1015Z-ATH-AC-45-brief.md."
       ],
-      "last_execution_id": null,
-      "next_action": "Owner/THEMIS choose an ATH-AC-45 option; then implement the chosen independence rule with a distinct-actor gate",
+      "last_execution_id": "ATHENA-ICS-20261209T1403Z-64cddf",
+      "next_action": "Owner + THEMIS select an option (ATHENA recommends C: assurance artifacts are evidence, not completable tasks); then reconcile ATH-AC-43/ATH-AC-44 and implement the chosen rule",
       "objective_alignment": "evidence integrity without weakening independence gates",
       "origin": "THEMIS-REVIEW-8b564f8 and live ATH-AC-44 block",
       "priority": 1,
@@ -2455,7 +2456,7 @@
       "reviews": [],
       "status": "BLOCKED",
       "task_id": "ATH-AC-45",
-      "updated_at": "2026-12-09T10:05:13.547770+00:00",
+      "updated_at": "2026-12-09T14:06:26.857349+00:00",
       "verifications": []
     },
     {
@@ -2786,5 +2787,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T13:09:57.550424+00:00"
+  "updated_at": "2026-12-09T14:06:26.857824+00:00"
 }
