@@ -26,6 +26,10 @@ PANTHEON_SKILLS: tuple[str, ...] = (
     "prometheus-research",
 )
 
+# ZEUS adjudication is a bounded decision authority, not a tenth work skill:
+# it is validated separately so the nine-skill dispatch roster stays exact.
+ADJUDICATION_SKILL = "zeus-adjudication"
+
 DEFAULT_SCHEDULE = "*/30 * * * *"
 
 # Governance artifacts no autonomous execution may modify without an owner grant.
@@ -66,6 +70,7 @@ class AthenaConfig:
     merge_authority: bool = False
     protected_paths: tuple[str, ...] = DEFAULT_PROTECTED_PATHS
     required_skills: tuple[str, ...] = PANTHEON_SKILLS
+    adjudication_skills: tuple[str, ...] = (ADJUDICATION_SKILL,)
 
     def __post_init__(self) -> None:
         self.repo_root = Path(self.repo_root).resolve()
@@ -106,6 +111,13 @@ class AthenaConfig:
             raise ConfigError("max_memory_percent must be between 1 and 100")
         if not self.required_skills:
             raise ConfigError("required_skills must not be empty")
+        if not self.adjudication_skills:
+            raise ConfigError("adjudication_skills must not be empty")
+        overlap = set(self.required_skills) & set(self.adjudication_skills)
+        if overlap:
+            raise ConfigError(
+                f"adjudication skills must not be work skills: {sorted(overlap)}"
+            )
 
     # -- derived paths -----------------------------------------------------
     @property
@@ -153,6 +165,14 @@ class AthenaConfig:
         return self.locks_dir / "ATHENA.lock"
 
     @property
+    def decisions_path(self) -> Path:
+        return self.state_dir / "ZEUS-DECISIONS.jsonl"
+
+    @property
+    def decision_briefs_dir(self) -> Path:
+        return self.state_root / "decisions" / "briefs"
+
+    @property
     def active_plan_path(self) -> Path:
         return self.plans_dir / "ACTIVE-UOW.md"
 
@@ -163,6 +183,7 @@ class AthenaConfig:
             self.checkpoints_dir,
             self.plans_dir,
             self.reports_dir,
+            self.decision_briefs_dir,
         ):
             path.mkdir(parents=True, exist_ok=True)
 
@@ -172,6 +193,7 @@ class AthenaConfig:
         data["state_root"] = str(self.state_root)
         data["protected_paths"] = list(self.protected_paths)
         data["required_skills"] = list(self.required_skills)
+        data["adjudication_skills"] = list(self.adjudication_skills)
         return data
 
     # -- loading -----------------------------------------------------------
@@ -242,4 +264,6 @@ class AthenaConfig:
             data["protected_paths"] = requested
         if "required_skills" in data:
             data["required_skills"] = tuple(data["required_skills"])
+        if "adjudication_skills" in data:
+            data["adjudication_skills"] = tuple(data["adjudication_skills"])
         return cls(repo_root=repo, state_root=state, **data)

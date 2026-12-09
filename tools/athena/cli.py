@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import state as st
+from .adjudication import PROHIBITED_ACTIONS, AdjudicationService
 from .authority import AuthorityGuard
 from .config import AthenaConfig
 from .delegation import DelegationContract
@@ -74,17 +75,21 @@ def cmd_init(args) -> int:
 
 def cmd_skills(args) -> int:
     config = _config(args)
-    registry = SkillRegistry.discover(config.repo_root / ".agents" / "skills")
+    skills_root = config.repo_root / ".agents" / "skills"
+    registry = SkillRegistry.discover(skills_root)
     problems = registry.validate(config.required_skills)
+    adjudication_problems = registry.validate(config.adjudication_skills)
     _print(
         {
-            "ok": not problems,
+            "ok": not problems and not adjudication_problems,
             "required": list(config.required_skills),
+            "adjudication": list(config.adjudication_skills),
             "discovered": [s.to_dict() for s in registry.skills.values()],
             "problems": problems,
+            "adjudication_problems": adjudication_problems,
         }
     )
-    return 0 if not problems else 1
+    return 0 if not problems and not adjudication_problems else 1
 
 
 def cmd_schedule(args) -> int:
@@ -433,8 +438,94 @@ def cmd_authority_check(args) -> int:
             guard.assert_paths_allowed(args.paths)
         except AthenaError as exc:
             result = {"ok": False, "violation": str(exc)}
+    if args.zeus_action:
+        prohibited = sorted(
+            {a.strip().lower() for a in args.zeus_action} & set(PROHIBITED_ACTIONS)
+        )
+        if prohibited:
+            result = {
+                "ok": False,
+                "violation": (
+                    "a ZEUS adjudication cannot authorize or waive: "
+                    f"{prohibited}; technical adjudication is not integration authority"
+                ),
+            }
+        else:
+            result = {
+                "ok": True,
+                "zeus_actions": list(args.zeus_action),
+                "note": "no prohibited authorization requested",
+            }
     _print(result)
     return 0 if result["ok"] else 2
+
+
+def cmd_zeus_request(args) -> int:
+    config = _config(args)
+    service = AdjudicationService(config)
+    record = service.request(
+        question=args.question,
+        scope=args.scope or [],
+        classification=args.classification,
+        authority_class=args.authority_class,
+        options=args.options or [],
+        governing_sources=args.governing_sources or [],
+        evidence=args.evidence or [],
+        task_id=args.task,
+        pr_number=args.pr,
+        artifact_sha=args.artifact_sha,
+        requester_execution_id=args.execution_id,
+    )
+    _print({"ok": True, "decision": record.to_dict()})
+    return 0
+
+
+def cmd_zeus_decide(args) -> int:
+    config = _config(args)
+    service = AdjudicationService(config)
+    record = service.decide(
+        args.decision_id,
+        disposition=args.disposition,
+        adjudicator_execution_id=args.adjudicator,
+        rationale=args.rationale or "",
+        selected_option=args.option,
+        evidence=args.evidence or [],
+        conditions=args.conditions or [],
+        dissent=args.dissent or [],
+        follow_up=args.follow_up or [],
+        actions=args.action or [],
+    )
+    _print({"ok": True, "decision": record.to_dict()})
+    return 0
+
+
+def cmd_zeus_escalate(args) -> int:
+    config = _config(args)
+    service = AdjudicationService(config)
+    record = service.escalate_owner(
+        args.decision_id,
+        adjudicator_execution_id=args.adjudicator,
+        rationale=args.rationale,
+        options=args.options or [],
+        recommendation=args.recommendation,
+        evidence=args.evidence or [],
+        authority_reason=args.authority_reason or "",
+    )
+    _print({"ok": True, "decision": record.to_dict()})
+    return 0
+
+
+def cmd_zeus_list(args) -> int:
+    config = _config(args)
+    service = AdjudicationService(config)
+    if args.decision_id:
+        _print({"ok": True, "decision": service.get(args.decision_id).to_dict()})
+        return 0
+    summary = service.summary()
+    if not args.verbose:
+        summary.pop("records", None)
+    _print({"ok": True, "summary": summary})
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -622,7 +713,73 @@ def build_parser() -> argparse.ArgumentParser:
     authority = sub.add_parser("authority-check", help="probe authority boundaries")
     authority.add_argument("--merge", action="store_true")
     authority.add_argument("--paths", nargs="*")
+    authority.add_argument(
+        "--zeus-action",
+        action="append",
+        default=None,
+        help="probe whether a ZEUS adjudication may authorize this action",
+    )
     authority.set_defaults(func=cmd_authority_check)
+
+    zeus = sub.add_parser("zeus", help="ZEUS adjudication records and workflow")
+    zeus_sub = zeus.add_subparsers(dest="zeus_command", required=True)
+
+    zrequest = zeus_sub.add_parser("request", help="open a bounded decision request")
+    zrequest.add_argument("--question", required=True)
+    zrequest.add_argument("--scope", action="append", default=None)
+    zrequest.add_argument(
+        "--classification",
+        default="architecture",
+        help="routine-implementation | architecture | project-direction | "
+        "pr-disposition | reserved",
+    )
+    zrequest.add_argument(
+        "--authority-class",
+        default="delegated",
+        help="delegated (ZEUS may decide) or owner (reserved)",
+    )
+    zrequest.add_argument("--options", action="append", default=None)
+    zrequest.add_argument("--governing-sources", action="append", default=None)
+    zrequest.add_argument("--evidence", action="append", default=None)
+    zrequest.add_argument("--task", default=None)
+    zrequest.add_argument("--pr", type=int, default=None)
+    zrequest.add_argument("--artifact-sha", default=None)
+    zrequest.add_argument("--execution-id", default=None)
+    zrequest.set_defaults(func=cmd_zeus_request)
+
+    zdecide = zeus_sub.add_parser("decide", help="record a ZEUS disposition")
+    zdecide.add_argument("decision_id")
+    zdecide.add_argument("--disposition", required=True)
+    zdecide.add_argument(
+        "--adjudicator",
+        required=True,
+        help="execution id of the adjudicating ZEUS invocation",
+    )
+    zdecide.add_argument("--rationale", default="")
+    zdecide.add_argument("--option", default=None, help="selected option")
+    zdecide.add_argument("--evidence", action="append", default=None)
+    zdecide.add_argument("--conditions", action="append", default=None)
+    zdecide.add_argument("--dissent", action="append", default=None)
+    zdecide.add_argument("--follow-up", action="append", default=None)
+    zdecide.add_argument("--action", action="append", default=None)
+    zdecide.set_defaults(func=cmd_zeus_decide)
+
+    zescalate = zeus_sub.add_parser(
+        "escalate", help="escalate an owner-reserved decision and write a brief"
+    )
+    zescalate.add_argument("decision_id")
+    zescalate.add_argument("--adjudicator", required=True)
+    zescalate.add_argument("--rationale", required=True)
+    zescalate.add_argument("--options", action="append", default=None)
+    zescalate.add_argument("--recommendation", default=None)
+    zescalate.add_argument("--evidence", action="append", default=None)
+    zescalate.add_argument("--authority-reason", default="")
+    zescalate.set_defaults(func=cmd_zeus_escalate)
+
+    zlist = zeus_sub.add_parser("list", help="list adjudications or show one")
+    zlist.add_argument("decision_id", nargs="?", default=None)
+    zlist.add_argument("--verbose", action="store_true")
+    zlist.set_defaults(func=cmd_zeus_list)
     return parser
 
 

@@ -212,6 +212,22 @@ class RunController:
                 blockers=resources["blockers"],
             )
 
+        adjudication = self.uow.adjudication_summary()
+        report["adjudication"] = adjudication
+        self.observability.emit(
+            "ADJUDICATION_STATE",
+            execution_id=execution_id,
+            pending=adjudication["pending"],
+            owner_decisions_required=adjudication["owner_decisions_required"],
+            blocking=adjudication["blocking"],
+        )
+        if adjudication["owner_decisions_required"]:
+            self.observability.emit(
+                "OWNER_DECISION_PENDING",
+                execution_id=execution_id,
+                count=adjudication["owner_decisions_required"],
+            )
+
         probe = self.dispatch_probe(begin.state.uow_deadline)
         report["dispatch_probe"] = probe
         self.observability.emit(
@@ -223,6 +239,24 @@ class RunController:
 
         task = self.uow.select_task()
         report["task_selected"] = task.task_id if task else None
+        adjudication_blocked: dict | None = None
+        if task is not None:
+            blocking = self.uow.adjudication_blocking_decision(task.task_id)
+            if blocking is not None:
+                adjudication_blocked = {
+                    "task_id": task.task_id,
+                    "decision_id": blocking.decision_id,
+                    "disposition": blocking.disposition,
+                }
+                report["adjudication_blocked"] = adjudication_blocked
+                self.observability.emit(
+                    "ADJUDICATION_HELD",
+                    execution_id=execution_id,
+                    task_id=task.task_id,
+                    decision_id=blocking.decision_id,
+                    disposition=blocking.disposition,
+                )
+                task = None
         deferred_for_review: str | None = None
         if task is not None and not task.can_delegate():
             # Review/verification work cannot be re-delegated as implementation.
@@ -285,6 +319,12 @@ class RunController:
 
         if task is not None:
             next_action = f"collect result for {task.task_id}"
+        elif adjudication_blocked:
+            next_action = (
+                f"resolve ZEUS adjudication "
+                f"{adjudication_blocked['decision_id']} before resuming "
+                f"{adjudication_blocked['task_id']}"
+            )
         elif deferred_for_review:
             next_action = f"obtain independent review for {deferred_for_review}"
         else:
@@ -314,6 +354,8 @@ class RunController:
             )
         elif blocked:
             report["status"] = "BLOCKED"
+        elif adjudication_blocked:
+            report["status"] = "ADJUDICATION_BLOCKED"
         elif dispatch_failed:
             report["status"] = "DISPATCH_FAILED"
         elif deferred_for_review and task is None:

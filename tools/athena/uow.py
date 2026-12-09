@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from . import state as st
+from .adjudication import AdjudicationService
 from .authority import AuthorityGuard
 from .checkpoint import render_checkpoint, render_report, write_checkpoint, write_report
 from .clock import Clock, SystemClock
@@ -88,8 +89,13 @@ class UnitOfWork:
         self.delegations = DelegationService(config, self.store, self.clock)
         self.recovery = RecoveryService(config, self.store, self.clock, self.repo)
         self.observability = Observability(config, self.clock)
+        self.adjudication = AdjudicationService(config, self.clock)
+        self.adjudication.on_event = self._adjudication_event
         self.execution_id: str | None = None
         self._finished = False
+
+    def _adjudication_event(self, event: str, **fields) -> None:
+        self._emit(event, **fields)
 
     # -- observability / liveness -----------------------------------------
     def _emit(self, event: str, *, execution_id: str | None = None, **fields) -> None:
@@ -769,6 +775,12 @@ class UnitOfWork:
                 f"cannot complete {task_id}; no passing APOLLO verification is recorded "
                 f"for {artifact_sha}"
             )
+        blocking = self.adjudication.blocking_decision(task_id)
+        if blocking is not None:
+            raise StateError(
+                f"cannot complete {task_id}; ZEUS adjudication "
+                f"{blocking.decision_id} returns {blocking.disposition}"
+            )
         updated = self.store.tasks.apply_completion(
             task_id,
             execution_id=self.execution_id,
@@ -1016,6 +1028,27 @@ class UnitOfWork:
             return "implementation is blocked; prepare a research or decision brief"
         return "newly discovered eligible work"
 
+    # -- ZEUS adjudication -------------------------------------------------
+    def request_adjudication(self, **kwargs) -> dict:
+        """Record a bounded technical decision request for ZEUS."""
+        kwargs.setdefault("requester_execution_id", self.execution_id)
+        return self.adjudication.request(**kwargs).to_dict()
+
+    def record_adjudication(self, decision_id: str, **kwargs) -> dict:
+        """Record ZEUS's disposition; it never grants integration authority."""
+        return self.adjudication.decide(decision_id, **kwargs).to_dict()
+
+    def escalate_to_owner(self, decision_id: str, **kwargs) -> dict:
+        return self.adjudication.escalate_owner(decision_id, **kwargs).to_dict()
+
+    def adjudication_blocking_decision(self, task_id: str):
+        return self.adjudication.blocking_decision(task_id)
+
+    def adjudication_summary(self) -> dict:
+        summary = self.adjudication.summary()
+        summary.pop("records", None)
+        return summary
+
     def status(self) -> dict:
         current = self.store.load_current()
         return {
@@ -1030,4 +1063,5 @@ class UnitOfWork:
             ),
             "tasks": [t.to_dict() for t in self.store.tasks.load().values()],
             "delegations": [d.to_dict() for d in self.store.delegations.load()],
+            "adjudication": self.adjudication.summary(),
         }

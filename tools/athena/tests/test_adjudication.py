@@ -1,0 +1,327 @@
+"""ZEUS adjudication: bounded decisions, owner escalation, no authority transfer."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from athena.adjudication import (
+    BLOCK,
+    DECIDE,
+    DEFER,
+    OWNER_DECISION_REQUIRED,
+    AdjudicationService,
+)
+from athena.clock import FakeClock
+from athena.config import ADJUDICATION_SKILL
+from athena.errors import AuthorityViolation, ConfigError, StateError
+from athena.resources import ResourceReport
+from athena.run import RunController
+from athena.state import StateStore
+from athena.tests import StubRepo, make_config, make_task, seed_tasks
+from athena.uow import UnitOfWork
+
+SHA = "a" * 40
+
+
+def install_zeus_skill(config, description: str = "Bounded adjudication") -> None:
+    path = config.repo_root / ".agents" / "skills" / ADJUDICATION_SKILL / "SKILL.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"---\nname: {ADJUDICATION_SKILL}\ndescription: {description}\n---\n# ZEUS\n",
+        encoding="utf-8",
+    )
+
+
+class _SafeResources:
+    def check(self, workspace=None, active_children=0):
+        return ResourceReport(
+            free_disk_mb=100_000,
+            workspace_mb=1,
+            memory_percent=10,
+            active_children=active_children,
+        )
+
+
+class _FakeReconciler:
+    def reconcile(self, pr_number=81):
+        return {
+            "generated_at": "test",
+            "repository": {"dirty": False},
+            "owner_decisions": {"total": 0, "open": [], "decisions": []},
+            "github": {"available": False, "errors": ["offline"]},
+            "notes": [],
+            "authoritative": "working tree and durable state",
+        }
+
+
+class AdjudicationTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.clock = FakeClock()
+        install_zeus_skill(self.config)
+        self.service = AdjudicationService(self.config, clock=self.clock)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _request(self, **overrides):
+        data = {
+            "question": "Which option satisfies the accepted architecture?",
+            "options": ["option-a", "option-b"],
+            "evidence": ["ADR-0001"],
+            "classification": "architecture",
+            "requester_execution_id": "ATHENA-E1",
+        }
+        data.update(overrides)
+        return self.service.request(**data)
+
+    def _decide(self, record, **overrides):
+        data = {
+            "disposition": DECIDE,
+            "adjudicator_execution_id": "ZEUS-E1",
+            "rationale": "option-a follows the accepted architecture",
+            "selected_option": "option-a",
+            "evidence": ["ADR-0001 section 3"],
+        }
+        data.update(overrides)
+        return self.service.decide(record.decision_id, **data)
+
+    def test_missing_skill_fails_closed(self):
+        bare = make_config(Path(self.tmp.name) / "bare")
+        with self.assertRaises(ConfigError):
+            AdjudicationService(bare, clock=self.clock).assert_skill_available()
+
+    def test_undescribed_skill_is_not_dispatchable(self):
+        install_zeus_skill(self.config, description="")
+        with self.assertRaises(ConfigError):
+            self.service.assert_skill_available()
+
+    def test_request_requires_a_question(self):
+        with self.assertRaises(StateError):
+            self.service.request(question="   ")
+
+    def test_owner_class_requires_reserved_classification(self):
+        with self.assertRaises(StateError):
+            self.service.request(
+                question="merge PR 81?", classification="architecture", authority_class="owner"
+            )
+        with self.assertRaises(StateError):
+            self.service.request(
+                question="merge PR 81?", classification="reserved", authority_class="delegated"
+            )
+
+    def test_proceeding_decision_requires_option_evidence_and_rationale(self):
+        record = self._request()
+        with self.assertRaises(StateError):
+            self.service.decide(
+                record.decision_id,
+                disposition=DECIDE,
+                adjudicator_execution_id="ZEUS-E1",
+            )
+        with self.assertRaises(StateError):
+            self.service.decide(
+                record.decision_id,
+                disposition=DECIDE,
+                adjudicator_execution_id="ZEUS-E1",
+                selected_option="option-a",
+                rationale="because",
+                evidence=[],
+            )
+        with self.assertRaises(StateError):
+            self.service.decide(
+                record.decision_id,
+                disposition=DECIDE,
+                adjudicator_execution_id="ZEUS-E1",
+                selected_option="option-z",
+                rationale="because",
+                evidence=["ADR-0001"],
+            )
+
+    def test_requester_cannot_adjudicate_its_own_request(self):
+        record = self._request(requester_execution_id="ATHENA-E1")
+        with self.assertRaises(StateError):
+            self._decide(record, adjudicator_execution_id="ATHENA-E1")
+
+    def test_decided_adjudication_is_not_silently_rewritten(self):
+        record = self._request()
+        self._decide(record)
+        with self.assertRaises(StateError):
+            self._decide(record, disposition=DEFER, rationale="changed my mind")
+
+    def test_decision_confers_no_integration_or_merge_authority(self):
+        record = self._request()
+        decided = self._decide(record)
+        self.assertFalse(decided.confers_integration_authority)
+        self.assertFalse(decided.merge_authority_granted)
+        summary = self.service.summary()
+        self.assertFalse(summary["confers_integration_authority"])
+        self.assertFalse(summary["merge_authority_granted"])
+
+    def test_prohibited_authorization_is_rejected(self):
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, actions=["merge"])
+
+    def test_owner_reserved_request_cannot_be_decided_by_zeus(self):
+        record = self.service.request(
+            question="adopt a standing merge authority?",
+            classification="reserved",
+            authority_class="owner",
+            options=["adopt", "keep OD-10 open"],
+            evidence=["OD-10 is OPEN"],
+            requester_execution_id="ATHENA-E1",
+        )
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record)
+
+    def test_owner_escalation_writes_durable_brief(self):
+        record = self.service.request(
+            question="adopt a standing merge authority?",
+            classification="reserved",
+            authority_class="owner",
+            options=["adopt", "keep OD-10 open"],
+            evidence=["OD-10 is OPEN"],
+            requester_execution_id="ATHENA-E1",
+        )
+        decided = self.service.escalate_owner(
+            record.decision_id,
+            adjudicator_execution_id="ZEUS-E1",
+            rationale="integration authority is owner-reserved",
+            recommendation="keep OD-10 open",
+            evidence=["docs/planning/OWNER-DECISIONS.md"],
+            authority_reason="OD-10 OPEN - no standing merge authority",
+        )
+        self.assertEqual(decided.disposition, OWNER_DECISION_REQUIRED)
+        self.assertFalse(decided.confers_integration_authority)
+        brief = Path(decided.owner_brief_path)
+        self.assertTrue(brief.is_file())
+        text = brief.read_text(encoding="utf-8")
+        self.assertIn("OD-10 OPEN - no standing merge authority", text)
+        self.assertIn("does not authorize a merge", text)
+        self.assertEqual(len(self.service.owner_escalations()), 1)
+
+    def test_records_survive_a_new_service_instance(self):
+        record = self._request()
+        self._decide(record)
+        reloaded = AdjudicationService(self.config, clock=self.clock)
+        self.assertEqual(reloaded.get(record.decision_id).disposition, DECIDE)
+        rows = [
+            json.loads(line)
+            for line in self.config.decisions_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertGreaterEqual(len(rows), 2, "append-only history is preserved")
+
+    def test_blocking_disposition_holds_the_task(self):
+        record = self._request(task_id="T1")
+        self._decide(
+            record,
+            disposition=BLOCK,
+            selected_option=None,
+            rationale="the proposal conflicts with an accepted ADR",
+        )
+        self.assertEqual(self.service.blocking_decision("T1").decision_id, record.decision_id)
+        self.assertIsNone(self.service.blocking_decision("T2"))
+
+
+class AdjudicationLifecycleTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        install_zeus_skill(self.config)
+        self.clock = FakeClock()
+        self.store = StateStore(self.config)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _uow(self) -> UnitOfWork:
+        return UnitOfWork(
+            self.config, clock=self.clock, repo=StubRepo(), resources=_SafeResources()
+        )
+
+    def test_completion_is_refused_while_zeus_holds_the_task(self):
+        seed_tasks(self.store, make_task("T1", status="AWAITING_VERIFICATION"))
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": SHA,
+                "reviewed_sha": SHA,
+                "reviewer_skill": "themis-independent-pr-review",
+                "verdict": "PASS",
+                "evidence": ["review evidence"],
+            },
+        )
+        self.store.tasks.append_verification(
+            "T1",
+            {
+                "artifact_sha": SHA,
+                "verified_sha": SHA,
+                "verifier_skill": "apollo-verification",
+                "verdict": "PASS",
+                "evidence": ["verification evidence"],
+            },
+        )
+        uow = self._uow()
+        record = uow.request_adjudication(
+            question="may T1 proceed?",
+            options=["proceed", "hold"],
+            evidence=["ADR-0001"],
+            task_id="T1",
+            requester_execution_id="ATHENA-E1",
+        )
+        uow.record_adjudication(
+            record["decision_id"],
+            disposition=BLOCK,
+            adjudicator_execution_id="ZEUS-E1",
+            rationale="unresolved architecture conflict",
+        )
+        with self.assertRaises(StateError) as caught:
+            uow.complete_task("T1", artifact_sha=SHA, evidence=["done"])
+        self.assertIn("ZEUS adjudication", str(caught.exception))
+        self.assertNotEqual(self.store.tasks.get("T1").status, "COMPLETE")
+
+    def test_run_reports_adjudication_blocked_and_records_it(self):
+        seed_tasks(self.store, make_task("T1", status="READY"))
+        uow = self._uow()
+        record = uow.request_adjudication(
+            question="may T1 proceed?",
+            options=["proceed", "hold"],
+            evidence=["ADR-0001"],
+            task_id="T1",
+            requester_execution_id="ATHENA-E1",
+        )
+        uow.record_adjudication(
+            record["decision_id"],
+            disposition=BLOCK,
+            adjudicator_execution_id="ZEUS-E1",
+            rationale="unresolved architecture conflict",
+        )
+        controller = RunController(
+            self.config, clock=self.clock, uow=uow, reconciler=_FakeReconciler()
+        )
+        report = controller.run(objective="bounded run", budget_seconds=600)
+        self.assertEqual(report["status"], "ADJUDICATION_BLOCKED")
+        self.assertEqual(
+            report["adjudication_blocked"]["decision_id"], record["decision_id"]
+        )
+        self.assertEqual(report["adjudication"]["blocking"], [record["decision_id"]])
+
+    def test_pending_adjudication_is_visible_to_the_run(self):
+        uow = self._uow()
+        uow.request_adjudication(
+            question="which option?",
+            options=["a", "b"],
+            evidence=["ADR-0001"],
+            requester_execution_id="ATHENA-E1",
+        )
+        controller = RunController(
+            self.config, clock=self.clock, uow=uow, reconciler=_FakeReconciler()
+        )
+        seed_tasks(self.store, make_task("T1", status="READY"))
+        report = controller.run(objective="bounded run", budget_seconds=600)
+        self.assertEqual(report["adjudication"]["pending"], 1)
+        kinds = [e.get("event") or e.get("kind") for e in uow.observability.events()]
+        self.assertIn("ADJUDICATION_REQUESTED", kinds)

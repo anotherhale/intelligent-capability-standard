@@ -343,5 +343,86 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertNotIn("UOW_BLOCKED", payload["severe_events"])
 
 
+    def test_zeus_request_decide_list_round_trip(self):
+        skill = self.repo / ".agents" / "skills" / "zeus-adjudication" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text(
+            "---\nname: zeus-adjudication\ndescription: bounded adjudication\n---\n",
+            encoding="utf-8",
+        )
+        code, payload = self.run_cli(
+            "zeus",
+            "request",
+            "--question",
+            "which option?",
+            "--options",
+            "a",
+            "--options",
+            "b",
+            "--evidence",
+            "ADR-0001",
+            "--task",
+            "T1",
+            "--execution-id",
+            "ATHENA-E1",
+        )
+        self.assertEqual(code, 0)
+        decision_id = payload["decision"]["decision_id"]
+
+        code, payload = self.run_cli(
+            "zeus",
+            "decide",
+            decision_id,
+            "--disposition",
+            "DECIDE",
+            "--adjudicator",
+            "ZEUS-E1",
+            "--option",
+            "a",
+            "--rationale",
+            "a matches ADR-0001",
+            "--evidence",
+            "ADR-0001",
+        )
+        self.assertEqual(code, 0)
+        self.assertFalse(payload["decision"]["confers_integration_authority"])
+
+        code, payload = self.run_cli("zeus", "list", decision_id)
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["decision"]["disposition"], "DECIDE")
+
+        code, payload = self.run_cli("zeus", "list")
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["summary"]["decided"], 1)
+        self.assertFalse(payload["summary"]["merge_authority_granted"])
+
+    def test_zeus_request_fails_closed_without_the_skill(self):
+        code, payload = self.run_cli(
+            "zeus", "request", "--question", "which option?", "--options", "a"
+        )
+        self.assertEqual(code, 2)
+        self.assertIn("zeus-adjudication", payload["detail"])
+
+    def test_authority_check_rejects_zeus_authorized_merge(self):
+        code, payload = self.run_cli(
+            "authority-check", "--zeus-action", "merge"
+        )
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        code, payload = self.run_cli(
+            "authority-check", "--zeus-action", "revise-proposal"
+        )
+        self.assertEqual(code, 0)
+        self.assertTrue(payload["ok"])
+
+    def test_skills_reports_adjudication_roster(self):
+        code, payload = self.run_cli("skills")
+        self.assertEqual(code, 1)
+        self.assertEqual(payload["adjudication"], ["zeus-adjudication"])
+        self.assertTrue(
+            any("zeus-adjudication" in p for p in payload["adjudication_problems"])
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
