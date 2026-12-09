@@ -3150,7 +3150,7 @@
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
-      "blocker": "independent THEMIS review and APOLLO verification pending at b0e3d332ff8edac5f6d2168145af07a69d4609ee",
+      "blocker": "independent THEMIS review and APOLLO verification pending at a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
       "completed_criteria": [],
       "created_at": "2026-12-09T21:19:48.335423+00:00",
       "dependencies": [
@@ -3174,5 +3174,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T21:36:10.080988+00:00"
+  "updated_at": "2026-12-09T21:41:31.499305+00:00"
 }
