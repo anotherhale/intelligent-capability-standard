@@ -7,23 +7,23 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2312Z-4f63c5` |
+| Execution ID | `ATHENA-ICS-20261209T2332Z-2daed0` |
 | Status | FINISHED |
-| Start | 2026-12-09T23:12:57.416696+00:00 |
-| Deadline | 2026-12-09T23:37:57.416696+00:00 |
-| Objective | Correct two durable-record inaccuracies found while verifying: narrow ATH-AC-62 to the reproduced facts (zeus list does expose blocking IDs and dedupes rows correctly) and record the ATH-AC-57 description/next_action SHA mismatch. No code change, no merge. |
+| Start | 2026-12-09T23:32:51.873013+00:00 |
+| Deadline | 2026-12-09T23:57:51.873013+00:00 |
+| Objective | ATH-AC-62: close ZEUS adjudication executability gap (comma options, enumerable decisions) |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
-| End SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
-| Finish reason | Corrected two durable-record inaccuracies: narrowed ATH-AC-62 to reproduced facts (zeus list does expose blocking IDs and dedupes rows), recorded ATH-AC-57 stale-SHA mismatch; no code change, no merge |
+| End SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
+| Finish reason | ATH-AC-62 implemented, tested and pushed; awaiting independent THEMIS review at e6d2f51 |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/486d2a50-7354-4516-bf6f-465b4624ecea/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/61f59ea6-ad0b-471e-8ec6-ef5552426e0a/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40`
+- HEAD: `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166`
 - Working tree dirty: False
 
 ## Delegations this UoW
@@ -67,9 +67,12 @@ None.
 - `ATH-AC-59` [AWAITING_REVIEW] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
   - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
   - next: Fresh independent THEMIS review and APOLLO verification at current head
-- `ATH-AC-62` [DISCOVERED] P1 — ZEUS CLI: multi-option requests are unusable and decisions are not listable. (a) 'zeus request --options a,b' stores options as a single element ["a,b"], so 'zeus decide --option a' fails: StateError "selected option 'a' is not one of ['a,b']". Control: single-option request decides correctly (ok True, status DECIDED, selected clamp, confers_integration_authority False). (b) 'zeus list' returns only a summary (total/pending/decided/blocking) with no decision rows, so a decision requested in an earlier UoW cannot be located via CLI; the ID survives only in state/ZEUS-DECISIONS.jsonl and the one-shot request response.
+- `ATH-AC-62` [AWAITING_REVIEW] P1 — ZEUS CLI: multi-option requests are unusable and decisions are not listable. (a) 'zeus request --options a,b' stores options as a single element ["a,b"], so 'zeus decide --option a' fails: StateError "selected option 'a' is not one of ['a,b']". Control: single-option request decides correctly (ok True, status DECIDED, selected clamp, confers_integration_authority False). (b) 'zeus list' returns only a summary (total/pending/decided/blocking) with no decision rows, so a decision requested in an earlier UoW cannot be located via CLI; the ID survives only in state/ZEUS-DECISIONS.jsonl and the one-shot request response.
   - remaining: AC3, AC4
-  - next: Split --options on commas at the CLI boundary (or accept repeatable --options); add decision_id/status/disposition/authority_class rows to 'zeus list'; add unit tests for both.
+  - next: Independent THEMIS review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: verify comma --options split, --option match, and zeus list decision rows; then APOLLO verification
+- `ATH-AC-63` [READY] P1 — Artifact task for PR #81 head e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: ATH-AC-62 ZEUS CLI executability (comma --options, enumerable decisions) plus prior PR #81 scope.
+  - remaining: Independent THEMIS review recorded at exact SHA e6d2f51845f5e71cfb1c37b95f72234b2fb1f166, Independent APOLLO verification recorded at exact SHA e6d2f51845f5e71cfb1c37b95f72234b2fb1f166
+  - next: Independent THEMIS review of e6d2f51, then APOLLO verification; PR #81 stays draft (OD-10 OPEN)
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -83,7 +86,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 4745, 'workspace_mb': 2, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 4416, 'workspace_mb': 2, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

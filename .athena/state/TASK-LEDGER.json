@@ -3215,28 +3215,64 @@
         "AC4"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T23:10:19.567922+00:00",
       "dependencies": [],
       "description": "ZEUS CLI: multi-option requests are unusable and decisions are not listable. (a) 'zeus request --options a,b' stores options as a single element [\"a,b\"], so 'zeus decide --option a' fails: StateError \"selected option 'a' is not one of ['a,b']\". Control: single-option request decides correctly (ok True, status DECIDED, selected clamp, confers_integration_authority False). (b) 'zeus list' returns only a summary (total/pending/decided/blocking) with no decision rows, so a decision requested in an earlier UoW cannot be located via CLI; the ID survives only in state/ZEUS-DECISIONS.jsonl and the one-shot request response.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Split --options on commas at the CLI boundary (or accept repeatable --options); add decision_id/status/disposition/authority_class rows to 'zeus list'; add unit tests for both.",
+      "evidence": [
+        "cli._split_values splits repeated/comma --options (probe returned ['clamp','reject'])",
+        "DecisionRecord.row + summary decisions[]; zeus list default omits full records, --verbose retains them",
+        "test_cli.py::test_zeus_comma_separated_options_are_decidable_and_listed",
+        "python3 -m pytest tools/athena -q => 247 passed",
+        "python3 -m compileall -q tools/athena => ok"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T2332Z-2daed0",
+      "next_action": "Independent THEMIS review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: verify comma --options split, --option match, and zeus list decision rows; then APOLLO verification",
       "objective_alignment": "AC3 ZEUS integration / AC4 traceable decisions",
       "origin": "UoW ATHENA-ICS-20261209T2310Z-fc272d reproduction at a0c8744",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-62",
-      "updated_at": "2026-12-09T23:10:19.568579+00:00",
+      "updated_at": "2026-12-09T23:34:04.240174+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Independent THEMIS review recorded at exact SHA e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
+        "Independent APOLLO verification recorded at exact SHA e6d2f51845f5e71cfb1c37b95f72234b2fb1f166"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T23:34:19.170684+00:00",
+      "dependencies": [
+        "ATH-AC-62"
+      ],
+      "description": "Artifact task for PR #81 head e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: ATH-AC-62 ZEUS CLI executability (comma --options, enumerable decisions) plus prior PR #81 scope.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Independent THEMIS review of e6d2f51, then APOLLO verification; PR #81 stays draft (OD-10 OPEN)",
+      "objective_alignment": "ZEUS adjudication executability",
+      "origin": "ATH-AC-62",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-63",
+      "updated_at": "2026-12-09T23:34:19.171287+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T23:10:19.568610+00:00"
+  "updated_at": "2026-12-09T23:34:19.171318+00:00"
 }
