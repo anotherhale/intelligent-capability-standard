@@ -1,34 +1,19 @@
 {
-  "active_delegations": [
-    {
-      "child_execution_id": null,
-      "deadline": "2026-12-09T03:00:05.753479+00:00",
-      "delegated_at": "2026-12-09T02:35:07.840413+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": null,
-      "objective": "Code and evidence trees not verifiable in a clean checkout (state gitignored) (artifact 3f1fc2d120a3cb026c3034e5a244424a7eda1316)",
-      "parent_execution_id": "ATHENA-ICS-20261209T0235Z-89e51b",
-      "result_status": "PENDING",
-      "skill": "athena-coordination",
-      "task_id": "ATH-AC-25"
-    }
-  ],
+  "active_delegations": [],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
-  "current_task_id": "ATH-AC-25",
-  "end_sha": "3f1fc2d120a3cb026c3034e5a244424a7eda1316",
-  "execution_id": "ATHENA-ICS-20261209T0235Z-89e51b",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/80db665e-5d46-4c77-8302-d1f5416ab59f/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0235Z-89e51b.md",
-  "next_recommended_action": "independent THEMIS review and APOLLO verification of 3f1fc2d; resolve ATH-AC-26/27; await OD-10",
-  "objective": "ATHENA UoW: ATH-AC-35/24 fixes at 3f1fc2d; reconcile ledger; independent review unavailable",
+  "current_task_id": null,
+  "end_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+  "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/15119c35-95dd-457b-b2b9-c3b4813a4a4e/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0311Z-2710c1.md",
+  "next_recommended_action": "Await owner decisions (OD-01,03,04,05,06,07,08,10); OD-10 governs merge; ATH-AC-25 remains BLOCKED on tracked-state policy; no unattended integration",
+  "objective": "Fresh THEMIS review + APOLLO verification of PR #81 at 6b9ffc8; reconcile ledgers; checkpoint",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "3f1fc2d120a3cb026c3034e5a244424a7eda1316",
+  "start_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
   "status": "FINISHED",
-  "task_status": "AWAITING_REVIEW",
-  "uow_deadline": "2026-12-09T03:00:05.753479+00:00",
-  "uow_start": "2026-12-09T02:35:05.753479+00:00",
-  "updated_at": "2026-12-09T02:35:07.904025+00:00"
+  "task_status": null,
+  "uow_deadline": "2026-12-09T03:36:41.191838+00:00",
+  "uow_start": "2026-12-09T03:11:41.191838+00:00",
+  "updated_at": "2026-12-09T03:12:41.949492+00:00"
 }

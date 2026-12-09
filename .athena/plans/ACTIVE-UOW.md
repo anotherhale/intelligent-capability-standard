@@ -7,36 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T0235Z-89e51b` |
+| Execution ID | `ATHENA-ICS-20261209T0311Z-2710c1` |
 | Status | FINISHED |
-| Start | 2026-12-09T02:35:05.753479+00:00 |
-| Deadline | 2026-12-09T03:00:05.753479+00:00 |
-| Objective | ATHENA UoW: ATH-AC-35/24 fixes at 3f1fc2d; reconcile ledger; independent review unavailable |
-| Current task | `ATH-AC-25` |
-| Task status | PARTIALLY_COMPLETE |
+| Start | 2026-12-09T03:11:41.191838+00:00 |
+| Deadline | 2026-12-09T03:36:41.191838+00:00 |
+| Objective | Fresh THEMIS review + APOLLO verification of PR #81 at 6b9ffc8; reconcile ledgers; checkpoint |
+| Current task | `none` |
+| Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `3f1fc2d120a3cb026c3034e5a244424a7eda1316` |
-| End SHA | `3f1fc2d120a3cb026c3034e5a244424a7eda1316` |
-| Finish reason | bounded run complete |
+| Start SHA | `6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33` |
+| End SHA | `6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33` |
+| Finish reason | Fresh independent THEMIS review + APOLLO verification of PR #81 at 6b9ffc8; ATH-AC-05/24/35 completed; owner decisions reconciled |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/80db665e-5d46-4c77-8302-d1f5416ab59f/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/15119c35-95dd-457b-b2b9-c3b4813a4a4e/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `3f1fc2d120a3cb026c3034e5a244424a7eda1316`
+- HEAD: `6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33`
 - Working tree dirty: True
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-25 | athena-coordination | PENDING | False |
+None.
 
 ## Unfinished work
 
-- `ATH-AC-05` [AWAITING_REVIEW] P1 — THEMIS independent review and APOLLO verification of a4544be
-  - remaining: fresh review+verification bound to exact SHA
-  - next: APOLLO verification at exact HEAD abd4c52
 - `ATH-AC-08` [IN_PROGRESS] P1 — Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
   - next: Add SHA-binding enforcement: reject review/verify/complete when artifact_sha != live repo HEAD (or recorded artifact), and invalidate task review/verification on HEAD change during recovery; regression tests.
 - `ATH-AC-11` [AWAITING_REVIEW] P1 — The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished.
@@ -54,20 +49,15 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-20` [AWAITING_REVIEW] P1 — Guard expire_stale deadline parse against empty/legacy deadlines so finish() always checkpoints
   - remaining: full suite green
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
-- `ATH-AC-24` [AWAITING_REVIEW] P1 — Budget overrun must not report COMPLETE
-  - remaining: --budget 1 yields RUN_DEADLINE_EXCEEDED, never COMPLETE
-  - next: independent verification against 3f1fc2d (APOLLO)
-- `ATH-AC-35` [AWAITING_REVIEW] P1 — run reports COMPLETE after a failed or refused dispatch
-  - remaining: review-only AWAITING_REVIEW work is deferred, not re-delegated, no DELEGATION_FAILED and no orphan delegation row, refused dispatch reports DISPATCH_FAILED, never COMPLETE
-  - next: independent review against 3f1fc2d (THEMIS)
 - `ATH-AC-16` [AWAITING_REVIEW] P2 — ATH-AC-07 regression must exercise a raw string/int/list blocker in TASK-LEDGER.json through recover, select and run
   - remaining: test writes raw JSON blocker shapes and runs recover/select/run without raising, test fails against the pre-fix code
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
 - `ATH-AC-17` [AWAITING_REVIEW] P2 — Lock safety: release --force must not clear a valid lease held by a foreign live host; wire heartbeat into long steps
   - remaining: force_release refuses or requires liveness proof for a foreign valid lease, heartbeat is called during long UoW steps and extends the lease, regression tests for foreign valid lease and heartbeat extension
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
-- `ATH-AC-25` [PARTIALLY_COMPLETE] P2 — Code and evidence trees not verifiable in a clean checkout (state gitignored)
-  - next: await result from athena-coordination
+- `ATH-AC-25` [BLOCKED] P2 — Code and evidence trees not verifiable in a clean checkout (state gitignored)
+  - next: owner decides: untracked state bundle vs tracked state snapshot
+  - blocker: {'reason': 'owner decision required on tracked-state policy'}
 - `ATH-AC-26` [DISCOVERED] P2 — Unscoped observe health is BLOCKED by historical severe events
   - next: scope default health to the current execution
 - `ATH-AC-27` [DISCOVERED] P2 — Review/verification evidence not bound to artifact SHA on task model
@@ -78,12 +68,12 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 5350, 'workspace_mb': 1, 'memory_percent': 83, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5306, 'workspace_mb': 1, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-25`: Code and evidence trees not verifiable in a clean checkout (state gitignored)
-- Reason: resume interrupted work before starting new work
+- Task `ATH-AC-08`: Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
+- Reason: continue previously approved work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
