@@ -1,6 +1,6 @@
 # ATHENA Persistent Orchestration
 
-Status: implementation under review. Unattended execution stays disabled until THEMIS review and APOLLO verification of the acceptance criteria below are recorded.
+Status: implementation complete at code/test level and independently reviewed. THEMIS returned REQUEST_CHANGES at `639b490` (evidence-integrity B1 and tracked-state B2), so no certification is claimed and unattended integration (merge/release/deploy) stays disabled. Orchestration scheduling may run; it never merges or releases.
 
 This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
 
@@ -54,7 +54,7 @@ Checkpointing is never traded for another implementation step. `finish` writes t
 └── locks/ATHENA.lock
 ```
 
-The state root is configurable, so a runtime with its own durable state mechanism can relocate it without changing engine semantics. `.athena/` is runtime state and is not tracked in git.
+The state root is configurable, so a runtime with its own durable state mechanism can relocate it without changing engine semantics. `.athena/` is runtime state. Its canonical durable home is the `athena/state` branch or an exported bundle; this PR currently carries a tracked `.athena/` snapshot on the feature branch as a transitional measure, and `.gitignore` excludes it from fresh clones. The final tracked-state policy is owner decision ATH-AC-25.
 
 `locks/ATHENA.lock` is a `flock` target, not just a marker file. Stale-lock recovery copies the expired lease metadata into `locks/stale/` and leaves the lock path in place: unlinking or replacing it would let the next invocation lock a fresh inode while the previous holder still owns the old one, which is the overlap the lock exists to prevent. A stale lease is therefore reclaimed only through the file lock itself, never by removing the path.
 
@@ -135,4 +135,4 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 | 14 | Resource exhaustion safe stop | `resources.py` |
 | 15 | Crash then recovery restores state | `test_recovery.py` simulated crash |
 
-THEMIS independent review and APOLLO verification are pending for the implementing commit. Until both are recorded against that SHA, this table reports test evidence only, not certification.
+Independent evidence at `639b490c26bf349cd841b826d33f37b86422ce03`: THEMIS returned REQUEST_CHANGES (all 15 criteria PASS at code/test level; blocking B1 self-attested ATH-AC-19/27 evidence and B2 tracked `.athena/`), recorded in the ledger as ATH-AC-36. APOLLO produced VERIFIED at the same SHA (`2026-12-09T0610Z-APOLLO-VERIFY-639b490.md`), but the engine does not record verification without a passing independent review. This table therefore reports test evidence, not certification, until a passing THEMIS review exists at a live SHA.
