@@ -2463,7 +2463,7 @@
         "uow gate requires matched delegation task_id and parent_execution_id and compares delegation evidence with the review record; regression test asserts a mismatch is refused"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "9b94db39bac407fc6702dc38bc9f2ab22aa904f4",
+      "artifact_sha": "9397f7a57587a5b5670721cc10480d3bb8601e17",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
@@ -2473,10 +2473,12 @@
       "dependencies": [],
       "description": "Bind distinct-child review/verification traceability to task, parent execution and evidence",
       "evidence": [
-        "implemented gate tightening in 9b94db3: matched delegation must share task_id and parent_execution_id; verdict evidence must overlap delegation evidence; 201 tests OK; recovery experiment exit 0"
+        "implemented gate tightening in 9b94db3: matched delegation must share task_id and parent_execution_id; verdict evidence must overlap delegation evidence; 201 tests OK; recovery experiment exit 0",
+        "artifact advanced to 9397f7a (descendant of 9b94db3, gate change included); review/verification requested at live head",
+        "APOLLO PASS at 9397f7a from two distinct children; THEMIS children stalled with no verdict (2026-12-09T1046Z-THEMIS-REVIEW-9397f7a-NOT-RETURNED.md)"
       ],
       "last_execution_id": "ATHENA-ICS-20261209T0231Z-9b94db",
-      "next_action": "independent THEMIS review + APOLLO verification at 9b94db3",
+      "next_action": "start one THEMIS review child at 9397f7a and record review, then verify",
       "objective_alignment": "evidence integrity",
       "origin": "THEMIS-REVIEW-8b564f8 finding 1 LOW",
       "priority": 2,
@@ -2484,7 +2486,7 @@
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-46",
-      "updated_at": "2026-12-09T09:34:32.356511+00:00",
+      "updated_at": "2026-12-09T10:45:13.434626+00:00",
       "verifications": []
     },
     {
@@ -2502,10 +2504,11 @@
       "dependencies": [],
       "description": "Refresh ATHENA-ORCHESTRATION evidence table and add idle/no-work run status",
       "evidence": [
-        "run.py: no-eligible-work run reports IDLE, never COMPLETE. New test test_run_with_no_eligible_work_reports_idle_not_complete. Evidence table rows 16-18 cite distinct-child recovery and structured budget-error tests; status line corrected. 202 tests pass. AWAITING independent THEMIS review + APOLLO verification at 9397f7a."
+        "run.py: no-eligible-work run reports IDLE, never COMPLETE. New test test_run_with_no_eligible_work_reports_idle_not_complete. Evidence table rows 16-18 cite distinct-child recovery and structured budget-error tests; status line corrected. 202 tests pass. AWAITING independent THEMIS review + APOLLO verification at 9397f7a.",
+        "APOLLO PASS at 9397f7a; THEMIS review not returned; verification blocked behind review by engine gate"
       ],
       "last_execution_id": null,
-      "next_action": "Independent THEMIS review and APOLLO verification at 9397f7a, then complete ATH-AC-47",
+      "next_action": "THEMIS review at 9397f7a, then verify",
       "objective_alignment": "documentation accuracy and truthful run reporting",
       "origin": "THEMIS-REVIEW-8b564f8 findings 2 and 3 LOW",
       "priority": 3,
@@ -2513,9 +2516,34 @@
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-47",
-      "updated_at": "2026-12-09T10:05:04.756618+00:00",
+      "updated_at": "2026-12-09T10:45:13.471831+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T10:45:18.624886+00:00",
+      "dependencies": [],
+      "description": "The public delegate path cannot attach a review or verification delegation to a task already IN_PROGRESS: delegate refuses those skills and offers no AWAITING_REVIEW state, so recorded review/verification delegations had to be seeded directly into DELEGATION-LEDGER.json. Document the supported path or add a transition.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "reproduce delegate refusal, then document or fix",
+      "objective_alignment": "ATHENA delegation integrity",
+      "origin": "THEMIS child probe at 9397f7a (no verdict returned)",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-48",
+      "updated_at": "2026-12-09T10:45:18.625448+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T10:05:13.547946+00:00"
+  "updated_at": "2026-12-09T10:45:18.625482+00:00"
 }

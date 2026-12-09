@@ -447,8 +447,44 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-44"
+    },
+    {
+      "child_execution_id": "1c05d1b4-7d1b-44cf-9d9c-a2cfe9ba20af",
+      "deadline": "2026-12-09T10:54:06.733388+00:00",
+      "delegated_at": "2026-12-09T10:44:06.733388+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-09T1045Z-APOLLO-VERIFY-9397f7a.md"
+      ],
+      "evidence": [
+        "APOLLO PASS at 9397f7a: 202 tests OK; 9/9 skills dispatchable; experiment 14/14; bounded run IDLE exit 1 with watchdog honored; reconcile PR #81 head 9397f7a, OD-10 open; 0 tracked .athena paths (child 1c05d1b4-7d1b-44cf-9d9c-a2cfe9ba20af)"
+      ],
+      "incorporated": false,
+      "notes": "recorded by ATHENA from the child's returned verdict",
+      "objective": "independent APOLLO verification of 9397f7a for ATH-AC-46",
+      "parent_execution_id": "ATHENA-ICS-20261209T1032Z-13e161",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-46"
+    },
+    {
+      "child_execution_id": "ad25f19e-b5ab-4459-94a8-474110dda09e",
+      "deadline": "2026-12-09T10:54:06.767140+00:00",
+      "delegated_at": "2026-12-09T10:44:06.767140+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-09T1045Z-APOLLO-VERIFY-9397f7a.md"
+      ],
+      "evidence": [
+        "APOLLO PASS at 9397f7a: 202 tests OK; 9 required skills; schedule */30 valid; 14/14 experiment checks; run IDLE non-productive exit 1; reconcile PR #81 head 9397f7a, OD-10 open; 0 tracked .athena paths (child ad25f19e-b5ab-4459-94a8-474110dda09e)"
+      ],
+      "incorporated": false,
+      "notes": "recorded by ATHENA from the child's returned verdict",
+      "objective": "independent APOLLO verification of 9397f7a for ATH-AC-47",
+      "parent_execution_id": "ATHENA-ICS-20261209T1032Z-13e161",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-47"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T09:08:51.189057+00:00"
+  "updated_at": "2026-12-09T10:44:06.767462+00:00"
 }
