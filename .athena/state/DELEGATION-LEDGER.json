@@ -725,8 +725,40 @@
       "result_status": "FAILED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-43"
+    },
+    {
+      "child_execution_id": "2380b828-21f3-46a4-9568-672dee9c4abf",
+      "deadline": "2026-12-09T19:24:00+00:00",
+      "delegated_at": "2026-12-09T19:05:04.931764+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "THEMIS verdict REQUEST_CHANGES at REVIEWED_SHA dfd863d8840cfa9c35d43a71a817fa091713af49; 2 blocking findings (AC9 exact-SHA evidence gap; PENDING adjudication not gating eligibility)"
+      ],
+      "incorporated": false,
+      "notes": "Independent THEMIS review completed at dfd863d",
+      "objective": "Independent adversarial review of PR #81 head dfd863d against AC1-9",
+      "parent_execution_id": "ATHENA-ICS-20261209T1902Z-637522",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-51"
+    },
+    {
+      "child_execution_id": "a57787c8-4d47-407c-9601-2f490648c18c",
+      "deadline": "2026-12-09T19:24:00+00:00",
+      "delegated_at": "2026-12-09T19:05:05.461688+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "APOLLO verdict PASS at VERIFIED_SHA dfd863d8840cfa9c35d43a71a817fa091713af49; 228 tests OK; skills 9/9; authority gates refuse merge; experiment passed"
+      ],
+      "incorporated": false,
+      "notes": "Independent APOLLO verification completed at dfd863d",
+      "objective": "Independent APOLLO verification of PR #81 head dfd863d against AC1-9",
+      "parent_execution_id": "ATHENA-ICS-20261209T1902Z-637522",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-52"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T16:03:29.536095+00:00"
+  "updated_at": "2026-12-09T19:13:16.881448+00:00"
 }
