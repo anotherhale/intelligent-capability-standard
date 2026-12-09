@@ -2,37 +2,37 @@
   "active_delegations": [],
   "blockers": [
     {
+      "detail": "OD-10 register table row + scope note say OPEN \u2014 NOT ADOPTED while the OD-10 section body on main says DECIDED \u2014 OPTION B ADOPTED (D-023). Owner reconciliation needed.",
       "id": "OD-10-REGISTER",
-      "type": "owner_decision",
       "state": "AWAITING_OWNER",
-      "detail": "OD-10 register table row + scope note say OPEN \u2014 NOT ADOPTED while the OD-10 section body says DECIDED \u2014 OPTION B ADOPTED (D-023). Owner reconciliation needed."
+      "type": "owner_decision"
     },
     {
+      "detail": "Merging current main into the branch changes the head SHA and invalidates the independent THEMIS/APOLLO verdicts bound to e0aff53; requires owner direction plus a fresh independent review/verify cycle.",
       "id": "MAIN-MERGE-INVALIDATES-VERDICTS",
-      "type": "owner_decision",
       "state": "AWAITING_OWNER",
-      "detail": "Merging current main into the branch changes the head SHA and invalidates the independent THEMIS/APOLLO verdicts bound to e0aff53; requires owner direction plus a fresh independent review/verify cycle."
+      "type": "owner_decision"
     },
     {
+      "detail": "Assurance-artifact independence rule undecided (ATHENA recommends Option C).",
       "id": "ATH-AC-45",
-      "type": "owner_decision",
       "state": "AWAITING_OWNER_AND_THEMIS",
-      "detail": "Assurance-artifact independence rule undecided (ATHENA recommends Option C)."
+      "type": "owner_decision"
     }
   ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
-  "execution_id": "ATHENA-ICS-20261209T1650Z-e0aff5",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/2ef96b21-1516-4437-af21-d746f4e2c872/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1650Z-e0aff5.md",
-  "next_recommended_action": "Head kept at e0aff53 to preserve valid independent verdicts. Advancing to current main (which would invalidate them) requires owner direction plus a fresh independent THEMIS/APOLLO cycle. OD-10 register inconsistency reported to owner. Do not merge; unattended integration disabled.",
-  "objective": "Close remaining PR #81 AC gaps; reconcile main OD-10/OD-11 governance (read-only); keep head at e0aff53 with valid independent verdicts; re-verify engine; report final configuration/status; no merge",
+  "execution_id": "ATHENA-ICS-20261209T1733Z-1b74be",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f0e2fb24-c146-4af3-979e-9c834393f790/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1733Z-1b74be.md",
+  "next_recommended_action": "Keep head at e0aff53. Owner-gated: ATH-AC-45 independence rule (Option C recommended); OD-10 register reconciliation; any merge-forward to main requires owner direction + fresh independent THEMIS/APOLLO at the new SHA. Do not merge.",
+  "objective": "ATHENA continuation: final operational re-verification of PR #81 AC1-9 at e0aff53; confirm SHA-bound independent THEMIS/APOLLO evidence; report final configuration/operational status; no merge; unattended integration disabled",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T17:27:00+00:00",
-  "uow_start": "2026-12-09T17:02:00+00:00",
-  "updated_at": "2026-12-09T17:10:34.724094+00:00"
+  "uow_deadline": "2026-12-09T17:58:56.324340+00:00",
+  "uow_start": "2026-12-09T17:33:56.324340+00:00",
+  "updated_at": "2026-12-09T17:34:22.773488+00:00"
 }
