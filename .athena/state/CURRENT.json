@@ -1,36 +1,19 @@
 {
-  "active_delegations": [
-    {
-      "child_execution_id": "HEPH-ATH-AC-61-2132",
-      "deadline": "2026-12-09T21:50:00+00:00",
-      "delegated_at": "2026-12-09T21:32:32.130081+00:00",
-      "deliverable_refs": [
-        "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40"
-      ],
-      "evidence": [],
-      "incorporated": false,
-      "notes": "F1-F6 implemented and pushed as a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40; 246 tests OK. Result not yet recorded through delegation-result.",
-      "objective": "Implement THEMIS F1-F6 remediation under ZEUS-20261209T2131Z-db3023",
-      "parent_execution_id": "ATHENA-ICS-20261209T2131Z-641f74",
-      "result_status": "PENDING",
-      "skill": "hephaestus-engineering",
-      "task_id": "ATH-AC-61"
-    }
-  ],
+  "active_delegations": [],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
-  "execution_id": "ATHENA-ICS-20261209T2131Z-641f74",
-  "last_checkpoint": ".athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2131Z-641f74-F1F6.md",
-  "next_recommended_action": "record delegation result for ATH-AC-61 at a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40, then dispatch fresh THEMIS review and APOLLO verification bound to that SHA",
-  "objective": "HEPHAESTUS remediates THEMIS F1-F6 for ATH-AC-61 at PR #81; push new head; dispatch fresh THEMIS review and APOLLO verification bound to the new SHA",
+  "execution_id": "ATHENA-ICS-20261209T2202Z-8a2cbe",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/940e5f57-376c-4e51-ade6-445c167df409/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2202Z-8a2cbe.md",
+  "next_recommended_action": "PR #81 remains DRAFT pending owner integration decision (OD-10 open); no further ATH-AC-61 work",
+  "objective": "Record ATH-AC-61 delegation result at a0c8744; run independent THEMIS review and APOLLO verification bound to a0c8744; checkpoint",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "e631514417807afbfb80b9df14bab71501d2e2de",
-  "status": "RUNNING",
+  "start_sha": "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
+  "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T21:56:51.882127+00:00",
-  "uow_start": "2026-12-09T21:31:51.882127+00:00",
-  "updated_at": "2026-12-09T21:41:31.499305+00:00"
+  "uow_deadline": "2026-12-09T22:27:00.889704+00:00",
+  "uow_start": "2026-12-09T22:02:00.889704+00:00",
+  "updated_at": "2026-12-09T22:05:16.750476+00:00"
 }
