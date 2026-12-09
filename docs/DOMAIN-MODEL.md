@@ -2,6 +2,12 @@
 
 Informative starting vocabulary pending normative specifications and schemas.
 
+## Semantics and realization boundary
+
+ICS capability semantics describe what a capability means and the externally meaningful properties a conforming realization must satisfy. An implementation realization describes how a particular product, service, software system, agent workflow, or composite satisfies those requirements. These are separate concerns: multiple materially different realizations may conform to the same capability version.
+
+Normative requirements apply consistently across conforming realizations. A particular architecture, agent topology, AI harness, orchestration framework, runtime, vendor or technology is not implied by a capability definition. Any necessary implementation constraint must be stated explicitly and justified by an applicable normative requirement. Conformance is established through attributable evidence against the requirements, not by resemblance to a reference implementation. This separation is an application of the foundational Implementation Independence principle (D-017); see [Foundational Principles](FOUNDATIONAL-PRINCIPLES.md) and [D-017 in the decision register](DECISIONS.md#d-017--implementation-independence).
+
 ## Entities
 - **Capability:** technology-independent definition of externally meaningful functionality, described by purpose, contract, constraints and observable outcomes; not a running system, tool, product or implementation.
 - **Capability version:** immutable published contract revision with explicit compatibility/supersession.

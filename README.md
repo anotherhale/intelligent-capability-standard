@@ -19,8 +19,11 @@ These are distinct authorities linked by contracts, not a mandatory call hierarc
 
 IEC has adopted a foundational Constitution that establishes universal protections for governed evolution, including authority, objective, constraint, evidence, evaluation, containment, transition, and recoverability integrity. Those protections apply to every IEC-conformant evolutionary process regardless of autonomy level. ICS does not own or redefine those constitutional semantics. ICS remains independently usable and specifies capability-level semantics, declarations, constraints, profiles, assurance, and conformance. A capability declaration or ICS conformance claim does not itself establish IEC constitutional conformance.
 
+## Foundational principle: implementation independence
+ICS defines capability semantics, normative requirements, assurance obligations and conformance criteria independently of any particular implementation, agent architecture, AI harness, orchestration framework, execution environment, vendor or technology stack. Implementations may differ, but they MUST satisfy the same applicable normative semantics. Implementation freedom does not permit semantic ambiguity or weakened requirements. See [Foundational Principles](docs/FOUNDATIONAL-PRINCIPLES.md) and accepted decision [D-017](docs/DECISIONS.md).
+
 ## Core principles
-1. Technology-, vendor-, runtime- and harness-independent definitions.
+1. Implementation-independent semantics and conformance requirements; no canonical realization absent an explicit normative requirement.
 2. Separate capability identity from implementation and release identity.
 3. Evidence over assertion: a declaration is not proof.
 4. Independent verification; implementations cannot be sole authorities for their own conformance.

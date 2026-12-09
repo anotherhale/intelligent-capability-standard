@@ -3,6 +3,18 @@
 ## Position
 ICS is the independent source of truth for capability semantics. The Intelligent Capability Catalog is a managed body of versioned definitions and declarations, not the ontology, registry software or runtime itself.
 
+## Implementation Independence
+
+Implementation Independence is a foundational, cross-cutting ICS principle (D-017). ICS defines capability semantics, normative requirements, assurance obligations and conformance criteria independently of implementation architecture, agent architecture, AI harness, orchestration framework, execution environment, vendor or technology stack. Implementations MAY realize the same capability through different architectures and technologies, but MUST satisfy the same applicable normative semantics.
+
+ICS specifications distinguish:
+- **Capability semantics:** the meaning, purpose and required properties of a capability.
+- **Normative requirements:** mandatory conditions and constraints for conforming realizations.
+- **Implementation realization:** the architecture, mechanisms, technologies and processes used to satisfy requirements.
+- **Assurance and conformance evidence:** attributable evidence used to evaluate and demonstrate satisfaction.
+
+ICS does not prescribe a realization except where an explicit normative requirement justifies a necessary constraint. No agent, harness, framework, vendor, reference implementation or technology is canonical by default. Architectural freedom does not permit semantic ambiguity, weakened requirements or conformance by resemblance. See [Foundational Principles](FOUNDATIONAL-PRINCIPLES.md).
+
 ## Logical concerns
 1. Ontology: concepts and relationships.
 2. Taxonomy: controlled classification dimensions and terms.
@@ -34,7 +46,8 @@ A publisher authors a capability specification under ICS. An implementation prov
 - Evidence binds to exact versions and conditions.
 - Runtime observations are not automatically normative evidence.
 - Certification is not a boolean emitted by local tests.
-- Core schemas cannot assume Orynth internals.
+- Core schemas cannot assume Orynth internals or any other specific implementation's internals.
+- Normative semantics and conformance criteria remain stable across conforming implementation realizations; implementation-specific constraints require explicit normative justification.
 - Runtime extensions are namespaced and cannot redefine core semantics.
 
 ## Open design

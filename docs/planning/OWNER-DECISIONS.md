@@ -1,19 +1,15 @@
 # ICS Owner Decision Register
 
-Operational coordination artifact maintained by ATHENA. **This register is informative. It
-records decisions that are requested from the project owner; it does not take them.** No entry
-here is an accepted requirement, and no default is treated as accepted.
+Operational coordination artifact maintained through delegated coordination and documentation functions under the project owner's authority. **This register is informative. It records decisions requested from the project owner; it does not make them.** No entry here is an accepted requirement, and no default is treated as accepted.
 
-The authoritative record of a decision is the owner's written approval on the linked GitHub
-issue, followed by a dated entry in `docs/DECISIONS.md` (`D-nnn`). This register is the index
-that makes the outstanding set visible in one place and keeps deferral from becoming silent.
+The authoritative record of a decision is the owner's written approval on the linked GitHub issue, followed by a dated entry in `docs/DECISIONS.md` (`D-nnn`). This register is an index of outstanding decisions and their dependencies. Its maintenance mechanism, implementation, and participating tools do not confer decision authority.
 
 - **Repository:** `anotherhale/intelligent-capability-standard`
 - **Milestone:** ICS v0.1 — Normative Semantic Foundation
-- **Maintained by:** ATHENA (METIS prepares decision briefs; PROMETHEUS supplies evidence)
+- **Maintained by:** delegated coordination/documentation functions; research and evaluation functions may prepare evidence and decision briefs
 - **Status values:** `OPEN` (no brief yet) · `OPTIONS PREPARED` (brief exists, awaiting owner)
   · `DECIDED` (owner approval recorded and linked) · `DEFERRED` (owner chose to defer, with a
-  recorded date and rationale)
+  recorded date and rationale) · `OPEN — NOT ADOPTED` (OD-10 proposal pending explicit owner approval)
 - **Scope note:** OD-10 is an authorization gate rather than a standards decision. It is
   included because it is the owner action currently gating integration, and it is labelled as
   such so it is not mistaken for a normative choice.
@@ -31,7 +27,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 | OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
-| OD-10 | Merge authorization for open pull requests | #55 | OPEN | integration of #56, #57, #59, #60, #62 |
+| OD-10 | Merge authorization and bounded delegation | #55 | OPEN — NOT ADOPTED (constitutional boundary accepted) | integration of open PRs #57, #58, #65–#76 and #79 |
 
 ## OD-01 — Canonical capability granularity level
 
@@ -247,33 +243,93 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 
 ## OD-10 — Merge authorization for open pull requests
 
-- **Decision question:** Authorize merging the open documentation pull requests, and in what
-  order?
-- **Context and constraints:** six documentation PRs are open against `main` `f97917e`:
-  #56 (identity namespace direction, gated), #57 (backlog and coordination report), #59
-  (prior-art research), #60 (terminology and requirement identifiers), #62 (capability
-  definition), plus the checkpoint PR #58. Review debt is now the main constraint. #60 and #62
-  both edit `docs/ontology/README.md`, so the recommended order is #59 → #60 → #62 → #56.
-- **Options:** (a) authorize the recommended order; (b) authorize a different order;
-  (c) continue holding all merges.
-- **Recorded recommendation:** the order in (a), recorded in the run
-  `ATHENA-ICS-2026-12-06T19:10Z` report.
-- **Rationale:** #60 establishes the identifier convention and terminology that #62 cites;
-  #56 is independent and can land last.
-- **Interoperability impact:** none directly; the effect is on reviewability and traceability.
-- **Reversibility and migration:** merges to `main` are reversible by revert but visible;
-  sequencing cannot be undone.
-- **Downstream work affected:** every later UOW that must cite these documents from `main`.
-- **Consequence of deferral:** new work must continue citing unmerged documents, which prior
-  THEMIS review flagged as a defect in PR #62.
-- **Owner approval requested:** authorize the order, or state a different one.
+- **Status:** OPEN — **NOT ADOPTED**. The proposal below is for owner consideration only.
+  No standing or automated integration authority is established until the owner explicitly
+  adopts a complete policy and records that approval on #55.
+- **Decision question:** Define whether, when, and under what bounded conditions changes may be
+  integrated into `main`, including the authority source, independent evaluation, verification,
+  evidence requirements, and treatment of different change classes.
+- **Owner-approved constitutional constraint (2026-12-07):** Constitutional authority is
+  permanently outside autonomous execution authority, including if IEC eventually achieves
+  fully autonomous evolution or governance. No autonomous system, agent, implementation, or
+  governance mechanism may unilaterally modify, suspend, reinterpret, or expand the authority,
+  constraints, or constitutional protections governing its own operation. Any such change must
+  be authorized through the applicable independent constitutional governance and amendment
+  process. This is a constitutional boundary accepted by the owner; it does not itself settle
+  the complete constitutional amendment/succession model, adopt the remaining OD-10 policy,
+  create an integration delegation, or authorize any PR merge.
+- **Foundational constraint:** D-017 (Implementation Independence) applies to governance as
+  well as technical semantics. OD-10 therefore defines governance functions and required
+  properties, not named agents, products, AI harnesses, orchestration systems, or mandatory
+  topologies. See [D-017 in the decision record](../DECISIONS.md) and
+  [Foundational Principles](../FOUNDATIONAL-PRINCIPLES.md).
+- **Current repository context (2026-12-08):** `main` is at `5ec766f`. Fifteen PRs are open:
+  #57, #58, #65–#76, and #79. PR #75 has been rebased onto current `main` and awaits fresh review; PR #79 has been repaired and also awaits fresh review and verification. No PR has thereby acquired merge authorization. This queue is a
+  point-in-time coordination snapshot, not a grant of authority or a prescribed merge order.
+- **Proposed policy — change classes:**
+  - **Class A — Informative and administrative changes:** May be integrated under an explicit,
+    standing owner delegation with a bounded scope, prerequisites, evidence, and revocation
+    conditions. Independent evaluation and verification gates must be applied as defined by
+    the adopted policy and proportionate to risk.
+  - **Class B — Normative ICS semantics:** A substantive normative decision must first receive
+    explicit owner approval recorded in the authoritative decision record. Independent
+    evaluation and verification must then pass against the exact proposed artifact. A
+    delegated execution function may integrate it only where the owner decision and standing
+    delegation explicitly authorize that action.
+  - **Class C — Constitutional, governance, or authority changes:** Require authorization
+    through the applicable independent constitutional governance and amendment process,
+    together with independent adversarial evaluation, verification, impact analysis, and a
+    versioned approval/effective date. Constitutional authority remains permanently outside
+    autonomous execution authority, regardless of the autonomy achieved by an IEC system.
+    The process or system whose authority is constrained MUST NOT authorize a change to that
+    authority, its constraints, or its constitutional protections on its own behalf. These
+    changes are not covered by ordinary standing merge delegation.
+  - **Mixed changes inherit the highest applicable class.** Classification is based on actual
+    impact and authority exercised, not the submitting party's self-classification.
+- **Required safeguards for any delegated integration:**
+  1. **Legitimate authority:** the delegation identifies its source, scope, limits, duration or
+     review trigger, and revocation mechanism.
+  2. **Separation of functions:** the implementing function, independent evaluation function,
+     independent verification function, and execution function have demonstrably distinct
+     authority and evidence responsibilities. Separate names or components alone do not prove
+     independence; one actor or system combining functions must demonstrate the required
+     independence properties.
+  3. **Exact-artifact binding:** evaluation, verification, and integration are bound to the
+     same immutable commit/artifact identity. Any change invalidates the prior gates.
+  4. **Evidence and provenance:** decisions, reviews, checks, approvals, and integration
+     outcomes are attributable, durable, and inspectable.
+  5. **No self-expansion:** an execution function cannot create, expand, reinterpret, transfer,
+     or self-authorize its own delegation.
+  6. **Fail-closed behavior:** missing, stale, contradictory, or failed authority/review/
+     verification evidence prevents integration.
+  7. **No implied conformance:** integration or merge does not itself establish normative
+     acceptance, capability conformance, certification, or accreditation.
+- **Options:** (a) adopt the proposed policy as written; (b) adopt with specified amendments;
+  (c) reject and direct a replacement; (d) defer adoption while retaining the integration hold.
+- **Recorded recommendation:** adopt only after the owner has reviewed the full policy and
+  confirmed the class boundaries, independence safeguards, delegation limits, and fail-closed
+  conditions. This recommendation is not an owner decision.
+- **Interoperability and governance impact:** a clear, implementation-independent authority
+  model supports multiple compliant tools and organizational arrangements while preserving
+  owner control, review independence, traceability, and predictable integration.
+- **Reversibility and migration:** delegation can be narrowed or revoked prospectively. Already
+  integrated changes remain part of repository history and require explicit corrective action
+  if later found invalid.
+- **Downstream work affected:** all pull requests seeking integration, all future delegated
+  integration workflows, and any policy that claims authority to change the normative baseline.
+- **Consequence of deferral:** PR integration remains on hold unless the owner explicitly authorizes an individual merge;
+  no automated or standing integration authority may operate before OD-10 is adopted.
+- **Owner approval requested:** choose (a), (b), (c), or (d) on #55. If amending, state the
+  required changes. Until the owner records an explicit decision, OD-10 remains OPEN and
+  NOT ADOPTED.
 
 ## How a decision is recorded
 
 1. The owner writes the decision on the linked issue, stating the chosen option and date.
-2. ATHENA updates this register: status `DECIDED`, option chosen, link to the comment.
-   ARGUS reconciles this register against issue state on each run, and MNEMOSYNE carries the
-   decision into the checkpoint so it survives a conversation boundary.
+2. The delegated documentation function updates this register to `DECIDED`, records the
+   selected option, and links to the approval. A designated reconciliation function may check
+   register consistency against issue state; checkpoint mechanisms preserve the decision and
+   its provenance.
 3. The decision is recorded in `docs/DECISIONS.md` as a new `D-nnn` entry, or an existing
    entry is amended if the decision refines it.
 4. Affected issues and pull requests are updated, and any provisional text that depended on the
@@ -282,7 +338,7 @@ that makes the outstanding set visible in one place and keeps deferral from beco
 A deferral is recorded with the same discipline: status `DEFERRED`, the owner's reason, the
 date, and the review trigger that will bring it back.
 
-## What ATHENA must not do
+## Limits on delegated coordination and documentation functions
 
 - Select an option, or describe a recommendation as though it were decided.
 - Treat a recommendation, a research finding or a prior-art practice as an ICS requirement.
@@ -295,3 +351,4 @@ date, and the review trigger that will bring it back.
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
+| 2026-12-07 | OD-10 constitutional boundary accepted: constitutional authority remains permanently outside autonomous execution authority. Remaining OD-10 policy remains OPEN — NOT ADOPTED. | Owner decision, [#55 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7506187421) |
