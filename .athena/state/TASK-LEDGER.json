@@ -1134,7 +1134,8 @@
         "THEMIS review + APOLLO verification at 13effc99274b50275ea18f98c6124311e81478ed",
         "reopen audited per THEMIS B1 remediation",
         "reopened from COMPLETE: THEMIS B1 evidence-integrity: prior COMPLETE at 13effc99 carried THEMIS/APOLLO records stamped with the parent execution_id (self-attested); artifact_sha predates PR head. Reopened to require independent child review and verification at a live SHA.",
-        "independent review delegated to child canvas-conv:8de51d96 under task ATH-AC-38"
+        "independent review delegated to child canvas-conv:8de51d96 under task ATH-AC-38",
+        "implementation complete at 83df242; delegated review child produced no verdict, independent review still outstanding"
       ],
       "last_execution_id": "canvas-conv:8de51d96-1d1d-40d4-b4b8-0b6ab1e064ac",
       "next_action": "Re-run THEMIS review and APOLLO verification as independent child executions against the current PR head SHA",
@@ -1193,9 +1194,9 @@
         }
       ],
       "reviews": [],
-      "status": "DELEGATED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-19",
-      "updated_at": "2026-12-09T06:44:08.952009+00:00",
+      "updated_at": "2026-12-09T06:49:34.758359+00:00",
       "verifications": []
     },
     {
@@ -1668,7 +1669,8 @@
         "THEMIS review + APOLLO verification at 13effc99274b50275ea18f98c6124311e81478ed",
         "reopen audited per THEMIS B1 remediation",
         "reopened from COMPLETE: THEMIS B1 evidence-integrity: prior COMPLETE at 13effc99 carried THEMIS/APOLLO records stamped with the parent execution_id (self-attested); artifact_sha predates PR head. Reopened to require independent child review and verification at a live SHA.",
-        "independent review delegated to child canvas-conv:8de51d96 under task ATH-AC-38"
+        "independent review delegated to child canvas-conv:8de51d96 under task ATH-AC-38",
+        "implementation complete at 83df242; delegated review child produced no verdict, independent review still outstanding"
       ],
       "last_execution_id": "canvas-conv:8de51d96-1d1d-40d4-b4b8-0b6ab1e064ac",
       "next_action": "Re-run THEMIS review and APOLLO verification as independent child executions against the current PR head SHA",
@@ -1725,9 +1727,9 @@
         }
       ],
       "reviews": [],
-      "status": "DELEGATED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-27",
-      "updated_at": "2026-12-09T06:44:08.987677+00:00",
+      "updated_at": "2026-12-09T06:49:34.796355+00:00",
       "verifications": []
     },
     {
@@ -1914,7 +1916,7 @@
         "verdict bound to 83df242 with file:line evidence and real command exit codes"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "83df2424b4e042a71d43dadfa3fe044b277eaba7",
       "assigned_skill": "themis-independent-pr-review",
       "attempts": 1,
       "author_skill": "themis-independent-pr-review",
@@ -1923,19 +1925,22 @@
       "created_at": "2026-12-09T06:43:31.468321+00:00",
       "dependencies": [],
       "description": "Independent exact-SHA THEMIS review and APOLLO verification of PR #81 at 83df242 by a delegated child conversation with no authorship",
-      "evidence": [],
+      "evidence": [
+        "child finished at 2026-12-09T06:45:28Z after 33 read-only terminal actions; no review report, no verdict, no artifacts in workspace",
+        "delegation canvas-conv:8de51d96 returned no verdict; retry with narrower scope"
+      ],
       "last_execution_id": "ATHENA-ICS-20261209T0643Z-70982a",
-      "next_action": "await result from themis-independent-pr-review",
+      "next_action": "child ended without emitting a verdict; re-delegate with narrower scope and explicit report file path",
       "objective_alignment": "Assurance integrity: implementer is never sole reviewer or verifier",
       "origin": "THEMIS B1 evidence-integrity at 639b490",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DELEGATED",
+      "status": "READY",
       "task_id": "ATH-AC-38",
-      "updated_at": "2026-12-09T06:43:45.726353+00:00",
+      "updated_at": "2026-12-09T06:49:26.905999+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T06:44:08.987810+00:00"
+  "updated_at": "2026-12-09T06:49:34.796493+00:00"
 }
