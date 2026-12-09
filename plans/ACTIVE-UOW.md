@@ -7,61 +7,61 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T0404Z-602cb1` |
+| Execution ID | `ATHENA-ICS-20261209T0643Z-70982a` |
 | Status | FINISHED |
-| Start | 2026-12-09T04:04:40.262061+00:00 |
-| Deadline | 2026-12-09T04:29:40.262061+00:00 |
-| Objective | Obtain fresh exact-SHA THEMIS review + APOLLO verification at b5875e5 and reconcile PR #81 acceptance criteria |
+| Start | 2026-12-09T06:43:17.836800+00:00 |
+| Deadline | 2026-12-09T07:08:17.836800+00:00 |
+| Objective | Remediate THEMIS B1 (evidence integrity) and B2 (tracked runtime state) at PR #81; commit 83df242; dispatch independent review+verification child |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `b5875e54a02ed228185153994f91e02ddb638c11` |
-| End SHA | `b5875e54a02ed228185153994f91e02ddb638c11` |
-| Finish reason | UoW complete: recorded THEMIS REQUEST_CHANGES @b5875e5; completed AC-11/14/19/20 with THEMIS PASS + APOLLO VERIFIED; AC-08/15/16/17 returned to IN_PROGRESS on findings |
+| Start SHA | `83df2424b4e042a71d43dadfa3fe044b277eaba7` |
+| End SHA | `83df2424b4e042a71d43dadfa3fe044b277eaba7` |
+| Finish reason | remediate THEMIS B1/B2 at 83df242; independent review delegated, not yet returned |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f7a9758a-1861-45b9-a22b-604708ebc79e/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/6bcc5c0a-d7b3-448d-931a-508776088e73/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `b5875e54a02ed228185153994f91e02ddb638c11`
+- HEAD: `83df2424b4e042a71d43dadfa3fe044b277eaba7`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-38 | themis-independent-pr-review | PENDING | False |
 
 ## Unfinished work
 
-- `ATH-AC-08` [IN_PROGRESS] P1 — Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
-  - next: address review findings: REQUEST_CHANGES
-- `ATH-AC-15` [IN_PROGRESS] P1 — Delegation: idempotent add by child_execution_id; per-task status not last-writer-wins; deterministic selector
-  - remaining: DelegationLedger.add returns the existing row for a repeated child_execution_id, sibling results do not clobber an already-succeeded task status, no-selector path is deterministic and documented (oldest pending), regression tests cover duplicate delegation and sibling status
-  - next: address review findings: PARTIAL
-- `ATH-AC-16` [IN_PROGRESS] P2 — ATH-AC-07 regression must exercise a raw string/int/list blocker in TASK-LEDGER.json through recover, select and run
-  - remaining: test writes raw JSON blocker shapes and runs recover/select/run without raising, test fails against the pre-fix code
-  - next: address review findings: PARTIAL
-- `ATH-AC-17` [IN_PROGRESS] P2 — Lock safety: release --force must not clear a valid lease held by a foreign live host; wire heartbeat into long steps
-  - remaining: force_release refuses or requires liveness proof for a foreign valid lease, heartbeat is called during long UoW steps and extends the lease, regression tests for foreign valid lease and heartbeat extension
-  - next: address review findings: PARTIAL
-- `ATH-AC-25` [BLOCKED] P2 — Code and evidence trees not verifiable in a clean checkout (state gitignored)
-  - next: owner decides: untracked state bundle vs tracked state snapshot
-  - blocker: {'reason': 'owner decision required on tracked-state policy'}
-- `ATH-AC-26` [DISCOVERED] P2 — Unscoped observe health is BLOCKED by historical severe events
-  - next: scope default health to the current execution
-- `ATH-AC-27` [DISCOVERED] P2 — Review/verification evidence not bound to artifact SHA on task model
-  - next: add reviews/verifications SHA binding
+- `ATH-AC-19` [DELEGATED] P1 — Fix AC-09: ARGUS/observability must emit and observe UOW_BLOCKED, RESOURCE_BLOCKED, RUN_DEADLINE_EXCEEDED, DELEGATION_FAILED so a blocked UoW is not reported healthy.
+  - remaining: UOW_BLOCKED emitted to observability EVENTS, blocked UoW yields health != OK, RUN_DEADLINE_EXCEEDED and DELEGATION_FAILED emitted on their paths, regression test: blocked begin -> signals unhealthy
+  - next: Re-run THEMIS review and APOLLO verification as independent child executions against the current PR head SHA
+- `ATH-AC-36` [BLOCKED] P1 — Fresh independent THEMIS review + APOLLO verification bound to the current candidate SHA 639b490. Supersedes the self-attested 13effc99 evidence for ATH-AC-19/27 (THEMIS B1): the engine cannot reopen terminal tasks, so those COMPLETE rows are code-verified but NOT independently certified. Overall THEMIS verdict at 639b490 is REQUEST_CHANGES (B1 evidence integrity, B2 tracked state owner-blocked).
+  - remaining: fresh independent THEMIS review and APOLLO verification bound to exact SHA 639b490
+  - next: Owner decides tracked-state policy (ATH-AC-25/B2); remediate B1 then re-run independent THEMIS review at a new SHA; APOLLO verification records only after a PASS
+  - blocker: {'reason': 'THEMIS REQUEST_CHANGES at 639b490: B1 (ATH-AC-19/27 completion evidence self-attested and bound to 13effc99; engine cannot reopen terminal tasks) and B2 (.athena/ tracked in git, contradicts docs; owner decision ATH-AC-25). APOLLO VERIFIED at 639b490 produced but ledger refuses to record it without a passing independent review.'}
+- `ATH-AC-38` [DELEGATED] P1 — Independent exact-SHA THEMIS review and APOLLO verification of PR #81 at 83df242 by a delegated child conversation with no authorship
+  - remaining: verdict bound to 83df242 with file:line evidence and real command exit codes
+  - next: await result from themis-independent-pr-review
+- `ATH-AC-25` [READY] P2 — Code and evidence trees not verifiable in a clean checkout (state gitignored)
+  - next: independent review of the untracking regression test at 83df242; publish state to athena/state branch
+- `ATH-AC-27` [DELEGATED] P2 — Scope default 'athena observe' health to the current execution so a historical UOW_BLOCKED cannot keep a healthy current UoW reported BLOCKED
+  - remaining: default observe reports CURRENT.execution_id, health is OK despite a historical UOW_BLOCKED for another execution, regression test covers the scoping
+  - next: Re-run THEMIS review and APOLLO verification as independent child executions against the current PR head SHA
 - `ATH-AC-28` [DISCOVERED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: await owner decision OD-10
+- `ATH-AC-37` [DISCOVERED] P2 — Harden evidence independence: record_review/record_verification must require a reviewer/verifier execution distinct from the recording execution and traceable to a SUCCEEDED delegation of that skill, so ATHENA cannot self-attest a THEMIS/APOLLO verdict.
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 5110, 'workspace_mb': 1, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 12136, 'workspace_mb': 1, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-08`: Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
-- Reason: continue previously approved work
+- Task `ATH-AC-38`: Independent exact-SHA THEMIS review and APOLLO verification of PR #81 at 83df242 by a delegated child conversation with no authorship
+- Reason: complete evaluation and verification of delegated work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.

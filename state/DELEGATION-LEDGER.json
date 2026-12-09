@@ -353,8 +353,22 @@
       "result_status": "PARTIAL",
       "skill": "athena-coordination",
       "task_id": "ATH-AC-25"
+    },
+    {
+      "child_execution_id": "canvas-conv:8de51d96-1d1d-40d4-b4b8-0b6ab1e064ac",
+      "deadline": "2026-12-09T07:05:00Z",
+      "delegated_at": "2026-12-09T06:43:45.724824+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of PR #81 at 83df2424b4e042a71d43dadfa3fe044b277eaba7, plus APOLLO verification run by a separate conversation with no authorship",
+      "parent_execution_id": "ATHENA-ICS-20261209T0643Z-70982a",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-38"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T02:35:35.905670+00:00"
+  "updated_at": "2026-12-09T06:43:45.727483+00:00"
 }

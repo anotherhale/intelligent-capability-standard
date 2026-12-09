@@ -1,19 +1,34 @@
 {
-  "active_delegations": [],
+  "active_delegations": [
+    {
+      "child_execution_id": "canvas-conv:8de51d96-1d1d-40d4-b4b8-0b6ab1e064ac",
+      "deadline": "2026-12-09T07:05:00Z",
+      "delegated_at": "2026-12-09T06:43:45.724824+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of PR #81 at 83df2424b4e042a71d43dadfa3fe044b277eaba7, plus APOLLO verification run by a separate conversation with no authorship",
+      "parent_execution_id": "ATHENA-ICS-20261209T0643Z-70982a",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-38"
+    }
+  ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "639b490c26bf349cd841b826d33f37b86422ce03",
-  "execution_id": "ATHENA-ICS-20261209T0612Z-7cd4fa",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23ef6944-a49b-4ef0-9c0c-f862a7b4d0cb/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0612Z-7cd4fa.md",
-  "next_recommended_action": "Owner decides tracked-state policy (ATH-AC-25/B2); remediate B1 (terminal-task immutability + independent evidence at new SHA); re-run THEMIS then APOLLO",
-  "objective": "Independent exact-SHA review+verification of PR #81 at 639b490; record B1/B2; checkpoint",
+  "end_sha": "83df2424b4e042a71d43dadfa3fe044b277eaba7",
+  "execution_id": "ATHENA-ICS-20261209T0643Z-70982a",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/6bcc5c0a-d7b3-448d-931a-508776088e73/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0643Z-70982a.md",
+  "next_recommended_action": "collect independent THEMIS/APOLLO reports for 83df242 from canvas-conv:8de51d96, record them via athena review/verify, then re-check PR #81",
+  "objective": "Remediate THEMIS B1 (evidence integrity) and B2 (tracked runtime state) at PR #81; commit 83df242; dispatch independent review+verification child",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "639b490c26bf349cd841b826d33f37b86422ce03",
+  "start_sha": "83df2424b4e042a71d43dadfa3fe044b277eaba7",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T06:37:11.809040+00:00",
-  "uow_start": "2026-12-09T06:12:11.809040+00:00",
-  "updated_at": "2026-12-09T06:12:18.515882+00:00"
+  "uow_deadline": "2026-12-09T07:08:17.836800+00:00",
+  "uow_start": "2026-12-09T06:43:17.836800+00:00",
+  "updated_at": "2026-12-09T06:44:13.871949+00:00"
 }
