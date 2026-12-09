@@ -381,6 +381,21 @@ class RunTests(unittest.TestCase):
             "STATE_CORRUPT", [event["event"] for event in self.store.history()]
         )
 
+    def test_run_with_no_eligible_work_reports_idle_not_complete(self):
+        # Empty ledger: nothing is selected, so nothing is dispatched.
+        controller = self._controller()
+        report = controller.run(budget_seconds=600)
+        self.assertEqual(report["status"], "IDLE")
+        self.assertNotEqual(report["status"], "COMPLETE")
+        self.assertIsNone(report["task_selected"])
+        self.assertIsNone(report["dispatched"])
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("RUN_FINISHED", events)
+        self.assertEqual(report["signals"]["health"], "OK")
+
     def test_review_only_ledger_defers_instead_of_redelegating(self):
         seed_tasks(
             self.store,

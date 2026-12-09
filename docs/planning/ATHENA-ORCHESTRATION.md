@@ -1,6 +1,6 @@
 # ATHENA Persistent Orchestration
 
-Status: implementation complete at code/test level and independently reviewed. THEMIS returned REQUEST_CHANGES at `639b490` (evidence-integrity B1 and tracked-state B2), so no certification is claimed and unattended integration (merge/release/deploy) stays disabled. Orchestration scheduling may run; it never merges or releases.
+Status: implementation complete at code/test level. Independent review and verification were recorded from distinct delegated children at `8b564f8` (THEMIS APPROVE, APOLLO PASS). Later commits `9b94db3` (ATH-AC-46 gate tightening) and the ATH-AC-47 change that refreshed this table are **awaiting** independent review at their own SHA. No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority. Orchestration scheduling may run; it never merges or releases.
 
 This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
 
@@ -134,5 +134,8 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 | 13 | No PR merge without authorization | `authority.py` merge refusal, `test_authority.py` |
 | 14 | Resource exhaustion safe stop | `resources.py`, `test_uow.py::test_resource_exhaustion_blocks_and_checkpoints` |
 | 15 | Crash then recovery restores state | `experiments/interruption_recovery.py`, `test_run.py::test_interruption_recovery_experiment_passes` |
+| 16 | Recovery records review/verification through a distinct delegated child | `experiments/interruption_recovery.py`, `uow.py` independence gate, `test_run.py::test_interruption_recovery_uses_distinct_child_evidence`, `test_uow.py` distinct-child gate regressions |
+| 17 | Invalid budget is rejected with a structured error | `run.py` `ConfigError`, `test_cli.py::test_run_rejects_non_positive_budget_with_structured_error`, `test_run.py::test_budget_overrun_never_reports_complete` |
+| 18 | A run that dispatches no work never reports a productive status | `run.py` (`IDLE` / `AWAITING_REVIEW` / `DISPATCH_FAILED` / `RUN_DEADLINE_EXCEEDED`), `test_run.py::test_run_with_no_eligible_work_reports_idle_not_complete`, `test_run.py::test_review_only_ledger_defers_instead_of_redelegating`, `test_run.py::test_deadline_skipped_dispatch_never_reports_complete` |
 
-Independent evidence at `639b490c26bf349cd841b826d33f37b86422ce03`: THEMIS returned REQUEST_CHANGES (all 15 criteria PASS at code/test level; blocking B1 self-attested ATH-AC-19/27 evidence and B2 tracked `.athena/`), recorded in the ledger as ATH-AC-36. APOLLO produced VERIFIED at the same SHA (`2026-12-09T0610Z-APOLLO-VERIFY-639b490.md`), but the engine does not record verification without a passing independent review. This table therefore reports test evidence, not certification, until a passing THEMIS review exists at a live SHA.
+The rows above are test-level evidence that the engine behaves as described. They are not certification. Independent review and verification exist from distinct delegated children only at `8b564f8` (THEMIS APPROVE, APOLLO PASS); commits `9b94db3` and the ATH-AC-47 refresh are awaiting review at their own SHA, and no passing independent review exists at a live SHA beyond `8b564f8`. Unattended integration stays disabled under OD-10.

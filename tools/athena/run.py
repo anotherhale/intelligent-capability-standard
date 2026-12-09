@@ -318,6 +318,10 @@ class RunController:
             report["status"] = "DISPATCH_FAILED"
         elif deferred_for_review and task is None:
             report["status"] = "AWAITING_REVIEW"
+        elif task is None:
+            # A bounded run that selected and dispatched no work has not
+            # produced anything: reporting COMPLETE would overstate the outcome.
+            report["status"] = "IDLE"
         else:
             report["status"] = "COMPLETE"
         report["elapsed_seconds"] = round(self.watchdog.elapsed_seconds(), 3)
