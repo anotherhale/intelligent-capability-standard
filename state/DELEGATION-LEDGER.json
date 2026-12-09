@@ -340,19 +340,21 @@
     },
     {
       "child_execution_id": null,
-      "deadline": "2026-12-09T02:29:03.331372+00:00",
-      "delegated_at": "2026-12-09T02:04:05.784027+00:00",
+      "deadline": "2026-12-09T03:00:05.753479+00:00",
+      "delegated_at": "2026-12-09T02:35:07.840413+00:00",
       "deliverable_refs": [],
-      "evidence": [],
+      "evidence": [
+        "Decision brief ATH-AC-25: .athena/ is listed in .gitignore yet 64 state files are force-tracked. Evidence is therefore not reproducible from a clean clone unless a state bundle is exported. Recommendation: keep .athena/ untracked and export a sanitized state bundle per UoW (or adopt a tracked, secret-free state snapshot). This is a policy choice, not an implementation task."
+      ],
       "incorporated": false,
-      "notes": null,
-      "objective": "The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished. (artifact b9d0bd709b71184e9b84a601d0f196115e326b62)",
-      "parent_execution_id": "ATHENA-ICS-20261209T0204Z-fde241",
-      "result_status": "PENDING",
-      "skill": "hephaestus-engineering",
-      "task_id": "ATH-AC-11"
+      "notes": "decision brief produced; owner must choose tracked-state policy",
+      "objective": "Code and evidence trees not verifiable in a clean checkout (state gitignored) (artifact 3f1fc2d120a3cb026c3034e5a244424a7eda1316)",
+      "parent_execution_id": "ATHENA-ICS-20261209T0235Z-89e51b",
+      "result_status": "PARTIAL",
+      "skill": "athena-coordination",
+      "task_id": "ATH-AC-25"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T02:04:05.784394+00:00"
+  "updated_at": "2026-12-09T02:35:35.905670+00:00"
 }
