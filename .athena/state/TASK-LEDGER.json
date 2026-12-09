@@ -1350,23 +1350,10 @@
       "objective_alignment": "THEMIS review plus APOLLO verification evidence",
       "origin": "UoW ATHENA-ICS-20261208T2103Z-a25b30",
       "priority": 1,
-      "reviews": [
-        {
-          "artifact_author_skill": "hephaestus-engineering",
-          "artifact_sha": "8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
-          "evidence": [
-            "THEMIS @8fd707b: REQUEST_CHANGES. Blocking B1: independence gate defeated by caller-supplied --author (uow.py:503,566; state.py:162; cli.py:530); APOLLO-assigned and THEMIS-assigned tasks self-review/self-verify to COMPLETE. Non-blocking: B2 task add upsert resets evidence; B3 tracked .athena/ state; B4 protected_paths config weakening + dead load_authority_config; B5 observe budget empty/RUN_ABORTED not severe/dispatch_probe constant; B6 trailing blank line test_run.py:331. Verdict file /tmp/THEMIS-VERDICT-8fd707b.md"
-          ],
-          "execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
-          "recorded_at": "2026-12-08T21:13:12.276998+00:00",
-          "reviewed_sha": "8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "REQUEST_CHANGES"
-        }
-      ],
+      "reviews": [],
       "status": "IN_PROGRESS",
       "task_id": "ATH-AC-31",
-      "updated_at": "2026-12-08T21:13:12.279025+00:00",
+      "updated_at": "2026-12-09T00:42:58.746094+00:00",
       "verifications": []
     },
     {
@@ -1425,8 +1412,8 @@
       ],
       "artifact_author_skill": null,
       "artifact_sha": null,
-      "assigned_skill": "themis-independent-pr-review",
-      "attempts": 0,
+      "assigned_skill": "apollo-verification",
+      "attempts": 2,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T21:13:20.927253+00:00",
@@ -1435,17 +1422,17 @@
       ],
       "description": "Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.",
       "evidence": [],
-      "last_execution_id": null,
-      "next_action": "After ATH-AC-32 lands, dispatch fresh THEMIS + APOLLO against new HEAD",
+      "last_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
+      "next_action": "await result from apollo-verification",
       "objective_alignment": "evidence bound to exact artifact SHA",
       "origin": "THEMIS B1 remediation loop",
       "priority": 1,
       "reviews": [],
-      "status": "READY",
+      "status": "DELEGATED",
       "task_id": "ATH-AC-34",
-      "updated_at": "2026-12-08T21:15:17.269934+00:00",
+      "updated_at": "2026-12-09T00:43:09.162839+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-08T21:15:17.270139+00:00"
+  "updated_at": "2026-12-09T00:43:09.162893+00:00"
 }

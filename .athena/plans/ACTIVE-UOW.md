@@ -7,31 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261208T2103Z-a25b30` |
+| Execution ID | `ATHENA-ICS-20261209T0042Z-ea361d` |
 | Status | FINISHED |
-| Start | 2026-12-08T21:03:28.380226+00:00 |
-| Deadline | 2026-12-08T21:28:28.380226+00:00 |
-| Objective | Close remaining PR #81 objective AC gaps: fresh independent THEMIS+APOLLO at live HEAD 8fd707b; report final configuration and operational status |
+| Start | 2026-12-09T00:42:58.745527+00:00 |
+| Deadline | 2026-12-09T01:07:58.745527+00:00 |
+| Objective | Adopt THEMIS B4 fix at 5b7afb4, reconcile ATH-AC-33, re-review/re-verify at new head |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `8fd707b7045dfcf9efa9d59740b94bbb1a4860bd` |
-| End SHA | `8fd707b7045dfcf9efa9d59740b94bbb1a4860bd` |
-| Finish reason | Independent evidence obtained at exact HEAD 8fd707b: THEMIS REQUEST_CHANGES (blocking B1 independence bypass), APOLLO VERIFIED its 8 checks. PR #81 NOT approved; remediation task ATH-AC-32 created. Feature branch left at 8fd707b (docs commit deferred to avoid invalidating live-HEAD evidence binding). |
+| Start SHA | `5b7afb4162870e34f633b11dba09dfade2853b6a` |
+| End SHA | `5b7afb4162870e34f633b11dba09dfade2853b6a` |
+| Finish reason | PR #81 head advanced to 5b7afb4 (concurrent run shipped B4 plus checkpoint/cli fixes); adopted it, superseded my equivalent 54a377f, suite 170 tests OK, ATH-AC-33 code complete but blocked on independent review |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/e42e5c45-f357-4759-a3b9-f8b686191ec0/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/e845cfa7-9e15-47d6-9cb3-daed7e2f9ea5/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `8fd707b7045dfcf9efa9d59740b94bbb1a4860bd`
+- HEAD: `5b7afb4162870e34f633b11dba09dfade2853b6a`
 - Working tree dirty: True
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-29 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-30 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-34 | themis-independent-pr-review | PENDING | False |
+| ATH-AC-34 | apollo-verification | PENDING | False |
 
 ## Unfinished work
 
@@ -61,12 +61,12 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-31` [IN_PROGRESS] P1 — PR #81 ATHENA durable orchestration engine artifact at live HEAD 8fd707b (tools/ byte-identical to 3c2b0a0)
   - remaining: Engine at 8fd707b reviewed by THEMIS and verified by APOLLO
   - next: address review findings: REQUEST_CHANGES
-- `ATH-AC-32` [DISCOVERED] P1 — Fix B1: independence gate bypassable via caller-supplied --author. Reject when reviewer_skill==task.assigned_skill or verifier_skill==task.assigned_skill regardless of declared author; require artifact_author_skill consistent with assigned_skill (or derive author from delegation record, not CLI); add regression tests for both mirror cases.
+- `ATH-AC-32` [READY] P1 — Fix B1: independence gate bypassable via caller-supplied --author. Reject when reviewer_skill==task.assigned_skill or verifier_skill==task.assigned_skill regardless of declared author; require artifact_author_skill consistent with assigned_skill (or derive author from delegation record, not CLI); add regression tests for both mirror cases.
   - remaining: B1 bypass reproductions fail closed; new regression tests pass; full suite green at new HEAD
   - next: HEPHAESTUS: patch uow.py/state.py/cli.py independence check + tests; requires code commit on feature branch (out of this segment's docs-only scope)
-- `ATH-AC-34` [DISCOVERED] P1 — Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.
+- `ATH-AC-34` [DELEGATED] P1 — Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.
   - remaining: THEMIS PASS and APOLLO VERIFIED both bound to the post-fix HEAD
-  - next: After ATH-AC-32 lands, dispatch fresh THEMIS + APOLLO against new HEAD
+  - next: await result from apollo-verification
 - `ATH-AC-16` [AWAITING_REVIEW] P2 — ATH-AC-07 regression must exercise a raw string/int/list blocker in TASK-LEDGER.json through recover, select and run
   - remaining: test writes raw JSON blocker shapes and runs recover/select/run without raising, test fails against the pre-fix code
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
@@ -84,14 +84,14 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: Plan a focused commit that removes .athena from the feature branch index without deleting it on disk (git rm -r --cached .athena) after confirming athena/state is current; needs independent review
 - `ATH-AC-28` [DISCOVERED] P2 — Heredoc-written artifacts can be silently corrupted in harness; require file-based writes plus readback and diff
   - next: Add a note to ATHENA-ORCHESTRATION.md: write multi-line artifacts with a file tool, then read back and diff before commit/push; never trust bash heredoc for evidence documents or ledger payloads.
-- `ATH-AC-33` [DISCOVERED] P3 — Address THEMIS non-blocking findings: B2 task-add upsert must not reset status/erase reviews+verifications for non-terminal tasks; B4 validate protected_paths retains governance defaults and remove/use dead load_authority_config + _ENGINE_GRANTABLE_SCOPES; B5 populate budget in standalone observe, add RUN_ABORTED to SEVERE_EVENTS or remove unused ERROR, use config.required_skills in dispatch_probe; B6 remove trailing blank line test_run.py:331.
+- `ATH-AC-33` [READY] P3 — Address THEMIS non-blocking findings: B2 task-add upsert must not reset status/erase reviews+verifications for non-terminal tasks; B4 validate protected_paths retains governance defaults and remove/use dead load_authority_config + _ENGINE_GRANTABLE_SCOPES; B5 populate budget in standalone observe, add RUN_ABORTED to SEVERE_EVENTS or remove unused ERROR, use config.required_skills in dispatch_probe; B6 remove trailing blank line test_run.py:331.
   - remaining: Each finding has a fix or documented decision; suite green
   - next: HEPHAESTUS: bundle with ATH-AC-32 code commit
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 7920, 'workspace_mb': 1, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6768, 'workspace_mb': 1, 'memory_percent': 75, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

@@ -435,8 +435,36 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-30"
+    },
+    {
+      "child_execution_id": null,
+      "deadline": "2026-12-09T01:06:00+00:00",
+      "delegated_at": "2026-12-09T00:43:09.122329+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial re-review of PR #81 head 5b7afb4 against ATH-AC-32/33 fixes (B1 author binding, B2 upsert preservation, B4 protected paths)",
+      "parent_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-34"
+    },
+    {
+      "child_execution_id": null,
+      "deadline": "2026-12-09T01:06:00+00:00",
+      "delegated_at": "2026-12-09T00:43:09.160871+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent verification of PR #81 head 5b7afb4: full test suite, skills discovery, run probes, reconcile/observe/resource/experiment scripts",
+      "parent_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
+      "result_status": "PENDING",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-34"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T21:13:41.978930+00:00"
+  "updated_at": "2026-12-09T00:43:09.161453+00:00"
 }
