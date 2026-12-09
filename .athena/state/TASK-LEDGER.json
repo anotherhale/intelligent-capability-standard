@@ -2418,37 +2418,10 @@
       "origin": "",
       "priority": 1,
       "reopenings": [],
-      "reviews": [
-        {
-          "artifact_author_skill": "apollo-verification",
-          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
-          "evidence": [
-            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
-          ],
-          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
-          "recorded_at": "2026-12-09T09:08:51.395207+00:00",
-          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
-          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "APPROVE"
-        },
-        {
-          "artifact_author_skill": "apollo-verification",
-          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
-          "evidence": [
-            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
-          ],
-          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
-          "recorded_at": "2026-12-09T09:09:19.846961+00:00",
-          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
-          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "APPROVED"
-        }
-      ],
+      "reviews": [],
       "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-44",
-      "updated_at": "2026-12-09T09:09:55.369704+00:00",
+      "updated_at": "2026-12-09T10:04:39.217234+00:00",
       "verifications": []
     },
     {
@@ -2456,26 +2429,33 @@
         "an apollo-authored artifact can reach COMPLETE through a distinct independent verifier or an explicitly reviewed review-only completion rule"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "9397f7a57587a5b5670721cc10480d3bb8601e17",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
-      "blocker": null,
+      "blocker": {
+        "detail": "independent-verification path for APOLLO/THEMIS-authored assurance artifacts requires an owner/THEMIS decision; options A-D recorded in brief",
+        "id": "ATH-AC-45",
+        "state": "AWAITING_DECISION",
+        "type": "owner_decision"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-09T09:10:07.613044+00:00",
       "dependencies": [],
       "description": "Define independent verification path for artifacts authored by apollo-verification",
-      "evidence": [],
+      "evidence": [
+        "Decision brief written at docs/planning/athena-evidence/2026-12-09T1015Z-ATH-AC-45-brief.md (options A-D, undecided). No gate change implemented."
+      ],
       "last_execution_id": null,
-      "next_action": "propose design options for owner and THEMIS; do not weaken the self-verification gate unilaterally",
+      "next_action": "Owner/THEMIS choose an ATH-AC-45 option; then implement the chosen independence rule with a distinct-actor gate",
       "objective_alignment": "evidence integrity without weakening independence gates",
       "origin": "THEMIS-REVIEW-8b564f8 and live ATH-AC-44 block",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-45",
-      "updated_at": "2026-12-09T09:10:07.613533+00:00",
+      "updated_at": "2026-12-09T10:05:13.547770+00:00",
       "verifications": []
     },
     {
@@ -2512,28 +2492,30 @@
         "evidence table cites distinct-child experiment and structured budget error tests; run emits a non-productive status when nothing was dispatched"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "9397f7a57587a5b5670721cc10480d3bb8601e17",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T09:10:07.691962+00:00",
       "dependencies": [],
       "description": "Refresh ATHENA-ORCHESTRATION evidence table and add idle/no-work run status",
-      "evidence": [],
+      "evidence": [
+        "run.py: no-eligible-work run reports IDLE, never COMPLETE. New test test_run_with_no_eligible_work_reports_idle_not_complete. Evidence table rows 16-18 cite distinct-child recovery and structured budget-error tests; status line corrected. 202 tests pass. AWAITING independent THEMIS review + APOLLO verification at 9397f7a."
+      ],
       "last_execution_id": null,
-      "next_action": "update docs and run status mapping with tests",
+      "next_action": "Independent THEMIS review and APOLLO verification at 9397f7a, then complete ATH-AC-47",
       "objective_alignment": "documentation accuracy and truthful run reporting",
       "origin": "THEMIS-REVIEW-8b564f8 findings 2 and 3 LOW",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-47",
-      "updated_at": "2026-12-09T09:10:07.692443+00:00",
+      "updated_at": "2026-12-09T10:05:04.756618+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T09:34:32.356692+00:00"
+  "updated_at": "2026-12-09T10:05:13.547946+00:00"
 }

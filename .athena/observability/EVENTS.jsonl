@@ -491,3 +491,7 @@
 {"at": "2026-12-09T09:11:21.925359+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "AWAITING_REVIEW", "source": "state", "status": "PARTIALLY_COMPLETE", "task_id": "ATH-AC-43"}
 {"at": "2026-12-09T09:34:32.318615+00:00", "event": "TASK_TRANSITION", "execution_id": "ATHENA-ICS-20261209T0231Z-9b94db", "kind": "task", "previous": "READY", "source": "state", "status": "IN_PROGRESS", "task_id": "ATH-AC-46"}
 {"at": "2026-12-09T09:34:32.357396+00:00", "event": "TASK_TRANSITION", "execution_id": "ATHENA-ICS-20261209T0231Z-9b94db", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-46"}
+{"at": "2026-12-09T10:05:04.718520+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "IN_PROGRESS", "task_id": "ATH-AC-47"}
+{"at": "2026-12-09T10:05:04.757398+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-47"}
+{"at": "2026-12-09T10:05:13.548742+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "BLOCKED", "task_id": "ATH-AC-45"}
+{"at": "2026-12-09T10:05:18.553941+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261209T1004Z-d50f04", "kind": "checkpoint", "next_task": "ATH-AC-44", "reason": "ATH-AC-47 implemented and moved to AWAITING_REVIEW; ATH-AC-45 decision brief written and task blocked pending owner/THEMIS decision; state persisted"}
