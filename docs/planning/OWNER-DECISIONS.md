@@ -20,12 +20,12 @@ The authoritative record of a decision is the owner's written approval on the li
 |---|---|---|---|---|
 | OD-01 | Canonical capability granularity level | #12, #13 | OPTIONS PREPARED | #13, #15, WS-02, WS-05 |
 | OD-02 | Remaining capability identity semantics | #13 | DECIDED — Q1-B, Q2-C, Q3-D, Q4-A | #13 normative identity deliverable, #16, #33 |
-| OD-03 | Namespace authority and administrative prerequisites | #61 | OPEN | #13 acceptance, catalog work |
+| OD-03 | Namespace authority and administrative prerequisites | #61 | DECIDED — GOVERNANCE DIRECTION; ADMINISTRATIVE PREREQUISITES OPEN | #13 acceptance, catalog work |
 | OD-04 | Requirement identifier scheme (`ICS-<AREA>-<NNN>`) | #17 | OPTIONS PREPARED | every normative deliverable's identifiers |
-| OD-05 | Controlled-vocabulary governance and extension | #21 | OPEN | #22, #23, #24 |
-| OD-06 | Normative schema designation and serialization | #31 | OPEN | #28, #29, #30 |
-| OD-07 | Profile inheritance and composition semantics | #45 | OPEN | #41, #42, #43, #44 |
-| OD-08 | Certification scheme and governance | #52 | OPEN | #53, #54 |
+| OD-05 | Controlled-vocabulary governance and extension | #21 | DECIDED — Q1–Q6 | #22, #23, #24 |
+| OD-06 | Normative schema designation and serialization | #31 | DECIDED — CORE POLICY; VALIDATION REPRODUCIBILITY DETAIL OPEN | #28, #29, #30 |
+| OD-07 | Profile inheritance and composition semantics | #45 | DECIDED — Q1–Q6 | #41, #42, #43, #44 |
+| OD-08 | Certification scheme and governance | #52 | DECIDED — SCHEME DEFERRED; GOVERNANCE ACCEPTED; LEGAL DETAILS OPEN | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
 | OD-10 | Merge authorization and bounded delegation | #55 | OPEN — NOT ADOPTED (constitutional boundary accepted) | integration of open PRs #57, #58, #65–#76 and #79 |
 
@@ -95,22 +95,19 @@ The authoritative record of a decision is the owner's written approval on the li
 
 ## OD-03 — Namespace authority and administrative prerequisites
 
-- **Decision question:** Who is the ICS namespace authority, how is that authority succeeded,
-  and how are domain registration, legal ownership and operational resolution arranged?
-- **Context and constraints:** tracked in #61. `intelligentcapability.org` is provisional; the
-  repository contains no evidence of registration, legal control, or a designated authority.
-- **Options:** not yet prepared. The issue lists the questions and dated deferral criteria.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared.
-- **Interoperability impact:** without a designated authority, third parties cannot know who may
-  allocate identifiers, and resolution cannot be depended on.
-- **Reversibility and migration:** a domain transfer or authority change after identifiers are
-  published requires a migration plan; succession must be defined in advance.
-- **Downstream work affected:** #13 acceptance; any future catalog or resolution work.
-- **Consequence of deferral:** identifiers stay provisional and the standard cannot claim a
-  durable identity namespace.
-- **Owner approval requested:** designate the authority and succession, confirm domain
-  registration and legal ownership, approve legal review, choose the resolution arrangement.
+- **Status:** DECIDED — governance direction accepted; administrative prerequisites remain open.
+- **Owner approval:** [ICS #61 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/61#issuecomment-7507253212).
+- **Decision record:** D-018 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Accepted direction:**
+  1. Permanent namespace authority is to be an independent, dedicated institution. The founding organization may serve only as a temporary, formally constrained custodian.
+  2. Succession is governed in advance, with triggers, successor eligibility, independent review, public documentation, and narrowly scoped emergency custody. Succession transfers custodial authority, not identifier meanings.
+  3. Namespace authority is distinct from legal ownership of domains/infrastructure and delegated operational control. Infrastructure ownership or operation does not confer namespace authority.
+  4. Interim custody is formally documented, legally reviewed, periodically reviewed, limited, transferable, and supported by a transition plan. The custodian cannot unilaterally change namespace semantics or allocation policy.
+  5. Authoritative identifiers are intended to use persistent, publicly resolvable HTTPS identifiers with human- and machine-readable records and historical status/version resolution. Resolution failure does not invalidate an identifier.
+  6. No authoritative identifiers are allocated until the permanent authority is designated. Provisional identifiers are unmistakably non-authoritative; conversion requires ratification by the permanent authority.
+- **Not decided:** Registration of intelligentcapability.org; assertion of legal ownership/control; full scope/timing of legal review for domain, trademark, liability, privacy, and permanence commitments; permanent authority designation; identifier publication.
+- **Conditions and boundaries:** No registry/resolver implementation or identifier allocation/publication is authorized. Governance and normative drafting may proceed. The original administrative prerequisites remain open.
+- **Downstream work:** #13 acceptance and any catalog, registry, resolver, or validator work remain gated by the unresolved administrative prerequisites.
 
 ## OD-04 — Requirement identifier scheme
 
@@ -135,80 +132,65 @@ The authoritative record of a decision is the owner's written approval on the li
 
 ## OD-05 — Controlled-vocabulary governance and extension
 
-- **Decision question:** Are ICS vocabularies open or closed, who may extend them, how are
-  extension namespaces governed, and what deprecation and replacement semantics apply?
-- **Context and constraints:** tracked in #21 (WS-02). Without governance, values are added ad
-  hoc, vendor extensions collide, and deprecated terms persist.
-- **Options:** not yet prepared. The issue names the sub-questions: open vs closed vocabularies,
-  extension authority, namespace governance, deprecation and replacement, external mappings.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #19 research is unstarted.
-- **Interoperability impact:** open vocabularies improve mapping to external taxonomies but
-  weaken comparability; closed vocabularies invert that trade-off.
-- **Reversibility and migration:** closing an open vocabulary requires deprecating values
-  already in use; extension namespaces can be added later more cheaply.
-- **Downstream work affected:** #22, #23, #24 and all classification in the catalog.
-- **Consequence of deferral:** WS-02 normative work cannot start; classification stays
-  illustrative.
-- **Owner approval requested:** none yet — a brief must be prepared first (#19 evidence).
+- **Status:** DECIDED — all six owner decisions accepted.
+- **Owner approval:** [ICS #21 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/21#issuecomment-7507253861).
+- **Decision record:** D-019 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Accepted direction:**
+  1. Closed authoritative core with governed, namespaced extensions. Only the designated ICS authority may change core values; extensions remain outside the authoritative ICS vocabulary and cannot independently satisfy ICS conformance requirements.
+  2. Reverse-DNS extension identifiers, distinguishable from ICS identifiers and identifying a responsible namespace owner. Namespace ownership does not confer ICS authority. Identifiers and meanings remain stable; reverse-DNS is a naming convention, not proof of continuing authority.
+  3. Retain and annotate published values. Never reuse identifiers; preserve historical interpretation; make future-use restrictions explicit; distinguish deprecated, superseded, withdrawn, and prohibited states.
+  4. Publish explicit per-release change sets with version/date, change categories, compatibility implications, migration guidance where applicable, and the governing standard/vocabulary baseline. Distinguish historical interpretation, new declarations, and conformance compatibility.
+  5. Support exact, broader, narrower, and related external mappings by reference, with source/target versions, mapping authority, and rationale. Mappings do not redefine ICS semantics or independently establish conformance.
+  6. Treat the initial five dimensions as the authoritative baseline, not an immutable ceiling. Dimension changes require formal governance and versioned standards change; new dimensions require definitions, relationships, normative semantics, and conformance implications.
+- **Conditions and boundaries:** OD-03 still governs permanent namespace authority. No registry or catalog implementation is authorized. Extensions do not acquire core authority through use.
+- **Downstream work:** #22, #23, #24 and all classification semantics may proceed to normative drafting under the accepted governance direction; implementation remains separately gated.
 
 ## OD-06 — Normative schema designation and serialization
 
-- **Decision question:** Is a machine-readable schema normative, which schema language and
-  serialization is canonical, and how do normative prose and machine-readable constraints
-  relate?
-- **Context and constraints:** tracked in #31 (WS-03). Draft schemas could otherwise be treated
-  as contracts prematurely.
-- **Options:** not yet prepared. Sub-questions: normative status of schemas, canonical
-  serialization, schema language and version, prose/schema relationship, extension and
-  compatibility behavior.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #25 research is unstarted.
-- **Interoperability impact:** determines whether third-party tooling can validate against ICS
-  without reinterpreting prose.
-- **Reversibility and migration:** a canonical serialization change is a breaking change for
-  every consumer; choose before publishing schemas.
-- **Downstream work affected:** #28, #29, #30 and every schema artifact in `schemas/`.
-- **Consequence of deferral:** no schema in `schemas/` may be described as normative.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+- **Status:** DECIDED — core schema authority and validation policy accepted; reproducibility details remain to be specified.
+- **Owner approval:** [ICS #31 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/31#issuecomment-7507254412).
+- **Decision record:** D-020 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Accepted direction:**
+  1. Normative prose establishes ICS semantics and requirements. A schema is normative only when ICS explicitly designates the exact artifact and version; it cannot contradict or silently redefine the governing prose.
+  2. JSON is canonical; YAML is a generated convenience mirror and cannot introduce independent semantics. Other formats require governed, meaning-preserving transformations.
+  3. Normative schemas use JSON Schema 2020-12 and declare the dialect; validators must support it and cannot silently substitute different semantics.
+  4. Normative semantics are established in prose first; schemas are derived and mapped to source requirements. Structural validation cannot establish non-structural requirements. Changes to either artifact trigger semantic-alignment review.
+  5. The authoritative core is closed, with distinguishable namespaced extension locations. Extensions cannot override/redefine core fields; unknown extensions follow explicit processing rules and cannot independently satisfy ICS requirements unless recognized.
+  6. Strict normative validation enforces required fields, types, constraints, and enumerations; rejects unknown core fields; retains/passes through unknown extensions only where permitted; and distinguishes invalid, valid, and valid-with-unrecognized-extensions. Schema validity alone is not complete ICS conformance.
+- **Still to specify:** Validator reproducibility details, validation-environment declarations, repeatability protocol, and conformance test-vector design. No validator implementation is selected.
+- **Conditions and boundaries:** No existing schema is thereby designated normative. No validator/runtime implementation or PR merge is authorized.
+- **Downstream work:** #28, #29, #30 and schema artifacts may proceed to normative drafting under these constraints; reproducibility remains an explicit drafting task.
 
 ## OD-07 — Profile inheritance and composition semantics
 
-- **Decision question:** Is profile inheritance permitted, who resolves conflicts, are partial
-  profiles valid, and where does standards authority end and runtime resolution begin?
-- **Context and constraints:** tracked in #45 (WS-05). ADR-0010 is the proposed vehicle.
-- **Options:** not yet prepared. Sub-questions: inheritance, conflict resolution, partial
-  profile validity, composition semantics, runtime vs standards boundary.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #39 research is unstarted.
-- **Interoperability impact:** conflict-resolution authority decides whether two conforming
-  implementations can disagree about a composed profile and both be right.
-- **Reversibility and migration:** inheritance rules are hard to withdraw once profiles are
-  published; partial-profile validity is cheaper to relax later than to tighten.
-- **Downstream work affected:** #41, #42, #43, #44 and conformance profiles in WS-06.
-- **Consequence of deferral:** WS-05 normative work cannot start.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+- **Status:** DECIDED — all six owner decisions accepted.
+- **Owner approval:** [ICS #45 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/45#issuecomment-7507254860).
+- **Decision record:** D-021 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Accepted direction:**
+  1. Single-parent inheritance chain with restriction-only derivation. Children may narrow, strengthen, or further constrain inherited requirements, but cannot silently weaken/remove/override them.
+  2. Conflicts invalidate composition unless an explicit normative ICS rule resolves them. Conflicts are detected and reported with requirement origins.
+  3. Partial profiles are valid only within declared scope and constraints. Unaddressed dimensions are not implicitly satisfied; partial profiles cannot claim comprehensive conformance.
+  4. Composition is conjunctive by default: all applicable requirements apply; composition cannot silently discard or weaken obligations and retains traceability to all contributors.
+  5. ICS defines required enforcement outcomes and obligations; implementations choose mechanisms and provide verifiable evidence. Conformance evaluates outcomes/evidence, not a preferred architecture.
+  6. Profiles have globally unique persistent identifiers and immutable published versions. Normative changes require new versions; compositions and historical assessments bind to exact profile versions.
+- **Conditions and boundaries:** Identity and namespace details remain subject to OD-02 and OD-03. This decision does not select a runtime implementation or authorize catalog/runtime implementation.
+- **Dependencies:** #40 and #42 remain prerequisites for final normative profile/composition acceptance. Normative drafting may proceed only within those dependencies.
 
 ## OD-08 — Certification scheme and governance
 
-- **Decision question:** Should ICS pursue a certification or accreditation scheme at all, and
-  if so who operates it, under what impartiality, accreditation, legal and liability terms?
-- **Context and constraints:** tracked in #52 (WS-06). No scheme exists, and the repository
-  does not confer certification. ADR-0003 already separates assurance, conformance and
-  certification.
-- **Options:** not yet prepared. Sub-questions: whether a scheme should exist, scheme
-  ownership, impartiality and independence, accreditation and assessor qualification, legal
-  and liability implications.
-- **Recorded recommendation:** none.
-- **Rationale:** not yet prepared; #46 research is unstarted.
-- **Interoperability impact:** a scheme changes how external claims may reference ICS; its
-  absence means conformance claims stay self-asserted.
-- **Reversibility and migration:** creating a scheme is reversible; withdrawing one after
-  certificates are issued is not.
-- **Downstream work affected:** #53, #54 and all certification wording.
-- **Consequence of deferral:** the standard remains a conformance model with no certification
-  path, which is the current, explicitly stated position.
-- **Owner approval requested:** none yet — a brief must be prepared first.
+- **Status:** DECIDED — conformance/claim and future-scheme governance directions accepted; no certification scheme established.
+- **Owner approval:** [ICS #52 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462).
+- **Decision record:** D-022 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Accepted direction:**
+  1. Define conformance requirements now; defer an ICS certification scheme until the standard, assessment methodology, institutional governance, and independence prerequisites are mature.
+  2. Separate standards ownership from certification operations. A future scheme operator cannot unilaterally reinterpret or amend ICS normative requirements.
+  3. Require documented impartiality controls, role separation, conflict identification/management, auditability, and independent dispute oversight.
+  4. Before formal certification, require competent and impartial certification bodies, appropriately qualified assessors, documented repeatable methods, and independent accreditation by a competent organization. Where appropriate to scheme scope, alignment may reference ISO/IEC 17011 (accreditation bodies), ISO/IEC 17020 (inspection bodies), and ISO/IEC 17065 (product, process, and service certification bodies); applicability depends on the actual scheme scope. ICS is not automatically the accreditor.
+  5. Any future certificates are version- and scope-bound, time-limited, renewable, and subject to reassessment after material changes, suspension/withdrawal/expiry, public verification, historical status, and independent appeals.
+  6. Distinguish self-assessed, independently assessed, and certified conformance claims. Certified conformance is reserved for an authorized scheme. Claims identify exact standard/profile versions, scope, assessment date, evidence, and limitations; unauthorized certification representations are prohibited.
+- **Still to specify:** Detailed records/retention requirements, licensing, liability, and the complete legal model.
+- **Conditions and boundaries:** No scheme, scheme operator, accredited body, qualified assessor, certificate, or certification authority is created or authorized. This decision does not authorize certification operations.
+- **Downstream work:** #53 and #54 remain dependent on the assurance model and assessor-separation prerequisites; drafting may proceed without representing a scheme as existing.
 
 ## OD-09 — Conformance-requirement authority (IEC vs ICS)
 
@@ -263,8 +245,8 @@ The authoritative record of a decision is the owner's written approval on the li
   properties, not named agents, products, AI harnesses, orchestration systems, or mandatory
   topologies. See [D-017 in the decision record](../DECISIONS.md) and
   [Foundational Principles](../FOUNDATIONAL-PRINCIPLES.md).
-- **Current repository context (2026-12-08):** `main` is at `5ec766f`. Fifteen PRs are open:
-  #57, #58, #65–#76, and #79. PR #75 has been rebased onto current `main` and awaits fresh review; PR #79 has been repaired and also awaits fresh review and verification. No PR has thereby acquired merge authorization. This queue is a
+- **Current repository context (2026-12-08):** `main` is at `5ec766f`. Sixteen PRs are open:
+  #57, #58, #65–#76, #79, and #80. PR #75 has been rebased onto current `main` and awaits fresh review; PR #79 has been repaired and awaits fresh review and verification; PR #80 is stacked on #79 and records OD-03/05/06/07/08 owner decisions. No PR has thereby acquired merge authorization. This queue is a
   point-in-time coordination snapshot, not a grant of authority or a prescribed merge order.
 - **Proposed policy — change classes:**
   - **Class A — Informative and administrative changes:** May be integrated under an explicit,
@@ -352,3 +334,8 @@ date, and the review trigger that will bring it back.
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
 | 2026-12-07 | OD-10 constitutional boundary accepted: constitutional authority remains permanently outside autonomous execution authority. Remaining OD-10 policy remains OPEN — NOT ADOPTED. | Owner decision, [#55 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7506187421) |
+| 2026-12-07 | OD-03 namespace-governance direction accepted; domain registration, full legal review, authority designation, and identifier allocation remain open. | Owner decision, [#61 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/61#issuecomment-7507253212) |
+| 2026-12-07 | OD-05 controlled-vocabulary governance accepted (Q1–Q6). | Owner decision, [#21 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/21#issuecomment-7507253861) |
+| 2026-12-07 | OD-06 schema authority and strict-validation policy accepted; reproducibility detail remains open. | Owner decision, [#31 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/31#issuecomment-7507254412) |
+| 2026-12-07 | OD-07 profile inheritance and composition semantics accepted (Q1–Q6). | Owner decision, [#45 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/45#issuecomment-7507254860) |
+| 2026-12-07 | OD-08 certification and claim-governance directions accepted; no scheme established and legal details remain open. | Owner decision, [#52 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/52#issuecomment-7507255462) |
