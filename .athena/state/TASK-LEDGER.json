@@ -2483,26 +2483,28 @@
         "uow gate requires matched delegation task_id and parent_execution_id and compares delegation evidence with the review record; regression test asserts a mismatch is refused"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "9b94db39bac407fc6702dc38bc9f2ab22aa904f4",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T09:10:07.652337+00:00",
       "dependencies": [],
       "description": "Bind distinct-child review/verification traceability to task, parent execution and evidence",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "implement gate tightening plus tests",
+      "evidence": [
+        "implemented gate tightening in 9b94db3: matched delegation must share task_id and parent_execution_id; verdict evidence must overlap delegation evidence; 201 tests OK; recovery experiment exit 0"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T0231Z-9b94db",
+      "next_action": "independent THEMIS review + APOLLO verification at 9b94db3",
       "objective_alignment": "evidence integrity",
       "origin": "THEMIS-REVIEW-8b564f8 finding 1 LOW",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-46",
-      "updated_at": "2026-12-09T09:10:07.652864+00:00",
+      "updated_at": "2026-12-09T09:34:32.356511+00:00",
       "verifications": []
     },
     {
@@ -2533,5 +2535,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T09:11:21.924543+00:00"
+  "updated_at": "2026-12-09T09:34:32.356692+00:00"
 }
