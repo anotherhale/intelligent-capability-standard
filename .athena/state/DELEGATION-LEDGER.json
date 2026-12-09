@@ -793,8 +793,40 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-56"
+    },
+    {
+      "child_execution_id": "6a2fa81c-6565-4b9e-bcc7-4d8ea5658997",
+      "deadline": "2026-12-09T21:20:00+00:00",
+      "delegated_at": "2026-12-09T21:04:57.521613+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "THEMIS-REVIEW-e631514"
+      ],
+      "incorporated": false,
+      "notes": "VERDICT REQUEST_CHANGES: F1 HIGH self-attestation gap, F2 MEDIUM escalate_owner record loss, F3-F6 LOW",
+      "objective": "Independent adversarial read-only review of artifact e631514417807afbfb80b9df14bab71501d2e2de",
+      "parent_execution_id": "ATHENA-ICS-20261209T2102Z-4d00b0",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-60"
+    },
+    {
+      "child_execution_id": "58073bc1-5a88-49fd-9d0b-d771a07c56e9",
+      "deadline": "2026-12-09T21:20:00+00:00",
+      "delegated_at": "2026-12-09T21:05:02.273418+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "APOLLO-VERIFY-e631514"
+      ],
+      "incorporated": false,
+      "notes": "VERDICT PASS: all 9 directive criteria verified; criterion 3 engine GitHub read-back unverified in pinned checkout, externally corroborated",
+      "objective": "Independent verification of artifact e631514417807afbfb80b9df14bab71501d2e2de against acceptance criteria",
+      "parent_execution_id": "ATHENA-ICS-20261209T2102Z-4d00b0",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-60"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T20:18:10.317800+00:00"
+  "updated_at": "2026-12-09T21:18:58.211077+00:00"
 }

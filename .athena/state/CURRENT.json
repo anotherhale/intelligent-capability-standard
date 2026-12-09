@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "e631514417807afbfb80b9df14bab71501d2e2de",
-  "execution_id": "ATHENA-ICS-20261209T2038Z-a8d2eb",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c7b37f80-0a51-414d-8cad-26e044fb5ee0/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2038Z-a8d2eb.md",
-  "next_recommended_action": "Dispatch fresh THEMIS review and APOLLO verification at e631514; resolve OD-10 owner decision; no merge",
-  "objective": "Remediate ATH-AC-58/59 hold enforcement and documentation for PR #81",
+  "execution_id": "ATHENA-ICS-20261209T2102Z-4d00b0",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/645e3b96-2da2-40ed-bc88-dec232509898/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2102Z-4d00b0.md",
+  "next_recommended_action": "Next UoW: HEPHAESTUS remediates ATH-AC-61 F1-F6, commit to PR #81, then dispatch fresh THEMIS review and APOLLO verification bound to the new head SHA; APOLLO PASS at e631514 is already recorded in the delegation ledger and .athena/reports/APOLLO-VERIFY-e631514.md",
+  "objective": "Dispatch fresh independent THEMIS review and APOLLO verification at PR #81 head e631514; record exact-SHA verdicts; checkpoint and persist durable state",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e631514417807afbfb80b9df14bab71501d2e2de",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T21:03:24.301078+00:00",
-  "uow_start": "2026-12-09T20:38:24.301078+00:00",
-  "updated_at": "2026-12-09T20:39:03.231116+00:00"
+  "uow_deadline": "2026-12-09T21:27:12.861649+00:00",
+  "uow_start": "2026-12-09T21:02:12.861649+00:00",
+  "updated_at": "2026-12-09T21:20:04.202647+00:00"
 }

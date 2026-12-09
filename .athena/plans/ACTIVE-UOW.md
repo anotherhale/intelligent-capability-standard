@@ -7,28 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2038Z-a8d2eb` |
+| Execution ID | `ATHENA-ICS-20261209T2102Z-4d00b0` |
 | Status | FINISHED |
-| Start | 2026-12-09T20:38:24.301078+00:00 |
-| Deadline | 2026-12-09T21:03:24.301078+00:00 |
-| Objective | Remediate ATH-AC-58/59 hold enforcement and documentation for PR #81 |
+| Start | 2026-12-09T21:02:12.861649+00:00 |
+| Deadline | 2026-12-09T21:27:12.861649+00:00 |
+| Objective | Dispatch fresh independent THEMIS review and APOLLO verification at PR #81 head e631514; record exact-SHA verdicts; checkpoint and persist durable state |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `e631514417807afbfb80b9df14bab71501d2e2de` |
 | End SHA | `e631514417807afbfb80b9df14bab71501d2e2de` |
-| Finish reason | ATH-AC-58/59 implemented and tested; implementation evidence recorded; tasks set AWAITING_REVIEW; no independent assurance yet |
+| Finish reason | Fresh independent assurance obtained at PR #81 head e631514: THEMIS REQUEST_CHANGES (F1 HIGH self-attestation gap, F2 MEDIUM escalate_owner record loss, F3-F6 LOW docs/perf); APOLLO PASS on all nine criteria with criterion-3 GitHub read-back unverified in pinned checkout (externally corroborated via gh). ATH-AC-61 created for F1-F6 remediation. ATH-AC-60 remains IN_PROGRESS pending passing review. |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c7b37f80-0a51-414d-8cad-26e044fb5ee0/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/645e3b96-2da2-40ed-bc88-dec232509898/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
 - HEAD: `e631514417807afbfb80b9df14bab71501d2e2de`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-60 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-60 | apollo-verification | SUCCEEDED | False |
 
 ## Unfinished work
 
@@ -67,6 +70,12 @@ None.
 - `ATH-AC-59` [AWAITING_REVIEW] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
   - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
   - next: Fresh independent THEMIS review and APOLLO verification at current head
+- `ATH-AC-60` [IN_PROGRESS] P1 — Artifact task for PR #81 head e631514417807afbfb80b9df14bab71501d2e2de: ATH-AC-58 hold-enforcement and ATH-AC-59 documentation/owner-brief remediation plus prior PR #81 scope.
+  - remaining: independent THEMIS review recorded for e631514417807afbfb80b9df14bab71501d2e2de, independent APOLLO verification recorded for e631514417807afbfb80b9df14bab71501d2e2de
+  - next: address review findings: REQUEST_CHANGES
+- `ATH-AC-61` [DISCOVERED] P1 — Remediate THEMIS findings at e631514: F1 HIGH assurance-independence claim false (single orchestrator can self-attest THEMIS+APOLLO to COMPLETE) - either harden child-binding or correct docstring uow.py:159 and guide rows 104/127 to the enforced guarantee; F2 MEDIUM escalate_owner loses reclassification/options because decide() reloads from disk (adjudication.py:399-404) - persist mutation and add test for delegated->owner escalation with --options; F3 LOW stale test count 234->241 guide line 3; F4 LOW imprecise gate description guide:189; F5 LOW review/verify not hold-gated uow.py:584,645; F6 LOW held_task_ids O(tasks x decisions) re-reads adjudication.py:441-451
+  - remaining: F1 resolved with test or corrected documentation matching enforced behaviour, F2 escalate_owner persists owner classification and supplied options; test added, F3/F4 documentation matches actual behaviour and test count, F5/F6 resolved or explicitly deferred with rationale
+  - next: HEPHAESTUS implement F1-F6 at new head; then fresh THEMIS review and APOLLO verification bound to the new SHA
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -80,12 +89,12 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 7067, 'workspace_mb': 2, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5754, 'workspace_mb': 2, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-53`: Gate task eligibility and completion on a PENDING ZEUS adjudication so work cannot be dispatched while a decision is open (THEMIS blocking #2)
-- Reason: complete evaluation and verification of delegated work
+- Task `ATH-AC-60`: Artifact task for PR #81 head e631514417807afbfb80b9df14bab71501d2e2de: ATH-AC-58 hold-enforcement and ATH-AC-59 documentation/owner-brief remediation plus prior PR #81 scope.
+- Reason: continue previously approved work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
