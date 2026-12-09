@@ -440,13 +440,17 @@
       "child_execution_id": "5a648c13-c1ee-43a2-a46f-0086afdf5294",
       "deadline": "2026-12-09T01:45:00+00:00",
       "delegated_at": "2026-12-09T00:43:09.122329+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": "Child conversation observed running at 2026-12-09T01:14:00+00:00 (workspace ~/workspace/delegated/themis-81-5b7afb4); no deliverable written yet. Deadline extended from 01:06Z to 01:45Z at checkpoint so the next UoW can collect the result instead of treating it as expired.",
+      "deliverable_refs": [
+        ".athena/reports/2026-12-09/THEMIS-VERDICT-5b7afb4.md"
+      ],
+      "evidence": [
+        "REQUEST_CHANGES. B2, B4, B5, B6 CLOSED with reproductions. B1: the literal forged --author vector is CLOSED (rejected with StateError, not persisted), but B1 as an independence guarantee is OPEN via N1: assigned_skill is caller-mutable after work starts, so the original assignee can relabel the author and self-verify to COMPLETE (reproductions A-D), and assigned_skill is not validated against required_skills. Residuals: N2 (re-add discards append-only evidence and next_action), N3 (Iterable path of assert_independent_review untested), N4 (legitimate --author differing from assigned_skill now rejected; migration note). No merge performed."
+      ],
+      "incorporated": true,
+      "notes": "Verdict bound to 5b7afb4; recorded by ATHENA-ICS-20261209T0043Z-f641b5",
       "objective": "Independent adversarial re-review of PR #81 head 5b7afb4 against ATH-AC-32/33 fixes (B1 author binding, B2 upsert preservation, B4 protected paths)",
       "parent_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
-      "result_status": "PENDING",
+      "result_status": "SUCCEEDED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-34"
     },
@@ -454,17 +458,21 @@
       "child_execution_id": "7ebd7fe9-c266-48a1-a0b6-08a3f31da783",
       "deadline": "2026-12-09T01:45:00+00:00",
       "delegated_at": "2026-12-09T00:43:09.160871+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
-      "incorporated": false,
-      "notes": "Child conversation observed running at 2026-12-09T01:14:00+00:00 (workspace ~/workspace/delegated/apollo-81-5b7afb4); no deliverable written yet. Deadline extended from 01:06Z to 01:45Z at checkpoint so the next UoW can collect the result instead of treating it as expired.",
+      "deliverable_refs": [
+        ".athena/reports/2026-12-09/APOLLO-EVIDENCE-5b7afb4.md"
+      ],
+      "evidence": [
+        "VERIFIED at 5b7afb4 for all nine objective claims: 170 tests OK, ruff F clean, PR-range whitespace clean, 9/9 skills dispatchable, bounded run with watchdog (normal, deadline-exceeded, abort paths), reconcile against live GitHub (OD-10 open, no standing merge authority), observe/ARGUS signals, resource guard blocking, durable state persistence, and the interruption/recovery experiment (10/10 checks). Caveats: PR head advanced to e3154f3 (docs-only) after the pin; the experiment uses a FakeClock and flock release rather than an OS-level kill; blocked-run report omits a resources object."
+      ],
+      "incorporated": true,
+      "notes": "Evidence bound to 5b7afb4; recorded by ATHENA-ICS-20261209T0043Z-f641b5",
       "objective": "Independent verification of PR #81 head 5b7afb4: full test suite, skills discovery, run probes, reconcile/observe/resource/experiment scripts",
       "parent_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
-      "result_status": "PENDING",
+      "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-34"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T01:14:00+00:00"
+  "updated_at": "2026-12-09T01:22:00+00:00"
 }

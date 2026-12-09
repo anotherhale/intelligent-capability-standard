@@ -1411,7 +1411,7 @@
         "THEMIS PASS and APOLLO VERIFIED both bound to the post-fix HEAD"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
       "assigned_skill": "apollo-verification",
       "attempts": 2,
       "blocker": null,
@@ -1421,18 +1421,127 @@
         "ATH-AC-32"
       ],
       "description": "Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.",
-      "evidence": [],
+      "evidence": [
+        {
+          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
+          "at": "2026-12-09T01:22:00+00:00",
+          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
+          "note": "Independent THEMIS review (REQUEST_CHANGES: N1 blocks B1 closure) and APOLLO verification (all nine claims verified) recorded against 5b7afb4."
+        }
+      ],
       "last_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
-      "next_action": "await result from apollo-verification",
+      "next_action": "Implement N1: record an immutable author skill when work starts and derive independence from it; refuse or gate later --skill changes; validate assigned_skill against config.required_skills. Then re-request independent review.",
       "objective_alignment": "evidence bound to exact artifact SHA",
       "origin": "THEMIS B1 remediation loop",
       "priority": 1,
-      "reviews": [],
-      "status": "DELEGATED",
+      "reviews": [
+        {
+          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
+          "at": "2026-12-09T01:22:00+00:00",
+          "evidence_ref": ".athena/reports/2026-12-09/THEMIS-VERDICT-5b7afb4.md",
+          "reviewer_skill": "themis-independent-pr-review",
+          "summary": "REQUEST_CHANGES. B2, B4, B5, B6 CLOSED with reproductions. B1: the literal forged --author vector is CLOSED (rejected with StateError, not persisted), but B1 as an independence guarantee is OPEN via N1: assigned_skill is caller-mutable after work starts, so the original assignee can relabel the author and self-verify to COMPLETE (reproductions A-D), and assigned_skill is not validated against required_skills. Residuals: N2 (re-add discards append-only evidence and next_action), N3 (Iterable path of assert_independent_review untested), N4 (legitimate --author differing from assigned_skill now rejected; migration note). No merge performed.",
+          "verdict": "REQUEST_CHANGES"
+        }
+      ],
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-34",
-      "updated_at": "2026-12-09T00:43:09.162839+00:00",
+      "updated_at": "2026-12-09T01:22:00+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
+          "at": "2026-12-09T01:22:00+00:00",
+          "evidence_ref": ".athena/reports/2026-12-09/APOLLO-EVIDENCE-5b7afb4.md",
+          "summary": "VERIFIED at 5b7afb4 for all nine objective claims: 170 tests OK, ruff F clean, PR-range whitespace clean, 9/9 skills dispatchable, bounded run with watchdog (normal, deadline-exceeded, abort paths), reconcile against live GitHub (OD-10 open, no standing merge authority), observe/ARGUS signals, resource guard blocking, durable state persistence, and the interruption/recovery experiment (10/10 checks). Caveats: PR head advanced to e3154f3 (docs-only) after the pin; the experiment uses a FakeClock and flock release rather than an OS-level kill; blocked-run report omits a resources object.",
+          "verdict": "VERIFIED",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
+    },
+    {
+      "acceptance_criteria": [],
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T01:22:00+00:00",
+      "depends_on": [
+        "ATH-AC-34"
+      ],
+      "description": "THEMIS N1 (blocking): assigned_skill is caller-mutable after IN_PROGRESS, so the assignee can relabel the author and self-verify to COMPLETE (reproductions A-D). Record an immutable author_skill at first transition to IN_PROGRESS/DELEGATED, derive independence from it, refuse later --skill changes without attributable owner authorization, and validate assigned_skill against config.required_skills.",
+      "evidence": [
+        {
+          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
+          "at": "2026-12-09T01:22:00+00:00",
+          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
+          "note": "Raised by the independent THEMIS verdict at 5b7afb4."
+        }
+      ],
+      "next_action": "THEMIS N1 (blocking): assigned_skill is caller-mutable after IN_PROGRESS, so the assignee can relabel the author and self-verify to COMPLETE (reproductions A-D). Record an immutable author_skill at first transition to IN_PROGRESS/DELEGATED, derive independence from it, refuse later --skill changes without attributable owner authorization, and validate assigned_skill against config.required_skills.",
+      "priority": "high",
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-35",
+      "title": "Implement N1: make the artifact author immutable",
+      "updated_at": "2026-12-09T01:22:00+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [],
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T01:22:00+00:00",
+      "depends_on": [
+        "ATH-AC-34"
+      ],
+      "description": "THEMIS N2 (low): TaskLedger.upsert keeps status, artifact_sha, reviews, verifications, completed_criteria, attempts, last_execution_id and blocker but drops append-only evidence and next_action. Preserve both and correct the inaccurate inline comment.",
+      "evidence": [
+        {
+          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
+          "at": "2026-12-09T01:22:00+00:00",
+          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
+          "note": "Raised by the independent THEMIS verdict at 5b7afb4."
+        }
+      ],
+      "next_action": "THEMIS N2 (low): TaskLedger.upsert keeps status, artifact_sha, reviews, verifications, completed_criteria, attempts, last_execution_id and blocker but drops append-only evidence and next_action. Preserve both and correct the inaccurate inline comment.",
+      "priority": "low",
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-36",
+      "title": "Preserve evidence and next_action across task upsert",
+      "updated_at": "2026-12-09T01:22:00+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [],
+      "artifact_sha": null,
+      "assigned_skill": "apollo-verification",
+      "attempts": 0,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T01:22:00+00:00",
+      "depends_on": [
+        "ATH-AC-34"
+      ],
+      "description": "THEMIS N3/N4 (low): add tests for the str | Iterable[str] signature of assert_independent_review (own skill, independent skill, generator input), and document the migration note that a declared --author differing from assigned_skill is now rejected.",
+      "evidence": [
+        {
+          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
+          "at": "2026-12-09T01:22:00+00:00",
+          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
+          "note": "Raised by the independent THEMIS verdict at 5b7afb4."
+        }
+      ],
+      "next_action": "THEMIS N3/N4 (low): add tests for the str | Iterable[str] signature of assert_independent_review (own skill, independent skill, generator input), and document the migration note that a declared --author differing from assigned_skill is now rejected.",
+      "priority": "low",
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-37",
+      "title": "Cover the Iterable path of assert_independent_review",
+      "updated_at": "2026-12-09T01:22:00+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T00:43:09.162893+00:00"
+  "updated_at": "2026-12-09T01:22:00+00:00"
 }
