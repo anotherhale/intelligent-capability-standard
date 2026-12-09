@@ -102,6 +102,20 @@ Rules the engine enforces:
 - Claim classes are kept separate: recommendation, research finding, implementation proposal, owner decision, verified implementation, authorized integration.
 - A successful run creates no new authority.
 
+## ZEUS adjudication
+
+ZEUS adjudicates bounded technical questions; it does not schedule work or mutate ATHENA state. `adjudication.py` owns the append-only record of each request and disposition in `.athena/state/ZEUS-DECISIONS.jsonl` (owner briefs in `.athena/decisions/briefs/`), and `uow.py` wires it into the lifecycle.
+
+Rules the engine enforces:
+
+- A request requires a question, at least one option, evidence, a requester execution id, and a discoverable `zeus-adjudication` skill; without the skill the request fails closed.
+- Dispositions are explicit: `DECIDE`, `CONDITIONAL`, `REVISE`, `REJECT`, `DEFER`, `BLOCK`, `OWNER_DECISION_REQUIRED`. `DECIDE`/`CONDITIONAL`/`REVISE`/`DEFER` permit work; `REJECT`/`BLOCK`/`OWNER_DECISION_REQUIRED` stop it.
+- A proceeding disposition needs a chosen option, a rationale, and cited evidence. The requester cannot adjudicate its own request.
+- `authority_class: owner` requests can only resolve to `OWNER_DECISION_REQUIRED`; the engine writes an owner decision brief to `.athena/decisions/briefs/` and records the escalation. ZEUS cannot convert its recommendation into an owner decision.
+- Every record carries `confers_integration_authority: false` and `merge_authority_granted: false`. Any request to authorize merge, release, certification, deployment, or protected-governance change is rejected as out of scope.
+- A pending or stopping decision makes the task ineligible; `complete_task` refuses with the decision id and disposition, and a run reports `ADJUDICATION_BLOCKED`.
+- THEMIS and APOLLO keep their independent gates. A ZEUS disposition can direct remediation but cannot waive review or verification, and their verdicts are not subordinate to it.
+
 ## Resource guards
 
 Thresholds are configuration, not machine assumptions: free disk (`min_free_disk_mb`), workspace size (`max_workspace_mb`), memory percent (`max_memory_percent`), active children (`max_active_children`). Exceeding a threshold stops new workers and persists a resource blocker so the next invocation resumes safely.
@@ -117,6 +131,13 @@ python3 -m athena schedule --validate      # validate the cron expression
 python3 -m athena begin --slot 2026-12-07T23:45Z
 python3 -m athena recover --markdown       # recovery brief for this invocation
 python3 -m athena status
+python3 -m athena zeus request --question "..." --options a --options b --evidence ADR-0001
+python3 -m athena zeus decide <decision-id> --disposition DECIDE --adjudicator ZEUS-ADJ-1 \
+  --option a --rationale "..." --evidence ADR-0001
+python3 -m athena zeus escalate <decision-id> --adjudicator ZEUS-ADJ-1 \
+  --rationale "owner-reserved" --recommendation "await owner authorization"
+python3 -m athena zeus list [decision-id]
+python3 -m athena authority-check --zeus-action merge   # exits 2: outside delegated authority
 python3 -m athena finish --reason "UoW complete" --next-action "review PR #81"
 ```
 
@@ -151,5 +172,11 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 | 17 | Invalid budget is rejected with a structured error | `run.py` `ConfigError`, `test_cli.py::test_run_rejects_non_positive_budget_with_structured_error`, `test_run.py::test_budget_overrun_never_reports_complete` |
 | 18 | A run that dispatches no work never reports a productive status | `run.py` (`IDLE` / `AWAITING_REVIEW` / `DISPATCH_FAILED` / `RUN_DEADLINE_EXCEEDED`), `test_run.py::test_run_with_no_eligible_work_reports_idle_not_complete`, `test_run.py::test_review_only_ledger_defers_instead_of_redelegating`, `test_run.py::test_deadline_skipped_dispatch_never_reports_complete` |
 | 19 | A review or verification delegation attaches to a started task without relabelling its frozen author | `delegation.py` (`ASSURANCE_SKILLS`), `test_delegation.py::test_assurance_delegation_on_awaiting_review_task_keeps_author_and_status`, `test_delegation.py::test_assurance_delegation_on_started_task_does_not_trip_frozen_author` |
+| 20 | ZEUS is discovered and invoked through the orchestration mechanism | `config.py` (`adjudication_skills`), `adjudication.py`, `test_cli.py::test_skills_reports_adjudication_roster`, `test_adjudication.py::test_missing_skill_fails_closed` |
+| 21 | Adjudication authority is bounded and dispositions are explicit | `adjudication.py` disposition sets, `test_adjudication.py::test_proceeding_decision_requires_option_evidence_and_rationale`, `::test_prohibited_authorization_is_rejected` |
+| 22 | Decisions are durable, traceable, and recoverable | `.athena/state/ZEUS-DECISIONS.jsonl`, `test_adjudication.py::test_records_survive_a_new_service_instance`, `test_cli.py::test_zeus_request_decide_list_round_trip` |
+| 23 | Owner-reserved questions escalate and stay protected | `adjudication.py` owner escalation + brief, `test_adjudication.py::test_owner_reserved_request_cannot_be_decided_by_zeus`, `::test_owner_escalation_writes_durable_brief` |
+| 24 | Adjudication is enforced in the lifecycle, not just recorded | `uow.py` (`blocking_decision`, task eligibility), `run.py` (`ADJUDICATION_BLOCKED`), `test_adjudication.py::test_completion_is_refused_while_zeus_holds_the_task`, `::test_run_reports_adjudication_blocked_and_records_it` |
+| 25 | Adjudication never creates merge or integration authority | `adjudication.py` (`PROHIBITED_ACTIONS`, record flags), `cli.py` `authority-check` probe, `test_cli.py::test_authority_check_rejects_zeus_authorized_merge` |
 
 The rows above are test-level evidence that the engine behaves as described. They are not certification. Independent review and verification exist from distinct delegated children at `8b564f8` (THEMIS APPROVE, APOLLO PASS); the ATH-AC-48 fix (row 19) was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee`, and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00`. Each verdict is bound to its exact artifact SHA in the durable ledger; a changed SHA invalidates it. Unattended integration stays disabled under OD-10.
