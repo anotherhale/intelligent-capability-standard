@@ -125,12 +125,14 @@
         "fresh review+verification bound to exact SHA"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "abd4c52f00bb06046888f9dd44d6f15113de3e49",
+      "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
       "assigned_skill": "apollo-verification",
       "attempts": 16,
       "author_skill": null,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "fresh review+verification bound to exact SHA"
+      ],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
       "dependencies": [],
       "description": "THEMIS independent review and APOLLO verification of a4544be",
@@ -157,18 +159,49 @@
         "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
         "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff.",
         "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05.",
-        "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49"
+        "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49",
+        "THEMIS PASS at 6b9ffc8 (docs/planning/athena-evidence/2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md); independent conversation 95fd17be; 179 tests OK; 15/15 criteria + 4 additional PASS; no blockers, 3 Low doc findings",
+        "APOLLO VERIFIED at 6b9ffc8 (docs/planning/athena-evidence/2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); independent conversation 78ad4d88; 179 tests OK; all 15 criteria + 4 additional PASS",
+        "THEMIS PASS + APOLLO VERIFIED at 6b9ffc8; reports docs/planning/athena-evidence/2026-12-09T0300Z-{THEMIS-REVIEW,APOLLO-VERIFY}-6b9ffc8.md; primary evidence 2026-12-09T0300Z-ATHENA-PRIMARY-EVIDENCE-6b9ffc8.md"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1732Z-07a183",
-      "next_action": "APOLLO verification at exact HEAD abd4c52",
+      "last_execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "evidence": [
+            "THEMIS PASS at 6b9ffc8 (docs/planning/athena-evidence/2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md); independent conversation 95fd17be; 179 tests OK; 15/15 criteria + 4 additional PASS; no blockers, 3 Low doc findings"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:11:57.153940+00:00",
+          "reviewed_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T17:40:30.670707+00:00",
-      "verifications": []
+      "updated_at": "2026-12-09T03:12:07.443740+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "completed_criteria": [
+            "fresh review+verification bound to exact SHA"
+          ],
+          "evidence": [
+            "APOLLO VERIFIED at 6b9ffc8 (docs/planning/athena-evidence/2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); independent conversation 78ad4d88; 179 tests OK; all 15 criteria + 4 additional PASS"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:03.777110+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -1129,30 +1162,63 @@
       "acceptance_criteria": [
         "--budget 1 yields RUN_DEADLINE_EXCEEDED, never COMPLETE"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": "3f1fc2d120a3cb026c3034e5a244424a7eda1316",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "--budget 1 yields RUN_DEADLINE_EXCEEDED, never COMPLETE"
+      ],
       "created_at": "2026-12-09T02:34:56.004000+00:00",
       "dependencies": [],
       "description": "Budget overrun must not report COMPLETE",
       "evidence": [
         "tools/athena/tests/test_run.py::test_budget_overrun_never_reports_complete",
-        "live run 20261209T0234Z: --budget 1 -> RUN_DEADLINE_EXCEEDED (2.463s)"
+        "live run 20261209T0234Z: --budget 1 -> RUN_DEADLINE_EXCEEDED (2.463s)",
+        "THEMIS PASS at 6b9ffc8; report 2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md; APOLLO VERIFIED at 6b9ffc8: run --budget 1 => RUN_DEADLINE_EXCEEDED, expired=true, severe event, never COMPLETE; regression test_run.test_budget_overrun_never_reports_complete passes in the 179-test suite",
+        "APOLLO VERIFIED at 6b9ffc8; report 2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md; APOLLO VERIFIED at 6b9ffc8: run --budget 1 => RUN_DEADLINE_EXCEEDED, expired=true, severe event, never COMPLETE; regression test_run.test_budget_overrun_never_reports_complete passes in the 179-test suite",
+        "THEMIS PASS + APOLLO VERIFIED at 6b9ffc8; APOLLO VERIFIED at 6b9ffc8: run --budget 1 => RUN_DEADLINE_EXCEEDED, expired=true, severe event, never COMPLETE; regression test_run.test_budget_overrun_never_reports_complete passes in the 179-test suite"
       ],
-      "last_execution_id": null,
-      "next_action": "independent verification against 3f1fc2d (APOLLO)",
+      "last_execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "evidence": [
+            "THEMIS PASS at 6b9ffc8; report 2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md; APOLLO VERIFIED at 6b9ffc8: run --budget 1 => RUN_DEADLINE_EXCEEDED, expired=true, severe event, never COMPLETE; regression test_run.test_budget_overrun_never_reports_complete passes in the 179-test suite"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:21.679887+00:00",
+          "reviewed_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-24",
-      "updated_at": "2026-12-09T02:34:56.004087+00:00",
-      "verifications": []
+      "updated_at": "2026-12-09T03:12:21.806802+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "completed_criteria": [
+            "--budget 1 yields RUN_DEADLINE_EXCEEDED, never COMPLETE"
+          ],
+          "evidence": [
+            "APOLLO VERIFIED at 6b9ffc8; report 2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md; APOLLO VERIFIED at 6b9ffc8: run --budget 1 => RUN_DEADLINE_EXCEEDED, expired=true, severe event, never COMPLETE; regression test_run.test_budget_overrun_never_reports_complete passes in the 179-test suite"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:21.743104+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [],
@@ -1258,32 +1324,96 @@
         "no DELEGATION_FAILED and no orphan delegation row",
         "refused dispatch reports DISPATCH_FAILED, never COMPLETE"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": "3f1fc2d120a3cb026c3034e5a244424a7eda1316",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "review-only AWAITING_REVIEW work is deferred, not re-delegated",
+        "no DELEGATION_FAILED and no orphan delegation row",
+        "refused dispatch reports DISPATCH_FAILED, never COMPLETE"
+      ],
       "created_at": "2026-12-09T02:34:56.004093+00:00",
       "dependencies": [],
       "description": "run reports COMPLETE after a failed or refused dispatch",
       "evidence": [
         "tools/athena/tests/test_run.py::test_review_only_ledger_defers_instead_of_redelegating",
         "tools/athena/tests/test_run.py::test_refused_delegation_transition_leaves_no_orphan_row",
-        "live run 20261209T0234Z: ATH-AC-11 deferred -> AWAITING_REVIEW, health OK"
+        "live run 20261209T0234Z: ATH-AC-11 deferred -> AWAITING_REVIEW, health OK",
+        "THEMIS PASS at 6b9ffc8; report 2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md; THEMIS/APOLLO reviewed engine at 6b9ffc8; regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite",
+        "APOLLO VERIFIED at 6b9ffc8; report 2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md; THEMIS/APOLLO reviewed engine at 6b9ffc8; regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite",
+        "APOLLO VERIFIED at 6b9ffc8 (2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite",
+        "THEMIS PASS + APOLLO VERIFIED at 6b9ffc8; APOLLO VERIFIED at 6b9ffc8 (2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite"
       ],
-      "last_execution_id": null,
-      "next_action": "independent review against 3f1fc2d (THEMIS)",
+      "last_execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "evidence": [
+            "THEMIS PASS at 6b9ffc8; report 2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md; THEMIS/APOLLO reviewed engine at 6b9ffc8; regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:21.868878+00:00",
+          "reviewed_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-35",
-      "updated_at": "2026-12-09T02:34:56.004094+00:00",
-      "verifications": []
+      "updated_at": "2026-12-09T03:12:29.921244+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "completed_criteria": [
+            "review-only AWAITING_REVIEW work is deferred, not re-delegated"
+          ],
+          "evidence": [
+            "APOLLO VERIFIED at 6b9ffc8; report 2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md; THEMIS/APOLLO reviewed engine at 6b9ffc8; regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:21.934999+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "completed_criteria": [
+            "no DELEGATION_FAILED and no orphan delegation row"
+          ],
+          "evidence": [
+            "APOLLO VERIFIED at 6b9ffc8 (2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:29.789878+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "completed_criteria": [
+            "refused dispatch reports DISPATCH_FAILED, never COMPLETE"
+          ],
+          "evidence": [
+            "APOLLO VERIFIED at 6b9ffc8 (2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); regression tests test_run.test_review_only_ledger_defers_instead_of_redelegating, test_review_task_defers_but_other_work_is_dispatched, test_refused_delegation_transition_leaves_no_orphan_row pass in the 179-test suite"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
+          "recorded_at": "2026-12-09T03:12:29.853488+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-09T02:35:35.907648+00:00"
+  "updated_at": "2026-12-09T03:12:29.921407+00:00"
 }
