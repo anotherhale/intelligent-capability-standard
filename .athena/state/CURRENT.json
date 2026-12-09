@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
-  "execution_id": "ATHENA-ICS-20261209T2310Z-fc272d",
-  "last_checkpoint": "/private/tmp/athena-state-wt/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2310Z-fc272d.md",
-  "next_recommended_action": "Push athena/state; owner decision on OD-10/OD-11 (ZEUS-20261209T2020Z-5570f3); dispatch ATH-AC-62 to HEPHAESTUS; then fresh independent cycle at the new SHA",
-  "objective": "Publish unreleased durable state (f017985 was committed but never pushed); register the ZEUS multi-option/list defect; correct PR #81 status text; keep PR draft and no merge.",
+  "execution_id": "ATHENA-ICS-20261209T2312Z-4f63c5",
+  "last_checkpoint": "/private/tmp/athena-state-wt/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2312Z-4f63c5.md",
+  "next_recommended_action": "Owner decision on OD-10/OD-11 (ZEUS-20261209T2020Z-5570f3); then dispatch ATH-AC-62 (split --options, add decision rows to zeus list) to HEPHAESTUS and run a fresh independent THEMIS/APOLLO cycle at the resulting SHA",
+  "objective": "Correct two durable-record inaccuracies found while verifying: narrow ATH-AC-62 to the reproduced facts (zeus list does expose blocking IDs and dedupes rows correctly) and record the ATH-AC-57 description/next_action SHA mismatch. No code change, no merge.",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T23:35:14.272853+00:00",
-  "uow_start": "2026-12-09T23:10:14.272853+00:00",
-  "updated_at": "2026-12-09T23:10:53.895254+00:00"
+  "uow_deadline": "2026-12-09T23:37:57.416696+00:00",
+  "uow_start": "2026-12-09T23:12:57.416696+00:00",
+  "updated_at": "2026-12-09T23:13:13.211363+00:00"
 }

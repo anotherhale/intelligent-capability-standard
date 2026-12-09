@@ -7,17 +7,17 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2310Z-fc272d` |
+| Execution ID | `ATHENA-ICS-20261209T2312Z-4f63c5` |
 | Status | FINISHED |
-| Start | 2026-12-09T23:10:14.272853+00:00 |
-| Deadline | 2026-12-09T23:35:14.272853+00:00 |
-| Objective | Publish unreleased durable state (f017985 was committed but never pushed); register the ZEUS multi-option/list defect; correct PR #81 status text; keep PR draft and no merge. |
+| Start | 2026-12-09T23:12:57.416696+00:00 |
+| Deadline | 2026-12-09T23:37:57.416696+00:00 |
+| Objective | Correct two durable-record inaccuracies found while verifying: narrow ATH-AC-62 to the reproduced facts (zeus list does expose blocking IDs and dedupes rows correctly) and record the ATH-AC-57 description/next_action SHA mismatch. No code change, no merge. |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
 | End SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
-| Finish reason | Reconciled a0c8744: corrected an unpublished durable-state claim (f017985 never pushed), registered ZEUS CLI defect ATH-AC-62, corrected PR #81 status text; no merge, no new assurance evidence |
+| Finish reason | Corrected two durable-record inaccuracies: narrowed ATH-AC-62 to reproduced facts (zeus list does expose blocking IDs and dedupes rows), recorded ATH-AC-57 stale-SHA mismatch; no code change, no merge |
 
 ## Repository
 
@@ -83,7 +83,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 4638, 'workspace_mb': 2, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 4745, 'workspace_mb': 2, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
