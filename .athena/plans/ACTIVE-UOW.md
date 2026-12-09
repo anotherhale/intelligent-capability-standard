@@ -7,21 +7,21 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2234Z-817e43` |
+| Execution ID | `ATHENA-ICS-20261209T2304Z-51610f` |
 | Status | FINISHED |
-| Start | 2026-12-09T22:34:51.721625+00:00 |
-| Deadline | 2026-12-09T22:59:51.721625+00:00 |
-| Objective | Reconcile a0c8744 operational status; confirm nine-criteria assurance scope; clear stale ledgers; update PR #81 body; no integration |
+| Start | 2026-12-09T23:04:58.068399+00:00 |
+| Deadline | 2026-12-09T23:29:58.068399+00:00 |
+| Objective | Reconcile a0c8744: demonstrate AC1-9 engine behaviour with fresh probes, confirm nine-skill dispatch, record independent-assurance gap; no integration |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
 | End SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
-| Finish reason | Reconciled a0c8744 operational status; confirmed nine-criteria assurance gap; cancelled stale ATH-AC-60; updated ATH-AC-57 blocker; no code changes; no integration |
+| Finish reason | Reconciled a0c8744 with fresh engine probes: nine-skill dispatch 9/9, watchdog clamp/reject, ARGUS signals/resources, live GitHub PR #81 read-back, interruption/recovery experiment passed, authority refusals intact, ZEUS decision guards intact, 246 tests pass. Independent THEMIS/APOLLO at a0c8744 remains unavailable: local delegation backend unreachable. No code changes; no integration. |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/aafe362d-58c7-43b4-af42-afc63ed4ebf2/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/486d2a50-7354-4516-bf6f-465b4624ecea/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
 - HEAD: `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40`
 - Working tree dirty: False
@@ -80,7 +80,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 4725, 'workspace_mb': 1, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 4647, 'workspace_mb': 2, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

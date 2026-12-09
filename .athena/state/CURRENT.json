@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
-  "execution_id": "ATHENA-ICS-20261209T2234Z-817e43",
-  "last_checkpoint": "/private/tmp/athena-state-wt/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2234Z-817e43.md",
-  "next_recommended_action": "Owner decision on OD-10/OD-11 conflict (ATH-AC-59; ZEUS-20261209T2020Z-5570f3). When backend reachable: spawn independent THEMIS+APOLLO at a0c8744 for AC1-9. PR #81 stays DRAFT; no merge.",
-  "objective": "Reconcile a0c8744 operational status; confirm nine-criteria assurance scope; clear stale ledgers; update PR #81 body; no integration",
+  "execution_id": "ATHENA-ICS-20261209T2304Z-51610f",
+  "last_checkpoint": "/private/tmp/athena-state-wt/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T2304Z-51610f.md",
+  "next_recommended_action": "Owner decision on OD-10/OD-11 (ATH-AC-59; ZEUS-20261209T2020Z-5570f3). When backend reachable: spawn distinct THEMIS+APOLLO children at a0c8744 to close AC6/ATH-AC-57. PR #81 stays DRAFT; no merge.",
+  "objective": "Reconcile a0c8744: demonstrate AC1-9 engine behaviour with fresh probes, confirm nine-skill dispatch, record independent-assurance gap; no integration",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T22:59:51.721625+00:00",
-  "uow_start": "2026-12-09T22:34:51.721625+00:00",
-  "updated_at": "2026-12-09T22:35:28.516529+00:00"
+  "uow_deadline": "2026-12-09T23:29:58.068399+00:00",
+  "uow_start": "2026-12-09T23:04:58.068399+00:00",
+  "updated_at": "2026-12-09T23:05:25.583047+00:00"
 }
