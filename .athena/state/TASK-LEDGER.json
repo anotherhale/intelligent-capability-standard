@@ -1864,22 +1864,27 @@
       "assigned_skill": "athena-coordination",
       "attempts": 0,
       "author_skill": null,
-      "blocker": null,
+      "blocker": {
+        "detail": "unattended integration cannot be enabled without an adopted owner decision granting merge authority",
+        "id": "OD-10",
+        "state": "OPEN_NOT_ADOPTED",
+        "type": "owner_decision"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-09T02:34:56.004104+00:00",
       "dependencies": [],
       "description": "Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)",
       "evidence": [],
       "last_execution_id": null,
-      "next_action": "await owner decision OD-10",
+      "next_action": "await owner adoption of OD-10; integration stays disabled",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-28",
-      "updated_at": "2026-12-09T02:34:56.004105+00:00",
+      "updated_at": "2026-12-09T09:11:16.249121+00:00",
       "verifications": []
     },
     {
@@ -2368,7 +2373,9 @@
       "attempts": 1,
       "author_skill": "themis-independent-pr-review",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "THEMIS verdict recorded at exact SHA 8b564f8"
+      ],
       "created_at": "2026-12-09T09:06:32.875486+00:00",
       "dependencies": [],
       "description": "Independent THEMIS review of ATHENA engine at 8b564f8",
@@ -2376,15 +2383,15 @@
         ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
-      "next_action": "THEMIS: 9/9 PASS, no blockers, APPROVE; 4 LOW non-blocking findings",
+      "next_action": "covered by ATH-AC-45: define review-only completion for review artifacts",
       "objective_alignment": "",
       "origin": "",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-43",
-      "updated_at": "2026-12-09T09:08:51.191237+00:00",
+      "updated_at": "2026-12-09T09:11:21.924312+00:00",
       "verifications": []
     },
     {
@@ -2526,5 +2533,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T09:10:07.692473+00:00"
+  "updated_at": "2026-12-09T09:11:21.924543+00:00"
 }
