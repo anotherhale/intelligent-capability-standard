@@ -1,19 +1,21 @@
 {
   "active_delegations": [],
-  "blockers": [],
+  "blockers": [
+    "Independent THEMIS review and APOLLO verification NOT run at aaceabf: local delegation backend localhost:8001 unreachable (curl exit 7, HTTP 000)."
+  ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "c26fde289d95a7df35cd32bbd5fde8b1655af05a",
-  "execution_id": "ATHENA-ICS-20261209T0653Z-92cd65",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/6bcc5c0a-d7b3-448d-931a-508776088e73/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0653Z-92cd65.md",
-  "next_recommended_action": "Delegate a fresh independent THEMIS review and APOLLO verification bound to c26fde2 (docs-only delta means it should be quick); then close ATH-AC-25 and ATH-AC-36; merge stays disabled under OD-10",
-  "objective": "Recover UoW 0643Z; commit independent THEMIS/APOLLO evidence to the PR branch (c26fde2); record review+verification and close ATH-AC-19/ATH-AC-27; checkpoint and persist durable state",
+  "end_sha": "1dab34b18636c49d7ebd150e59a85e8026fcd602",
+  "execution_id": "ATHENA-ICS-20261209T0706Z-ac37",
+  "last_checkpoint": ".athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0706Z-ac37.md",
+  "next_recommended_action": "When a delegation backend is available, dispatch THEMIS (themis-independent-pr-review) at 1dab34b (code candidate aaceabf), then APOLLO (apollo-verification) at the same SHA only after PASS; record both with real child execution ids. Merge stays disabled (OD-10/OD-11; PR #81 Class C/mixed).",
+  "objective": "Implement ATH-AC-37 (THEMIS B1 structural remediation: review/verification from a distinct delegated child); confirm B2 tracked-state resolved; run checks; record evidence; checkpoint and persist durable state",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "c26fde289d95a7df35cd32bbd5fde8b1655af05a",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T07:18:19.693475+00:00",
-  "uow_start": "2026-12-09T06:53:19.693475+00:00",
-  "updated_at": "2026-12-09T06:53:32.508911+00:00"
+  "uow_deadline": "2026-12-09T07:31:00+00:00",
+  "uow_start": "2026-12-09T07:06:00+00:00",
+  "updated_at": "2026-12-09T07:12:00+00:00"
 }
