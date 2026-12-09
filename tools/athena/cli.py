@@ -365,9 +365,12 @@ def cmd_observe(args) -> int:
     observability = Observability(config, _clock())
     store = st.StateStore(config)
     current = store.load_current()
-    payload = observability.signals(execution_id=args.execution_id, current=current)
+    # Default the health view to the current execution so a severe event from an
+    # earlier run cannot keep a healthy UoW reported BLOCKED.
+    scope = args.execution_id or (current.execution_id if current is not None else None)
+    payload = observability.signals(execution_id=scope, current=current)
     if args.events:
-        payload["events"] = observability.events(args.execution_id)
+        payload["events"] = observability.events(scope)
     _print(payload)
     return 0
 

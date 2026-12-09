@@ -263,6 +263,33 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(payload["delegation"]["parent_execution_id"], owner)
 
+    def test_observe_defaults_health_to_current_execution(self):
+        _, current = self.run_cli("begin", "--objective", "current")
+        execution_id = current["execution_id"]
+        events_path = self.state / "observability" / "EVENTS.jsonl"
+        events_path.parent.mkdir(parents=True, exist_ok=True)
+        rows = [
+            {
+                "event": "UOW_BLOCKED",
+                "at": datetime.now(timezone.utc).isoformat(),
+                "execution_id": "E_HISTORICAL",
+                "reason": "earlier run",
+            },
+            {
+                "event": "RUN_STARTED",
+                "at": datetime.now(timezone.utc).isoformat(),
+                "execution_id": execution_id,
+            },
+        ]
+        with events_path.open("a") as handle:
+            for row in rows:
+                handle.write(json.dumps(row) + "\n")
+        code, payload = self.run_cli("observe")
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["execution_id"], execution_id)
+        self.assertEqual(payload["health"], "OK")
+        self.assertNotIn("UOW_BLOCKED", payload["severe_events"])
+
 
 if __name__ == "__main__":
     unittest.main()
