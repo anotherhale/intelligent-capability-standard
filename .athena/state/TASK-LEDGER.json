@@ -2106,30 +2106,90 @@
       "acceptance_criteria": [
         "athena run --budget 0 exits non-zero with a structured error and a regression test asserts it"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 1,
+      "attempts": 2,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "athena run --budget 0 exits non-zero with a structured error and a regression test asserts it"
+      ],
       "created_at": "2026-12-09T07:37:49.876298+00:00",
       "dependencies": [],
       "description": "N6: run --budget 0 raises an uncaught ValueError traceback instead of a structured CLI error",
       "evidence": [
-        "implemented in 8b564f8: run --budget 0 now raises ConfigError (exit 2); regression test test_run_rejects_non_positive_budget_with_structured_error; 198 tests pass"
+        "implemented in 8b564f8: run --budget 0 now raises ConfigError (exit 2); regression test test_run_rejects_non_positive_budget_with_structured_error; 198 tests pass",
+        ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md",
+        ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md"
       ],
-      "last_execution_id": "ATHENA-ICS-20261209T0838Z-eb62fd",
-      "next_action": "independent THEMIS review + APOLLO verification at 8b564f8f0b28fe39afe3d2844c4229e5f143ca97 (implementer cannot self-attest)",
+      "last_execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
       "reopenings": [],
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "evidence": [
+            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:08:51.268404+00:00",
+          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "evidence": [
+            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:19.712278+00:00",
+          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVED"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-40",
-      "updated_at": "2026-12-09T08:38:23.479954+00:00",
-      "verifications": []
+      "updated_at": "2026-12-09T09:09:42.349831+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "completed_criteria": [],
+          "evidence": [
+            ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:28.157587+00:00",
+          "verdict": "PASS",
+          "verified_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "verifier_execution_id": "5dc1ec34-297f-471f-bc31-4d3a8680b88f",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "completed_criteria": [
+            "athena run --budget 0 exits non-zero with a structured error and a regression test asserts it"
+          ],
+          "evidence": [
+            ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:42.216346+00:00",
+          "verdict": "PASS",
+          "verified_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "verifier_execution_id": "5dc1ec34-297f-471f-bc31-4d3a8680b88f",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -2213,31 +2273,258 @@
       "acceptance_criteria": [
         "interruption_recovery experiment records review/verification with a distinct child id and a regression test asserts the gate applies"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 1,
+      "attempts": 2,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "interruption_recovery experiment records review/verification with a distinct child id and a regression test asserts the gate applies"
+      ],
       "created_at": "2026-12-09T07:37:08.743220+00:00",
       "dependencies": [],
       "description": "N1: recovery experiment records review/verification with the orchestrator execution id, bypassing the distinct-child gate; model the real invariant",
       "evidence": [
-        "implemented in 8b564f8: recovery experiment seeds distinct THEMIS/APOLLO child delegations and drives gated record_review/record_verification/complete_task; negative gate check added; 198 tests pass"
+        "implemented in 8b564f8: recovery experiment seeds distinct THEMIS/APOLLO child delegations and drives gated record_review/record_verification/complete_task; negative gate check added; 198 tests pass",
+        ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md",
+        ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md"
       ],
-      "last_execution_id": "ATHENA-ICS-20261209T0838Z-eb62fd",
-      "next_action": "independent THEMIS review + APOLLO verification at 8b564f8f0b28fe39afe3d2844c4229e5f143ca97 (implementer cannot self-attest)",
+      "last_execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
       "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "evidence": [
+            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:08:51.331793+00:00",
+          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE"
+        },
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "evidence": [
+            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:19.781152+00:00",
+          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVED"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-42",
+      "updated_at": "2026-12-09T09:09:42.415987+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "completed_criteria": [],
+          "evidence": [
+            ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:28.228878+00:00",
+          "verdict": "PASS",
+          "verified_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "verifier_execution_id": "5dc1ec34-297f-471f-bc31-4d3a8680b88f",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "completed_criteria": [
+            "interruption_recovery experiment records review/verification with a distinct child id and a regression test asserts the gate applies"
+          ],
+          "evidence": [
+            ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:42.282571+00:00",
+          "verdict": "PASS",
+          "verified_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "verifier_execution_id": "5dc1ec34-297f-471f-bc31-4d3a8680b88f",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict recorded at exact SHA 8b564f8"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "author_skill": "themis-independent-pr-review",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T09:06:32.875486+00:00",
+      "dependencies": [],
+      "description": "Independent THEMIS review of ATHENA engine at 8b564f8",
+      "evidence": [
+        ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+      "next_action": "THEMIS: 9/9 PASS, no blockers, APPROVE; 4 LOW non-blocking findings",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 3,
+      "reopenings": [],
       "reviews": [],
       "status": "AWAITING_REVIEW",
-      "task_id": "ATH-AC-42",
-      "updated_at": "2026-12-09T08:38:23.598560+00:00",
+      "task_id": "ATH-AC-43",
+      "updated_at": "2026-12-09T09:08:51.191237+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "APOLLO verdict recorded at exact SHA 8b564f8"
+      ],
+      "artifact_author_skill": "apollo-verification",
+      "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+      "assigned_skill": "apollo-verification",
+      "attempts": 2,
+      "author_skill": "apollo-verification",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T09:06:35.826932+00:00",
+      "dependencies": [],
+      "description": "Independent APOLLO verification of ATHENA engine at 8b564f8",
+      "evidence": [
+        ".athena/reports/2026-12-09/APOLLO-VERIFY-8b564f8.md",
+        ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+      "next_action": "decide whether apollo-authored artifacts need a second distinct APOLLO child or review-only completion (ATH-AC-45)",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "apollo-verification",
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "evidence": [
+            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:08:51.395207+00:00",
+          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE"
+        },
+        {
+          "artifact_author_skill": "apollo-verification",
+          "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "evidence": [
+            ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+          "recorded_at": "2026-12-09T09:09:19.846961+00:00",
+          "reviewed_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
+          "reviewer_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVED"
+        }
+      ],
+      "status": "PARTIALLY_COMPLETE",
+      "task_id": "ATH-AC-44",
+      "updated_at": "2026-12-09T09:09:55.369704+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "an apollo-authored artifact can reach COMPLETE through a distinct independent verifier or an explicitly reviewed review-only completion rule"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T09:10:07.613044+00:00",
+      "dependencies": [],
+      "description": "Define independent verification path for artifacts authored by apollo-verification",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "propose design options for owner and THEMIS; do not weaken the self-verification gate unilaterally",
+      "objective_alignment": "evidence integrity without weakening independence gates",
+      "origin": "THEMIS-REVIEW-8b564f8 and live ATH-AC-44 block",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-45",
+      "updated_at": "2026-12-09T09:10:07.613533+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "uow gate requires matched delegation task_id and parent_execution_id and compares delegation evidence with the review record; regression test asserts a mismatch is refused"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T09:10:07.652337+00:00",
+      "dependencies": [],
+      "description": "Bind distinct-child review/verification traceability to task, parent execution and evidence",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "implement gate tightening plus tests",
+      "objective_alignment": "evidence integrity",
+      "origin": "THEMIS-REVIEW-8b564f8 finding 1 LOW",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-46",
+      "updated_at": "2026-12-09T09:10:07.652864+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "evidence table cites distinct-child experiment and structured budget error tests; run emits a non-productive status when nothing was dispatched"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T09:10:07.691962+00:00",
+      "dependencies": [],
+      "description": "Refresh ATHENA-ORCHESTRATION evidence table and add idle/no-work run status",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "update docs and run status mapping with tests",
+      "objective_alignment": "documentation accuracy and truthful run reporting",
+      "origin": "THEMIS-REVIEW-8b564f8 findings 2 and 3 LOW",
+      "priority": 3,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-47",
+      "updated_at": "2026-12-09T09:10:07.692443+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T08:38:23.598708+00:00"
+  "updated_at": "2026-12-09T09:10:07.692473+00:00"
 }

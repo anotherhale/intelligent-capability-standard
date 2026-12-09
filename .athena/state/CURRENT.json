@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
-  "execution_id": "ATHENA-ICS-20261209T0838Z-eb62fd",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8a7a4645-e00e-449e-977a-42e6498f23a7/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0838Z-eb62fd.md",
-  "next_recommended_action": "Independent THEMIS review + APOLLO verification of 8b564f8 for ATH-AC-40/42; then complete the two tasks via the gated path",
-  "objective": "Close ATH-AC-40/42 code gaps; push 8b564f8; record evidence pending independent THEMIS/APOLLO",
+  "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/04015507-0e95-42a8-918c-6f279d09f5ee/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0905Z-35b0cb.md",
+  "next_recommended_action": "ATH-AC-45: design independent verification for apollo-authored artifacts; then ATH-AC-46, ATH-AC-47",
+  "objective": "Close PR #81 acceptance gaps: independent THEMIS review + APOLLO verification at 8b564f8; checkpoint durable state; unattended integration disabled",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T09:03:16.478540+00:00",
-  "uow_start": "2026-12-09T08:38:16.478540+00:00",
-  "updated_at": "2026-12-09T08:38:37.790613+00:00"
+  "uow_deadline": "2026-12-09T09:30:55.259350+00:00",
+  "uow_start": "2026-12-09T09:05:55.259350+00:00",
+  "updated_at": "2026-12-09T09:10:30.958627+00:00"
 }

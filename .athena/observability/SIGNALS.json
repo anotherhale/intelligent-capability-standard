@@ -1,20 +1,20 @@
 {
   "budget": {
-    "remaining_seconds": 1394.636
+    "remaining_seconds": 1242.853
   },
-  "execution_id": "ATHENA-ICS-20261209T0732Z-91a685",
-  "generated_at": "2026-12-09T07:34:22.760442+00:00",
+  "execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
+  "generated_at": "2026-12-09T09:10:12.406250+00:00",
   "health": "OK",
   "progress": {
     "delegations": 2,
-    "events": 8,
+    "events": 49,
     "finished": 0,
     "phase_changes": 0
   },
   "severe_events": [],
   "stagnation": {
-    "last_event_at": "2026-12-09T07:34:19.092708+00:00",
-    "seconds_since_last_event": 3.668,
+    "last_event_at": "2026-12-09T09:10:12.329405+00:00",
+    "seconds_since_last_event": 0.077,
     "stagnant": false
   }
 }
