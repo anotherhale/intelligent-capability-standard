@@ -243,10 +243,28 @@ The authoritative record of a decision is the owner's written approval on the li
   6. **Fail-closed behavior:** missing, stale, contradictory, or failed authority/review/verification evidence prevents integration.
   7. **No implied conformance:** merge does not itself establish normative acceptance, capability conformance, certification, or accreditation.
 - **Constitutional constraint:** No autonomous system, agent, implementation, or governance mechanism may unilaterally modify, suspend, reinterpret, or expand the authority, constraints, or constitutional protections governing its own operation. Any such change must be authorized through the applicable independent constitutional governance and amendment process.
-- **Delegation boundary:** Adoption does not create an unnamed blanket merge delegation. The owner may explicitly authorize individual merges. Any standing delegation must separately identify its delegate, scope, limits, duration/review trigger, prerequisites, and revocation mechanism.
+- **Delegation boundary:** D-023 adoption did not itself create standing merge authority. The owner subsequently established the specific bounded standing delegation in OD-11 / D-024. No authority exists beyond that separately recorded scope.
 - **Interoperability and governance impact:** The policy defines implementation-independent authority functions and evidence properties, not named agents, products, AI harnesses, orchestration systems, or mandatory topologies. D-017 applies to governance as well as technical semantics.
 - **Downstream effect:** Open PRs may be integrated only after their change class, authority, independent review, exact-SHA verification, and other applicable prerequisites are confirmed. Previously recorded review evidence is invalidated by changes to the reviewed artifact.
-- **Merge status:** This decision authorizes no specific PR by implication. Each merge requires explicit owner authorization unless covered by a separately recorded standing delegation.
+- **Merge status:** D-023 alone authorizes no specific PR by implication. Eligible Class A and Class B merges may proceed under the separately recorded OD-11 / D-024 delegation after every applicable gate passes. Class C remains excluded.
+
+## OD-11 — Bounded standing delegation for ICS PR integration
+
+- **Status:** DECIDED — bounded standing delegation approved by the project owner on 2026-12-08.
+- **Owner approval:** [ICS #55 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7541867073).
+- **Decision record:** D-024 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Delegate:** OpenHands operating through ATHENA coordination and the designated HERMES integration function.
+- **Repository scope:** Intelligent Capability Standard repository only.
+- **Authorized change classes:**
+  1. **Class A:** Informative and administrative PRs within the repository's existing purpose and accepted governance.
+  2. **Class B:** PRs that faithfully implement substantive normative decisions already explicitly approved by the owner and recorded in `docs/DECISIONS.md`.
+- **Mandatory Class B gates:** The applicable owner-approved decision is recorded; THEMIS independently ACCEPTS the exact candidate SHA; APOLLO independently ACCEPTS verification of that same SHA; applicable tests and repository validation pass; no blocking finding remains; and the change falls within this delegation. Any change to the candidate SHA invalidates prior review and verification.
+- **Class C exclusion:** Constitutional, governance, or authority changes are excluded and require the applicable independent governance/amendment process and separate owner authorization. Mixed-scope PRs inherit the highest class and are excluded if they include Class C scope.
+- **Explicit exclusions:** OH may not make owner decisions, approve new normative semantics, waive dependencies, change branch protections or repository security settings, issue releases or certifications, or delegate, transfer, expand, reinterpret, or self-authorize this authority.
+- **Separation of functions:** The implementation contributor may not serve as the sole THEMIS evaluator, APOLLO verifier, or integration authority for its own change. THEMIS and APOLLO must provide independent, attributable, inspectable evidence; ATHENA coordinates and the designated integration function merges only after all gates pass.
+- **Duration and review:** Effective immediately and continuing until revoked. Mandatory owner review on 2027-01-07 and every 30 days thereafter, with earlier review upon material changes to D-023, repository governance, or the operating model. The owner may revoke or narrow the delegation at any time.
+- **Fail-closed rule:** Missing, stale, contradictory, non-independent, or failed authority, review, verification, test, or validation evidence blocks integration.
+- **Effect:** Eligible Class A and Class B PRs may be merged within this scope without per-PR owner merge approval after all applicable gates pass. Merge does not itself establish normative acceptance, conformance, certification, or accreditation.
 
 ## How a decision is recorded
 
