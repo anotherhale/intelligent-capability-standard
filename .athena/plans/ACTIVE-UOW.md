@@ -7,17 +7,17 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2304Z-51610f` |
+| Execution ID | `ATHENA-ICS-20261209T2310Z-fc272d` |
 | Status | FINISHED |
-| Start | 2026-12-09T23:04:58.068399+00:00 |
-| Deadline | 2026-12-09T23:29:58.068399+00:00 |
-| Objective | Reconcile a0c8744: demonstrate AC1-9 engine behaviour with fresh probes, confirm nine-skill dispatch, record independent-assurance gap; no integration |
+| Start | 2026-12-09T23:10:14.272853+00:00 |
+| Deadline | 2026-12-09T23:35:14.272853+00:00 |
+| Objective | Publish unreleased durable state (f017985 was committed but never pushed); register the ZEUS multi-option/list defect; correct PR #81 status text; keep PR draft and no merge. |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
 | End SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
-| Finish reason | Reconciled a0c8744 with fresh engine probes: nine-skill dispatch 9/9, watchdog clamp/reject, ARGUS signals/resources, live GitHub PR #81 read-back, interruption/recovery experiment passed, authority refusals intact, ZEUS decision guards intact, 246 tests pass. Independent THEMIS/APOLLO at a0c8744 remains unavailable: local delegation backend unreachable. No code changes; no integration. |
+| Finish reason | Reconciled a0c8744: corrected an unpublished durable-state claim (f017985 never pushed), registered ZEUS CLI defect ATH-AC-62, corrected PR #81 status text; no merge, no new assurance evidence |
 
 ## Repository
 
@@ -67,6 +67,9 @@ None.
 - `ATH-AC-59` [AWAITING_REVIEW] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
   - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
   - next: Fresh independent THEMIS review and APOLLO verification at current head
+- `ATH-AC-62` [DISCOVERED] P1 — ZEUS CLI: multi-option requests are unusable and decisions are not listable. (a) 'zeus request --options a,b' stores options as a single element ["a,b"], so 'zeus decide --option a' fails: StateError "selected option 'a' is not one of ['a,b']". Control: single-option request decides correctly (ok True, status DECIDED, selected clamp, confers_integration_authority False). (b) 'zeus list' returns only a summary (total/pending/decided/blocking) with no decision rows, so a decision requested in an earlier UoW cannot be located via CLI; the ID survives only in state/ZEUS-DECISIONS.jsonl and the one-shot request response.
+  - remaining: AC3, AC4
+  - next: Split --options on commas at the CLI boundary (or accept repeatable --options); add decision_id/status/disposition/authority_class rows to 'zeus list'; add unit tests for both.
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -80,7 +83,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 4647, 'workspace_mb': 2, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 4638, 'workspace_mb': 2, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

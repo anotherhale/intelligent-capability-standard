@@ -3208,7 +3208,35 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC3",
+        "AC4"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T23:10:19.567922+00:00",
+      "dependencies": [],
+      "description": "ZEUS CLI: multi-option requests are unusable and decisions are not listable. (a) 'zeus request --options a,b' stores options as a single element [\"a,b\"], so 'zeus decide --option a' fails: StateError \"selected option 'a' is not one of ['a,b']\". Control: single-option request decides correctly (ok True, status DECIDED, selected clamp, confers_integration_authority False). (b) 'zeus list' returns only a summary (total/pending/decided/blocking) with no decision rows, so a decision requested in an earlier UoW cannot be located via CLI; the ID survives only in state/ZEUS-DECISIONS.jsonl and the one-shot request response.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Split --options on commas at the CLI boundary (or accept repeatable --options); add decision_id/status/disposition/authority_class rows to 'zeus list'; add unit tests for both.",
+      "objective_alignment": "AC3 ZEUS integration / AC4 traceable decisions",
+      "origin": "UoW ATHENA-ICS-20261209T2310Z-fc272d reproduction at a0c8744",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-62",
+      "updated_at": "2026-12-09T23:10:19.568579+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T22:35:20.266768+00:00"
+  "updated_at": "2026-12-09T23:10:19.568610+00:00"
 }
