@@ -1,19 +1,32 @@
 {
   "active_delegations": [],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "INDEPENDENT-THEMIS-APOLLO",
+      "type": "process",
+      "state": "OUTSTANDING",
+      "detail": "Independent THEMIS review and APOLLO verification bound to the PR head SHA require distinct delegated child executions; single ATHENA session cannot self-attest."
+    },
+    {
+      "id": "OD-10-REGISTER",
+      "type": "owner_decision",
+      "state": "AWAITING_OWNER",
+      "detail": "OD-10 register table row + scope note say OPEN \u2014 NOT ADOPTED while the OD-10 section body says DECIDED \u2014 OPTION B ADOPTED (D-023). Owner reconciliation needed."
+    }
+  ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
-  "execution_id": "ATHENA-ICS-20261209T1633Z-5d2582",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/24f74b75-33f4-4552-9ee1-78485d44d384/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1633Z-5d2582.md",
-  "next_recommended_action": "Owner+THEMIS decide ATH-AC-45; optional rebase onto main in a future UoW then re-run THEMIS+APOLLO at new SHA; do not merge until Class C-authorizing owner decision",
-  "objective": "ATHENA continuation: reconcile main OD-10/OD-11 governance, re-verify PR #81 AC1-9 live at e0aff53, record final configuration/operational status; no merge; unattended integration disabled",
+  "end_sha": "4457b7eff067552c79fe4b76530fa5cf7023ee09",
+  "execution_id": "ATHENA-ICS-20261209T1650Z-4457b7",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/2ef96b21-1516-4437-af21-d746f4e2c872/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1650Z-4457b7.md",
+  "next_recommended_action": "Spawn distinct THEMIS and APOLLO delegated executions against the PR head SHA and record verdicts with child execution ids; do not merge before an owner Class-C decision.",
+  "objective": "Close remaining PR #81 AC gaps; merge main into branch; re-verify engine; produce THEMIS/APOLLO evidence at exact SHA; record final configuration/status; no merge; unattended integration disabled",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T16:58:58.292406+00:00",
-  "uow_start": "2026-12-09T16:33:58.292406+00:00",
-  "updated_at": "2026-12-09T16:34:28.293630+00:00"
+  "uow_deadline": "2026-12-09T17:27:00+00:00",
+  "uow_start": "2026-12-09T17:02:00+00:00",
+  "updated_at": "2026-12-09T17:08:32.278953+00:00"
 }

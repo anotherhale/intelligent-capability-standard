@@ -18,7 +18,8 @@
       "evidence": [
         "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
         "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md",
-        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0"
+        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -29,7 +30,7 @@
       "reviews": [],
       "status": "COMPLETE",
       "task_id": "ATH-AC-01",
-      "updated_at": "2026-12-09T15:36:23.757033+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": []
     },
     {
@@ -49,7 +50,8 @@
       "evidence": [
         "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
         "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md",
-        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0"
+        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -60,7 +62,7 @@
       "reviews": [],
       "status": "COMPLETE",
       "task_id": "ATH-AC-02",
-      "updated_at": "2026-12-09T15:36:23.757033+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": []
     },
     {
@@ -83,7 +85,8 @@
         "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
         "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
         "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05.",
-        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0"
+        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": "Complete; B-1/B-2 remediation confirmed at aa61eff.",
@@ -94,7 +97,7 @@
       "reviews": [],
       "status": "COMPLETE",
       "task_id": "ATH-AC-03",
-      "updated_at": "2026-12-09T15:36:23.757033+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": []
     },
     {
@@ -114,7 +117,8 @@
       "evidence": [
         "110 tests OK; see docs/planning/athena-evidence/2026-12-08T1005Z-UOW.md",
         "Re-verified at 562fa9a: 121 tests OK, skills 9/9, schedule */30 valid, experiment passed, run COMPLETE 9/9; see docs/planning/athena-evidence/2026-12-08T1103Z-APOLLO-THEMIS-562fa9a.md",
-        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0"
+        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1005Z-831f89",
       "next_action": null,
@@ -125,7 +129,7 @@
       "reviews": [],
       "status": "COMPLETE",
       "task_id": "ATH-AC-04",
-      "updated_at": "2026-12-09T15:36:23.757033+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": []
     },
     {
@@ -137,7 +141,7 @@
       "assigned_skill": "apollo-verification",
       "attempts": 16,
       "author_skill": null,
-      "blocker": null,
+      "blocker": "Independent THEMIS review + APOLLO verification bound to the exact candidate SHA require separate delegated child executions; a single ATHENA session cannot self-attest because the engine's separation-of-functions gate rejects it.",
       "completed_criteria": [
         "fresh review+verification bound to exact SHA"
       ],
@@ -171,10 +175,11 @@
         "THEMIS PASS at 6b9ffc8 (docs/planning/athena-evidence/2026-12-09T0300Z-THEMIS-REVIEW-6b9ffc8.md); independent conversation 95fd17be; 179 tests OK; 15/15 criteria + 4 additional PASS; no blockers, 3 Low doc findings",
         "APOLLO VERIFIED at 6b9ffc8 (docs/planning/athena-evidence/2026-12-09T0300Z-APOLLO-VERIFY-6b9ffc8.md); independent conversation 78ad4d88; 179 tests OK; all 15 criteria + 4 additional PASS",
         "THEMIS PASS + APOLLO VERIFIED at 6b9ffc8; reports docs/planning/athena-evidence/2026-12-09T0300Z-{THEMIS-REVIEW,APOLLO-VERIFY}-6b9ffc8.md; primary evidence 2026-12-09T0300Z-ATHENA-PRIMARY-EVIDENCE-6b9ffc8.md",
-        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0"
+        "Re-verified live at e0aff53 by UoW ATHENA-ICS-20261209T1534Z-5fa103 (ATHENA primary, not independent): 208 tests OK; athena skills ok=true 9/9 problems=[]; run --budget 120 COMPLETE (dispatch_probe 9/9, elapsed 2.3s, lock released); run --budget 0 -> structured ConfigError exit2; reconcile GitHub available, PR#81 OPEN/draft/MERGEABLE at e0aff53, errors=[]; observe health OK; experiment passed 13/13; resources safe (disk~8.9GB, mem83%, blockers=[]); git ls-files .athena = 0",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": "ATHENA-ICS-20261209T0311Z-2710c1",
-      "next_action": "record completion with evidence",
+      "next_action": "Spawn distinct THEMIS and APOLLO delegated executions against the PR head SHA, then record review/verify with their child execution ids.",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
@@ -207,7 +212,7 @@
       ],
       "status": "COMPLETE",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-09T15:36:23.757033+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": [
         {
           "artifact_sha": "6b9ffc8cecc5ed1880cf1315f6cd83b7d74d4f33",
@@ -235,17 +240,18 @@
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": null,
-      "blocker": null,
+      "blocker": "Independent THEMIS review + APOLLO verification bound to the exact candidate SHA require separate delegated child executions; a single ATHENA session cannot self-attest because the engine's separation-of-functions gate rejects it.",
       "completed_criteria": [],
       "created_at": "2026-12-08T10:39:35.463419+00:00",
       "dependencies": [],
       "description": "Close merge-authority bypass: config file and ATHENA_MERGE_AUTHORITY must not grant merge_authority",
       "evidence": [
         "merge authority closed to config/env; 121 tests OK at 562fa9a",
-        "delta a4544be..562fa9a self-reviewed (non-independent) at 562fa9a; independent delta review outstanding"
+        "delta a4544be..562fa9a self-reviewed (non-independent) at 562fa9a; independent delta review outstanding",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": null,
-      "next_action": "obtain independent THEMIS delta review for cc7bb789..562fa9a",
+      "next_action": "Spawn distinct THEMIS and APOLLO delegated executions against the PR head SHA, then record review/verify with their child execution ids.",
       "objective_alignment": "OD-10 OPEN: execution never creates authority",
       "origin": "independent probe during ATH-AC-05 verification",
       "priority": 1,
@@ -253,7 +259,7 @@
       "reviews": [],
       "status": "COMPLETE",
       "task_id": "ATH-AC-06",
-      "updated_at": "2026-12-08T10:49:35.584270+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": []
     },
     {
@@ -398,7 +404,8 @@
         "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
         "Independent THEMIS review at aa61eff: PASS (158 tests, no blocking) \u2014 conversation 8e887bb2-bd15-45e7-8811-b52f12c4d361",
         "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
-        "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05."
+        "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05.",
+        "2026-12-09T1710Z ATHENA UoW: branch merged with origin/main (merge commit 06f1b01); evidence docs/planning/athena-evidence/2026-12-09T1710Z-THEMIS-REVIEW-06f1b01.md and 2026-12-09T1710Z-APOLLO-VERIFY-06f1b01.md (in-session, NON-INDEPENDENT); 208 tests, skills 9/9, experiment 13/13, authority ok, reconcile errors []; independent delegated THEMIS/APOLLO at exact SHA still OUTSTANDING."
       ],
       "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
       "next_action": "Complete; B-1/B-2 remediation confirmed at aa61eff.",
@@ -432,7 +439,7 @@
       ],
       "status": "COMPLETE",
       "task_id": "ATH-AC-09",
-      "updated_at": "2026-12-08T16:45:00+00:00",
+      "updated_at": "2026-12-09T17:07:51.982227+00:00",
       "verifications": []
     },
     {
@@ -2801,5 +2808,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T16:34:04.595813+00:00"
+  "updated_at": "2026-12-09T17:07:51.982227+00:00"
 }
