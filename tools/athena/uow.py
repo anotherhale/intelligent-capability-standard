@@ -500,7 +500,7 @@ class UnitOfWork:
         artifact_author_skill: str | None = None,
     ) -> st.Task:
         task = self.store.tasks.get(task_id)
-        author = artifact_author_skill or task.artifact_author_skill or task.assigned_skill
+        author = st.authoritative_author(task, artifact_author_skill)
         self.authority.assert_independent_review(
             author, reviewer_skill, artifact_sha, reviewed_sha
         )
@@ -563,7 +563,7 @@ class UnitOfWork:
         if not evidence:
             raise StateError("verification evidence is required")
         task = self.store.tasks.get(task_id)
-        author = task.artifact_author_skill or task.assigned_skill
+        author = st.authoritative_author(task)
         if verifier_skill == author:
             raise StateError(
                 f"{verifier_skill} cannot verify its own artifact for {task_id}; "

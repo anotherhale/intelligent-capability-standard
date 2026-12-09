@@ -353,7 +353,9 @@ def cmd_run(args) -> int:
 def cmd_observe(args) -> int:
     config = _config(args)
     observability = Observability(config, _clock())
-    payload = observability.signals(execution_id=args.execution_id)
+    store = st.StateStore(config)
+    current = store.load_current()
+    payload = observability.signals(execution_id=args.execution_id, current=current)
     if args.events:
         payload["events"] = observability.events(args.execution_id)
     _print(payload)

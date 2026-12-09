@@ -42,6 +42,23 @@ class TaskTransitionTests(unittest.TestCase):
         with self.assertRaises(StateError):
             self.store.tasks.upsert(make_task("T1", status=st.READY))
 
+    def test_upsert_preserves_live_task_status_and_evidence(self):
+        review = {"reviewer_skill": "themis-independent-pr-review", "verdict": "PASS"}
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                artifact_sha="a" * 40,
+                reviews=[review],
+            ),
+        )
+        self.store.tasks.upsert(make_task("T1", status=st.READY))
+        saved = self.store.tasks.get("T1")
+        self.assertEqual(saved.status, st.AWAITING_VERIFICATION)
+        self.assertEqual(saved.artifact_sha, "a" * 40)
+        self.assertEqual(saved.reviews, [review])
+
     def test_transition_to_complete_is_rejected_without_durable_evidence(self):
         seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
         with self.assertRaises(StateError):

@@ -423,6 +423,82 @@ class UnitOfWorkTests(unittest.TestCase):
             )
         uow.finish()
 
+    def test_declared_author_cannot_bypass_assignee_independence(self):
+        head = "a" * 40
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                assigned_skill=VERIFY,
+                artifact_sha=head,
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        # A caller-declared author must not let APOLLO review its own task.
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha=head,
+                reviewed_sha=head,
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["forged author"],
+                artifact_author_skill="hephaestus-engineering",
+            )
+        uow.finish()
+
+    def test_themis_assigned_task_cannot_review_itself(self):
+        head = "a" * 40
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                assigned_skill=REVIEW,
+                artifact_sha=head,
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha=head,
+                reviewed_sha=head,
+                reviewer_skill=REVIEW,
+                verdict="PASS",
+                evidence=["forged author"],
+                artifact_author_skill="hephaestus-engineering",
+            )
+        uow.finish()
+
+    def test_legacy_forged_author_cannot_unlock_verification(self):
+        head = "a" * 40
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                assigned_skill=VERIFY,
+                artifact_sha=head,
+                artifact_author_skill="hephaestus-engineering",
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1",
+                artifact_sha=head,
+                verified_sha=head,
+                verifier_skill=VERIFY,
+                verdict="PASS",
+                evidence=["self verification"],
+            )
+        uow.finish()
+
     def test_sibling_delegations_record_independently(self):
         seed_tasks(self.store, make_task("T1", status=st.READY))
         uow = make_uow(self.config, self.clock)

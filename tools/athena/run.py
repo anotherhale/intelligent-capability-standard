@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from . import state as st
 from .clock import SystemClock
-from .config import PANTHEON_SKILLS
 from .delegation import DelegationContract
 from .errors import AthenaError, DeadlineExceeded
 from .observability import Observability
@@ -40,7 +39,7 @@ class RunController:
         """Validate a dispatch contract for every required skill, without persisting."""
         roster = set(self.config.required_skills)
         results: list[dict] = []
-        for skill in PANTHEON_SKILLS:
+        for skill in self.config.required_skills:
             contract = DelegationContract(
                 task_id=f"probe::{skill}",
                 skill=skill,

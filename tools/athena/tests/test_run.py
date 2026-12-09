@@ -328,4 +328,3 @@ class RunTests(unittest.TestCase):
         self.assertIn(
             "STATE_CORRUPT", [event["event"] for event in self.store.history()]
         )
-

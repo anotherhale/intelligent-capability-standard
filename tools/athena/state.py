@@ -130,6 +130,21 @@ def parse_time(value: str) -> datetime:
 PASS_VERDICTS = {"PASS", "APPROVED", "VERIFIED"}
 
 
+def authoritative_author(task: "Task", declared: str | None = None) -> str:
+    """Return the artifact author the independence gate must use.
+
+    The author is not caller-selectable. A declared author must match the
+    task's assigned skill, so declaring a different author cannot turn a
+    self-review or self-verification into an independent one.
+    """
+    if declared and declared != task.assigned_skill:
+        raise StateError(
+            f"declared artifact author {declared!r} does not match the task's "
+            f"assigned skill {task.assigned_skill!r}; the author is not caller-selectable"
+        )
+    return task.assigned_skill
+
+
 def _assert_completion_evidence(
     task: "Task", artifact_sha: str | None, evidence: dict[str, Any] | None
 ) -> None:
@@ -159,7 +174,11 @@ def _assert_completion_evidence(
         raise StateError("the recorded review did not pass")
     if str(verification.get("verdict", "")).upper() not in PASS_VERDICTS:
         raise StateError("the recorded verification did not pass")
-    author = task.artifact_author_skill or task.assigned_skill
+    author = task.assigned_skill
+    if task.artifact_author_skill and task.artifact_author_skill != author:
+        raise StateError(
+            "the recorded artifact author does not match the task's assigned skill"
+        )
     if review.get("reviewer_skill") == author:
         raise StateError("the reviewer must be independent of the artifact author")
     if review.get("reviewer_skill") != "themis-independent-pr-review":
@@ -350,6 +369,18 @@ class TaskLedger:
                 raise StateError(
                     f"task {task.task_id} is {existing.status} and cannot be reopened"
                 )
+            if existing.status not in TERMINAL_STATUSES:
+                # Re-adding a live task is an edit, not a reset: keep its
+                # lifecycle position and append-only evidence.
+                task.status = existing.status
+                task.artifact_sha = existing.artifact_sha
+                task.artifact_author_skill = existing.artifact_author_skill
+                task.reviews = existing.reviews
+                task.verifications = existing.verifications
+                task.completed_criteria = existing.completed_criteria
+                task.attempts = existing.attempts
+                task.last_execution_id = existing.last_execution_id
+                task.blocker = existing.blocker
         task.updated_at = _utc_iso()
         tasks[task.task_id] = task
         self.save(tasks)
