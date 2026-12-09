@@ -7,35 +7,32 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T1110Z-f465ce` |
+| Execution ID | `ATHENA-ICS-20261209T1135Z-6fa83a` |
 | Status | FINISHED |
-| Start | 2026-12-09T11:10:04.665813+00:00 |
-| Deadline | 2026-12-09T11:35:04.665813+00:00 |
-| Objective | Record independent THEMIS review + APOLLO verification at fea32ee for ATH-AC-46/47/48; complete tasks; persist state |
+| Start | 2026-12-09T11:35:13.503368+00:00 |
+| Deadline | 2026-12-09T12:00:13.503368+00:00 |
+| Objective | ATH-AC-49: scope assurance delegation, require assurance evidence, add negative-budget test; then independent THEMIS review + APOLLO verification at the candidate SHA |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `fea32ee5e7101ec7683cfd2c66f0f7c9c034b952` |
-| End SHA | `fea32ee5e7101ec7683cfd2c66f0f7c9c034b952` |
-| Finish reason | Completed ATH-AC-46/47/48 assurance at fea32ee with independent THEMIS review and APOLLO verification; captured residual findings as ATH-AC-49; persisted durable state |
+| Start SHA | `9226c00109990be615d525994166d948bc23ff9f` |
+| End SHA | `9226c00109990be615d525994166d948bc23ff9f` |
+| Finish reason | ATH-AC-49 implemented and committed at 9226c00; THEMIS/APOLLO dispatched to isolated worktrees but no verdict received inside the UoW |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23e6f4df-a27e-4cfa-b03a-e29e6d9c4840/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/902f2a3b-1498-4fd7-bf81-74d2a4ffaef6/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `fea32ee5e7101ec7683cfd2c66f0f7c9c034b952`
+- HEAD: `9226c00109990be615d525994166d948bc23ff9f`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-48 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-48 | apollo-verification | SUCCEEDED | True |
-| ATH-AC-46 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-46 | apollo-verification | SUCCEEDED | True |
-| ATH-AC-47 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-47 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-49 | hephaestus-engineering | SUCCEEDED | False |
+| ATH-AC-49 | themis-independent-pr-review | PENDING | False |
+| ATH-AC-49 | apollo-verification | PENDING | False |
 
 ## Unfinished work
 
@@ -49,16 +46,16 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: await owner adoption of OD-10; integration stays disabled
   - blocker: {'detail': 'unattended integration cannot be enabled without an adopted owner decision granting merge authority', 'id': 'OD-10', 'state': 'OPEN_NOT_ADOPTED', 'type': 'owner_decision'}
-- `ATH-AC-49` [DISCOVERED] P2 — Residual findings from the 2026-12-09 assurance pass at fea32ee (reports in .athena/reports/2026-12-09/). (1) THEMIS LOW: structured-budget-error test exercises only --budget 0, not a negative value; add a negative-budget case to lock run.py budget validation. (2) THEMIS LOW: ASSURANCE_SKILLS is treated blanketly, so an assurance skill could attach to a DISCOVERED task with no artifact; scope it to tasks already IN_PROGRESS/AWAITING_REVIEW or guard by artifact_sha. (3) THEMIS LOW: evidence-overlap binding is conditional on the delegation carrying evidence; consider requiring delegation evidence for assurance skills. (4) Decision recorded: a run budget larger than the harness budget is NOT required to be rejected (guide row 4 requires only a positive budget, the 25-minute config cap, and default budget == harness budget). APOLLO run #1's sole FAIL was a mis-specified non-requirement, not a defect; over-harness budgets remain permitted.
+- `ATH-AC-49` [AWAITING_REVIEW] P2 — Residual findings from the 2026-12-09 assurance pass at fea32ee (reports in .athena/reports/2026-12-09/). (1) THEMIS LOW: structured-budget-error test exercises only --budget 0, not a negative value; add a negative-budget case to lock run.py budget validation. (2) THEMIS LOW: ASSURANCE_SKILLS is treated blanketly, so an assurance skill could attach to a DISCOVERED task with no artifact; scope it to tasks already IN_PROGRESS/AWAITING_REVIEW or guard by artifact_sha. (3) THEMIS LOW: evidence-overlap binding is conditional on the delegation carrying evidence; consider requiring delegation evidence for assurance skills. (4) Decision recorded: a run budget larger than the harness budget is NOT required to be rejected (guide row 4 requires only a positive budget, the 25-minute config cap, and default budget == harness budget). APOLLO run #1's sole FAIL was a mis-specified non-requirement, not a defect; over-harness budgets remain permitted.
   - remaining: Each finding is either implemented with a regression test or explicitly documented as a declined change with rationale
-  - next: Triage findings (1)-(3); implement in a bounded hephaestus task; keep (4) as a documented decision
+  - next: delegation.py: assurance delegation refused unless task status in (IN_PROGRESS, DELEGATED, AWAITING_REVIEW, AWAITING_VERIFICATION, PARTIALLY_COMPLETE); assurance SUCCEEDED result requires non-empty evidence; negative-budget test added
 - `ATH-AC-43` [PARTIALLY_COMPLETE] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: covered by ATH-AC-45: define review-only completion for review artifacts
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 10876, 'workspace_mb': 1, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 10479, 'workspace_mb': 1, 'memory_percent': 78, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

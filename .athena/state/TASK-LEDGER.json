@@ -2648,28 +2648,31 @@
         "Each finding is either implemented with a regression test or explicitly documented as a declined change with rationale"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "9226c00109990be615d525994166d948bc23ff9f",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T11:17:13.093127+00:00",
       "dependencies": [],
       "description": "Residual findings from the 2026-12-09 assurance pass at fea32ee (reports in .athena/reports/2026-12-09/). (1) THEMIS LOW: structured-budget-error test exercises only --budget 0, not a negative value; add a negative-budget case to lock run.py budget validation. (2) THEMIS LOW: ASSURANCE_SKILLS is treated blanketly, so an assurance skill could attach to a DISCOVERED task with no artifact; scope it to tasks already IN_PROGRESS/AWAITING_REVIEW or guard by artifact_sha. (3) THEMIS LOW: evidence-overlap binding is conditional on the delegation carrying evidence; consider requiring delegation evidence for assurance skills. (4) Decision recorded: a run budget larger than the harness budget is NOT required to be rejected (guide row 4 requires only a positive budget, the 25-minute config cap, and default budget == harness budget). APOLLO run #1's sole FAIL was a mis-specified non-requirement, not a defect; over-harness budgets remain permitted.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Triage findings (1)-(3); implement in a bounded hephaestus task; keep (4) as a documented decision",
+      "evidence": [
+        "triage accepted 2026-12-09: three LOW findings actionable in tools/athena",
+        "PYTHONPATH=tools python -m unittest discover -s tools/athena/tests -t tools -> Ran 208 tests, OK"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T1135Z-6fa83a",
+      "next_action": "delegation.py: assurance delegation refused unless task status in (IN_PROGRESS, DELEGATED, AWAITING_REVIEW, AWAITING_VERIFICATION, PARTIALLY_COMPLETE); assurance SUCCEEDED result requires non-empty evidence; negative-budget test added",
       "objective_alignment": "",
       "origin": "assurance-pass-2026-12-09",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-49",
-      "updated_at": "2026-12-09T11:17:13.093626+00:00",
+      "updated_at": "2026-12-09T11:35:36.735855+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T11:17:13.093656+00:00"
+  "updated_at": "2026-12-09T11:35:36.735879+00:00"
 }

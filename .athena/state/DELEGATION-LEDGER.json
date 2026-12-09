@@ -579,8 +579,54 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-47"
+    },
+    {
+      "child_execution_id": "heph-ac49",
+      "deadline": "2026-12-09T11:50:00Z",
+      "delegated_at": "2026-12-09T11:35:33.604722+00:00",
+      "deliverable_refs": [
+        "commit 9226c00"
+      ],
+      "evidence": [
+        "PYTHONPATH=tools python -m unittest discover -s tools/athena/tests -t tools -> Ran 208 tests, OK"
+      ],
+      "incorporated": false,
+      "notes": "delegation.py: assurance delegation refused unless task status in (IN_PROGRESS, DELEGATED, AWAITING_REVIEW, AWAITING_VERIFICATION, PARTIALLY_COMPLETE); assurance SUCCEEDED result requires non-empty evidence; negative-budget test added",
+      "objective": "Implement residual assurance findings (1)-(3): negative-budget regression test, scope ASSURANCE_SKILLS to started tasks, require evidence for SUCCEEDED assurance results",
+      "parent_execution_id": "ATHENA-ICS-20261209T1135Z-6fa83a",
+      "result_status": "SUCCEEDED",
+      "skill": "hephaestus-engineering",
+      "task_id": "ATH-AC-49"
+    },
+    {
+      "child_execution_id": "themis-ac49",
+      "deadline": "2026-12-09T11:58:00Z",
+      "delegated_at": "2026-12-09T11:35:42.142541+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Adversarially review commit 9226c00 against ATH-AC-49 findings (1)-(3) and PR #81 acceptance criteria",
+      "parent_execution_id": "ATHENA-ICS-20261209T1135Z-6fa83a",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-49"
+    },
+    {
+      "child_execution_id": "apollo-ac49",
+      "deadline": "2026-12-09T11:58:00Z",
+      "delegated_at": "2026-12-09T11:35:42.186172+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independently verify commit 9226c00: run the ATHENA suite and confirm the three findings are covered by passing regression tests",
+      "parent_execution_id": "ATHENA-ICS-20261209T1135Z-6fa83a",
+      "result_status": "PENDING",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-49"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T11:16:34.762618+00:00"
+  "updated_at": "2026-12-09T11:35:42.187221+00:00"
 }
