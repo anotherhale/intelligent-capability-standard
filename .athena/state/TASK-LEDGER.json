@@ -2107,26 +2107,28 @@
         "athena run --budget 0 exits non-zero with a structured error and a regression test asserts it"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T07:37:49.876298+00:00",
       "dependencies": [],
       "description": "N6: run --budget 0 raises an uncaught ValueError traceback instead of a structured CLI error",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": null,
+      "evidence": [
+        "implemented in 8b564f8: run --budget 0 now raises ConfigError (exit 2); regression test test_run_rejects_non_positive_budget_with_structured_error; 198 tests pass"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T0838Z-eb62fd",
+      "next_action": "independent THEMIS review + APOLLO verification at 8b564f8f0b28fe39afe3d2844c4229e5f143ca97 (implementer cannot self-attest)",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-40",
-      "updated_at": "2026-12-09T07:37:49.876785+00:00",
+      "updated_at": "2026-12-09T08:38:23.479954+00:00",
       "verifications": []
     },
     {
@@ -2212,28 +2214,30 @@
         "interruption_recovery experiment records review/verification with a distinct child id and a regression test asserts the gate applies"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T07:37:08.743220+00:00",
       "dependencies": [],
       "description": "N1: recovery experiment records review/verification with the orchestrator execution id, bypassing the distinct-child gate; model the real invariant",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": null,
+      "evidence": [
+        "implemented in 8b564f8: recovery experiment seeds distinct THEMIS/APOLLO child delegations and drives gated record_review/record_verification/complete_task; negative gate check added; 198 tests pass"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T0838Z-eb62fd",
+      "next_action": "independent THEMIS review + APOLLO verification at 8b564f8f0b28fe39afe3d2844c4229e5f143ca97 (implementer cannot self-attest)",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-42",
-      "updated_at": "2026-12-09T07:37:08.743757+00:00",
+      "updated_at": "2026-12-09T08:38:23.598560+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T08:07:07.084575+00:00"
+  "updated_at": "2026-12-09T08:38:23.598708+00:00"
 }
