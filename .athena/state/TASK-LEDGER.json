@@ -2881,26 +2881,28 @@
         "Regression test proves PENDING blocks dispatch"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "efc17ac03c11fd7a25e063eeea1795d056c88e0f",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T19:14:37.677597+00:00",
       "dependencies": [],
       "description": "Gate task eligibility and completion on a PENDING ZEUS adjudication so work cannot be dispatched while a decision is open (THEMIS blocking #2)",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Implement pending-adjudication eligibility gate and test",
+      "evidence": [
+        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T1937Z-514f2c",
+      "next_action": "independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f, recorded on ATH-AC-56",
       "objective_alignment": "AC4 ZEUS adjudication integrated into lifecycle",
       "origin": "ZEUS ZEUS-20261209T1914Z-2adfa8",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-53",
-      "updated_at": "2026-12-09T19:14:37.678184+00:00",
+      "updated_at": "2026-12-09T19:37:31.231406+00:00",
       "verifications": []
     },
     {
@@ -2909,26 +2911,28 @@
         "Test count matches suite"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "efc17ac03c11fd7a25e063eeea1795d056c88e0f",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T19:14:37.715976+00:00",
       "dependencies": [],
       "description": "Correct ATHENA-ORCHESTRATION.md disposition semantics (REVISE/DEFER are stopping in code) and stale 208 to 228 test count (THEMIS non-blocking findings)",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Fix docs wording and count",
+      "evidence": [
+        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T1937Z-514f2c",
+      "next_action": "independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f, recorded on ATH-AC-56",
       "objective_alignment": "AC4 documentation accuracy",
       "origin": "ZEUS ZEUS-20261209T1914Z-2adfa8",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-54",
-      "updated_at": "2026-12-09T19:14:37.716615+00:00",
+      "updated_at": "2026-12-09T19:37:31.306220+00:00",
       "verifications": []
     },
     {
@@ -2937,28 +2941,94 @@
         "athena review/verify recorded against artifact-owning task"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "efc17ac03c11fd7a25e063eeea1795d056c88e0f",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T19:14:37.754266+00:00",
       "dependencies": [],
       "description": "Register the ZEUS-integration artifact task for dfd863d and commit exact-SHA THEMIS+APOLLO evidence under docs/planning/athena-evidence so evidence binds the reviewed SHA (THEMIS blocking #1)",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Create artifact task, commit evidence, re-review at new SHA",
+      "evidence": [
+        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T1937Z-514f2c",
+      "next_action": "independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f, recorded on ATH-AC-56",
       "objective_alignment": "AC9 exact-SHA evidence",
       "origin": "ZEUS ZEUS-20261209T1914Z-2adfa8",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-55",
-      "updated_at": "2026-12-09T19:14:37.754820+00:00",
+      "updated_at": "2026-12-09T19:37:31.383778+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "independent THEMIS review recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f",
+        "independent APOLLO verification recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "efc17ac03c11fd7a25e063eeea1795d056c88e0f",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-09T19:37:37.973776+00:00",
+      "dependencies": [],
+      "description": "Artifact task for PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f: ATH-AC-53/54/55 remediation plus dfd863d assurance evidence. Holds the exact-SHA THEMIS review and APOLLO verification for this artifact.",
+      "evidence": [
+        "remediation + evidence committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T1937Z-514f2c",
+      "next_action": "fresh independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f",
+      "objective_alignment": "Objective 10: close acceptance-criteria gaps with exact-SHA assurance evidence",
+      "origin": "ZEUS-20261209T1914Z-2adfa8 REVISE remediation",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-56",
+      "updated_at": "2026-12-09T19:37:47.659312+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f on ATH-AC-56",
+        "APOLLO verdict recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f on ATH-AC-56"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "athena-coordination",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": {
+        "reason": "unspecified"
+      },
+      "completed_criteria": [],
+      "created_at": "2026-12-09T19:37:47.697506+00:00",
+      "dependencies": [
+        "ATH-AC-56"
+      ],
+      "description": "Obtain fresh independent THEMIS review and APOLLO verification of PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f via distinct delegated children, and record both on ATH-AC-56. Blocked in this UoW: local agent backend (localhost:8001) unreachable, so no child could be spawned.",
+      "evidence": [
+        "no child could be spawned: local agent backend localhost:8001 unreachable (curl exit 7)"
+      ],
+      "last_execution_id": null,
+      "next_action": "when backend reachable: spawn distinct THEMIS and APOLLO children at efc17ac and record verdicts on ATH-AC-56",
+      "objective_alignment": "Objective 10/11: exact-SHA assurance for the post-remediation artifact",
+      "origin": "ZEUS-20261209T1914Z-2adfa8 conditions",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "BLOCKED",
+      "task_id": "ATH-AC-57",
+      "updated_at": "2026-12-09T19:38:10.096780+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T19:14:51.616223+00:00"
+  "updated_at": "2026-12-09T19:38:10.096943+00:00"
 }
