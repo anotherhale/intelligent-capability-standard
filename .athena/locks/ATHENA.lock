@@ -1,13 +1,13 @@
 {
-  "acquired_at": "2026-12-09T05:34:00.206791+00:00",
-  "execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
-  "heartbeat_at": "2026-12-09T05:34:00.206791+00:00",
+  "acquired_at": "2026-12-09T06:12:11.809214+00:00",
+  "execution_id": "ATHENA-ICS-20261209T0612Z-7cd4fa",
+  "heartbeat_at": "2026-12-09T06:12:11.809214+00:00",
   "hostname": "Andrews-Mac-mini.local",
-  "lease_expires_at": "2026-12-09T06:04:00.206791+00:00",
+  "lease_expires_at": "2026-12-09T06:42:11.809214+00:00",
   "lease_seconds": 1800,
-  "pid": 52409,
+  "pid": 2467,
   "release_reason": "finish released the lease",
-  "released_at": "2026-12-09T05:39:39.158523+00:00",
-  "slot": "2026-12-09T05:30Z",
+  "released_at": "2026-12-09T06:12:18.516760+00:00",
+  "slot": "2026-12-09T06:00Z",
   "status": "RELEASED"
 }
