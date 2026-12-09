@@ -605,10 +605,10 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "expired at finish: deadline passed before a result was collected",
       "objective": "Adversarially review commit 9226c00 against ATH-AC-49 findings (1)-(3) and PR #81 acceptance criteria",
       "parent_execution_id": "ATHENA-ICS-20261209T1135Z-6fa83a",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-49"
     },
@@ -619,14 +619,50 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "expired at finish: deadline passed before a result was collected",
       "objective": "Independently verify commit 9226c00: run the ATHENA suite and confirm the three findings are covered by passing regression tests",
       "parent_execution_id": "ATHENA-ICS-20261209T1135Z-6fa83a",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-49"
+    },
+    {
+      "child_execution_id": "0bf3f1d2-bfea-4f47-9225-de7d2d598d78",
+      "deadline": "2026-12-09T12:23:00Z",
+      "delegated_at": "2026-12-09T12:06:46.945979+00:00",
+      "deliverable_refs": [
+        "THEMIS adversarial review report (themis-final.md)"
+      ],
+      "evidence": [
+        "THEMIS verdict PASS at 9226c00; 208 tests pass exit 0; all 8 acceptance criteria met; governance gates intact (distinct-child review/verify, SHA binding, merge disabled); residual risk R1 (assurance gate status-based not artifact-based) noted non-blocking"
+      ],
+      "incorporated": true,
+      "notes": "Independent read-only review by distinct child conversation",
+      "objective": "Adversarially review 9226c00 for the three ATH-AC-49 findings and the PR #81 acceptance-criteria set; return PASS or REQUEST_CHANGES with file:line evidence",
+      "parent_execution_id": "ATHENA-ICS-20261209T1204Z-6af7e8",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-49"
+    },
+    {
+      "child_execution_id": "978d7a01-12b7-4f15-b540-564ea3e85ada",
+      "deadline": "2026-12-09T12:23:00Z",
+      "delegated_at": "2026-12-09T12:06:46.985423+00:00",
+      "deliverable_refs": [
+        "APOLLO verification report (apollo-final.md)"
+      ],
+      "evidence": [
+        "APOLLO verdict PASS at 9226c00; findings (1)-(3) each covered by passing regression tests (test_cli.py:119/125, test_delegation.py:152/170) exit 0; full suite green exit 0"
+      ],
+      "incorporated": true,
+      "notes": "Independent verification by distinct child conversation",
+      "objective": "Independently verify 9226c00: the three ATH-AC-49 findings are covered by passing regression tests and the full suite is green",
+      "parent_execution_id": "ATHENA-ICS-20261209T1204Z-6af7e8",
+      "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-49"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T11:35:42.187221+00:00"
+  "updated_at": "2026-12-09T12:12:43.513148+00:00"
 }
