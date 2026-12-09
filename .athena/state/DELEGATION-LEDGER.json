@@ -711,8 +711,22 @@
       "result_status": "FAILED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-44"
+    },
+    {
+      "child_execution_id": null,
+      "deadline": "2026-12-09T16:28:08.607312+00:00",
+      "delegated_at": "2026-12-09T16:03:11.096913+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.",
+      "objective": "Independent THEMIS review of ATHENA engine at 8b564f8 (artifact e0aff53818945c4fcd21cb977e9662bd2224b645)",
+      "parent_execution_id": "ATHENA-ICS-20261209T1603Z-b6c8d8",
+      "result_status": "FAILED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-43"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T15:34:31.205693+00:00"
+  "updated_at": "2026-12-09T16:03:29.536095+00:00"
 }

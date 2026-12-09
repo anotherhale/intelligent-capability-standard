@@ -2375,9 +2375,13 @@
       "artifact_author_skill": null,
       "artifact_sha": "8b564f8f0b28fe39afe3d2844c4229e5f143ca97",
       "assigned_skill": "themis-independent-pr-review",
-      "attempts": 1,
+      "attempts": 2,
       "author_skill": "themis-independent-pr-review",
-      "blocker": null,
+      "blocker": {
+        "attempts": 2,
+        "reason": "Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.",
+        "since": "2026-12-09T16:03:29.537460+00:00"
+      },
       "completed_criteria": [
         "THEMIS verdict recorded at exact SHA 8b564f8"
       ],
@@ -2387,16 +2391,16 @@
       "evidence": [
         ".athena/reports/2026-12-09/THEMIS-REVIEW-8b564f8.md"
       ],
-      "last_execution_id": "ATHENA-ICS-20261209T0905Z-35b0cb",
-      "next_action": "Gated by ATH-AC-45; substance held as evidence on implementation tasks",
+      "last_execution_id": "ATHENA-ICS-20261209T1603Z-b6c8d8",
+      "next_action": "Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.",
       "objective_alignment": "",
       "origin": "",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "PARTIALLY_COMPLETE",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-43",
-      "updated_at": "2026-12-09T14:36:58.141855+00:00",
+      "updated_at": "2026-12-09T16:03:29.537825+00:00",
       "verifications": []
     },
     {
@@ -2797,5 +2801,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T15:36:23.757033+00:00"
+  "updated_at": "2026-12-09T16:03:29.537849+00:00"
 }
