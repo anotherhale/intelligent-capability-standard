@@ -1,0 +1,23 @@
+{
+  "budget": {
+    "remaining_seconds": 1448.565
+  },
+  "execution_id": "ATHENA-ICS-20261209T0332Z-131b1d",
+  "generated_at": "2026-12-09T03:33:29.330262+00:00",
+  "health": "BLOCKED",
+  "progress": {
+    "delegations": 0,
+    "events": 7,
+    "finished": 1,
+    "phase_changes": 0
+  },
+  "severe_events": [
+    "RUN_DEADLINE_EXCEEDED",
+    "RUN_DEADLINE_EXCEEDED"
+  ],
+  "stagnation": {
+    "last_event_at": "2026-12-09T03:32:40.162348+00:00",
+    "seconds_since_last_event": 49.168,
+    "stagnant": false
+  }
+}
