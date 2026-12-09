@@ -825,8 +825,24 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-60"
+    },
+    {
+      "child_execution_id": "HEPH-ATH-AC-61-2132",
+      "deadline": "2026-12-09T21:50:00+00:00",
+      "delegated_at": "2026-12-09T21:32:32.130081+00:00",
+      "deliverable_refs": [
+        "b0e3d332ff8edac5f6d2168145af07a69d4609ee"
+      ],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "HEPHAESTUS delivered b0e3d33: F1/F2/F5/F6 code + tests, docs corrected. Awaiting ATHENA to record the result.",
+      "objective": "Implement THEMIS F1-F6 remediation under ZEUS-20261209T2131Z-db3023",
+      "parent_execution_id": "ATHENA-ICS-20261209T2131Z-641f74",
+      "result_status": "PENDING",
+      "skill": "hephaestus-engineering",
+      "task_id": "ATH-AC-61"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T21:18:58.211077+00:00"
+  "updated_at": "2026-12-09T21:36:10.080988+00:00"
 }

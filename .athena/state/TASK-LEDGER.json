@@ -3148,9 +3148,9 @@
       "artifact_author_skill": null,
       "artifact_sha": null,
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
-      "blocker": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": "independent THEMIS review and APOLLO verification pending at b0e3d332ff8edac5f6d2168145af07a69d4609ee",
       "completed_criteria": [],
       "created_at": "2026-12-09T21:19:48.335423+00:00",
       "dependencies": [
@@ -3158,18 +3158,21 @@
       ],
       "description": "Remediate THEMIS findings at e631514: F1 HIGH assurance-independence claim false (single orchestrator can self-attest THEMIS+APOLLO to COMPLETE) - either harden child-binding or correct docstring uow.py:159 and guide rows 104/127 to the enforced guarantee; F2 MEDIUM escalate_owner loses reclassification/options because decide() reloads from disk (adjudication.py:399-404) - persist mutation and add test for delegated->owner escalation with --options; F3 LOW stale test count 234->241 guide line 3; F4 LOW imprecise gate description guide:189; F5 LOW review/verify not hold-gated uow.py:584,645; F6 LOW held_task_ids O(tasks x decisions) re-reads adjudication.py:441-451",
       "evidence": [],
-      "last_execution_id": null,
-      "next_action": "HEPHAESTUS implement F1-F6 at new head; then fresh THEMIS review and APOLLO verification bound to the new SHA",
+      "last_execution_id": "ATHENA-ICS-20261209T2131Z-641f74",
+      "next_action": "await result from hephaestus-engineering",
+      "notes": [
+        "2026-12-09T21:36:10.080988+00:00: F1-F6 remediated at b0e3d332ff8edac5f6d2168145af07a69d4609ee (246 tests OK); awaiting delegation-result, THEMIS review and APOLLO verification at that SHA"
+      ],
       "objective_alignment": "PR #81 AC1-AC9 assurance integrity",
       "origin": "THEMIS review REQUEST_CHANGES at e631514417807afbfb80b9df14bab71501d2e2de",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "DELEGATED",
       "task_id": "ATH-AC-61",
-      "updated_at": "2026-12-09T21:19:48.335993+00:00",
+      "updated_at": "2026-12-09T21:32:32.131933+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T21:19:48.336023+00:00"
+  "updated_at": "2026-12-09T21:36:10.080988+00:00"
 }
