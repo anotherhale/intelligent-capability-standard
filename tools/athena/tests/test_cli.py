@@ -396,6 +396,59 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["decided"], 1)
         self.assertFalse(payload["summary"]["merge_authority_granted"])
 
+    def test_zeus_comma_separated_options_are_decidable_and_listed(self):
+        skill = self.repo / ".agents" / "skills" / "zeus-adjudication" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text(
+            "---\nname: zeus-adjudication\ndescription: bounded adjudication\n---\n",
+            encoding="utf-8",
+        )
+        code, payload = self.run_cli(
+            "zeus",
+            "request",
+            "--question",
+            "clamp or reject?",
+            "--options",
+            "clamp,reject",
+            "--classification",
+            "routine-implementation",
+            "--execution-id",
+            "ATHENA-E2",
+        )
+        self.assertEqual(code, 0)
+        decision = payload["decision"]
+        self.assertEqual(decision["options"], ["clamp", "reject"])
+        decision_id = decision["decision_id"]
+
+        code, payload = self.run_cli(
+            "zeus",
+            "decide",
+            decision_id,
+            "--disposition",
+            "DECIDE",
+            "--adjudicator",
+            "ZEUS-E2",
+            "--option",
+            "clamp",
+            "--rationale",
+            "clamp preserves the budget contract",
+            "--evidence",
+            "probe",
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["decision"]["selected_option"], "clamp")
+        self.assertFalse(payload["decision"]["confers_integration_authority"])
+
+        code, payload = self.run_cli("zeus", "list")
+        self.assertEqual(code, 0)
+        rows = payload["summary"]["decisions"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["decision_id"], decision_id)
+        self.assertEqual(rows[0]["status"], "DECIDED")
+        self.assertEqual(rows[0]["disposition"], "DECIDE")
+        self.assertEqual(rows[0]["selected_option"], "clamp")
+        self.assertNotIn("records", payload["summary"])
+
     def test_zeus_request_fails_closed_without_the_skill(self):
         code, payload = self.run_cli(
             "zeus", "request", "--question", "which option?", "--options", "a"

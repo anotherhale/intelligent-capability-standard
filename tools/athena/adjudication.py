@@ -132,6 +132,21 @@ class DecisionRecord:
     def to_dict(self) -> dict:
         return asdict(self)
 
+    def row(self) -> dict:
+        """Compact, enumerable view for `zeus list`."""
+        return {
+            "decision_id": self.decision_id,
+            "status": self.status,
+            "disposition": self.disposition,
+            "authority_class": self.authority_class,
+            "classification": self.classification,
+            "task_id": self.task_id,
+            "selected_option": self.selected_option,
+            "artifact_sha": self.artifact_sha,
+            "question": self.question,
+            "created_at": self.created_at,
+        }
+
     @classmethod
     def from_dict(cls, data: dict) -> "DecisionRecord":
         known = {f for f in cls.__dataclass_fields__}  # type: ignore[attr-defined]
@@ -500,6 +515,7 @@ class AdjudicationService:
             ],
             "confers_integration_authority": False,
             "merge_authority_granted": False,
+            "decisions": [r.row() for r in records],
             "records": [r.to_dict() for r in records],
         }
 

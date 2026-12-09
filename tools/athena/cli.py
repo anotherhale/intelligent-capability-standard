@@ -47,6 +47,16 @@ def _print(data: dict) -> None:
     print(json.dumps(data, indent=2, sort_keys=True))
 
 
+def _split_values(values: list[str] | None) -> list[str] | None:
+    """Accept repeated flags and comma-separated values interchangeably."""
+    if values is None:
+        return None
+    out: list[str] = []
+    for value in values:
+        out.extend(part.strip() for part in str(value).split(",") if part.strip())
+    return out
+
+
 def cmd_init(args) -> int:
     config = _config(args)
     config.ensure_dirs()
@@ -467,7 +477,7 @@ def cmd_zeus_request(args) -> int:
         scope=args.scope or [],
         classification=args.classification,
         authority_class=args.authority_class,
-        options=args.options or [],
+        options=_split_values(args.options) or [],
         governing_sources=args.governing_sources or [],
         evidence=args.evidence or [],
         task_id=args.task,
@@ -505,7 +515,7 @@ def cmd_zeus_escalate(args) -> int:
         args.decision_id,
         adjudicator_execution_id=args.adjudicator,
         rationale=args.rationale,
-        options=args.options or [],
+        options=_split_values(args.options) or [],
         recommendation=args.recommendation,
         evidence=args.evidence or [],
         authority_reason=args.authority_reason or "",

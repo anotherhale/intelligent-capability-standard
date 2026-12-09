@@ -141,12 +141,12 @@ python3 -m athena schedule --validate      # validate the cron expression
 python3 -m athena begin --slot 2026-12-07T23:45Z
 python3 -m athena recover --markdown       # recovery brief for this invocation
 python3 -m athena status
-python3 -m athena zeus request --question "..." --options a --options b --evidence ADR-0001
+python3 -m athena zeus request --question "..." --options a,b --evidence ADR-0001
 python3 -m athena zeus decide <decision-id> --disposition DECIDE --adjudicator ZEUS-ADJ-1 \
   --option a --rationale "..." --evidence ADR-0001
 python3 -m athena zeus escalate <decision-id> --adjudicator ZEUS-ADJ-1 \
   --rationale "owner-reserved" --recommendation "await owner authorization"
-python3 -m athena zeus list [decision-id]
+python3 -m athena zeus list [decision-id]   # summary + per-decision rows (--verbose for full records)
 python3 -m athena authority-check --zeus-action merge   # exits 2: outside delegated authority
 python3 -m athena finish --reason "UoW complete" --next-action "review PR #81"
 ```
