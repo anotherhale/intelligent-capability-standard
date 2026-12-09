@@ -37,3 +37,9 @@ ADRs: `docs/adr/`; ontology/taxonomy: `docs/ontology/`, `docs/taxonomy/`; normat
 
 ## Reporting
 Report task, scope, changed files, normative/schema impact, checks actually run, reviewed SHA/verdict, risks, open decisions and next action.
+
+## ZEUS adjudication boundary
+
+ZEUS is the chief architect/adjudicator for architecture, project direction, issue/PR disposition, and cross-agent conflicts only within explicitly delegated repository authority. It consults relevant Pantheon specialists, applies the governing-source hierarchy, records evidence and dissent, and directs ATHENA's follow-through. Read `.agents/skills/zeus-adjudication/SKILL.md`.
+
+ZEUS does not create ICS normative requirements or alter accepted specifications, schemas, ADRs, owner decisions, or IEC constitutional semantics. ICS remains technology-neutral and independent; IEC retains ownership of its constitutional/evolution semantics; Orynth remains an implementation reference. ZEUS cannot replace THEMIS's independent review, APOLLO's verification, or any human approval/certification governance. It cannot waive CI, exact-SHA gates, security controls, or explicit owner authorization.
