@@ -337,8 +337,24 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-05"
+    },
+    {
+      "child_execution_id": null,
+      "deadline": "2026-12-09T03:00:05.753479+00:00",
+      "delegated_at": "2026-12-09T02:35:07.840413+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "Decision brief ATH-AC-25: .athena/ is listed in .gitignore yet 64 state files are force-tracked. Evidence is therefore not reproducible from a clean clone unless a state bundle is exported. Recommendation: keep .athena/ untracked and export a sanitized state bundle per UoW (or adopt a tracked, secret-free state snapshot). This is a policy choice, not an implementation task."
+      ],
+      "incorporated": false,
+      "notes": "decision brief produced; owner must choose tracked-state policy",
+      "objective": "Code and evidence trees not verifiable in a clean checkout (state gitignored) (artifact 3f1fc2d120a3cb026c3034e5a244424a7eda1316)",
+      "parent_execution_id": "ATHENA-ICS-20261209T0235Z-89e51b",
+      "result_status": "PARTIAL",
+      "skill": "athena-coordination",
+      "task_id": "ATH-AC-25"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T17:40:58.325053+00:00"
+  "updated_at": "2026-12-09T02:35:35.905670+00:00"
 }
