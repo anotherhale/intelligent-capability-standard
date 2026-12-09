@@ -225,85 +225,28 @@ The authoritative record of a decision is the owner's written approval on the li
 
 ## OD-10 — Merge authorization for open pull requests
 
-- **Status:** OPEN — **NOT ADOPTED**. The proposal below is for owner consideration only.
-  No standing or automated integration authority is established until the owner explicitly
-  adopts a complete policy and records that approval on #55.
-- **Decision question:** Define whether, when, and under what bounded conditions changes may be
-  integrated into `main`, including the authority source, independent evaluation, verification,
-  evidence requirements, and treatment of different change classes.
-- **Owner-approved constitutional constraint (2026-12-07):** Constitutional authority is
-  permanently outside autonomous execution authority, including if IEC eventually achieves
-  fully autonomous evolution or governance. No autonomous system, agent, implementation, or
-  governance mechanism may unilaterally modify, suspend, reinterpret, or expand the authority,
-  constraints, or constitutional protections governing its own operation. Any such change must
-  be authorized through the applicable independent constitutional governance and amendment
-  process. This is a constitutional boundary accepted by the owner; it does not itself settle
-  the complete constitutional amendment/succession model, adopt the remaining OD-10 policy,
-  create an integration delegation, or authorize any PR merge.
-- **Foundational constraint:** D-017 (Implementation Independence) applies to governance as
-  well as technical semantics. OD-10 therefore defines governance functions and required
-  properties, not named agents, products, AI harnesses, orchestration systems, or mandatory
-  topologies. See [D-017 in the decision record](../DECISIONS.md) and
-  [Foundational Principles](../FOUNDATIONAL-PRINCIPLES.md).
-- **Current repository context (2026-12-08):** `main` is at `5ec766f`. Sixteen PRs are open:
-  #57, #58, #65–#76, #79, and #80. PR #75 has been rebased onto current `main` and awaits fresh review; PR #79 has been repaired and awaits fresh review and verification; PR #80 is stacked on #79 and records OD-03/05/06/07/08 owner decisions. No PR has thereby acquired merge authorization. This queue is a
-  point-in-time coordination snapshot, not a grant of authority or a prescribed merge order.
-- **Proposed policy — change classes:**
-  - **Class A — Informative and administrative changes:** May be integrated under an explicit,
-    standing owner delegation with a bounded scope, prerequisites, evidence, and revocation
-    conditions. Independent evaluation and verification gates must be applied as defined by
-    the adopted policy and proportionate to risk.
-  - **Class B — Normative ICS semantics:** A substantive normative decision must first receive
-    explicit owner approval recorded in the authoritative decision record. Independent
-    evaluation and verification must then pass against the exact proposed artifact. A
-    delegated execution function may integrate it only where the owner decision and standing
-    delegation explicitly authorize that action.
-  - **Class C — Constitutional, governance, or authority changes:** Require authorization
-    through the applicable independent constitutional governance and amendment process,
-    together with independent adversarial evaluation, verification, impact analysis, and a
-    versioned approval/effective date. Constitutional authority remains permanently outside
-    autonomous execution authority, regardless of the autonomy achieved by an IEC system.
-    The process or system whose authority is constrained MUST NOT authorize a change to that
-    authority, its constraints, or its constitutional protections on its own behalf. These
-    changes are not covered by ordinary standing merge delegation.
-  - **Mixed changes inherit the highest applicable class.** Classification is based on actual
-    impact and authority exercised, not the submitting party's self-classification.
-- **Required safeguards for any delegated integration:**
-  1. **Legitimate authority:** the delegation identifies its source, scope, limits, duration or
-     review trigger, and revocation mechanism.
-  2. **Separation of functions:** the implementing function, independent evaluation function,
-     independent verification function, and execution function have demonstrably distinct
-     authority and evidence responsibilities. Separate names or components alone do not prove
-     independence; one actor or system combining functions must demonstrate the required
-     independence properties.
-  3. **Exact-artifact binding:** evaluation, verification, and integration are bound to the
-     same immutable commit/artifact identity. Any change invalidates the prior gates.
-  4. **Evidence and provenance:** decisions, reviews, checks, approvals, and integration
-     outcomes are attributable, durable, and inspectable.
-  5. **No self-expansion:** an execution function cannot create, expand, reinterpret, transfer,
-     or self-authorize its own delegation.
-  6. **Fail-closed behavior:** missing, stale, contradictory, or failed authority/review/
-     verification evidence prevents integration.
-  7. **No implied conformance:** integration or merge does not itself establish normative
-     acceptance, capability conformance, certification, or accreditation.
-- **Options:** (a) adopt the proposed policy as written; (b) adopt with specified amendments;
-  (c) reject and direct a replacement; (d) defer adoption while retaining the integration hold.
-- **Recorded recommendation:** adopt only after the owner has reviewed the full policy and
-  confirmed the class boundaries, independence safeguards, delegation limits, and fail-closed
-  conditions. This recommendation is not an owner decision.
-- **Interoperability and governance impact:** a clear, implementation-independent authority
-  model supports multiple compliant tools and organizational arrangements while preserving
-  owner control, review independence, traceability, and predictable integration.
-- **Reversibility and migration:** delegation can be narrowed or revoked prospectively. Already
-  integrated changes remain part of repository history and require explicit corrective action
-  if later found invalid.
-- **Downstream work affected:** all pull requests seeking integration, all future delegated
-  integration workflows, and any policy that claims authority to change the normative baseline.
-- **Consequence of deferral:** PR integration remains on hold unless the owner explicitly authorizes an individual merge;
-  no automated or standing integration authority may operate before OD-10 is adopted.
-- **Owner approval requested:** choose (a), (b), (c), or (d) on #55. If amending, state the
-  required changes. Until the owner records an explicit decision, OD-10 remains OPEN and
-  NOT ADOPTED.
+- **Status:** DECIDED — **OPTION B ADOPTED** by the project owner on 2026-12-08.
+- **Owner approval:** [ICS #55 owner-decision comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7541780543).
+- **Decision record:** D-023 in [docs/DECISIONS.md](../DECISIONS.md).
+- **Decision:** Adopt the proposed merge-authorization policy with the following explicit boundaries and safeguards.
+- **Change classes:**
+  - **Class A — Informative and administrative:** May be integrated only under an explicit owner delegation with bounded scope, prerequisites, evidence requirements, duration or review trigger, and revocation conditions. Adoption of this policy does not itself name a delegate or create an unrestricted standing delegation.
+  - **Class B — Normative ICS semantics:** Requires explicit owner approval of the substantive normative decision, recorded in the authoritative decision record, followed by independent evaluation and verification of the exact proposed artifact. Integration is permitted only where the owner decision and an applicable delegation or explicit merge authorization cover it.
+  - **Class C — Constitutional, governance, or authority:** Requires authorization through the applicable independent constitutional governance and amendment process, independent adversarial evaluation and verification, impact analysis, and versioned approval/effective date. It is not covered by ordinary merge delegation. Constitutional authority remains permanently outside autonomous execution authority.
+  - **Mixed changes inherit the highest applicable class.** Classification is based on actual impact and authority exercised, not the submitter's classification.
+- **Mandatory safeguards for any delegated integration:**
+  1. **Legitimate authority:** delegation identifies its source, scope, limits, duration or review trigger, prerequisites, and revocation mechanism.
+  2. **Separation of functions:** implementation, independent evaluation, independent verification, and integration functions have demonstrably distinct authority and evidence responsibilities. Separate names or components alone do not prove independence.
+  3. **Exact-artifact binding:** evaluation, verification, and integration bind to the same immutable commit/artifact identity; any change invalidates prior gates.
+  4. **Evidence and provenance:** decisions, reviews, checks, approvals, and integration outcomes are attributable, durable, and inspectable.
+  5. **No self-expansion:** no execution function may create, expand, reinterpret, transfer, or self-authorize its own delegation.
+  6. **Fail-closed behavior:** missing, stale, contradictory, or failed authority/review/verification evidence prevents integration.
+  7. **No implied conformance:** merge does not itself establish normative acceptance, capability conformance, certification, or accreditation.
+- **Constitutional constraint:** No autonomous system, agent, implementation, or governance mechanism may unilaterally modify, suspend, reinterpret, or expand the authority, constraints, or constitutional protections governing its own operation. Any such change must be authorized through the applicable independent constitutional governance and amendment process.
+- **Delegation boundary:** Adoption does not create an unnamed blanket merge delegation. The owner may explicitly authorize individual merges. Any standing delegation must separately identify its delegate, scope, limits, duration/review trigger, prerequisites, and revocation mechanism.
+- **Interoperability and governance impact:** The policy defines implementation-independent authority functions and evidence properties, not named agents, products, AI harnesses, orchestration systems, or mandatory topologies. D-017 applies to governance as well as technical semantics.
+- **Downstream effect:** Open PRs may be integrated only after their change class, authority, independent review, exact-SHA verification, and other applicable prerequisites are confirmed. Previously recorded review evidence is invalidated by changes to the reviewed artifact.
+- **Merge status:** This decision authorizes no specific PR by implication. Each merge requires explicit owner authorization unless covered by a separately recorded standing delegation.
 
 ## How a decision is recorded
 
