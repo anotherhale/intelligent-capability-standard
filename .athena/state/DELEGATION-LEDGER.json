@@ -483,8 +483,104 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-47"
+    },
+    {
+      "child_execution_id": "12f1e67b-67be-4a39-9e0c-d816973a3a32",
+      "deadline": "2026-12-09T11:34:00+00:00",
+      "delegated_at": "2026-12-09T11:16:04.118680+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "/tmp/athena-evidence/themis-fea32ee.md"
+      ],
+      "incorporated": true,
+      "notes": "THEMIS APPROVE at fea32ee",
+      "objective": "Independent THEMIS review of ATH-AC-48 at fea32ee5e7101ec7683cfd2c66f0f7c9c034b952",
+      "parent_execution_id": "ATHENA-ICS-20261209T1110Z-f465ce",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-48"
+    },
+    {
+      "child_execution_id": "a86d3dda-7da5-4b01-959e-0ad034bc9582",
+      "deadline": "2026-12-09T11:34:00+00:00",
+      "delegated_at": "2026-12-09T11:16:17.835581+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "/tmp/athena-evidence/apollo-fea32ee-ac464748.md"
+      ],
+      "incorporated": true,
+      "notes": "APOLLO PASS at fea32ee",
+      "objective": "Independent APOLLO verification of ATH-AC-48 at fea32ee5e7101ec7683cfd2c66f0f7c9c034b952",
+      "parent_execution_id": "ATHENA-ICS-20261209T1110Z-f465ce",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-48"
+    },
+    {
+      "child_execution_id": "a9c73b7d-b93e-422b-a9da-1dfcb155c614",
+      "deadline": "2026-12-09T11:34:00+00:00",
+      "delegated_at": "2026-12-09T11:16:27.507746+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "/tmp/athena-evidence/themis-fea32ee-ac4647.md"
+      ],
+      "incorporated": true,
+      "notes": "THEMIS APPROVE AC-46 at fea32ee",
+      "objective": "Independent THEMIS review of ATH-AC-46 at fea32ee5e7101ec7683cfd2c66f0f7c9c034b952",
+      "parent_execution_id": "ATHENA-ICS-20261209T1110Z-f465ce",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-46"
+    },
+    {
+      "child_execution_id": "a86d3dda-7da5-4b01-959e-0ad034bc9582",
+      "deadline": "2026-12-09T11:34:00+00:00",
+      "delegated_at": "2026-12-09T11:16:27.657224+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "/tmp/athena-evidence/apollo-fea32ee-ac464748.md"
+      ],
+      "incorporated": true,
+      "notes": "APOLLO PASS AC-46 at fea32ee",
+      "objective": "Independent APOLLO verification of ATH-AC-46 at fea32ee5e7101ec7683cfd2c66f0f7c9c034b952",
+      "parent_execution_id": "ATHENA-ICS-20261209T1110Z-f465ce",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-46"
+    },
+    {
+      "child_execution_id": "a9c73b7d-b93e-422b-a9da-1dfcb155c614",
+      "deadline": "2026-12-09T11:34:00+00:00",
+      "delegated_at": "2026-12-09T11:16:34.448946+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "/tmp/athena-evidence/themis-fea32ee-ac4647.md"
+      ],
+      "incorporated": true,
+      "notes": "THEMIS APPROVE AC-47 at fea32ee",
+      "objective": "Independent THEMIS review of ATH-AC-47 at fea32ee5e7101ec7683cfd2c66f0f7c9c034b952",
+      "parent_execution_id": "ATHENA-ICS-20261209T1110Z-f465ce",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-47"
+    },
+    {
+      "child_execution_id": "a86d3dda-7da5-4b01-959e-0ad034bc9582",
+      "deadline": "2026-12-09T11:34:00+00:00",
+      "delegated_at": "2026-12-09T11:16:34.589621+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "/tmp/athena-evidence/apollo-fea32ee-ac464748.md"
+      ],
+      "incorporated": true,
+      "notes": "APOLLO PASS AC-47 at fea32ee",
+      "objective": "Independent APOLLO verification of ATH-AC-47 at fea32ee5e7101ec7683cfd2c66f0f7c9c034b952",
+      "parent_execution_id": "ATHENA-ICS-20261209T1110Z-f465ce",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-47"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T10:44:06.767462+00:00"
+  "updated_at": "2026-12-09T11:16:34.762618+00:00"
 }

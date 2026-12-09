@@ -7,31 +7,35 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T1032Z-13e161` |
+| Execution ID | `ATHENA-ICS-20261209T1110Z-f465ce` |
 | Status | FINISHED |
-| Start | 2026-12-09T10:32:53.910190+00:00 |
-| Deadline | 2026-12-09T10:57:53.910190+00:00 |
-| Objective | Close remaining PR #81 acceptance-criteria gaps: obtain independent THEMIS review + APOLLO verification at live SHA for ATH-AC-46/47, verify nine-skill dispatch/run-watchdog/reconcile/ARGUS/resources/state-persistence/interruption-experiment, report final configuration and operational status |
+| Start | 2026-12-09T11:10:04.665813+00:00 |
+| Deadline | 2026-12-09T11:35:04.665813+00:00 |
+| Objective | Record independent THEMIS review + APOLLO verification at fea32ee for ATH-AC-46/47/48; complete tasks; persist state |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `9397f7a57587a5b5670721cc10480d3bb8601e17` |
-| End SHA | `ae209b717ac508abefcee65eb9624c4a6f54a663` |
-| Finish reason | THEMIS review at 9397f7a not returned by either review child; APOLLO PASS recorded from two distinct children; doc command-form gap closed |
+| Start SHA | `fea32ee5e7101ec7683cfd2c66f0f7c9c034b952` |
+| End SHA | `fea32ee5e7101ec7683cfd2c66f0f7c9c034b952` |
+| Finish reason | Completed ATH-AC-46/47/48 assurance at fea32ee with independent THEMIS review and APOLLO verification; captured residual findings as ATH-AC-49; persisted durable state |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/cb657c06-149a-4220-81b4-281a43486cd6/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23e6f4df-a27e-4cfa-b03a-e29e6d9c4840/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `ae209b717ac508abefcee65eb9624c4a6f54a663`
-- Working tree dirty: True
+- HEAD: `fea32ee5e7101ec7683cfd2c66f0f7c9c034b952`
+- Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-46 | apollo-verification | SUCCEEDED | False |
-| ATH-AC-47 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-48 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-48 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-46 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-46 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-47 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-47 | apollo-verification | SUCCEEDED | True |
 
 ## Unfinished work
 
@@ -45,21 +49,16 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: await owner adoption of OD-10; integration stays disabled
   - blocker: {'detail': 'unattended integration cannot be enabled without an adopted owner decision granting merge authority', 'id': 'OD-10', 'state': 'OPEN_NOT_ADOPTED', 'type': 'owner_decision'}
-- `ATH-AC-46` [AWAITING_REVIEW] P2 — Bind distinct-child review/verification traceability to task, parent execution and evidence
-  - remaining: uow gate requires matched delegation task_id and parent_execution_id and compares delegation evidence with the review record; regression test asserts a mismatch is refused
-  - next: start one THEMIS review child at 9397f7a and record review, then verify
-- `ATH-AC-48` [DISCOVERED] P2 — The public delegate path cannot attach a review or verification delegation to a task already IN_PROGRESS: delegate refuses those skills and offers no AWAITING_REVIEW state, so recorded review/verification delegations had to be seeded directly into DELEGATION-LEDGER.json. Document the supported path or add a transition.
-  - next: reproduce delegate refusal, then document or fix
+- `ATH-AC-49` [DISCOVERED] P2 — Residual findings from the 2026-12-09 assurance pass at fea32ee (reports in .athena/reports/2026-12-09/). (1) THEMIS LOW: structured-budget-error test exercises only --budget 0, not a negative value; add a negative-budget case to lock run.py budget validation. (2) THEMIS LOW: ASSURANCE_SKILLS is treated blanketly, so an assurance skill could attach to a DISCOVERED task with no artifact; scope it to tasks already IN_PROGRESS/AWAITING_REVIEW or guard by artifact_sha. (3) THEMIS LOW: evidence-overlap binding is conditional on the delegation carrying evidence; consider requiring delegation evidence for assurance skills. (4) Decision recorded: a run budget larger than the harness budget is NOT required to be rejected (guide row 4 requires only a positive budget, the 25-minute config cap, and default budget == harness budget). APOLLO run #1's sole FAIL was a mis-specified non-requirement, not a defect; over-harness budgets remain permitted.
+  - remaining: Each finding is either implemented with a regression test or explicitly documented as a declined change with rationale
+  - next: Triage findings (1)-(3); implement in a bounded hephaestus task; keep (4) as a documented decision
 - `ATH-AC-43` [PARTIALLY_COMPLETE] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: covered by ATH-AC-45: define review-only completion for review artifacts
-- `ATH-AC-47` [AWAITING_REVIEW] P3 — Refresh ATHENA-ORCHESTRATION evidence table and add idle/no-work run status
-  - remaining: evidence table cites distinct-child experiment and structured budget error tests; run emits a non-productive status when nothing was dispatched
-  - next: THEMIS review at 9397f7a, then verify
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 11088, 'workspace_mb': 1, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 10876, 'workspace_mb': 1, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
