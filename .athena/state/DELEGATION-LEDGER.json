@@ -757,8 +757,44 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-52"
+    },
+    {
+      "child_execution_id": "1c4d0e20-0518-48b5-b7a0-2e3f64727d9f",
+      "deadline": "2026-12-09T20:22:00+00:00",
+      "delegated_at": "2026-12-09T20:07:30.886965+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-09T2017Z-THEMIS-REVIEW-efc17ac.md"
+      ],
+      "evidence": [
+        "REVIEW-efc17ac.md verdict REQUEST_CHANGES (2 HIGH, 4 MEDIUM, 2 LOW)"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f",
+      "parent_execution_id": "ATHENA-ICS-20261209T2002Z-8d5bc5",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-56"
+    },
+    {
+      "child_execution_id": "d8d299cb-eff7-4bfb-8d60-3ade73aabf5e",
+      "deadline": "2026-12-09T20:22:00+00:00",
+      "delegated_at": "2026-12-09T20:07:31.109782+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-09T2018Z-APOLLO-VERIFY-efc17ac.md"
+      ],
+      "evidence": [
+        "VERIFY-efc17ac.md verdict FAIL (AC1-3,AC5-8 PASS; AC4/AC9 gaps F1,F2,F3)"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent verification of PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f against AC1-AC9",
+      "parent_execution_id": "ATHENA-ICS-20261209T2002Z-8d5bc5",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-56"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T19:13:16.881448+00:00"
+  "updated_at": "2026-12-09T20:18:10.317800+00:00"
 }

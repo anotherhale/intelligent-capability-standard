@@ -7,28 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T1937Z-514f2c` |
+| Execution ID | `ATHENA-ICS-20261209T2002Z-8d5bc5` |
 | Status | FINISHED |
-| Start | 2026-12-09T19:37:03.132471+00:00 |
-| Deadline | 2026-12-09T20:02:03.132471+00:00 |
-| Objective | Remediate ATH-AC-53/54/55; checkpoint; no merge |
+| Start | 2026-12-09T20:02:32.471607+00:00 |
+| Deadline | 2026-12-09T20:27:32.471607+00:00 |
+| Objective | Dispatch distinct THEMIS and APOLLO children at efc17ac, record verdicts on ATH-AC-56; checkpoint; no merge |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `efc17ac03c11fd7a25e063eeea1795d056c88e0f` |
-| End SHA | `efc17ac03c11fd7a25e063eeea1795d056c88e0f` |
-| Finish reason | ATH-AC-53/54/55 remediated and recorded at efc17ac; assurance at that SHA still pending |
+| End SHA | `e6fb8392102880bc715507a3b6bb7b0f36ce543c` |
+| Finish reason | Assurance cycle at efc17ac completed: distinct THEMIS (REQUEST_CHANGES) and APOLLO (FAIL) children; verdicts recorded and published as evidence |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8fc00449-8178-41da-9ca6-ca2af2e107f6/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/97a67a60-4b17-4adc-bb79-bd05073f6c8b/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `efc17ac03c11fd7a25e063eeea1795d056c88e0f`
+- HEAD: `e6fb8392102880bc715507a3b6bb7b0f36ce543c`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-56 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-56 | apollo-verification | SUCCEEDED | False |
 
 ## Unfinished work
 
@@ -56,11 +59,17 @@ None.
   - next: independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f, recorded on ATH-AC-56
 - `ATH-AC-56` [AWAITING_REVIEW] P1 — Artifact task for PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f: ATH-AC-53/54/55 remediation plus dfd863d assurance evidence. Holds the exact-SHA THEMIS review and APOLLO verification for this artifact.
   - remaining: independent THEMIS review recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f, independent APOLLO verification recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f
-  - next: fresh independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f
+  - next: address review findings: REQUEST_CHANGES
 - `ATH-AC-57` [BLOCKED] P1 — Obtain fresh independent THEMIS review and APOLLO verification of PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f via distinct delegated children, and record both on ATH-AC-56. Blocked in this UoW: local agent backend (localhost:8001) unreachable, so no child could be spawned.
   - remaining: THEMIS verdict recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f on ATH-AC-56, APOLLO verdict recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f on ATH-AC-56
   - next: when backend reachable: spawn distinct THEMIS and APOLLO children at efc17ac and record verdicts on ATH-AC-56
   - blocker: {'reason': 'unspecified'}
+- `ATH-AC-58` [READY] P1 — Enforce adjudication hold in the delegate primitive and consider stopping decisions in selection/adoption/checkpoint next_task
+  - remaining: delegate refused under PENDING and stopping decision (regression tests), select_next excludes stopping tasks; other eligible work still runs, adopt_task refuses stopping decisions; task select routes through held filter, checkpoint/report/recovery next_task excludes held tasks
+  - next: implement + tests, then fresh THEMIS/APOLLO at new SHA
+- `ATH-AC-59` [READY] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
+  - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
+  - next: edit docs + open ZEUS/owner brief
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -74,7 +83,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 7581, 'workspace_mb': 2, 'memory_percent': 83, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7515, 'workspace_mb': 2, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
