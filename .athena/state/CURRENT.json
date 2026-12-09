@@ -1,38 +1,19 @@
 {
   "active_delegations": [],
-  "blockers": [
-    {
-      "detail": "OD-10 register table row + scope note say OPEN \u2014 NOT ADOPTED while the OD-10 section body on main says DECIDED \u2014 OPTION B ADOPTED (D-023). Owner reconciliation needed.",
-      "id": "OD-10-REGISTER",
-      "state": "AWAITING_OWNER",
-      "type": "owner_decision"
-    },
-    {
-      "detail": "Merging current main into the branch changes the head SHA and invalidates the independent THEMIS/APOLLO verdicts bound to e0aff53; requires owner direction plus a fresh independent review/verify cycle.",
-      "id": "MAIN-MERGE-INVALIDATES-VERDICTS",
-      "state": "AWAITING_OWNER",
-      "type": "owner_decision"
-    },
-    {
-      "detail": "Assurance-artifact independence rule undecided (ATHENA recommends Option C).",
-      "id": "ATH-AC-45",
-      "state": "AWAITING_OWNER_AND_THEMIS",
-      "type": "owner_decision"
-    }
-  ],
+  "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
-  "execution_id": "ATHENA-ICS-20261209T1733Z-1b74be",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f0e2fb24-c146-4af3-979e-9c834393f790/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1733Z-1b74be.md",
-  "next_recommended_action": "Keep head at e0aff53. Owner-gated: ATH-AC-45 independence rule (Option C recommended); OD-10 register reconciliation; any merge-forward to main requires owner direction + fresh independent THEMIS/APOLLO at the new SHA. Do not merge.",
-  "objective": "ATHENA continuation: final operational re-verification of PR #81 AC1-9 at e0aff53; confirm SHA-bound independent THEMIS/APOLLO evidence; report final configuration/operational status; no merge; unattended integration disabled",
+  "execution_id": "ATHENA-ICS-20261209T1806Z-cd28b5",
+  "last_checkpoint": "/private/tmp/athena-state-wt/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1806Z-cd28b5.md",
+  "next_recommended_action": "Await owner authorization for merge (OD-10 OPEN). Unattended integration disabled. No AC gaps remain at e0aff53.",
+  "objective": "Final independent re-verification of PR #81 AC1-9 at e0aff53; reconcile GitHub; persist durable state; no merge (OD-10 OPEN)",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T17:58:56.324340+00:00",
-  "uow_start": "2026-12-09T17:33:56.324340+00:00",
-  "updated_at": "2026-12-09T17:34:22.773488+00:00"
+  "uow_deadline": "2026-12-09T18:31:29.005004+00:00",
+  "uow_start": "2026-12-09T18:06:29.005004+00:00",
+  "updated_at": "2026-12-09T18:06:50.160546+00:00"
 }
