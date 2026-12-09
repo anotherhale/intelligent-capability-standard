@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "9226c00109990be615d525994166d948bc23ff9f",
-  "execution_id": "ATHENA-ICS-20261209T1204Z-6af7e8",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/15205c87-6928-44b7-8589-8c1fb4e77e73/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1204Z-6af7e8.md",
-  "next_recommended_action": "OD-10 is OPEN/NOT ADOPTED: no merge authority. Next UoW: await owner authorization for integration, or select next eligible ledger task; do not merge PR #81.",
-  "objective": "ATH-AC-49: obtain independent THEMIS review and APOLLO verification of 9226c00; complete ATH-AC-49; checkpoint and update PR #81",
+  "execution_id": "ATHENA-ICS-20261209T1234Z-244db2",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/7470096e-95dc-4940-be88-ae78cc1e9831/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1234Z-244db2.md",
+  "next_recommended_action": "Start ATH-AC-50 (doc-status accuracy) then obtain fresh independent THEMIS+APOLLO at the resulting SHA; separately resolve ATH-AC-45 owner/THEMIS decision",
+  "objective": "Reconcile PR #81: verify all acceptance criteria live at 9226c00, record operational status, checkpoint durable state; no SHA change (no assurance backend available for a new SHA)",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "9226c00109990be615d525994166d948bc23ff9f",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T12:29:27.724752+00:00",
-  "uow_start": "2026-12-09T12:04:27.724752+00:00",
-  "updated_at": "2026-12-09T12:12:43.551359+00:00"
+  "uow_deadline": "2026-12-09T12:59:36.750975+00:00",
+  "uow_start": "2026-12-09T12:34:36.750975+00:00",
+  "updated_at": "2026-12-09T12:36:12.975192+00:00"
 }

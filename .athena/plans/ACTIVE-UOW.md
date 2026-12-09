@@ -7,31 +7,28 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T1204Z-6af7e8` |
+| Execution ID | `ATHENA-ICS-20261209T1234Z-244db2` |
 | Status | FINISHED |
-| Start | 2026-12-09T12:04:27.724752+00:00 |
-| Deadline | 2026-12-09T12:29:27.724752+00:00 |
-| Objective | ATH-AC-49: obtain independent THEMIS review and APOLLO verification of 9226c00; complete ATH-AC-49; checkpoint and update PR #81 |
+| Start | 2026-12-09T12:34:36.750975+00:00 |
+| Deadline | 2026-12-09T12:59:36.750975+00:00 |
+| Objective | Reconcile PR #81: verify all acceptance criteria live at 9226c00, record operational status, checkpoint durable state; no SHA change (no assurance backend available for a new SHA) |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `9226c00109990be615d525994166d948bc23ff9f` |
 | End SHA | `9226c00109990be615d525994166d948bc23ff9f` |
-| Finish reason | ATH-AC-49 completed: THEMIS PASS review + APOLLO PASS verification at 9226c00; GitHub/owner-decision reconciled; operational status validated (208 tests OK; merge refused; protected paths refused) |
+| Finish reason | Reconciled PR #81 and verified all acceptance criteria live at 9226c00; no code/SHA change (no assurance backend available to review a new SHA) |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/15205c87-6928-44b7-8589-8c1fb4e77e73/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/7470096e-95dc-4940-be88-ae78cc1e9831/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
 - HEAD: `9226c00109990be615d525994166d948bc23ff9f`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-49 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-49 | apollo-verification | SUCCEEDED | True |
+None.
 
 ## Unfinished work
 
@@ -45,13 +42,16 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: await owner adoption of OD-10; integration stays disabled
   - blocker: {'detail': 'unattended integration cannot be enabled without an adopted owner decision granting merge authority', 'id': 'OD-10', 'state': 'OPEN_NOT_ADOPTED', 'type': 'owner_decision'}
+- `ATH-AC-50` [READY] P2 — Correct the stale ATHENA-ORCHESTRATION.md status line and evidence table: THEMIS PASS + APOLLO PASS are recorded at 9226c00 but the doc still says the ATH-AC-48 fix is 'awaiting' review (doc-only change; requires fresh independent THEMIS review + APOLLO verification at the resulting SHA)
+  - remaining: ATHENA-ORCHESTRATION.md status accurately reflects THEMIS+APOLLO PASS bound to the current HEAD
+  - next: Make the doc-only edit, then obtain fresh independent THEMIS review and APOLLO verification at the new SHA before completing
 - `ATH-AC-43` [PARTIALLY_COMPLETE] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: covered by ATH-AC-45: define review-only completion for review artifacts
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 9928, 'workspace_mb': 1, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 9830, 'workspace_mb': 1, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
