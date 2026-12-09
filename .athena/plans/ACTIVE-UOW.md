@@ -7,17 +7,17 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2332Z-2daed0` |
+| Execution ID | `ATHENA-ICS-20261209T2335Z-88f74a` |
 | Status | FINISHED |
-| Start | 2026-12-09T23:32:51.873013+00:00 |
-| Deadline | 2026-12-09T23:57:51.873013+00:00 |
-| Objective | ATH-AC-62: close ZEUS adjudication executability gap (comma options, enumerable decisions) |
+| Start | 2026-12-09T23:35:12.439966+00:00 |
+| Deadline | 2026-12-10T00:00:12.439966+00:00 |
+| Objective | (none recorded) |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `a0c87445fd8c9a5b6bb2e17ece99aa9b0076cd40` |
+| Start SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
 | End SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
-| Finish reason | ATH-AC-62 implemented, tested and pushed; awaiting independent THEMIS review at e6d2f51 |
+| Finish reason | ATH-AC-62 complete: THEMIS PASS and APOLLO PASS at e6d2f51; OD-10 contradiction escalated to owner (ZEUS-20261209T2347Z-e94205) |
 
 ## Repository
 
@@ -28,7 +28,11 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-63 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-62 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-62 | apollo-verification | SUCCEEDED | True |
 
 ## Unfinished work
 
@@ -67,12 +71,6 @@ None.
 - `ATH-AC-59` [AWAITING_REVIEW] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
   - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
   - next: Fresh independent THEMIS review and APOLLO verification at current head
-- `ATH-AC-62` [AWAITING_REVIEW] P1 — ZEUS CLI: multi-option requests are unusable and decisions are not listable. (a) 'zeus request --options a,b' stores options as a single element ["a,b"], so 'zeus decide --option a' fails: StateError "selected option 'a' is not one of ['a,b']". Control: single-option request decides correctly (ok True, status DECIDED, selected clamp, confers_integration_authority False). (b) 'zeus list' returns only a summary (total/pending/decided/blocking) with no decision rows, so a decision requested in an earlier UoW cannot be located via CLI; the ID survives only in state/ZEUS-DECISIONS.jsonl and the one-shot request response.
-  - remaining: AC3, AC4
-  - next: Independent THEMIS review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: verify comma --options split, --option match, and zeus list decision rows; then APOLLO verification
-- `ATH-AC-63` [READY] P1 — Artifact task for PR #81 head e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: ATH-AC-62 ZEUS CLI executability (comma --options, enumerable decisions) plus prior PR #81 scope.
-  - remaining: Independent THEMIS review recorded at exact SHA e6d2f51845f5e71cfb1c37b95f72234b2fb1f166, Independent APOLLO verification recorded at exact SHA e6d2f51845f5e71cfb1c37b95f72234b2fb1f166
-  - next: Independent THEMIS review of e6d2f51, then APOLLO verification; PR #81 stays draft (OD-10 OPEN)
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -86,7 +84,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 4416, 'workspace_mb': 2, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 4031, 'workspace_mb': 2, 'memory_percent': 78, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

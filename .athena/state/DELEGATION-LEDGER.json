@@ -879,8 +879,62 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-61"
+    },
+    {
+      "child_execution_id": "4efae09a-4c4d-4659-8b46-846939f0929f",
+      "deadline": "2026-12-09T23:55:00Z",
+      "delegated_at": "2026-12-09T23:38:14.965697+00:00",
+      "deliverable_refs": [
+        "THEMIS verdict PASS at e6d2f51; 247 tests passed; defects (a) and (b) reproduced before/after"
+      ],
+      "evidence": [
+        ".athena/reports/THEMIS-e6d2f51-review.md"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent read-only review of e6d2f51 (ATH-AC-62 ZEUS CLI executability fix)",
+      "parent_execution_id": "ATHENA-ICS-20261209T2335Z-88f74a",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-63"
+    },
+    {
+      "child_execution_id": "4efae09a-4c4d-4659-8b46-846939f0929f",
+      "deadline": "2026-12-09T23:55:00Z",
+      "delegated_at": "2026-12-09T23:41:46.917754+00:00",
+      "deliverable_refs": [
+        "THEMIS verdict PASS at e6d2f51; 247 tests passed; defects (a) and (b) reproduced before/after; 4 LOW findings"
+      ],
+      "evidence": [
+        ".athena/reports/THEMIS-e6d2f51-review.md"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent read-only review of e6d2f51 (ATH-AC-62 ZEUS CLI executability fix)",
+      "parent_execution_id": "ATHENA-ICS-20261209T2335Z-88f74a",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-62"
+    },
+    {
+      "child_execution_id": "06a40785-74ce-4c55-9c06-333bd9b70a44",
+      "deadline": "2026-12-09T23:58:00Z",
+      "delegated_at": "2026-12-09T23:42:11.198433+00:00",
+      "deliverable_refs": [
+        "APOLLO PASS on all 7 criteria at e6d2f51; 247 tests; no authority drift"
+      ],
+      "evidence": [
+        ".athena/reports/APOLLO-e6d2f51-verification.md"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of ATH-AC-62 acceptance criteria at e6d2f51",
+      "parent_execution_id": "ATHENA-ICS-20261209T2335Z-88f74a",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-62"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T22:05:08.857882+00:00"
+  "updated_at": "2026-12-09T23:46:04.825284+00:00"
 }
