@@ -37,3 +37,17 @@ N1 (`enabled:true` vs "disabled") — resolved by distinguishing orchestration s
 ## Next concrete action
 
 Owner decides tracked-state policy (ATH-AC-25 / B2). Then remediate B1 (record independent evidence at the new live SHA, and address terminal-task immutability), re-run independent THEMIS at the new SHA, and record APOLLO only after a PASS. Do not retry a BLOCKED task without new evidence.
+
+## Addendum — 2026-12-09T07:20Z (same UoW, post-deadline wrap-up)
+
+- Delegated THEMIS review child `canvas-conv:8de51d96-1d1d-40d4-b4b8-0b6ab1e064ac` finished at
+  2026-12-09T06:45:28Z after 33 read-only terminal actions. It produced no review report, no
+  verdict and no workspace artifacts. Recorded with `delegation-result --result FAILED`.
+  Independent review at `83df242` is therefore still outstanding — B1 remains open.
+- `ATH-AC-38` returned to READY; `ATH-AC-19` and `ATH-AC-27` moved to AWAITING_REVIEW at
+  `83df2424b4e042a71d43dadfa3fe044b277eaba7`.
+- PR #81 body replaced with the clean 9,506-byte version (no garbled heredoc line); head
+  unchanged at `83df242`, still draft, not merged.
+- Next concrete action: re-delegate THEMIS with a narrower scope (one file group per child),
+  an explicit report path under `docs/planning/athena-evidence/`, and a 15-minute deadline;
+  then APOLLO verify only after a PASS at that exact SHA.
