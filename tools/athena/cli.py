@@ -330,6 +330,7 @@ def cmd_review(args) -> int:
         verdict=args.verdict,
         evidence=args.evidence or [],
         artifact_author_skill=args.author,
+        reviewer_execution_id=args.reviewer_execution_id,
     )
     _print({"ok": True, "task": task.to_dict()})
     return 0
@@ -346,6 +347,7 @@ def cmd_verify(args) -> int:
         verdict=args.verdict,
         evidence=args.evidence or [],
         completed_criteria=args.completed_criterion or [],
+        verifier_execution_id=args.verifier_execution_id,
     )
     _print({"ok": True, "task": task.to_dict()})
     return 0
@@ -569,6 +571,11 @@ def build_parser() -> argparse.ArgumentParser:
     review.add_argument("--author", default=None, help="skill that produced the artifact")
     review.add_argument("--verdict", required=True)
     review.add_argument("--evidence", action="append")
+    review.add_argument(
+        "--reviewer-execution-id",
+        required=True,
+        help="delegated child execution that produced the review (must be distinct)",
+    )
     review.set_defaults(func=cmd_review)
 
     verify = sub.add_parser("verify", help="record APOLLO verification evidence")
@@ -579,6 +586,11 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--verdict", required=True)
     verify.add_argument("--evidence", action="append")
     verify.add_argument("--completed-criterion", action="append")
+    verify.add_argument(
+        "--verifier-execution-id",
+        required=True,
+        help="delegated child execution that produced the verification (must be distinct)",
+    )
     verify.set_defaults(func=cmd_verify)
 
     complete = sub.add_parser("complete", help="complete a task with evidence")

@@ -133,6 +133,42 @@ class UnitOfWork:
                 "the current artifact, so the evidence is stale and must be re-recorded"
             )
 
+    def _require_independent_delegated_execution(
+        self, skill: str, child_execution_id: str | None, role: str
+    ) -> None:
+        """ATH-AC-37: a verdict must come from a distinct delegated child.
+
+        The execution that records review/verification evidence cannot be the
+        execution that produced the verdict, and the verdict must be traceable to
+        a SUCCEEDED delegation of the reviewer/verifier skill. This blocks ATHENA
+        from self-attesting a THEMIS or APOLLO verdict.
+        """
+        if not child_execution_id:
+            raise StateError(
+                f"{role} execution id is required; {skill} evidence must come from "
+                "a delegated child execution, not the orchestrator"
+            )
+        if child_execution_id == self.execution_id:
+            raise StateError(
+                f"{role} execution {child_execution_id} is the recording execution; "
+                "self-attested evidence is not independent"
+            )
+        match = next(
+            (
+                d
+                for d in self.store.delegations.load()
+                if d.child_execution_id == child_execution_id
+                and d.skill == skill
+                and d.result_status == st.RESULT_SUCCEEDED
+            ),
+            None,
+        )
+        if match is None:
+            raise StateError(
+                f"{role} execution {child_execution_id!r} is not traceable to a "
+                f"SUCCEEDED delegation of {skill}"
+            )
+
     # -- phase / deadline --------------------------------------------------
     def current(self) -> st.CurrentState:
         current = self.store.load_current()
@@ -500,6 +536,7 @@ class UnitOfWork:
         verdict: str,
         evidence: list[str],
         artifact_author_skill: str | None = None,
+        reviewer_execution_id: str | None = None,
     ) -> st.Task:
         task = self.store.tasks.get(task_id)
         author = st.authoritative_author(task, artifact_author_skill)
@@ -509,6 +546,9 @@ class UnitOfWork:
         self._assert_artifact_is_live_head(artifact_sha, "review")
         if not evidence:
             raise StateError("review evidence is required")
+        self._require_independent_delegated_execution(
+            reviewer_skill, reviewer_execution_id, "reviewer"
+        )
         record = {
             "artifact_sha": artifact_sha,
             "reviewed_sha": reviewed_sha,
@@ -517,6 +557,7 @@ class UnitOfWork:
             "verdict": verdict.upper(),
             "evidence": list(evidence),
             "execution_id": self.execution_id,
+            "reviewer_execution_id": reviewer_execution_id,
             "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
         }
         self.store.tasks.append_review(task_id, record)
@@ -556,6 +597,7 @@ class UnitOfWork:
         verdict: str,
         evidence: list[str],
         completed_criteria: list[str] | None = None,
+        verifier_execution_id: str | None = None,
     ) -> st.Task:
         if verifier_skill != "apollo-verification":
             raise StateError("independent verification must be performed by APOLLO")
@@ -600,6 +642,9 @@ class UnitOfWork:
                 "verification must bind to the same SHA the review approved "
                 f"(reviewed {task.artifact_sha}, verifying {artifact_sha})"
             )
+        self._require_independent_delegated_execution(
+            verifier_skill, verifier_execution_id, "verifier"
+        )
         record = {
             "artifact_sha": artifact_sha,
             "verified_sha": verified_sha,
@@ -608,6 +653,7 @@ class UnitOfWork:
             "evidence": list(evidence),
             "completed_criteria": list(completed_criteria or []),
             "execution_id": self.execution_id,
+            "verifier_execution_id": verifier_execution_id,
             "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
         }
         self.store.tasks.append_verification(task_id, record)

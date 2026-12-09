@@ -38,6 +38,21 @@ def contract(clock, task_id="T1", minutes=10, **overrides) -> DelegationContract
     return DelegationContract(**data)
 
 
+def seed_succeeded_delegation(store, execution_id, task_id, skill, child):
+    """Record a SUCCEEDED child delegation so review/verification has a source."""
+    store.delegations.add(
+        st.Delegation(
+            parent_execution_id=execution_id,
+            task_id=task_id,
+            skill=skill,
+            delegated_at="2026-01-01T00:00:00+00:00",
+            deadline="2026-01-01T01:00:00+00:00",
+            child_execution_id=child,
+            result_status=st.RESULT_SUCCEEDED,
+        )
+    )
+
+
 class UnitOfWorkTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -246,6 +261,8 @@ class UnitOfWorkTests(unittest.TestCase):
         )
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
 
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
         uow.record_review(
             "T1",
             artifact_sha="sha-1",
@@ -253,6 +270,7 @@ class UnitOfWorkTests(unittest.TestCase):
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: no blocking findings"],
+            reviewer_execution_id="rev-1",
         )
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
 
@@ -267,11 +285,47 @@ class UnitOfWorkTests(unittest.TestCase):
             verdict="PASS",
             evidence=["APOLLO: 40 tests pass"],
             completed_criteria=["tests pass"],
+            verifier_execution_id="ver-1",
         )
         task = uow.complete_task("T1", artifact_sha="sha-1", evidence=["verified"])
         self.assertEqual(task.status, st.COMPLETE)
         finished = uow.finish(themis="PASS sha-1", apollo="PASS sha-1")
         self.assertIsNone(finished["next_task"])
+
+    def test_review_requires_distinct_delegated_execution(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+
+        review_kwargs = dict(
+            artifact_sha="sha-1",
+            reviewed_sha="sha-1",
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: pass"],
+        )
+        # ATH-AC-37: no execution id -> self-attestation is refused.
+        with self.assertRaises(StateError):
+            uow.record_review("T1", **review_kwargs)
+        # The recording (orchestrator) execution cannot supply the verdict.
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1", reviewer_execution_id=uow.execution_id, **review_kwargs
+            )
+        # A child id with no SUCCEEDED delegation is not traceable.
+        with self.assertRaises(StateError):
+            uow.record_review("T1", reviewer_execution_id="ghost", **review_kwargs)
+        # A distinct, delegation-backed child is accepted.
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-9")
+        uow.record_review("T1", reviewer_execution_id="rev-9", **review_kwargs)
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+        uow.finish()
 
     def test_completion_rejects_stale_sha_after_head_moves(self):
         seed_tasks(
@@ -284,6 +338,8 @@ class UnitOfWorkTests(unittest.TestCase):
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
         uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="a" * 40)
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
         uow.record_review(
             "T1",
             artifact_sha="a" * 40,
@@ -291,6 +347,7 @@ class UnitOfWorkTests(unittest.TestCase):
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: pass at a"],
+            reviewer_execution_id="rev-1",
         )
         uow.record_verification(
             "T1",
@@ -299,6 +356,7 @@ class UnitOfWorkTests(unittest.TestCase):
             verifier_skill=VERIFY,
             verdict="PASS",
             evidence=["APOLLO: pass at a"],
+            verifier_execution_id="ver-1",
         )
         # A new commit lands after the evidence was recorded at "a".
         repo.set(head_sha="b" * 40)
@@ -360,6 +418,8 @@ class UnitOfWorkTests(unittest.TestCase):
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
         uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
         uow.record_review(
             "T1",
             artifact_sha="sha-1",
@@ -367,6 +427,7 @@ class UnitOfWorkTests(unittest.TestCase):
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: pass"],
+            reviewer_execution_id="rev-1",
         )
         uow.record_verification(
             "T1",
@@ -376,6 +437,7 @@ class UnitOfWorkTests(unittest.TestCase):
             verdict="PASS",
             evidence=["verified a only"],
             completed_criteria=["a"],
+            verifier_execution_id="ver-1",
         )
         with self.assertRaises(StateError):
             uow.complete_task("T1", artifact_sha="sha-1", evidence=["partial"])
@@ -649,6 +711,7 @@ class IndependentGateTests(unittest.TestCase):
         uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
         uow.begin()
         uow.adopt_task("T1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
         uow.record_review(
             "T1",
             artifact_sha=sha,
@@ -656,6 +719,7 @@ class IndependentGateTests(unittest.TestCase):
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["themis review"],
+            reviewer_execution_id="rev-1",
         )
         with self.assertRaises(StateError):
             uow.complete_task("T1", artifact_sha=sha, evidence=["done"])
