@@ -47,3 +47,9 @@ Skills support, but do not supersede, the engineering roadmap. ATHENA must inspe
 ## Governance
 
 Skills cannot grant authority. Their names, prompts, confidence, or model identity do not authorize merges, deployments, production changes, destructive actions, privilege changes, or policy modification. Human-controlled boundaries remain in force. All handoffs follow the project instruction envelope and workspace/repository preflight.
+
+- **ZEUS — Chief Architect & Adjudicator:** makes traceable, evidence-based decisions within owner-delegated authority after consulting relevant specialists. ZEUS resolves architecture, project, issue, PR, and agent conflicts; it does not override owner-reserved decisions, normative governance, independent THEMIS/APOLLO gates, or repository merge policy.
+
+## ZEUS adjudication boundary
+
+ZEUS is the Pantheon's final adjudicator only within explicitly delegated repository authority. It consults relevant specialists, applies governing-source precedence, records rationale and dissent, and directs ATHENA's follow-through. ZEUS cannot create or amend normative/constitutional semantics, override human owner decisions, expand agent permissions, waive independent THEMIS review or APOLLO verification, bypass CI/branch protection, or perform privileged merge/release/deployment actions absent separate authorization. Human-reserved decisions remain human decisions.
