@@ -1,22 +1,25 @@
 {
-  "budget": {},
+  "budget": {
+    "remaining_seconds": 1490.333
+  },
   "execution_id": null,
-  "generated_at": "2026-12-08T17:36:18.788101+00:00",
+  "generated_at": "2026-12-09T02:04:12.998136+00:00",
   "health": "BLOCKED",
   "progress": {
     "delegations": 6,
-    "events": 132,
-    "finished": 3,
+    "events": 184,
+    "finished": 4,
     "phase_changes": 0
   },
   "severe_events": [
     "DELEGATION_FAILED",
     "RESOURCE_BLOCKED",
-    "UOW_BLOCKED"
+    "UOW_BLOCKED",
+    "DELEGATION_FAILED"
   ],
   "stagnation": {
-    "last_event_at": "2026-12-08T17:33:20.738508+00:00",
-    "seconds_since_last_event": 178.05,
+    "last_event_at": "2026-12-09T02:04:05.871259+00:00",
+    "seconds_since_last_event": 7.127,
     "stagnant": false
   }
 }

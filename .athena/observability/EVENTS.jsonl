@@ -174,3 +174,11 @@
 {"at": "2026-12-09T01:05:22.030121+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "IN_PROGRESS", "task_id": "ATH-AC-29"}
 {"at": "2026-12-09T01:05:59.539892+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-29"}
 {"at": "2026-12-09T01:05:59.655530+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261209T0105Z-f42d14", "kind": "checkpoint", "next_task": "ATH-AC-11", "reason": "N1/N2 remediated and committed at b9d0bd7; independent review and verification still outstanding"}
+{"at": "2026-12-09T02:04:03.325658+00:00", "budget_seconds": 1200, "event": "RUN_STARTED", "objective": "Close remaining PR #81 AC gaps: obtain exact-SHA THEMIS review + APOLLO verification; reconcile AWAITING_REVIEW tasks; report final configuration"}
+{"at": "2026-12-09T02:04:05.732823+00:00", "dirty": true, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "github_available": true, "open_owner_decisions": ["OD-01", "OD-03", "OD-04", "OD-05", "OD-06", "OD-07", "OD-08", "OD-10"]}
+{"at": "2026-12-09T02:04:05.743488+00:00", "dispatchable": 9, "event": "DISPATCH_PROBE", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "total": 9}
+{"at": "2026-12-09T02:04:05.746494+00:00", "event": "TASK_ADOPTED", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "kind": "task", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-11"}
+{"at": "2026-12-09T02:04:05.785494+00:00", "child_execution_id": null, "event": "DELEGATION_CREATED", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "kind": "delegation", "skill": "hephaestus-engineering", "source": "state", "task_id": "ATH-AC-11"}
+{"at": "2026-12-09T02:04:05.786171+00:00", "event": "DELEGATION_FAILED", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "reason": "illegal transition for ATH-AC-11: AWAITING_REVIEW -> DELEGATED", "task_id": "ATH-AC-11"}
+{"at": "2026-12-09T02:04:05.868074+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "kind": "checkpoint", "next_task": "ATH-AC-11", "reason": "bounded run complete"}
+{"at": "2026-12-09T02:04:05.871259+00:00", "event": "RUN_FINISHED", "execution_id": "ATHENA-ICS-20261209T0204Z-fde241", "status": "COMPLETE"}

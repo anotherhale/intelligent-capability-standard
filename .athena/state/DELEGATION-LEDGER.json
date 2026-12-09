@@ -337,8 +337,22 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-05"
+    },
+    {
+      "child_execution_id": null,
+      "deadline": "2026-12-09T02:29:03.331372+00:00",
+      "delegated_at": "2026-12-09T02:04:05.784027+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished. (artifact b9d0bd709b71184e9b84a601d0f196115e326b62)",
+      "parent_execution_id": "ATHENA-ICS-20261209T0204Z-fde241",
+      "result_status": "PENDING",
+      "skill": "hephaestus-engineering",
+      "task_id": "ATH-AC-11"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-08T17:40:58.325053+00:00"
+  "updated_at": "2026-12-09T02:04:05.784394+00:00"
 }
