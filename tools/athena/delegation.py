@@ -148,8 +148,14 @@ class DelegationService:
         if contract.skill in ASSURANCE_SKILLS:
             # Review and verification attach to an artifact an implementation
             # task already produced. They neither own nor relabel that work, so
-            # the task keeps its status and its frozen author.
-            pass
+            # the task keeps its status and its frozen author. A task that has
+            # not started has nothing to assure, so attaching there would create
+            # an assurance row with no artifact to bind to (ATH-AC-49).
+            if task.status in (st.DISCOVERED, st.READY):
+                raise DelegationError(
+                    f"{contract.skill} is an assurance skill; task {contract.task_id} "
+                    "has not started, so there is no artifact to review or verify"
+                )
         elif task.status not in st.TERMINAL_STATUSES:
             self.store.tasks.transition(
                 contract.task_id,
@@ -175,6 +181,30 @@ class DelegationService:
         notes: str | None = None,
         artifact_sha: str | None = None,
     ) -> st.Delegation:
+        if result_status == st.RESULT_SUCCEEDED and not evidence:
+            rows = [
+                d
+                for d in self.store.delegations.load()
+                if d.task_id == task_id
+                and d.parent_execution_id == parent_execution_id
+            ]
+            if child_execution_id:
+                rows = [
+                    d for d in rows if d.child_execution_id == child_execution_id
+                ] or [d for d in rows if d.child_execution_id is None]
+            else:
+                pending = [d for d in rows if d.result_status == st.RESULT_PENDING]
+                if pending:
+                    rows = pending
+            if any(d.skill in ASSURANCE_SKILLS for d in rows):
+                # A review or verification that records no evidence cannot be
+                # checked against what the child returned, so the verdict would
+                # be unbound. Require the assurance skill to report evidence
+                # (ATH-AC-49).
+                raise DelegationError(
+                    "an assurance delegation must record the evidence its child "
+                    "returned; a SUCCEEDED result with no evidence is unbound"
+                )
         delegation = self.store.delegations.record_result(
             task_id,
             parent_execution_id,

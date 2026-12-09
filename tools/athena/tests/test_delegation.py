@@ -149,6 +149,54 @@ class DelegationContractTests(unittest.TestCase):
         self.assertEqual(task.assigned_skill, "hephaestus-engineering")
         self.assertEqual(task.author_skill, "hephaestus-engineering")
 
+    def test_assurance_delegation_on_unstarted_task_is_refused(self):
+        seed_tasks(self.store, make_task("D1", status=st.DISCOVERED))
+        review = contract(
+            "D1",
+            self.parent_deadline(),
+            skill="themis-independent-pr-review",
+            objective="review an artifact that does not exist",
+        )
+        with self.assertRaises(DelegationError):
+            self.service.delegate(review, "E1", self.parent_deadline(), ROSTER)
+        self.assertFalse(
+            [
+                d
+                for d in self.store.delegations.load()
+                if d.task_id == "D1"
+            ]
+        )
+
+    def test_assurance_result_requires_recorded_evidence(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "R2",
+                status=st.AWAITING_REVIEW,
+                assigned_skill="hephaestus-engineering",
+                author_skill="hephaestus-engineering",
+            ),
+        )
+        review = contract(
+            "R2",
+            self.parent_deadline(),
+            skill="themis-independent-pr-review",
+            objective="independently review the artifact",
+        )
+        self.service.delegate(review, "E1", self.parent_deadline(), ROSTER)
+        with self.assertRaises(DelegationError):
+            self.service.record_result("R2", "E1", st.RESULT_SUCCEEDED)
+        recorded = self.service.record_result(
+            "R2",
+            "E1",
+            st.RESULT_SUCCEEDED,
+            evidence=["THEMIS: no blocking findings"],
+        )
+        self.assertEqual(recorded.result_status, st.RESULT_SUCCEEDED)
+        self.assertEqual(
+            recorded.evidence, ["THEMIS: no blocking findings"]
+        )
+
     def test_failed_worker_is_preserved_as_blocked(self):
         self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
         self.service.record_result("T1", "E1", st.RESULT_FAILED, notes="compile error")

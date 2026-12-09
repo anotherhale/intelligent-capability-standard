@@ -35,3 +35,7 @@ class WatchdogTests(unittest.TestCase):
     def test_budget_must_be_positive(self):
         with self.assertRaises(ValueError):
             Watchdog(self.clock, 0)
+
+    def test_negative_budget_is_rejected(self):
+        with self.assertRaises(ValueError):
+            Watchdog(self.clock, -60)
