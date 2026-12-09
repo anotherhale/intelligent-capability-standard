@@ -2806,7 +2806,67 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict recorded against dfd863d by a reviewer execution distinct from the implementer"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "dfd863d8840cfa9c35d43a71a817fa091713af49",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": {
+        "detail": "no independent child runtime: local agent backend localhost:8001 refused connection; ATHENA cannot self-attest a review",
+        "type": "environment"
+      },
+      "completed_criteria": [],
+      "created_at": "2026-12-09T18:45:25.858800+00:00",
+      "dependencies": [],
+      "description": "Independent THEMIS adversarial review of PR #81 head dfd863d (ZEUS adjudication lifecycle integration 50cacb4 + docs dfd863d)",
+      "evidence": [],
+      "last_execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
+      "next_action": "Provision independent child runtime (or owner-authorized reviewer) and re-dispatch at dfd863d",
+      "objective_alignment": "Completion criteria 6 and 10: independent review bound to exact SHA",
+      "origin": "UoW ATHENA-ICS-20261209T1840Z-78fa84",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "BLOCKED",
+      "task_id": "ATH-AC-51",
+      "updated_at": "2026-12-09T18:45:25.898869+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "APOLLO PASS/FAIL recorded against dfd863d by a verifier execution distinct from the implementer"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "dfd863d8840cfa9c35d43a71a817fa091713af49",
+      "assigned_skill": "apollo-verification",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": {
+        "detail": "no independent child runtime: local agent backend localhost:8001 refused connection; ATHENA cannot self-attest verification",
+        "type": "environment"
+      },
+      "completed_criteria": [],
+      "created_at": "2026-12-09T18:45:25.939252+00:00",
+      "dependencies": [],
+      "description": "Independent APOLLO verification of PR #81 head dfd863d against acceptance criteria AC1-9",
+      "evidence": [],
+      "last_execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
+      "next_action": "Provision independent child runtime (or owner-authorized verifier) and re-dispatch at dfd863d",
+      "objective_alignment": "Completion criteria 2, 8, 10: verified behavior and evidence at exact SHA",
+      "origin": "UoW ATHENA-ICS-20261209T1840Z-78fa84",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "BLOCKED",
+      "task_id": "ATH-AC-52",
+      "updated_at": "2026-12-09T18:45:25.977884+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T17:10:34.724094+00:00"
+  "updated_at": "2026-12-09T18:45:25.978030+00:00"
 }

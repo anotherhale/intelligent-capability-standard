@@ -1,12 +1,23 @@
 {
   "active_delegations": [],
-  "blockers": [],
+  "blockers": [
+    {
+      "detail": "no independent child runtime: local agent backend localhost:8001 refused connection; THEMIS review at dfd863d not obtainable",
+      "task_id": "ATH-AC-51",
+      "type": "environment"
+    },
+    {
+      "detail": "no independent child runtime: local agent backend localhost:8001 refused connection; APOLLO verification at dfd863d not obtainable",
+      "task_id": "ATH-AC-52",
+      "type": "environment"
+    }
+  ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "2e9a8210d6c152514dd3cb3755aefc67ad436463",
+  "end_sha": "dfd863d8840cfa9c35d43a71a817fa091713af49",
   "execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/ddb36015-5405-437a-9fb7-93eb0477106c/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1840Z-78fa84.md",
-  "next_recommended_action": "Independent THEMIS review and APOLLO verification of the ZEUS integration at the pushed SHA; merge blocked pending owner authorization (OD-10 OPEN)",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/ddb36015-5405-437a-9fb7-93eb0477106c/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1840Z-78fa84-verify-dfd863d.md",
+  "next_recommended_action": "Provision an independent child runtime (or owner-authorized reviewer/verifier), dispatch THEMIS review and APOLLO verification at dfd863d, record both verdicts; merge remains blocked (OD-10 OPEN)",
   "objective": "Integrate bounded ZEUS adjudication into ATHENA lifecycle; verify AC3/AC5/AC6/AC11; checkpoint and push PR #81 (no merge, OD-10 OPEN)",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
@@ -15,5 +26,5 @@
   "task_status": null,
   "uow_deadline": "2026-12-09T19:05:22.805884+00:00",
   "uow_start": "2026-12-09T18:40:22.805884+00:00",
-  "updated_at": "2026-12-09T18:42:12.171648+00:00"
+  "updated_at": "2026-12-09T18:46:10.956156+00:00"
 }
