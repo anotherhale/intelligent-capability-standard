@@ -2986,29 +2986,15 @@
         "VERIFY-efc17ac.md verdict FAIL (AC1-3,AC5-8 PASS; AC4/AC9 gaps F1,F2,F3)"
       ],
       "last_execution_id": "ATHENA-ICS-20261209T2002Z-8d5bc5",
-      "next_action": "address review findings: REQUEST_CHANGES",
+      "next_action": "re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed",
       "objective_alignment": "Objective 10: close acceptance-criteria gaps with exact-SHA assurance evidence",
       "origin": "ZEUS-20261209T1914Z-2adfa8 REVISE remediation",
       "priority": 1,
       "reopenings": [],
-      "reviews": [
-        {
-          "artifact_author_skill": "hephaestus-engineering",
-          "artifact_sha": "efc17ac03c11fd7a25e063eeea1795d056c88e0f",
-          "evidence": [
-            "REVIEW-efc17ac.md verdict REQUEST_CHANGES (2 HIGH, 4 MEDIUM, 2 LOW)"
-          ],
-          "execution_id": "ATHENA-ICS-20261209T2002Z-8d5bc5",
-          "recorded_at": "2026-12-09T20:18:00.581404+00:00",
-          "reviewed_sha": "efc17ac03c11fd7a25e063eeea1795d056c88e0f",
-          "reviewer_execution_id": "1c4d0e20-0518-48b5-b7a0-2e3f64727d9f",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "REQUEST_CHANGES"
-        }
-      ],
+      "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-56",
-      "updated_at": "2026-12-09T20:18:10.321136+00:00",
+      "updated_at": "2026-12-09T20:38:24.301705+00:00",
       "verifications": []
     },
     {
@@ -3053,26 +3039,28 @@
         "checkpoint/report/recovery next_task excludes held tasks"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "e631514417807afbfb80b9df14bab71501d2e2de",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T20:18:31.467019+00:00",
       "dependencies": [],
       "description": "Enforce adjudication hold in the delegate primitive and consider stopping decisions in selection/adoption/checkpoint next_task",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "implement + tests, then fresh THEMIS/APOLLO at new SHA",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-09T2035Z-ATHENA-REMEDIATION-ATH-AC-58-59-2d78807.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T2038Z-a8d2eb",
+      "next_action": "Fresh independent THEMIS review and APOLLO verification at current head",
       "objective_alignment": "AC4 adjudication holds its task; continuous progress on unrelated work",
       "origin": "THEMIS-2026-12-09T2017Z-efc17ac findings HIGHx2 MEDIUMx2",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-58",
-      "updated_at": "2026-12-09T20:18:31.467620+00:00",
+      "updated_at": "2026-12-09T20:38:46.427003+00:00",
       "verifications": []
     },
     {
@@ -3081,28 +3069,30 @@
         "OD-10 contradiction escalated as owner decision brief, engine stays fail-closed"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "e631514417807afbfb80b9df14bab71501d2e2de",
       "assigned_skill": "hermes-integration",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 2,
+      "author_skill": "hermes-integration",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-09T20:18:31.505060+00:00",
       "dependencies": [],
       "description": "Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "edit docs + open ZEUS/owner brief",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-09T2035Z-ATHENA-REMEDIATION-ATH-AC-58-59-2d78807.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T2038Z-a8d2eb",
+      "next_action": "Fresh independent THEMIS review and APOLLO verification at current head",
       "objective_alignment": "Documentation accuracy; protected owner decisions",
       "origin": "THEMIS-2026-12-09T2017Z-efc17ac MEDIUM; APOLLO-2026-12-09T2018Z-efc17ac F2",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-59",
-      "updated_at": "2026-12-09T20:18:31.505669+00:00",
+      "updated_at": "2026-12-09T20:38:58.298006+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T20:18:31.505700+00:00"
+  "updated_at": "2026-12-09T20:38:58.298386+00:00"
 }

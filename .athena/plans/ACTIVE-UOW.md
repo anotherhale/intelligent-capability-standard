@@ -7,31 +7,28 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T2002Z-8d5bc5` |
+| Execution ID | `ATHENA-ICS-20261209T2038Z-a8d2eb` |
 | Status | FINISHED |
-| Start | 2026-12-09T20:02:32.471607+00:00 |
-| Deadline | 2026-12-09T20:27:32.471607+00:00 |
-| Objective | Dispatch distinct THEMIS and APOLLO children at efc17ac, record verdicts on ATH-AC-56; checkpoint; no merge |
+| Start | 2026-12-09T20:38:24.301078+00:00 |
+| Deadline | 2026-12-09T21:03:24.301078+00:00 |
+| Objective | Remediate ATH-AC-58/59 hold enforcement and documentation for PR #81 |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `efc17ac03c11fd7a25e063eeea1795d056c88e0f` |
-| End SHA | `e6fb8392102880bc715507a3b6bb7b0f36ce543c` |
-| Finish reason | Assurance cycle at efc17ac completed: distinct THEMIS (REQUEST_CHANGES) and APOLLO (FAIL) children; verdicts recorded and published as evidence |
+| Start SHA | `e631514417807afbfb80b9df14bab71501d2e2de` |
+| End SHA | `e631514417807afbfb80b9df14bab71501d2e2de` |
+| Finish reason | ATH-AC-58/59 implemented and tested; implementation evidence recorded; tasks set AWAITING_REVIEW; no independent assurance yet |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/97a67a60-4b17-4adc-bb79-bd05073f6c8b/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c7b37f80-0a51-414d-8cad-26e044fb5ee0/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `e6fb8392102880bc715507a3b6bb7b0f36ce543c`
+- HEAD: `e631514417807afbfb80b9df14bab71501d2e2de`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-56 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-56 | apollo-verification | SUCCEEDED | False |
+None.
 
 ## Unfinished work
 
@@ -59,17 +56,17 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: independent THEMIS review and APOLLO verification at efc17ac03c11fd7a25e063eeea1795d056c88e0f, recorded on ATH-AC-56
 - `ATH-AC-56` [AWAITING_REVIEW] P1 — Artifact task for PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f: ATH-AC-53/54/55 remediation plus dfd863d assurance evidence. Holds the exact-SHA THEMIS review and APOLLO verification for this artifact.
   - remaining: independent THEMIS review recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f, independent APOLLO verification recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f
-  - next: address review findings: REQUEST_CHANGES
+  - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
 - `ATH-AC-57` [BLOCKED] P1 — Obtain fresh independent THEMIS review and APOLLO verification of PR #81 head efc17ac03c11fd7a25e063eeea1795d056c88e0f via distinct delegated children, and record both on ATH-AC-56. Blocked in this UoW: local agent backend (localhost:8001) unreachable, so no child could be spawned.
   - remaining: THEMIS verdict recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f on ATH-AC-56, APOLLO verdict recorded for efc17ac03c11fd7a25e063eeea1795d056c88e0f on ATH-AC-56
   - next: when backend reachable: spawn distinct THEMIS and APOLLO children at efc17ac and record verdicts on ATH-AC-56
   - blocker: {'reason': 'unspecified'}
-- `ATH-AC-58` [READY] P1 — Enforce adjudication hold in the delegate primitive and consider stopping decisions in selection/adoption/checkpoint next_task
+- `ATH-AC-58` [AWAITING_REVIEW] P1 — Enforce adjudication hold in the delegate primitive and consider stopping decisions in selection/adoption/checkpoint next_task
   - remaining: delegate refused under PENDING and stopping decision (regression tests), select_next excludes stopping tasks; other eligible work still runs, adopt_task refuses stopping decisions; task select routes through held filter, checkpoint/report/recovery next_task excludes held tasks
-  - next: implement + tests, then fresh THEMIS/APOLLO at new SHA
-- `ATH-AC-59` [READY] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
+  - next: Fresh independent THEMIS review and APOLLO verification at current head
+- `ATH-AC-59` [AWAITING_REVIEW] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
   - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
-  - next: edit docs + open ZEUS/owner brief
+  - next: Fresh independent THEMIS review and APOLLO verification at current head
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -83,7 +80,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 7515, 'workspace_mb': 2, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7067, 'workspace_mb': 2, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
