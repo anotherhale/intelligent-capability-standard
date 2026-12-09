@@ -292,6 +292,50 @@ class UnitOfWorkTests(unittest.TestCase):
         finished = uow.finish(themis="PASS sha-1", apollo="PASS sha-1")
         self.assertIsNone(finished["next_task"])
 
+    def test_review_and_verification_records_declare_ledger_only_independence(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.READY,
+                acceptance_criteria=["tests pass"],
+                assigned_skill="hephaestus-engineering",
+            ),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result(
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 1 passed"], artifact_sha="sha-1"
+        )
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
+        uow.record_review(
+            "T1",
+            artifact_sha="sha-1",
+            reviewed_sha="sha-1",
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: no blocking findings"],
+            reviewer_execution_id="rev-1",
+        )
+        uow.record_verification(
+            "T1",
+            artifact_sha="sha-1",
+            verified_sha="sha-1",
+            verifier_skill=VERIFY,
+            verdict="PASS",
+            evidence=["APOLLO: 1 test passes"],
+            completed_criteria=["tests pass"],
+            verifier_execution_id="ver-1",
+        )
+        task = self.store.tasks.get("T1")
+        for record in (task.reviews[-1], task.verifications[-1]):
+            self.assertEqual(record["independence_basis"], "distinct-delegated-ledger-row")
+            self.assertEqual(record["attestation"], "ledger-only")
+            self.assertFalse(record["process_independence_verified"])
+
     def test_review_requires_distinct_delegated_execution(self):
         seed_tasks(
             self.store,

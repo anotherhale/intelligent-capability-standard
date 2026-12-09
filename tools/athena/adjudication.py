@@ -399,8 +399,17 @@ class AdjudicationService:
         record = self.get(decision_id)
         if options:
             record.options = list(options)
+        if recommendation is not None and recommendation not in record.options:
+            raise StateError(
+                f"recommendation {recommendation!r} is not one of {record.options}; "
+                "an owner brief cannot recommend an option the owner was not offered"
+            )
         record.authority_class = OWNER
         record.classification = "reserved"
+        record.updated_at = self._now()
+        # decide() reloads the record from disk, so the reclassification must be
+        # persisted first or the escalation silently keeps delegated authority.
+        self._append(record)
         decided = self.decide(
             decision_id,
             disposition=OWNER_DECISION_REQUIRED,
@@ -440,11 +449,17 @@ class AdjudicationService:
 
     def stopping_task_ids(self) -> set[str]:
         """Task ids held by a decided adjudication whose latest disposition stops work."""
-        held: set[str] = set()
-        for task_id in {r.task_id for r in self.load() if r.task_id}:
-            if self.blocking_decision(task_id) is not None:
-                held.add(task_id)
-        return held
+        latest: dict[str, DecisionRecord] = {}
+        for record in self.load():
+            if not record.task_id or record.status != DECIDED:
+                continue
+            current = latest.get(record.task_id)
+            if current is None or (record.created_at, record.decision_id) >= (
+                current.created_at,
+                current.decision_id,
+            ):
+                latest[record.task_id] = record
+        return {task_id for task_id, record in latest.items() if record.stops_work}
 
     def held_task_ids(self) -> set[str]:
         """Task ids held by an open request or a decided stopping disposition."""

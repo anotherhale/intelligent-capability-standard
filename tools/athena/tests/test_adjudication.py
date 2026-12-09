@@ -228,6 +228,53 @@ class AdjudicationTests(unittest.TestCase):
         self.assertIsNone(self.service.blocking_decision("T2"))
 
 
+    def test_stopping_task_ids_matches_blocking_decision(self):
+        blocking = self._request(task_id="T1", question="may T1 proceed?")
+        self._decide(
+            blocking,
+            disposition=BLOCK,
+            selected_option=None,
+            rationale="conflicts with ADR-0001",
+        )
+        proceeding = self._request(task_id="T2", question="may T2 proceed?")
+        self._decide(proceeding)
+        self.assertEqual(self.service.stopping_task_ids(), {"T1"})
+        self.assertEqual(
+            self.service.blocking_decision("T1").decision_id, blocking.decision_id
+        )
+        self.assertIsNone(self.service.blocking_decision("T2"))
+
+    def test_owner_escalation_persists_owner_authority_class(self):
+        record = self._request(question="may the runtime relax isolation?")
+        self.service.escalate_owner(
+            record.decision_id,
+            adjudicator_execution_id="ZEUS-E1",
+            rationale="isolation guarantees are owner-reserved",
+            recommendation="option-b",
+            evidence=["docs/planning/OWNER-DECISIONS.md"],
+            authority_reason="owner reserved",
+        )
+        reloaded = AdjudicationService(self.config, clock=self.clock).get(
+            record.decision_id
+        )
+        self.assertEqual(reloaded.authority_class, "owner")
+        self.assertEqual(reloaded.classification, "reserved")
+        self.assertEqual(reloaded.disposition, OWNER_DECISION_REQUIRED)
+
+    def test_owner_escalation_rejects_recommendation_not_offered(self):
+        record = self._request(question="may the runtime relax isolation?")
+        with self.assertRaises(StateError):
+            self.service.escalate_owner(
+                record.decision_id,
+                adjudicator_execution_id="ZEUS-E1",
+                rationale="owner-reserved",
+                recommendation="option-z",
+                evidence=["docs/planning/OWNER-DECISIONS.md"],
+                authority_reason="owner reserved",
+            )
+        self.assertEqual(self.service.get(record.decision_id).status, "PENDING")
+
+
 class AdjudicationLifecycleTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -365,6 +412,37 @@ class PendingAdjudicationGatesWorkTests(unittest.TestCase):
         self.assertEqual(
             uow.adjudication.pending_decision("T1").decision_id, record["decision_id"]
         )
+
+    def test_pending_adjudication_blocks_review_and_verification_records(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1", status="AWAITING_REVIEW", assigned_skill="hephaestus-engineering"
+            ),
+        )
+        uow = self._uow()
+        uow.begin()
+        self._request_for(uow, "T1")
+        with self.assertRaises(StateError):
+            uow.record_review(
+                "T1",
+                artifact_sha="sha-1",
+                reviewed_sha="sha-1",
+                reviewer_skill="themis-independent-pr-review",
+                verdict="PASS",
+                evidence=["THEMIS: no findings"],
+                reviewer_execution_id="rev-1",
+            )
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1",
+                artifact_sha="sha-1",
+                verified_sha="sha-1",
+                verifier_skill="apollo-verification",
+                verdict="PASS",
+                evidence=["APOLLO: pass"],
+                verifier_execution_id="ver-1",
+            )
 
     def test_pending_adjudication_does_not_hold_other_tasks(self):
         seed_tasks(

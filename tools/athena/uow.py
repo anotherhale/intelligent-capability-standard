@@ -33,6 +33,11 @@ DEFERRED = "DEFERRED"
 BLOCKED = "BLOCKED"
 FINISHED = "FINISHED"
 
+# ZEUS-20261209T2131Z-db3023: the independence gate proves a distinct delegated
+# ledger row, not a separate process. Records state which guarantee they carry.
+INDEPENDENCE_BASIS = "distinct-delegated-ledger-row"
+INDEPENDENCE_ATTESTATION = "ledger-only"
+
 PHASE_RECOVERY = "RECOVERY"
 PHASE_PLANNING = "PLANNING"
 PHASE_EXECUTION = "EXECUTION"
@@ -148,16 +153,20 @@ class UnitOfWork:
         task_id: str | None = None,
         evidence: list[str] | None = None,
     ) -> None:
-        """ATH-AC-37 / ATH-AC-46: a verdict must come from a distinct delegated child.
+        """ATH-AC-37 / ATH-AC-46 / ATH-AC-61 F1: a verdict must cite a distinct child.
 
-        The execution that records review/verification evidence cannot be the
-        execution that produced the verdict, and the verdict must be traceable to
-        a SUCCEEDED delegation of the reviewer/verifier skill that belongs to the
-        same task and the current parent execution. When the delegation recorded
-        its own result evidence, the recorded verdict must cite at least one of
-        those evidence items so the verdict is bound to what the child actually
-        returned. This blocks ATHENA from self-attesting a THEMIS or APOLLO
-        verdict, or reusing another task's or execution's child.
+        The enforced guarantee is ledger integrity, not process independence: the
+        recording execution cannot be the cited child, and the cited child must be
+        a SUCCEEDED delegation of the reviewer/verifier skill for this task under
+        the current parent execution. When the delegation recorded result evidence,
+        the verdict must cite at least one of those items so it is bound to what
+        the child returned.
+
+        A single orchestrator process can write delegation rows, so this gate does
+        not prove a separate process produced the verdict (ZEUS-20261209T2131Z-
+        db3023). Every review and verification record therefore carries
+        ``independence_basis`` and ``attestation: ledger-only`` so no consumer
+        reads a COMPLETE task as proof of independent execution.
         """
         if not child_execution_id:
             raise StateError(
@@ -593,6 +602,7 @@ class UnitOfWork:
         artifact_author_skill: str | None = None,
         reviewer_execution_id: str | None = None,
     ) -> st.Task:
+        self._assert_task_not_held(task_id, action="record a review for")
         task = self.store.tasks.get(task_id)
         author = st.authoritative_author(task, artifact_author_skill)
         self.authority.assert_independent_review(
@@ -613,6 +623,9 @@ class UnitOfWork:
             "evidence": list(evidence),
             "execution_id": self.execution_id,
             "reviewer_execution_id": reviewer_execution_id,
+            "independence_basis": INDEPENDENCE_BASIS,
+            "attestation": INDEPENDENCE_ATTESTATION,
+            "process_independence_verified": False,
             "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
         }
         self.store.tasks.append_review(task_id, record)
@@ -656,6 +669,7 @@ class UnitOfWork:
     ) -> st.Task:
         if verifier_skill != "apollo-verification":
             raise StateError("independent verification must be performed by APOLLO")
+        self._assert_task_not_held(task_id, action="record a verification for")
         if artifact_sha != verified_sha:
             raise StateError("verified SHA does not match the artifact SHA")
         self._assert_artifact_is_live_head(artifact_sha, "verification")
@@ -709,6 +723,9 @@ class UnitOfWork:
             "completed_criteria": list(completed_criteria or []),
             "execution_id": self.execution_id,
             "verifier_execution_id": verifier_execution_id,
+            "independence_basis": INDEPENDENCE_BASIS,
+            "attestation": INDEPENDENCE_ATTESTATION,
+            "process_independence_verified": False,
             "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
         }
         self.store.tasks.append_verification(task_id, record)
