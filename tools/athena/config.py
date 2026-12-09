@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .errors import ConfigError
@@ -213,8 +213,7 @@ class AthenaConfig:
                 except ValueError as exc:
                     raise ConfigError(f"{env_name} must be an integer") from exc
         # Merge authority is never granted by a config file or the environment;
-        # it can only arrive through ``authority.load_authority_config``, which
-        # refuses a self-grant while OD-10 is OPEN / NOT ADOPTED.
+        # the dataclass default is False and execution never creates authority.
         merge = env.get("ATHENA_MERGE_AUTHORITY")
         requested = data.pop("merge_authority", False) or (
             merge is not None and merge.strip().lower() in ("1", "true", "yes")
@@ -228,7 +227,14 @@ class AthenaConfig:
         data.pop("repo_root", None)
         data.pop("state_root", None)
         if "protected_paths" in data:
-            data["protected_paths"] = tuple(data["protected_paths"])
+            requested = tuple(data["protected_paths"])
+            missing = [p for p in DEFAULT_PROTECTED_PATHS if p not in requested]
+            if missing:
+                raise ConfigError(
+                    "config may not weaken protected_paths; missing governance "
+                    f"defaults: {missing}"
+                )
+            data["protected_paths"] = requested
         if "required_skills" in data:
             data["required_skills"] = tuple(data["required_skills"])
         return cls(repo_root=repo, state_root=state, **data)

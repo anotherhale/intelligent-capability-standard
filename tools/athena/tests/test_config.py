@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -88,6 +89,32 @@ class ConfigTests(unittest.TestCase):
             )
             with self.assertRaises(ConfigError):
                 AthenaConfig.load(repo_root=repo, state_root=Path(tmp) / "state", env={})
+
+    def test_rejects_weakened_protected_paths(self):
+        # THEMIS B4: config may add protected paths, never drop governance defaults.
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            (repo / ".athena").mkdir(parents=True)
+            (repo / ".athena" / "config.json").write_text(
+                '{"protected_paths": []}', encoding="utf-8"
+            )
+            with self.assertRaises(ConfigError):
+                AthenaConfig.load(repo_root=repo, state_root=Path(tmp) / "state", env={})
+
+    def test_protected_paths_may_be_extended(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            (repo / ".athena").mkdir(parents=True)
+            defaults = AthenaConfig(repo_root=repo, state_root=Path(tmp) / "state")
+            (repo / ".athena" / "config.json").write_text(
+                '{"protected_paths": %s}'
+                % json.dumps(list(defaults.protected_paths) + ["custom/"]),
+                encoding="utf-8",
+            )
+            config = AthenaConfig.load(
+                repo_root=repo, state_root=Path(tmp) / "state", env={}
+            )
+        self.assertIn("custom/", config.protected_paths)
 
     def test_explicit_false_merge_authority_is_not_a_grant(self):
         with tempfile.TemporaryDirectory() as tmp:

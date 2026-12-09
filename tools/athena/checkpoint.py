@@ -126,7 +126,7 @@ def render_checkpoint(
                 lines.append(f"  - blocker: {t.blocker}")
     else:
         lines.append("None.")
-    lines += ["", "## Resource state", "", f"```json", str(resources), "```", ""]
+    lines += ["", "## Resource state", "", "```json", str(resources), "```", ""]
     lines += ["## Next recommended action", ""]
     if next_task:
         lines.append(f"- Task `{next_task.task_id}`: {next_task.description}")

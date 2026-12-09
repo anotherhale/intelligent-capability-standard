@@ -7,13 +7,11 @@ one's own work raises unless explicit owner authorization is supplied.
 
 from __future__ import annotations
 
-import json
 import posixpath
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from .config import DEFAULT_PROTECTED_PATHS
 from .errors import AuthorityViolation
 
 # Claim classes that must never be conflated.
@@ -40,9 +38,6 @@ CONSTITUTIONAL_PATH_MARKERS = (
     "FOUNDATIONAL-PRINCIPLES",
 )
 
-# Scopes that can never be granted by the engine itself.
-_ENGINE_GRANTABLE_SCOPES = {"merge", "integration", "protected-path", "governance"}
-
 
 @dataclass
 class Authorization:
@@ -68,31 +63,6 @@ class Authorization:
 
     def covers(self, scope: str) -> bool:
         return scope in set(self.scope)
-
-
-def load_authority_config(repo_root: str | Path) -> dict:
-    """Load ``.athena/authority.json``, refusing self-granted merge authority."""
-    defaults = {
-        "merge_authority": False,
-        "protected_paths": list(DEFAULT_PROTECTED_PATHS),
-    }
-    path = Path(repo_root) / ".athena" / "authority.json"
-    if not path.is_file():
-        return defaults
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise AuthorityViolation(f"invalid authority config at {path}: {exc}") from exc
-    unknown = set(data) - set(defaults)
-    if unknown:
-        raise AuthorityViolation(f"unknown authority config keys: {sorted(unknown)}")
-    if data.get("merge_authority"):
-        raise AuthorityViolation(
-            "merge authority cannot be self-granted while OD-10 is OPEN / NOT ADOPTED"
-        )
-    merged = dict(defaults)
-    merged.update(data)
-    return merged
 
 
 class AuthorityGuard:
@@ -175,13 +145,20 @@ class AuthorityGuard:
     # -- independence ------------------------------------------------------
     def assert_independent_review(
         self,
-        implementer_skill: str,
+        implementer_skill: str | Iterable[str],
         reviewer_skill: str,
         artifact_sha: str | None,
         reviewed_sha: str | None,
     ) -> None:
-        if reviewer_skill == implementer_skill:
-            raise AuthorityViolation("a worker cannot review or approve its own work")
+        if isinstance(implementer_skill, str):
+            implementers = {implementer_skill}
+        else:
+            implementers = set(implementer_skill)
+        if reviewer_skill in implementers:
+            raise AuthorityViolation(
+                "a worker cannot review or approve its own work; "
+                f"{reviewer_skill!r} is an author"
+            )
         if reviewer_skill != "themis-independent-pr-review":
             raise AuthorityViolation(
                 "independent review must be performed by THEMIS, not "

@@ -6,7 +6,6 @@ from athena.authority import (
     CLAIM_CLASSES,
     AuthorityGuard,
     Authorization,
-    load_authority_config,
 )
 from athena.errors import AuthorityViolation
 from athena.tests import make_config
@@ -162,23 +161,6 @@ class ClaimClassTests(unittest.TestCase):
             "AUTHORIZED_INTEGRATION",
         }
         self.assertEqual(set(CLAIM_CLASSES), expected)
-
-    def test_authority_config_loads_and_rejects_unknown_keys(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            repo = Path(tmp)
-            (repo / ".athena").mkdir()
-            (repo / ".athena" / "authority.json").write_text(
-                '{"merge_authority": false, "protected_paths": ["docs/constitution/"]}',
-                encoding="utf-8",
-            )
-            data = load_authority_config(repo)
-            self.assertFalse(data["merge_authority"])
-            self.assertEqual(data["protected_paths"], ["docs/constitution/"])
-            (repo / ".athena" / "authority.json").write_text(
-                '{"merge_authority": true}', encoding="utf-8"
-            )
-            with self.assertRaises(AuthorityViolation):
-                load_authority_config(repo)
 
 
 if __name__ == "__main__":
