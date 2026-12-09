@@ -364,8 +364,10 @@ class UnitOfWork:
             return self.recovery.prepare_recovery(execution_id)
 
     # -- planning ----------------------------------------------------------
-    def select_task(self) -> st.Task | None:
-        return self.store.tasks.select_next(self.clock.now())
+    def select_task(self, *, delegatable_only: bool = False) -> st.Task | None:
+        return self.store.tasks.select_next(
+            self.clock.now(), delegatable_only=delegatable_only
+        )
 
     def adopt_task(self, task_id: str, next_action: str | None = None) -> st.Task:
         current = self.current()

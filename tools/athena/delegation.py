@@ -137,7 +137,6 @@ class DelegationService:
             objective=contract.objective,
             child_execution_id=child_execution_id,
         )
-        self.store.delegations.add(delegation)
         task = self.store.tasks.get(contract.task_id)
         if task.status not in st.TERMINAL_STATUSES:
             self.store.tasks.transition(
@@ -147,6 +146,9 @@ class DelegationService:
                 assigned_skill=contract.skill,
                 next_action=f"await result from {contract.skill}",
             )
+        # Record the delegation only after the task has accepted DELEGATED, so a
+        # refused transition cannot leave an orphan PENDING row behind.
+        self.store.delegations.add(delegation)
         return delegation
 
     def record_result(

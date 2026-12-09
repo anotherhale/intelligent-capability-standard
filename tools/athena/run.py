@@ -218,7 +218,22 @@ class RunController:
 
         task = self.uow.select_task()
         report["task_selected"] = task.task_id if task else None
+        deferred_for_review: str | None = None
+        if task is not None and not task.can_delegate():
+            # Review/verification work cannot be re-delegated as implementation.
+            # Record it as deferred and look for other delegatable work instead.
+            deferred_for_review = task.task_id
+            report["deferred_for_review"] = deferred_for_review
+            self.observability.emit(
+                "DELEGATION_DEFERRED",
+                execution_id=execution_id,
+                task_id=task.task_id,
+                status=task.status,
+            )
+            task = self.uow.select_task(delegatable_only=True)
+            report["dispatch_task"] = task.task_id if task else None
         dispatched: dict | None = None
+        dispatch_failed = False
         if task is not None and not resources["blockers"]:
             try:
                 self.watchdog.check("dispatch")
@@ -250,6 +265,7 @@ class RunController:
                     reason=str(exc),
                 )
             except AthenaError as exc:
+                dispatch_failed = True
                 dispatched = {"task_id": task.task_id, "failed": str(exc)}
                 self.observability.emit(
                     "DELEGATION_FAILED",
@@ -260,12 +276,13 @@ class RunController:
         report["dispatched"] = dispatched
         report["phases"].append({"phase": "EXECUTION", "status": "done"})
 
-        finish = self.uow.finish(
-            reason="bounded run complete",
-            next_action=(
-                f"collect result for {task.task_id}" if task else "select eligible work"
-            ),
-        )
+        if task is not None:
+            next_action = f"collect result for {task.task_id}"
+        elif deferred_for_review:
+            next_action = f"obtain independent review for {deferred_for_review}"
+        else:
+            next_action = "select eligible work"
+        finish = self.uow.finish(reason="bounded run complete", next_action=next_action)
         report["finish"] = finish
         report["phases"].append({"phase": "CHECKPOINT", "status": "done"})
         # The completion verdict must reflect whether the bounded run stayed within
@@ -286,6 +303,10 @@ class RunController:
             )
         elif blocked:
             report["status"] = "BLOCKED"
+        elif dispatch_failed:
+            report["status"] = "DISPATCH_FAILED"
+        elif deferred_for_review and task is None:
+            report["status"] = "AWAITING_REVIEW"
         else:
             report["status"] = "COMPLETE"
         report["elapsed_seconds"] = round(self.watchdog.elapsed_seconds(), 3)

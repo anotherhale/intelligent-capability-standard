@@ -353,7 +353,11 @@ def cmd_run(args) -> int:
         pr_number=args.pr,
     )
     _print(payload)
-    return 0 if payload.get("status") in ("COMPLETE", "DEFERRED", "BLOCKED") else 1
+    return (
+        0
+        if payload.get("status") in ("COMPLETE", "DEFERRED", "BLOCKED", "AWAITING_REVIEW")
+        else 1
+    )
 
 
 def cmd_observe(args) -> int:

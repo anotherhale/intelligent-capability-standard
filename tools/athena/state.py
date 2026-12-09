@@ -48,6 +48,17 @@ RESUMABLE_STATUSES = {
     AWAITING_VERIFICATION,
 }
 
+# Statuses from which a task may enter DELEGATED. AWAITING_REVIEW and
+# AWAITING_VERIFICATION are deliberately excluded: they need an independent
+# review or verification, not a repeat of the implementation work.
+DELEGATABLE_STATUSES = {
+    DISCOVERED,
+    READY,
+    IN_PROGRESS,
+    DELEGATED,
+    PARTIALLY_COMPLETE,
+}
+
 ALLOWED_TRANSITIONS: dict[str, set[str]] = {
     DISCOVERED: {READY, BLOCKED, CANCELLED},
     READY: {IN_PROGRESS, DELEGATED, BLOCKED, CANCELLED},
@@ -285,6 +296,9 @@ class Task:
         return all(
             dep in tasks and tasks[dep].status == COMPLETE for dep in self.dependencies
         )
+
+    def can_delegate(self) -> bool:
+        return self.status in DELEGATABLE_STATUSES
 
 
 @dataclass
@@ -641,7 +655,7 @@ class TaskLedger:
             self.save(tasks)
         return revived
 
-    def select_next(self, now: datetime) -> Task | None:
+    def select_next(self, now: datetime, *, delegatable_only: bool = False) -> Task | None:
         """Choose the highest-priority eligible task.
 
         Order: resume interrupted work, then resolve blockers, then continue
@@ -649,7 +663,11 @@ class TaskLedger:
         """
         self.reconsider_blocked(now)
         tasks = self.load()
-        eligible = [t for t in tasks.values() if t.is_eligible(tasks)]
+        eligible = [
+            t
+            for t in tasks.values()
+            if t.is_eligible(tasks) and (not delegatable_only or t.can_delegate())
+        ]
 
         def rank(task: Task) -> tuple[int, int, str, str]:
             if task.status == PARTIALLY_COMPLETE:

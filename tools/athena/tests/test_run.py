@@ -171,6 +171,7 @@ class RunTests(unittest.TestCase):
         ]
         self.assertIn("DELEGATION_FAILED", events)
         self.assertIn("failed", report["dispatched"])
+        self.assertEqual(report["status"], "DISPATCH_FAILED")
         self.assertEqual(report["signals"]["health"], "BLOCKED")
 
     def test_budget_overrun_never_reports_complete(self):
@@ -328,3 +329,65 @@ class RunTests(unittest.TestCase):
         self.assertIn(
             "STATE_CORRUPT", [event["event"] for event in self.store.history()]
         )
+
+    def test_review_only_ledger_defers_instead_of_redelegating(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "R1", assigned_skill="hephaestus-engineering", status="AWAITING_REVIEW"
+            ),
+        )
+        controller = self._controller()
+        report = controller.run(budget_seconds=600)
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertEqual(report["status"], "AWAITING_REVIEW")
+        self.assertEqual(report["deferred_for_review"], "R1")
+        self.assertIsNone(report["dispatched"])
+        self.assertIn("DELEGATION_DEFERRED", events)
+        self.assertNotIn("DELEGATION_FAILED", events)
+        self.assertEqual(controller.uow.store.delegations.active(), [])
+        self.assertEqual(report["signals"]["health"], "OK")
+
+    def test_review_task_defers_but_other_work_is_dispatched(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "R1",
+                assigned_skill="hephaestus-engineering",
+                status="AWAITING_REVIEW",
+                priority=1,
+            ),
+            make_task(
+                "T1",
+                assigned_skill="hephaestus-engineering",
+                status="READY",
+                priority=2,
+            ),
+        )
+        controller = self._controller()
+        report = controller.run(budget_seconds=600)
+        self.assertEqual(report["status"], "COMPLETE")
+        self.assertEqual(report["deferred_for_review"], "R1")
+        self.assertEqual(report["dispatch_task"], "T1")
+        self.assertEqual(report["dispatched"]["task_id"], "T1")
+        self.assertEqual(report["signals"]["health"], "OK")
+
+    def test_refused_delegation_transition_leaves_no_orphan_row(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "R1", assigned_skill="hephaestus-engineering", status="AWAITING_REVIEW"
+            ),
+        )
+        controller = self._controller()
+        begin = controller.uow.begin(slot="2026-01-01T00:00Z")
+        self.assertEqual(begin.status, "RUN")
+        task = controller.uow.store.tasks.get("R1")
+        contract = controller._contract_for(task, begin.state.uow_deadline)
+        with self.assertRaises(st.StateError):
+            controller.uow.delegate(contract)
+        self.assertEqual(controller.uow.store.delegations.load(), [])
+        controller.uow.finish(reason="release after refused delegation")
