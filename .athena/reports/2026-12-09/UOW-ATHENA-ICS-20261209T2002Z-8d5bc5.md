@@ -37,3 +37,10 @@ Reason for selection: complete evaluation and verification of delegated work
 
 Authority exceptions: none
 Resource warnings: none
+
+## ZEUS adjudication recorded after checkpoint
+
+- `ZEUS-20261209T2019Z-577d80` — DECIDE (delegated). Remediate ATH-AC-58 (hold enforcement in `delegate`/`select_next`/`adopt_task`/checkpoint `next_task`, regression tests) and ATH-AC-59 (guide corrections, OD-10 escalation). Conditions: merge/release/certify refusal must not weaken; fresh THEMIS + APOLLO at the resulting SHA before any integration assessment.
+- `ZEUS-20261209T2020Z-5570f3` — OWNER_DECISION_REQUIRED (owner-reserved). OWNER-DECISIONS.md register row says OD-10 OPEN — NOT ADOPTED while detailed sections and DECISIONS.md D-023/D-024 record an adopted standing delegation. Owner brief written; no agent resolves it.
+
+Integration authority: none. PR #81 remains draft; body updated with the assurance status block; head `e6fb839` (engine unchanged since `efc17ac`). No merge performed.
