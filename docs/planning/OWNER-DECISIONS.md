@@ -290,6 +290,7 @@ date, and the review trigger that will bring it back.
 
 ## Change log
 
+| 2026-12-08 | OD-11 approved: bounded standing Class A/B integration delegation for the ICS repository, subject to D-023 gates; Class C excluded. | Owner decision, [#55 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7541867073) |
 | Date | Change | Run |
 |---|---|---|
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
