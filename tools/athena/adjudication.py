@@ -438,6 +438,18 @@ class AdjudicationService:
         """Task ids held by an open adjudication request."""
         return {r.task_id for r in self.pending() if r.task_id}
 
+    def stopping_task_ids(self) -> set[str]:
+        """Task ids held by a decided adjudication whose latest disposition stops work."""
+        held: set[str] = set()
+        for task_id in {r.task_id for r in self.load() if r.task_id}:
+            if self.blocking_decision(task_id) is not None:
+                held.add(task_id)
+        return held
+
+    def held_task_ids(self) -> set[str]:
+        """Task ids held by an open request or a decided stopping disposition."""
+        return self.pending_task_ids() | self.stopping_task_ids()
+
     def pending_decision(self, task_id: str) -> DecisionRecord | None:
         """Latest adjudication request still awaiting ZEUS for a task."""
         pending = [r for r in self.for_task(task_id) if r.status == PENDING]

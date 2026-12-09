@@ -114,6 +114,13 @@ class RunTests(unittest.TestCase):
             controller.watchdog.budget_seconds, self.config.max_uow_seconds
         )
 
+    def test_explicit_budget_is_clamped_to_harness_budget(self):
+        controller = self._controller()
+        controller.run(objective="oversized budget", budget_seconds=999_999)
+        self.assertEqual(
+            controller.watchdog.budget_seconds, self.config.harness_budget_seconds
+        )
+
     def test_dispatch_probe_covers_all_nine_skills(self):
         controller = self._controller()
         deadline = (self.clock.now() + timedelta(minutes=10)).isoformat()

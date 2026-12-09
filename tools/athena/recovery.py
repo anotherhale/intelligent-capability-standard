@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from . import state as st
+from .adjudication import AdjudicationService
 from .checkpoint import latest_checkpoint
 from .repo import RepoInspector
 
@@ -140,7 +141,8 @@ class RecoveryService:
             if t.status == st.BLOCKED
         ]
         completed = [t.task_id for t in tasks.values() if t.status == st.COMPLETE]
-        next_task = self.store.tasks.select_next(now)
+        held_task_ids = AdjudicationService(self.config, self.clock).held_task_ids()
+        next_task = self.store.tasks.select_next(now, held_task_ids=held_task_ids)
 
         notes: list[str] = []
         needs_reconciliation = False

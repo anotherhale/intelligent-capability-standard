@@ -436,22 +436,32 @@ class UnitOfWork:
             return self.recovery.prepare_recovery(execution_id)
 
     # -- planning ----------------------------------------------------------
+    def _assert_task_not_held(self, task_id: str, *, action: str) -> None:
+        """Refuse to act on a task held by an open or stopping adjudication."""
+        pending = self.adjudication.pending_decision(task_id)
+        if pending is not None:
+            raise StateError(
+                f"cannot {action} {task_id}; ZEUS adjudication "
+                f"{pending.decision_id} is still PENDING"
+            )
+        blocking = self.adjudication.blocking_decision(task_id)
+        if blocking is not None:
+            raise StateError(
+                f"cannot {action} {task_id}; ZEUS adjudication "
+                f"{blocking.decision_id} decided {blocking.disposition} and holds the task"
+            )
+
     def select_task(self, *, delegatable_only: bool = False) -> st.Task | None:
         return self.store.tasks.select_next(
             self.clock.now(),
             delegatable_only=delegatable_only,
-            held_task_ids=self.adjudication.pending_task_ids(),
+            held_task_ids=self.adjudication.held_task_ids(),
         )
 
     def adopt_task(self, task_id: str, next_action: str | None = None) -> st.Task:
         current = self.current()
         self.assert_can_start_work()
-        pending = self.adjudication.pending_decision(task_id)
-        if pending is not None:
-            raise StateError(
-                f"cannot adopt {task_id}; ZEUS adjudication "
-                f"{pending.decision_id} is still PENDING"
-            )
+        self._assert_task_not_held(task_id, action="adopt")
         task = self.store.tasks.get(task_id)
         if task.status == st.DISCOVERED:
             task = self.store.tasks.transition(
@@ -497,6 +507,7 @@ class UnitOfWork:
     def delegate(self, contract: DelegationContract, child_execution_id: str | None = None) -> st.Delegation:
         current = self.current()
         self.assert_can_start_work(min_seconds=60)
+        self._assert_task_not_held(contract.task_id, action="delegate")
         if contract.paths:
             self.authority.assert_paths_allowed(contract.paths)
         roster = set(self.config.required_skills)
@@ -827,7 +838,9 @@ class UnitOfWork:
         delegations = self.store.delegations.for_execution(current.execution_id)
         repo_state = self.repo.capture().to_dict()
         resources = self.resources.check(self.config.repo_root).to_dict()
-        next_task = self.store.tasks.select_next(self.clock.now())
+        next_task = self.store.tasks.select_next(
+            self.clock.now(), held_task_ids=self.adjudication.held_task_ids()
+        )
         markdown = render_checkpoint(
             current=current,
             tasks=tasks,
@@ -969,7 +982,9 @@ class UnitOfWork:
             d.to_dict() for d in self.store.delegations.active()
         ]
         tasks = self.store.tasks.load()
-        next_task = self.store.tasks.select_next(now)
+        next_task = self.store.tasks.select_next(
+            now, held_task_ids=self.adjudication.held_task_ids()
+        )
         next_reason = self._selection_reason(next_task)
         current.next_recommended_action = (
             current.next_recommended_action

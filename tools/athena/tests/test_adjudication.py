@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 
 from athena.adjudication import (
@@ -14,6 +15,7 @@ from athena.adjudication import (
 )
 from athena.clock import FakeClock
 from athena.config import ADJUDICATION_SKILL
+from athena.delegation import DelegationContract
 from athena.errors import AuthorityViolation, ConfigError, StateError
 from athena.resources import ResourceReport
 from athena.run import RunController
@@ -451,3 +453,147 @@ class PendingAdjudicationGatesWorkTests(unittest.TestCase):
         self.assertIsNotNone(selected)
         self.assertEqual(selected.task_id, "T1")
         self.assertEqual(uow.adjudication.pending_task_ids(), set())
+
+
+class DecidedStoppingDispositionGatesWorkTests(unittest.TestCase):
+    """A decided stopping disposition holds its task everywhere work can start."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        install_zeus_skill(self.config)
+        self.clock = FakeClock()
+        self.store = StateStore(self.config)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _uow(self) -> UnitOfWork:
+        return UnitOfWork(
+            self.config, clock=self.clock, repo=StubRepo(), resources=_SafeResources()
+        )
+
+    def _hold(self, uow, task_id: str) -> dict:
+        record = uow.request_adjudication(
+            question=f"may {task_id} proceed?",
+            options=["proceed", "hold"],
+            evidence=["THEMIS finding"],
+            task_id=task_id,
+            requester_execution_id="ATHENA-E1",
+        )
+        uow.record_adjudication(
+            record["decision_id"],
+            disposition=BLOCK,
+            adjudicator_execution_id="ZEUS-E1",
+            rationale="blocked pending remediation of the review finding",
+            evidence=["THEMIS finding"],
+        )
+        return record
+
+    def _contract(self, task_id: str) -> DelegationContract:
+        return DelegationContract(
+            task_id=task_id,
+            skill="hephaestus-engineering",
+            objective="implement the change",
+            scope=["tools/athena"],
+            inputs=["task ledger"],
+            dependencies=[],
+            deliverables=["patch"],
+            acceptance_criteria=["tests pass"],
+            deadline=(self.clock.now() + timedelta(minutes=10)).isoformat(),
+            required_evidence=["test output"],
+        )
+
+    def test_stopping_decision_holds_task_out_of_selection(self):
+        seed_tasks(self.store, make_task("T1", status="READY"))
+        uow = self._uow()
+        record = self._hold(uow, "T1")
+        self.assertIsNone(uow.select_task())
+        self.assertEqual(uow.adjudication.pending_task_ids(), set())
+        self.assertEqual(uow.adjudication.stopping_task_ids(), {"T1"})
+        self.assertEqual(uow.adjudication.held_task_ids(), {"T1"})
+        self.assertEqual(
+            uow.adjudication.blocking_decision("T1").decision_id,
+            record["decision_id"],
+        )
+
+    def test_stopping_decision_does_not_hold_other_tasks(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", status="READY", priority=1),
+            make_task("T2", status="READY", priority=2),
+        )
+        uow = self._uow()
+        self._hold(uow, "T1")
+        selected = uow.select_task()
+        self.assertIsNotNone(selected)
+        self.assertEqual(selected.task_id, "T2")
+
+    def test_adoption_is_refused_after_stopping_decision(self):
+        seed_tasks(self.store, make_task("T1", status="READY"))
+        uow = self._uow()
+        self._hold(uow, "T1")
+        uow.begin()
+        with self.assertRaises(StateError) as caught:
+            uow.adopt_task("T1")
+        self.assertIn(BLOCK, str(caught.exception))
+        self.assertEqual(self.store.tasks.get("T1").status, "READY")
+
+    def test_delegation_is_refused_after_stopping_decision(self):
+        seed_tasks(self.store, make_task("T1", status="READY"))
+        uow = self._uow()
+        self._hold(uow, "T1")
+        uow.begin()
+        with self.assertRaises(StateError) as caught:
+            uow.delegate(self._contract("T1"))
+        self.assertIn(BLOCK, str(caught.exception))
+        self.assertEqual(self.store.delegations.active(), [])
+
+    def test_completion_is_refused_after_stopping_decision(self):
+        seed_tasks(self.store, make_task("T1", status="AWAITING_VERIFICATION"))
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": SHA,
+                "reviewed_sha": SHA,
+                "reviewer_skill": "themis-independent-pr-review",
+                "verdict": "PASS",
+                "evidence": ["review evidence"],
+            },
+        )
+        self.store.tasks.append_verification(
+            "T1",
+            {
+                "artifact_sha": SHA,
+                "verified_sha": SHA,
+                "verifier_skill": "apollo-verification",
+                "verdict": "PASS",
+                "evidence": ["verification evidence"],
+            },
+        )
+        uow = self._uow()
+        self._hold(uow, "T1")
+        with self.assertRaises(StateError) as caught:
+            uow.complete_task("T1", artifact_sha=SHA, evidence=["done"])
+        self.assertIn(BLOCK, str(caught.exception))
+        self.assertNotEqual(self.store.tasks.get("T1").status, "COMPLETE")
+
+    def test_run_reports_stopping_disposition_as_blocking(self):
+        seed_tasks(self.store, make_task("T1", status="READY"))
+        uow = self._uow()
+        record = self._hold(uow, "T1")
+        controller = RunController(
+            self.config, clock=self.clock, uow=uow, reconciler=_FakeReconciler()
+        )
+        report = controller.run(objective="bounded run", budget_seconds=600)
+        self.assertEqual(report["status"], "ADJUDICATION_BLOCKED")
+        self.assertEqual(report["adjudication_blocked"]["task_id"], "T1")
+        self.assertEqual(
+            report["adjudication_blocked"]["decision_id"], record["decision_id"]
+        )
+        self.assertEqual(report["adjudication_blocked"]["disposition"], BLOCK)
+        self.assertEqual(report["adjudication_held"], ["T1"])
+        self.assertIsNone(report["dispatched"])
+        kinds = [e.get("event") or e.get("kind") for e in uow.observability.events()]
+        self.assertNotIn("DELEGATED", kinds)
+        self.assertIn("ADJUDICATION_HELD", kinds)

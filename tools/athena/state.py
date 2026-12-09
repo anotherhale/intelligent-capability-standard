@@ -304,7 +304,7 @@ class Task:
             return False
         if self.status == BLOCKED:
             return False
-        # Work under an open ZEUS adjudication is held until ZEUS decides.
+        # Work under an open or stopping ZEUS adjudication is held until released.
         if held_task_ids is not None and self.task_id in set(held_task_ids):
             return False
         return all(
@@ -803,7 +803,8 @@ class TaskLedger:
 
         Order: resume interrupted work, then resolve blockers, then continue
         approved work, then newly discovered work, then research. Tasks listed
-        in ``held_task_ids`` are skipped: an open adjudication holds the work.
+        in ``held_task_ids`` are skipped: an open or stopping adjudication holds
+        the work.
         """
         self.reconsider_blocked(now)
         tasks = self.load()

@@ -103,7 +103,11 @@ class RunController:
                     "watchdog budget must be a positive number of seconds; "
                     f"got {budget_seconds}"
                 )
-            self.watchdog = Watchdog(self.clock, budget_seconds)
+            # A caller-supplied budget must never exceed the harness budget, or
+            # a hung run could be reclaimed before it checkpoints.
+            self.watchdog = Watchdog(
+                self.clock, min(budget_seconds, self.config.harness_budget_seconds)
+            )
         self.watchdog.start()
         report: dict = {"status": "UNKNOWN", "objective": objective, "phases": []}
         self.observability.emit(
@@ -240,39 +244,33 @@ class RunController:
         task = self.uow.select_task()
         report["task_selected"] = task.task_id if task else None
         adjudication_blocked: dict | None = None
+        # Selection already skips held work. Surface every live hold so a run
+        # with nothing else eligible is reported as adjudication-blocked, not
+        # idle, while other eligible work still dispatches.
+        tasks = self.uow.store.tasks.load()
         held_task_ids = sorted(
             tid
-            for tid in self.uow.adjudication.pending_task_ids()
-            if tid in self.uow.store.tasks.load()
-            and self.uow.store.tasks.get(tid).status not in st.TERMINAL_STATUSES
+            for tid in self.uow.adjudication.held_task_ids()
+            if tid in tasks and tasks[tid].status not in st.TERMINAL_STATUSES
         )
         report["adjudication_held"] = held_task_ids
-        if task is not None:
-            blocking = self.uow.adjudication.blocking_decision(task.task_id)
-            if blocking is not None:
-                adjudication_blocked = {
-                    "task_id": task.task_id,
-                    "decision_id": blocking.decision_id,
-                    "disposition": blocking.disposition,
-                }
-                report["adjudication_blocked"] = adjudication_blocked
-                self.observability.emit(
-                    "ADJUDICATION_HELD",
-                    execution_id=execution_id,
-                    task_id=task.task_id,
-                    decision_id=blocking.decision_id,
-                    disposition=blocking.disposition,
+        if task is None and held_task_ids:
+            decision = None
+            for tid in held_task_ids:
+                decision = (
+                    self.uow.adjudication.pending_decision(tid)
+                    or self.uow.adjudication.blocking_decision(tid)
                 )
-                task = None
-        elif held_task_ids:
-            # Selection skips work under an open adjudication. Report it as held
-            # so a run with nothing else eligible is not misread as idle.
-            decision = self.uow.adjudication.pending_decision(held_task_ids[0])
+                if decision is not None:
+                    break
             if decision is not None:
+                disposition = (
+                    "PENDING" if decision.status == "PENDING" else decision.disposition
+                )
                 adjudication_blocked = {
                     "task_id": decision.task_id,
                     "decision_id": decision.decision_id,
-                    "disposition": "PENDING",
+                    "disposition": disposition,
                 }
                 report["adjudication_blocked"] = adjudication_blocked
                 self.observability.emit(
@@ -280,7 +278,7 @@ class RunController:
                     execution_id=execution_id,
                     task_id=decision.task_id,
                     decision_id=decision.decision_id,
-                    disposition="PENDING",
+                    disposition=disposition,
                 )
         deferred_for_review: str | None = None
         if task is not None and not task.can_delegate():

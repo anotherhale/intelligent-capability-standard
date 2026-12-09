@@ -29,7 +29,8 @@ The automation budget exceeds the UoW deadline so the engine can always checkpoi
 
 `run` is the only entrypoint that performs work. One invocation is one bounded UoW: it
 recovers, plans, dispatches, evaluates and checkpoints under a single watchdog. `--budget`
-is clamped to `harness_budget_seconds` (at most 1500 s); no new worker starts inside the
+is clamped to `harness_budget_seconds` (1800 s: a 1500 s UoW cap plus a 300 s checkpoint
+reserve), so an explicit larger budget cannot disable the watchdog; no new worker starts inside the
 checkpoint reserve; and an expired deadline stops further dispatch and exits as
 `RUN_DEADLINE_EXCEEDED` with a checkpoint rather than a completion
 (`test_run.py::test_default_watchdog_budget_is_the_harness_budget`,
@@ -122,7 +123,7 @@ Rules the engine enforces:
 - A proceeding disposition needs a chosen option, a rationale, and cited evidence. The requester cannot adjudicate its own request.
 - `authority_class: owner` requests can only resolve to `OWNER_DECISION_REQUIRED`; the engine writes an owner decision brief to `.athena/decisions/briefs/` and records the escalation. ZEUS cannot convert its recommendation into an owner decision.
 - Every record carries `confers_integration_authority: false` and `merge_authority_granted: false`. Any request to authorize merge, release, certification, deployment, or protected-governance change is rejected as out of scope.
-- An open decision holds its task. `TaskLedger.select_next` skips tasks with a `PENDING` or stopping decision, `adopt_task` refuses them, `complete_task` refuses with the decision id and disposition, and a run with nothing else eligible reports `ADJUDICATION_BLOCKED` (with `disposition: PENDING`) instead of `IDLE`. Other eligible tasks still run. Recording a proceeding disposition releases the task (`test_adjudication.py::PendingAdjudicationGatesWorkTests`).
+- An open or stopping decision holds its task everywhere work can start. `select_task`/`TaskLedger.select_next` skip tasks with a `PENDING` or decided stopping disposition; `adopt_task`, `delegate` and `complete_task` refuse them with the decision id and disposition; the CLI `task select` routes through the same held-aware selection; and checkpoint, report and recovery `next_task` exclude held work. A run with nothing else eligible reports `ADJUDICATION_BLOCKED` with the actual disposition (`PENDING` or the stopping disposition) instead of `IDLE`, while other eligible tasks still run. Recording a proceeding disposition releases the task (`test_adjudication.py::PendingAdjudicationGatesWorkTests`, `test_adjudication.py::DecidedStoppingDispositionGatesWorkTests`).
 - THEMIS and APOLLO keep their independent gates. A ZEUS disposition can direct remediation but cannot waive review or verification, and their verdicts are not subordinate to it.
 
 ## Resource guards
@@ -185,7 +186,9 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 | 21 | Adjudication authority is bounded and dispositions are explicit | `adjudication.py` disposition sets, `test_adjudication.py::test_proceeding_decision_requires_option_evidence_and_rationale`, `::test_prohibited_authorization_is_rejected` |
 | 22 | Decisions are durable, traceable, and recoverable | `.athena/state/ZEUS-DECISIONS.jsonl`, `test_adjudication.py::test_records_survive_a_new_service_instance`, `test_cli.py::test_zeus_request_decide_list_round_trip` |
 | 23 | Owner-reserved questions escalate and stay protected | `adjudication.py` owner escalation + brief, `test_adjudication.py::test_owner_reserved_request_cannot_be_decided_by_zeus`, `::test_owner_escalation_writes_durable_brief` |
-| 24 | Adjudication is enforced in the lifecycle, not just recorded | `uow.py` (`blocking_decision`, task eligibility), `run.py` (`ADJUDICATION_BLOCKED`), `test_adjudication.py::test_completion_is_refused_while_zeus_holds_the_task`, `::test_run_reports_adjudication_blocked_and_records_it` |
+| 24 | Adjudication is enforced in the lifecycle, not just recorded | `adjudication.py` (`held_task_ids`), `uow.py` (`_assert_task_not_held` in select/adopt/delegate/checkpoint/finish), `recovery.py`, `cli.py`, `run.py` (`ADJUDICATION_BLOCKED`), `test_adjudication.py::PendingAdjudicationGatesWorkTests`, `::DecidedStoppingDispositionGatesWorkTests`, `::test_completion_is_refused_while_zeus_holds_the_task`, `::test_run_reports_adjudication_blocked_and_records_it` |
 | 25 | Adjudication never creates merge or integration authority | `adjudication.py` (`PROHIBITED_ACTIONS`, record flags), `cli.py` `authority-check` probe, `test_cli.py::test_authority_check_rejects_zeus_authorized_merge` |
+| 26 | ATH-AC-58: an open or stopping adjudication holds work at every entry point | `adjudication.py::stopping_task_ids/held_task_ids`, `uow.py::_assert_task_not_held`, `recovery.py`, `cli.py::cmd_task_select`, `test_adjudication.py::DecidedStoppingDispositionGatesWorkTests`, `::test_stopping_decision_holds_task_out_of_selection` |
+| 27 | ATH-AC-59: documentation matches enforced behaviour; owner-authority contradiction escalated, not silently resolved | corrected budget/held sections above; `docs/planning/athena-evidence/2026-12-09T2050Z-OWNER-DECISION-BRIEF-OD10.md` |
 
 The rows above are test-level evidence that the engine behaves as described. They are not certification. Independent review and verification exist from distinct delegated children at `8b564f8` (THEMIS APPROVE, APOLLO PASS); the ATH-AC-48 fix (row 19) was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee`, and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00`. Each verdict is bound to its exact artifact SHA in the durable ledger; a changed SHA invalidates it. Unattended integration stays disabled under OD-10.

@@ -265,8 +265,7 @@ def cmd_task_transition(args) -> int:
 
 def cmd_task_select(args) -> int:
     config = _config(args)
-    store = st.StateStore(config)
-    task = store.tasks.select_next(_clock().now())
+    task = _uow(config).select_task()
     _print({"ok": True, "task": task.to_dict() if task else None})
     return 0
 
