@@ -1,6 +1,6 @@
 # ATHENA Persistent Orchestration
 
-Status: implementation complete at code/test level. Independent review and verification were recorded from distinct delegated children at `8b564f8` (THEMIS APPROVE, APOLLO PASS). Later commits `9b94db3` (ATH-AC-46 gate tightening) and the ATH-AC-47 change that refreshed this table are **awaiting** independent review at their own SHA. No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority. Orchestration scheduling may run; it never merges or releases.
+Status: implementation complete at code/test level. Independent review and verification were recorded from distinct delegated children at `8b564f8` (THEMIS APPROVE, APOLLO PASS). Independent APOLLO verification of `9397f7a` also returned PASS from two distinct children (see `docs/planning/athena-evidence/2026-12-09T1045Z-APOLLO-VERIFY-9397f7a.md`). Commits `9b94db3` (ATH-AC-46 gate tightening) and `9397f7a` (ATH-AC-47 IDLE status and evidence-table refresh) are **awaiting independent THEMIS review** at `9397f7a`: the review children launched for that SHA stalled without returning a verdict, so no review is recorded and verification stays blocked behind it. No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority. Orchestration scheduling may run; it never merges or releases.
 
 This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
 
@@ -24,6 +24,19 @@ The engine lives in `tools/athena` and is invoked by the OpenHands automation. T
 | Overlapping execution | refused; the skipped invocation is recorded |
 
 The automation budget exceeds the UoW deadline so the engine can always checkpoint and exit before the harness reclaims the run. The UoW itself is capped at 1500 s; the remaining budget is headroom for recovery, report writing and lock release. Any work that does not fit is carried forward as `PARTIALLY_COMPLETE`.
+
+### Command form
+
+`--repo` and `--state-dir` are global options and must come **before** the subcommand:
+
+```
+python3 -m athena --state-dir /tmp/athena-state run --objective "…" --budget 60
+```
+
+Placing them after the subcommand (`run --objective … --state-dir …`) fails with
+`unrecognized arguments` and exit code 2. `run` exits 0 only for
+`COMPLETE`/`DEFERRED`/`BLOCKED`/`AWAITING_REVIEW`; a run with no eligible work reports
+`IDLE` and exits 1 by design.
 
 ## Lifecycle phases
 
