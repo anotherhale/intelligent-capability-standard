@@ -240,8 +240,15 @@ class RunController:
         task = self.uow.select_task()
         report["task_selected"] = task.task_id if task else None
         adjudication_blocked: dict | None = None
+        held_task_ids = sorted(
+            tid
+            for tid in self.uow.adjudication.pending_task_ids()
+            if tid in self.uow.store.tasks.load()
+            and self.uow.store.tasks.get(tid).status not in st.TERMINAL_STATUSES
+        )
+        report["adjudication_held"] = held_task_ids
         if task is not None:
-            blocking = self.uow.adjudication_blocking_decision(task.task_id)
+            blocking = self.uow.adjudication.blocking_decision(task.task_id)
             if blocking is not None:
                 adjudication_blocked = {
                     "task_id": task.task_id,
@@ -257,6 +264,24 @@ class RunController:
                     disposition=blocking.disposition,
                 )
                 task = None
+        elif held_task_ids:
+            # Selection skips work under an open adjudication. Report it as held
+            # so a run with nothing else eligible is not misread as idle.
+            decision = self.uow.adjudication.pending_decision(held_task_ids[0])
+            if decision is not None:
+                adjudication_blocked = {
+                    "task_id": decision.task_id,
+                    "decision_id": decision.decision_id,
+                    "disposition": "PENDING",
+                }
+                report["adjudication_blocked"] = adjudication_blocked
+                self.observability.emit(
+                    "ADJUDICATION_HELD",
+                    execution_id=execution_id,
+                    task_id=decision.task_id,
+                    decision_id=decision.decision_id,
+                    disposition="PENDING",
+                )
         deferred_for_review: str | None = None
         if task is not None and not task.can_delegate():
             # Review/verification work cannot be re-delegated as implementation.

@@ -438,12 +438,20 @@ class UnitOfWork:
     # -- planning ----------------------------------------------------------
     def select_task(self, *, delegatable_only: bool = False) -> st.Task | None:
         return self.store.tasks.select_next(
-            self.clock.now(), delegatable_only=delegatable_only
+            self.clock.now(),
+            delegatable_only=delegatable_only,
+            held_task_ids=self.adjudication.pending_task_ids(),
         )
 
     def adopt_task(self, task_id: str, next_action: str | None = None) -> st.Task:
         current = self.current()
         self.assert_can_start_work()
+        pending = self.adjudication.pending_decision(task_id)
+        if pending is not None:
+            raise StateError(
+                f"cannot adopt {task_id}; ZEUS adjudication "
+                f"{pending.decision_id} is still PENDING"
+            )
         task = self.store.tasks.get(task_id)
         if task.status == st.DISCOVERED:
             task = self.store.tasks.transition(
@@ -780,6 +788,12 @@ class UnitOfWork:
             raise StateError(
                 f"cannot complete {task_id}; ZEUS adjudication "
                 f"{blocking.decision_id} returns {blocking.disposition}"
+            )
+        pending = self.adjudication.pending_decision(task_id)
+        if pending is not None:
+            raise StateError(
+                f"cannot complete {task_id}; ZEUS adjudication "
+                f"{pending.decision_id} is still PENDING"
             )
         updated = self.store.tasks.apply_completion(
             task_id,

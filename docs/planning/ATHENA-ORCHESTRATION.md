@@ -1,6 +1,6 @@
 # ATHENA Persistent Orchestration
 
-Status: implementation complete at code/test level (208 tests). Independent THEMIS review (APPROVE) and APOLLO verification (PASS) were recorded from distinct delegated children at `8b564f8`; the ATH-AC-48 fix was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee` (evidence: `docs/planning/athena-evidence/2026-12-09T1116Z-THEMIS-REVIEW-fea32ee.md` and `docs/planning/athena-evidence/2026-12-09T1116Z-APOLLO-VERIFY-fea32ee.md`), and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00` (durable ledger). Each review and verification is bound to the exact artifact SHA. No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority. Orchestration scheduling may run; it never merges or releases.
+Status: implementation complete at code/test level (234 tests). Independent THEMIS review (APPROVE) and APOLLO verification (PASS) were recorded from distinct delegated children at `8b564f8`; the ATH-AC-48 fix was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee` (evidence: `docs/planning/athena-evidence/2026-12-09T1116Z-THEMIS-REVIEW-fea32ee.md` and `docs/planning/athena-evidence/2026-12-09T1116Z-APOLLO-VERIFY-fea32ee.md`), and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00` (durable ledger). Each review and verification is bound to the exact artifact SHA; a changed SHA invalidates it. No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority. Orchestration scheduling may run; it never merges or releases.
 
 This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
 
@@ -26,6 +26,15 @@ The engine lives in `tools/athena` and is invoked by the OpenHands automation. T
 The automation budget exceeds the UoW deadline so the engine can always checkpoint and exit before the harness reclaims the run. The UoW itself is capped at 1500 s; the remaining budget is headroom for recovery, report writing and lock release. Any work that does not fit is carried forward as `PARTIALLY_COMPLETE`.
 
 ### Command form
+
+`run` is the only entrypoint that performs work. One invocation is one bounded UoW: it
+recovers, plans, dispatches, evaluates and checkpoints under a single watchdog. `--budget`
+is clamped to `harness_budget_seconds` (at most 1500 s); no new worker starts inside the
+checkpoint reserve; and an expired deadline stops further dispatch and exits as
+`RUN_DEADLINE_EXCEEDED` with a checkpoint rather than a completion
+(`test_run.py::test_default_watchdog_budget_is_the_harness_budget`,
+`test_run.py::test_run_emits_deadline_signal_when_the_watchdog_expires`,
+`test_run.py::test_budget_overrun_never_reports_complete`).
 
 `--repo` and `--state-dir` are global options and must come **before** the subcommand:
 
@@ -109,11 +118,11 @@ ZEUS adjudicates bounded technical questions; it does not schedule work or mutat
 Rules the engine enforces:
 
 - A request requires a question, at least one option, evidence, a requester execution id, and a discoverable `zeus-adjudication` skill; without the skill the request fails closed.
-- Dispositions are explicit: `DECIDE`, `CONDITIONAL`, `REVISE`, `REJECT`, `DEFER`, `BLOCK`, `OWNER_DECISION_REQUIRED`. `DECIDE`/`CONDITIONAL`/`REVISE`/`DEFER` permit work; `REJECT`/`BLOCK`/`OWNER_DECISION_REQUIRED` stop it.
+- Dispositions are explicit: `DECIDE`, `CONDITIONAL`, `REVISE`, `REJECT`, `DEFER`, `BLOCK`, `OWNER_DECISION_REQUIRED`. `DECIDE` and `CONDITIONAL` permit work; `REVISE`, `REJECT`, `DEFER`, `BLOCK` and `OWNER_DECISION_REQUIRED` stop it (`adjudication.py` `PROCEEDING_DISPOSITIONS` / `STOPPING_DISPOSITIONS`).
 - A proceeding disposition needs a chosen option, a rationale, and cited evidence. The requester cannot adjudicate its own request.
 - `authority_class: owner` requests can only resolve to `OWNER_DECISION_REQUIRED`; the engine writes an owner decision brief to `.athena/decisions/briefs/` and records the escalation. ZEUS cannot convert its recommendation into an owner decision.
 - Every record carries `confers_integration_authority: false` and `merge_authority_granted: false`. Any request to authorize merge, release, certification, deployment, or protected-governance change is rejected as out of scope.
-- A pending or stopping decision makes the task ineligible; `complete_task` refuses with the decision id and disposition, and a run reports `ADJUDICATION_BLOCKED`.
+- An open decision holds its task. `TaskLedger.select_next` skips tasks with a `PENDING` or stopping decision, `adopt_task` refuses them, `complete_task` refuses with the decision id and disposition, and a run with nothing else eligible reports `ADJUDICATION_BLOCKED` (with `disposition: PENDING`) instead of `IDLE`. Other eligible tasks still run. Recording a proceeding disposition releases the task (`test_adjudication.py::PendingAdjudicationGatesWorkTests`).
 - THEMIS and APOLLO keep their independent gates. A ZEUS disposition can direct remediation but cannot waive review or verification, and their verdicts are not subordinate to it.
 
 ## Resource guards
@@ -163,7 +172,7 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 | 8 | Completed task not repeated | `state.py` selection, `test_state.py` |
 | 9 | Blocked task reconsidered on change | `state.py:TaskLedger.reconsider_blocked`, `test_state.py` |
 | 10 | Child results persisted and reconciled | `delegation.py`, `test_delegation.py` |
-| 11 | Exact artifact SHAs recorded | `uow.py` review/verification binding |
+| 11 | Exact artifact SHAs recorded | `uow.py` review/verification binding refuses completion unless a passing THEMIS review and a passing APOLLO verification both match the completion SHA; a moved head invalidates them (`test_uow.py::test_completion_rejects_stale_sha_after_head_moves`, `test_uow.py::test_review_must_bind_to_the_live_head`, `test_uow.py::test_changed_artifact_invalidates_review`, `test_recovery.py::test_prepare_recovery_invalidates_evidence_at_a_stale_head`) |
 | 12 | Authority boundaries enforced | `authority.py`, `test_authority.py` |
 | 13 | No PR merge without authorization | `authority.py` merge refusal, `test_authority.py` |
 | 14 | Resource exhaustion safe stop | `resources.py`, `test_uow.py::test_resource_exhaustion_blocks_and_checkpoints` |

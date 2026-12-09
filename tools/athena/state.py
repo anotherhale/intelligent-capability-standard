@@ -294,10 +294,18 @@ class Task:
     def remaining_criteria(self) -> list[str]:
         return [c for c in self.acceptance_criteria if c not in self.completed_criteria]
 
-    def is_eligible(self, tasks: dict[str, "Task"]) -> bool:
+    def is_eligible(
+        self,
+        tasks: dict[str, "Task"],
+        *,
+        held_task_ids: Iterable[str] | None = None,
+    ) -> bool:
         if self.status in TERMINAL_STATUSES:
             return False
         if self.status == BLOCKED:
+            return False
+        # Work under an open ZEUS adjudication is held until ZEUS decides.
+        if held_task_ids is not None and self.task_id in set(held_task_ids):
             return False
         return all(
             dep in tasks and tasks[dep].status == COMPLETE for dep in self.dependencies
@@ -784,18 +792,27 @@ class TaskLedger:
             self.save(tasks)
         return revived
 
-    def select_next(self, now: datetime, *, delegatable_only: bool = False) -> Task | None:
+    def select_next(
+        self,
+        now: datetime,
+        *,
+        delegatable_only: bool = False,
+        held_task_ids: Iterable[str] | None = None,
+    ) -> Task | None:
         """Choose the highest-priority eligible task.
 
         Order: resume interrupted work, then resolve blockers, then continue
-        approved work, then newly discovered work, then research.
+        approved work, then newly discovered work, then research. Tasks listed
+        in ``held_task_ids`` are skipped: an open adjudication holds the work.
         """
         self.reconsider_blocked(now)
         tasks = self.load()
+        held = set(held_task_ids or ())
         eligible = [
             t
             for t in tasks.values()
-            if t.is_eligible(tasks) and (not delegatable_only or t.can_delegate())
+            if t.is_eligible(tasks, held_task_ids=held)
+            and (not delegatable_only or t.can_delegate())
         ]
 
         def rank(task: Task) -> tuple[int, int, str, str]:

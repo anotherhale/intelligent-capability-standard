@@ -434,6 +434,15 @@ class AdjudicationService:
         records = [r for r in self.load() if r.task_id == task_id]
         return sorted(records, key=lambda r: (r.created_at, r.decision_id))
 
+    def pending_task_ids(self) -> set[str]:
+        """Task ids held by an open adjudication request."""
+        return {r.task_id for r in self.pending() if r.task_id}
+
+    def pending_decision(self, task_id: str) -> DecisionRecord | None:
+        """Latest adjudication request still awaiting ZEUS for a task."""
+        pending = [r for r in self.for_task(task_id) if r.status == PENDING]
+        return pending[-1] if pending else None
+
     def blocking_decision(self, task_id: str) -> DecisionRecord | None:
         """Latest decided adjudication for a task when it stops the work."""
         decided = [r for r in self.for_task(task_id) if r.status == DECIDED]
