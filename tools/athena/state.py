@@ -130,19 +130,36 @@ def parse_time(value: str) -> datetime:
 PASS_VERDICTS = {"PASS", "APPROVED", "VERIFIED"}
 
 
+def effective_author_skill(task: "Task") -> str:
+    """Return the immutable skill that owns the artifact.
+
+    ``author_skill`` is frozen the first time work starts. It is never the
+    caller-supplied value, so relabelling a task's ``assigned_skill`` cannot
+    move the independence boundary. Falls back to the recorded artifact author
+    and finally the assigned skill for ledgers written before the freeze.
+    """
+    return task.author_skill or task.artifact_author_skill or task.assigned_skill
+
+
+def _author_is_frozen(task: "Task") -> bool:
+    """True once a task has started, so its author must not move."""
+    return task.author_skill is not None or task.status not in (DISCOVERED, READY)
+
+
 def authoritative_author(task: "Task", declared: str | None = None) -> str:
     """Return the artifact author the independence gate must use.
 
     The author is not caller-selectable. A declared author must match the
-    task's assigned skill, so declaring a different author cannot turn a
-    self-review or self-verification into an independent one.
+    frozen author, so neither declaring a different author nor relabelling
+    ``assigned_skill`` can turn a self-review into an independent one.
     """
-    if declared and declared != task.assigned_skill:
+    author = effective_author_skill(task)
+    if declared and declared != author:
         raise StateError(
             f"declared artifact author {declared!r} does not match the task's "
-            f"assigned skill {task.assigned_skill!r}; the author is not caller-selectable"
+            f"author skill {author!r}; the author is not caller-selectable"
         )
-    return task.assigned_skill
+    return author
 
 
 def _assert_completion_evidence(
@@ -174,7 +191,7 @@ def _assert_completion_evidence(
         raise StateError("the recorded review did not pass")
     if str(verification.get("verdict", "")).upper() not in PASS_VERDICTS:
         raise StateError("the recorded verification did not pass")
-    author = task.assigned_skill
+    author = effective_author_skill(task)
     if task.artifact_author_skill and task.artifact_author_skill != author:
         raise StateError(
             "the recorded artifact author does not match the task's assigned skill"
@@ -205,6 +222,7 @@ class Task:
     completed_criteria: list[str] = field(default_factory=list)
     evidence: list[str] = field(default_factory=list)
     artifact_sha: str | None = None
+    author_skill: str | None = None
     artifact_author_skill: str | None = None
     reviews: list[dict[str, Any]] = field(default_factory=list)
     verifications: list[dict[str, Any]] = field(default_factory=list)
@@ -239,6 +257,7 @@ class Task:
             "completed_criteria": list(self.completed_criteria),
             "evidence": list(self.evidence),
             "artifact_sha": self.artifact_sha,
+            "author_skill": self.author_skill,
             "artifact_author_skill": self.artifact_author_skill,
             "reviews": [dict(r) for r in self.reviews],
             "verifications": [dict(v) for v in self.verifications],
@@ -321,10 +340,17 @@ class Delegation:
 
 
 class TaskLedger:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, roster: Iterable[str] | None = None):
         self.path = Path(path)
         self._lock = self.path.with_suffix(self.path.suffix + ".lock")
+        self._roster = tuple(roster) if roster is not None else None
         self.on_event: Callable[..., None] | None = None
+
+    def _validate_skill(self, skill: str) -> None:
+        if self._roster is not None and skill not in self._roster:
+            raise StateError(
+                f"unknown skill {skill!r}; a task must be assigned to a Pantheon skill"
+            )
 
     def _notify(self, event: str, **fields: Any) -> None:
         if self.on_event is None:
@@ -361,17 +387,28 @@ class TaskLedger:
             )
 
     def upsert(self, task: Task) -> Task:
+        self._validate_skill(task.assigned_skill)
         tasks = self.load()
         existing = tasks.get(task.task_id)
         if existing:
             task.created_at = existing.created_at
+            task.author_skill = existing.author_skill
             if existing.status in TERMINAL_STATUSES and task.status != existing.status:
                 raise StateError(
                     f"task {task.task_id} is {existing.status} and cannot be reopened"
                 )
             if existing.status not in TERMINAL_STATUSES:
                 # Re-adding a live task is an edit, not a reset: keep its
-                # lifecycle position and append-only evidence.
+                # lifecycle position and append-only records.
+                if (
+                    _author_is_frozen(existing)
+                    and task.assigned_skill != existing.assigned_skill
+                ):
+                    raise StateError(
+                        f"task {task.task_id} has started as "
+                        f"{effective_author_skill(existing)!r}; its assigned skill "
+                        "cannot be relabelled without owner authorization"
+                    )
                 task.status = existing.status
                 task.artifact_sha = existing.artifact_sha
                 task.artifact_author_skill = existing.artifact_author_skill
@@ -381,6 +418,11 @@ class TaskLedger:
                 task.attempts = existing.attempts
                 task.last_execution_id = existing.last_execution_id
                 task.blocker = existing.blocker
+                for item in existing.evidence:
+                    if item not in task.evidence:
+                        task.evidence.append(item)
+                if task.next_action is None:
+                    task.next_action = existing.next_action
         task.updated_at = _utc_iso()
         tasks[task.task_id] = task
         self.save(tasks)
@@ -408,11 +450,23 @@ class TaskLedger:
     ) -> Task:
         if new_status not in TASK_STATUSES:
             raise StateError(f"unknown task status: {new_status}")
+        if assigned_skill:
+            self._validate_skill(assigned_skill)
         tasks = self.load()
         if task_id not in tasks:
             raise StateError(f"unknown task: {task_id}")
         task = tasks[task_id]
         previous_status = task.status
+        started_before = _author_is_frozen(task)
+        if (
+            assigned_skill
+            and assigned_skill != task.assigned_skill
+            and started_before
+        ):
+            raise StateError(
+                f"task {task_id} has started as {effective_author_skill(task)!r}; "
+                "its assigned skill cannot be relabelled without owner authorization"
+            )
         if new_status == COMPLETE:
             _assert_completion_evidence(
                 task, artifact_sha or task.artifact_sha, completion_evidence
@@ -445,6 +499,9 @@ class TaskLedger:
             task.next_action = next_action
         if new_status in (IN_PROGRESS, DELEGATED):
             task.attempts += 1
+            # Freeze the author at first start, before any artifact exists.
+            if task.author_skill is None:
+                task.author_skill = task.assigned_skill
         tasks[task_id] = task
         self.save(tasks)
         self._notify(
@@ -889,7 +946,7 @@ class StateStore:
         self.config.ensure_dirs()
         self.execution_id: str | None = None
         self._events_path = Path(config.state_root) / "observability" / "EVENTS.jsonl"
-        self.tasks = TaskLedger(config.task_ledger_path)
+        self.tasks = TaskLedger(config.task_ledger_path, roster=config.required_skills)
         self.delegations = DelegationLedger(config.delegation_ledger_path)
         # Every durable mutation that matters is observable from the ledger that
         # owns it, so ARGUS derives progress from the real lifecycle rather than

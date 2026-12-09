@@ -149,6 +149,21 @@ class IndependentReviewTests(unittest.TestCase):
             "hephaestus-engineering", "themis-independent-pr-review", "abc123", "abc123"
         )
 
+    def test_iterable_implementers_are_honoured(self):
+        self.guard.assert_independent_review(
+            ["hephaestus-engineering", "metis-planning"],
+            "themis-independent-pr-review",
+            "abc123",
+            "abc123",
+        )
+        with self.assertRaises(AuthorityViolation):
+            self.guard.assert_independent_review(
+                ["hephaestus-engineering", "themis-independent-pr-review"],
+                "themis-independent-pr-review",
+                "abc123",
+                "abc123",
+            )
+
 
 class ClaimClassTests(unittest.TestCase):
     def test_claim_classes_are_distinct(self):

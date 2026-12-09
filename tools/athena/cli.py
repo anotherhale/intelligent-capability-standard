@@ -144,6 +144,7 @@ def _write_active_plan(config: AthenaConfig, result, brief_markdown: str) -> Non
             "",
         ]
     )
+    text = "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
     atomic_write_text(config.active_plan_path, text)
 
 
@@ -206,6 +207,11 @@ def _clock():
 def cmd_task_add(args) -> int:
     config = _config(args)
     store = st.StateStore(config)
+    existing = store.tasks.load().get(args.task_id)
+    # Re-adding a live task must not silently relabel its author via the CLI default.
+    skill = args.skill or (
+        existing.assigned_skill if existing else "athena-coordination"
+    )
     task = st.Task(
         task_id=args.task_id,
         description=args.description,
@@ -213,7 +219,7 @@ def cmd_task_add(args) -> int:
         objective_alignment=args.objective_alignment,
         priority=args.priority,
         dependencies=args.dep or [],
-        assigned_skill=args.skill,
+        assigned_skill=skill,
         status=st.READY if args.ready else st.DISCOVERED,
         acceptance_criteria=args.criterion or [],
         next_action=args.next_action,
@@ -469,7 +475,7 @@ def build_parser() -> argparse.ArgumentParser:
     add.add_argument("--objective-alignment", default="")
     add.add_argument("--priority", type=int, default=3)
     add.add_argument("--dep", action="append")
-    add.add_argument("--skill", default="athena-coordination")
+    add.add_argument("--skill", default=None)
     add.add_argument("--criterion", action="append")
     add.add_argument("--next-action", default=None)
     add.add_argument("--ready", action="store_true")

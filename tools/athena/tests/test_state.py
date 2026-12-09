@@ -321,5 +321,102 @@ class LedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(selected.task_id, "T2")
 
 
+
+class IndependenceFreezeTests(unittest.TestCase):
+    """THEMIS N1: relabelling a started task must not move the author."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_transition_cannot_relabel_a_started_task(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="apollo-verification", status=st.READY),
+        )
+        started = self.store.tasks.transition("T1", st.IN_PROGRESS)
+        self.assertEqual(started.author_skill, "apollo-verification")
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1", st.IN_PROGRESS, assigned_skill="hephaestus-engineering"
+            )
+        task = self.store.tasks.get("T1")
+        self.assertEqual(task.assigned_skill, "apollo-verification")
+        self.assertEqual(task.author_skill, "apollo-verification")
+
+    def test_upsert_cannot_relabel_a_started_task(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="apollo-verification", status=st.READY),
+        )
+        self.store.tasks.transition("T1", st.IN_PROGRESS)
+        with self.assertRaises(StateError):
+            self.store.tasks.upsert(
+                make_task(
+                    "T1",
+                    assigned_skill="hephaestus-engineering",
+                    status=st.READY,
+                )
+            )
+
+    def test_self_verification_after_relabel_attempt_cannot_complete(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="apollo-verification", status=st.READY),
+        )
+        self.store.tasks.transition("T1", st.IN_PROGRESS)
+        sha = "d" * 40
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": sha,
+                "reviewer_skill": "themis-independent-pr-review",
+                "verdict": "PASS",
+            },
+        )
+        self.store.tasks.append_verification(
+            "T1",
+            {"artifact_sha": sha, "verifier_skill": "apollo-verification", "verdict": "PASS"},
+        )
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1",
+                st.COMPLETE,
+                artifact_sha=sha,
+                evidence=["done"],
+                completion_evidence={
+                    "review": {"artifact_sha": sha, "reviewer_skill": "themis-independent-pr-review", "verdict": "PASS"},
+                    "verification": {"artifact_sha": sha, "verifier_skill": "apollo-verification", "verdict": "PASS"},
+                },
+            )
+
+    def test_unknown_skill_is_rejected_on_add_and_transition(self):
+        with self.assertRaises(StateError):
+            self.store.tasks.upsert(make_task("F", assigned_skill="not-a-real-skill"))
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1", st.IN_PROGRESS, assigned_skill="not-a-real-skill"
+            )
+
+    def test_re_add_preserves_evidence_and_next_action(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        self.store.tasks.transition(
+            "T1",
+            st.IN_PROGRESS,
+            evidence=["investigated"],
+            next_action="write the fix",
+        )
+        self.store.tasks.upsert(make_task("T1", description="edited", status=st.READY))
+        task = self.store.tasks.get("T1")
+        self.assertIn("investigated", task.evidence)
+        self.assertEqual(task.next_action, "write the fix")
+        self.assertEqual(task.description, "edited")
+
+
 if __name__ == "__main__":
     unittest.main()
