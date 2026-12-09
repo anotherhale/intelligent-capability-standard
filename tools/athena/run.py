@@ -11,7 +11,7 @@ from __future__ import annotations
 from . import state as st
 from .clock import SystemClock
 from .delegation import DelegationContract
-from .errors import AthenaError, DeadlineExceeded
+from .errors import AthenaError, ConfigError, DeadlineExceeded
 from .observability import Observability
 from .reconcile import Reconciler
 from .uow import RUN, UnitOfWork
@@ -98,6 +98,11 @@ class RunController:
         pr_number: int = 81,
     ) -> dict:
         if budget_seconds is not None:
+            if budget_seconds <= 0:
+                raise ConfigError(
+                    "watchdog budget must be a positive number of seconds; "
+                    f"got {budget_seconds}"
+                )
             self.watchdog = Watchdog(self.clock, budget_seconds)
         self.watchdog.start()
         report: dict = {"status": "UNKNOWN", "objective": objective, "phases": []}

@@ -304,6 +304,26 @@ class RunTests(unittest.TestCase):
     def test_interruption_recovery_experiment_passes(self):
         self.assertTrue(run_experiment()["passed"])
 
+    def test_interruption_recovery_uses_distinct_child_evidence(self):
+        evidence = run_experiment()
+        self.assertTrue(evidence["passed"])
+        checks = {item["check"]: item["passed"] for item in evidence["checks"]}
+        self.assertTrue(
+            checks[
+                "review with orchestrator execution id is rejected by the "
+                "independence gate"
+            ]
+        )
+        self.assertNotEqual(
+            evidence["review"]["reviewer_execution_id"],
+            evidence["recovered_execution_id"],
+        )
+        self.assertNotEqual(
+            evidence["verification"]["verifier_execution_id"],
+            evidence["recovered_execution_id"],
+        )
+
+
     def test_failure_still_checkpoints_and_releases_lock(self):
         seed_tasks(
             self.store,

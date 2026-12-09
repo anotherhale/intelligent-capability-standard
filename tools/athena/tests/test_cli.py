@@ -116,6 +116,12 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIsNone(payload["current"])
 
+    def test_run_rejects_non_positive_budget_with_structured_error(self):
+        code, payload = self.run_cli("run", "--budget", "0")
+        self.assertNotEqual(code, 0)
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"], "ConfigError")
+
     def test_begin_and_finish_round_trip(self):
         code, started = self.run_cli("begin", "--objective", "persist ATHENA")
         self.assertEqual(code, 0)

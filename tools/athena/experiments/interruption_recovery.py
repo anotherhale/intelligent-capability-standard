@@ -106,6 +106,7 @@ def run_experiment() -> dict:
                 description="interrupted task preserved across recovery",
                 status=st.READY,
                 assigned_skill="hephaestus-engineering",
+                author_skill="hephaestus-engineering",
                 acceptance_criteria=["evidence recorded"],
             )
         )
@@ -184,42 +185,90 @@ def run_experiment() -> dict:
             selected.task_id if selected else None,
         )
 
-        finished = second.finish(reason="recovery experiment complete")
+        # Model the real evidence invariant: THEMIS review and APOLLO
+        # verification must come from distinct delegated children, not the
+        # orchestrator. Seed the two completed child delegations, then drive the
+        # review/verification/completion path through the gated UnitOfWork so the
+        # distinct-child gate is actually exercised, not bypassed.
+        artifact_sha = second.repo.capture().head_sha
+        parent_deadline = recovered.state.uow_deadline
+        for skill, child in (
+            ("themis-independent-pr-review", "themis-child-0001"),
+            ("apollo-verification", "apollo-child-0001"),
+        ):
+            store.delegations.add(
+                st.Delegation(
+                    parent_execution_id=recovered.execution_id,
+                    task_id="EXP-1",
+                    skill=skill,
+                    delegated_at=clock.now().astimezone(timezone.utc).isoformat(),
+                    deadline=parent_deadline,
+                    objective=f"{skill} independent evidence",
+                    child_execution_id=child,
+                )
+            )
+            store.delegations.record_result(
+                "EXP-1",
+                recovered.execution_id,
+                st.RESULT_SUCCEEDED,
+                child_execution_id=child,
+                evidence=[f"{skill} verdict"],
+                deliverable_refs=[f"{skill}-report"],
+            )
+
+        rejected = False
+        try:
+            second.record_review(
+                "EXP-1",
+                artifact_sha=artifact_sha,
+                reviewed_sha=artifact_sha,
+                reviewer_skill="themis-independent-pr-review",
+                verdict="PASS",
+                evidence=["self-attested attempt"],
+                reviewer_execution_id=recovered.execution_id,
+            )
+        except st.StateError:
+            rejected = True
         check(
-            "recovery checkpoint is written",
-            bool(finished.get("checkpoint")) and Path(finished["checkpoint"]).exists(),
-            finished.get("checkpoint"),
+            "review with orchestrator execution id is rejected by the independence gate",
+            rejected,
+            rejected,
         )
 
-        sha = "b" * 40
-        recorded_at = clock.now().astimezone(timezone.utc).isoformat()
-        review = {
-            "artifact_sha": sha,
-            "reviewed_sha": sha,
-            "reviewer_skill": "themis-independent-pr-review",
-            "verdict": "PASS",
-            "evidence": ["experiment review"],
-            "execution_id": recovered.execution_id,
-            "recorded_at": recorded_at,
-        }
-        verification = {
-            "artifact_sha": sha,
-            "verified_sha": sha,
-            "verifier_skill": "apollo-verification",
-            "verdict": "PASS",
-            "evidence": ["experiment verification"],
-            "completed_criteria": [],
-            "execution_id": recovered.execution_id,
-            "recorded_at": recorded_at,
-        }
-        store.tasks.append_review("EXP-1", review)
-        store.tasks.append_verification("EXP-1", verification)
-        store.tasks.apply_completion(
+        second.record_review(
             "EXP-1",
-            artifact_sha=sha,
-            evidence=["experiment evidence"],
-            completion_evidence={"review": review, "verification": verification},
+            artifact_sha=artifact_sha,
+            reviewed_sha=artifact_sha,
+            reviewer_skill="themis-independent-pr-review",
+            verdict="PASS",
+            evidence=["themis review from a distinct child"],
+            reviewer_execution_id="themis-child-0001",
+        )
+        check(
+            "review is recorded from a distinct THEMIS child",
+            store.tasks.get("EXP-1").status == st.AWAITING_VERIFICATION,
+            store.tasks.get("EXP-1").status,
+        )
+
+        second.record_verification(
+            "EXP-1",
+            artifact_sha=artifact_sha,
+            verified_sha=artifact_sha,
+            verifier_skill="apollo-verification",
+            verdict="PASS",
+            evidence=["apollo verification from a distinct child"],
             completed_criteria=["evidence recorded"],
+            verifier_execution_id="apollo-child-0001",
+        )
+        completed = second.complete_task(
+            "EXP-1",
+            artifact_sha=artifact_sha,
+            evidence=["experiment evidence"],
+        )
+        check(
+            "task completes through the gated evidence path",
+            completed.status == st.COMPLETE,
+            completed.status,
         )
         check(
             "completed task is not repeated",
@@ -227,11 +276,24 @@ def run_experiment() -> dict:
             store.tasks.select_next(clock.now()),
         )
 
+        task = store.tasks.get("EXP-1")
+        review = task.reviews[-1]
+        verification = task.verifications[-1]
+
+        finished = second.finish(reason="recovery experiment complete")
+        check(
+            "recovery checkpoint is written",
+            bool(finished.get("checkpoint")) and Path(finished["checkpoint"]).exists(),
+            finished.get("checkpoint"),
+        )
+
         evidence = {
             "experiment": "interruption-recovery",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "crashed_execution_id": crashed_execution,
             "recovered_execution_id": recovered.execution_id,
+            "review": review,
+            "verification": verification,
             "recovery": recovered.recovery,
             "lease_after_crash": lease_after_crash,
             "checks": checks,
