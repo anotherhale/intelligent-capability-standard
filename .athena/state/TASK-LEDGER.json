@@ -1081,12 +1081,17 @@
         "regression test: blocked begin -> signals unhealthy"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": null,
-      "assigned_skill": "apollo-verification",
-      "attempts": 2,
-      "author_skill": null,
+      "artifact_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 4,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "UOW_BLOCKED emitted to observability EVENTS",
+        "blocked UoW yields health != OK",
+        "RUN_DEADLINE_EXCEEDED and DELEGATION_FAILED emitted on their paths",
+        "regression test: blocked begin -> signals unhealthy"
+      ],
       "created_at": "2026-12-08T13:11:02Z",
       "dependencies": [
         "ATH-AC-09"
@@ -1097,18 +1102,54 @@
         "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
         "verification report captured",
         "THEMIS review PASS at 0bbd3a9 covers AC-04 ARGUS observability (/tmp/athena-evidence/THEMIS-REVIEW-0bbd3a9.md)",
-        "APOLLO VERIFIED at 0bbd3a9 includes observe-signal check (/tmp/athena-evidence/APOLLO-VERIFY-0bbd3a9.md)"
+        "APOLLO VERIFIED at 0bbd3a9 includes observe-signal check (/tmp/athena-evidence/APOLLO-VERIFY-0bbd3a9.md)",
+        "docs/planning/athena-evidence/2026-12-09T0540Z-THEMIS-REVIEW-13effc9.md",
+        "full suite Ran 186 tests OK at 13effc99274b50275ea18f98c6124311e81478ed",
+        "docs/planning/athena-evidence/2026-12-09T0540Z-APOLLO-VERIFY-13effc9.md",
+        "THEMIS review + APOLLO verification at 13effc99274b50275ea18f98c6124311e81478ed"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T1442Z-a0d577",
-      "next_action": "Owner: authorize reassignment of ATH-AC-19 from apollo-verification to hephaestus-engineering, then re-run review/verify/complete at live HEAD.",
+      "last_execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
+      "next_action": "record completion with evidence",
       "objective_alignment": "Correctness and assurance integrity of the ATHENA engine",
       "origin": "THEMIS review 2026-12-08T1308Z at 3684f9f15db74d0820030654ab8b6714da667483",
       "priority": 1,
-      "reviews": [],
-      "status": "READY",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-09T0540Z-THEMIS-REVIEW-13effc9.md",
+            "full suite Ran 186 tests OK at 13effc99274b50275ea18f98c6124311e81478ed"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
+          "recorded_at": "2026-12-09T05:38:21.086782+00:00",
+          "reviewed_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-19",
-      "updated_at": "2026-12-09T05:17:14.557320+00:00",
-      "verifications": []
+      "updated_at": "2026-12-09T05:39:16.913991+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "completed_criteria": [
+            "UOW_BLOCKED emitted to observability EVENTS",
+            "blocked UoW yields health != OK",
+            "RUN_DEADLINE_EXCEEDED and DELEGATION_FAILED emitted on their paths",
+            "regression test: blocked begin -> signals unhealthy"
+          ],
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-09T0540Z-APOLLO-VERIFY-13effc9.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
+          "recorded_at": "2026-12-09T05:39:16.837113+00:00",
+          "verdict": "PASS",
+          "verified_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -1536,41 +1577,87 @@
       "created_at": "2026-12-09T02:34:56.004100+00:00",
       "dependencies": [],
       "description": "Unscoped observe health is BLOCKED by historical severe events",
-      "evidence": [],
+      "evidence": [
+        "Superseded by ATH-AC-27; ATH-AC-26 was discovered without acceptance criteria, so it cannot be verified/completed meaningfully."
+      ],
       "last_execution_id": null,
-      "next_action": "scope default health to the current execution",
+      "next_action": "Use ATH-AC-27",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-26",
-      "updated_at": "2026-12-09T02:34:56.004100+00:00",
+      "updated_at": "2026-12-09T05:37:32.449325+00:00",
       "verifications": []
     },
     {
-      "acceptance_criteria": [],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "athena-coordination",
-      "attempts": 0,
-      "author_skill": null,
+      "acceptance_criteria": [
+        "default observe reports CURRENT.execution_id",
+        "health is OK despite a historical UOW_BLOCKED for another execution",
+        "regression test covers the scoping"
+      ],
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "default observe reports CURRENT.execution_id",
+        "health is OK despite a historical UOW_BLOCKED for another execution",
+        "regression test covers the scoping"
+      ],
       "created_at": "2026-12-09T02:34:56.004102+00:00",
       "dependencies": [],
-      "description": "Review/verification evidence not bound to artifact SHA on task model",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "add reviews/verifications SHA binding",
-      "objective_alignment": "",
-      "origin": "",
+      "description": "Scope default 'athena observe' health to the current execution so a historical UOW_BLOCKED cannot keep a healthy current UoW reported BLOCKED",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-09T0540Z-THEMIS-REVIEW-13effc9.md",
+        "observe scoping regression test passes at 13effc99274b50275ea18f98c6124311e81478ed",
+        "docs/planning/athena-evidence/2026-12-09T0540Z-APOLLO-VERIFY-13effc9.md",
+        "THEMIS review + APOLLO verification at 13effc99274b50275ea18f98c6124311e81478ed"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
+      "next_action": "record completion with evidence",
+      "objective_alignment": "ARGUS observability accuracy (PR #81)",
+      "origin": "ATHENA UoW 2026-12-09T0534Z; supersedes ATH-AC-26",
       "priority": 2,
-      "reviews": [],
-      "status": "DISCOVERED",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-09T0540Z-THEMIS-REVIEW-13effc9.md",
+            "observe scoping regression test passes at 13effc99274b50275ea18f98c6124311e81478ed"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
+          "recorded_at": "2026-12-09T05:38:21.175020+00:00",
+          "reviewed_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-27",
-      "updated_at": "2026-12-09T02:34:56.004103+00:00",
-      "verifications": []
+      "updated_at": "2026-12-09T05:39:17.046831+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "completed_criteria": [
+            "default observe reports CURRENT.execution_id",
+            "health is OK despite a historical UOW_BLOCKED for another execution",
+            "regression test covers the scoping"
+          ],
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-09T0540Z-APOLLO-VERIFY-13effc9.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261209T0534Z-d594cf",
+          "recorded_at": "2026-12-09T05:39:16.979633+00:00",
+          "verdict": "PASS",
+          "verified_sha": "13effc99274b50275ea18f98c6124311e81478ed",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [],
@@ -1693,5 +1780,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T05:17:14.557352+00:00"
+  "updated_at": "2026-12-09T05:39:17.046984+00:00"
 }
