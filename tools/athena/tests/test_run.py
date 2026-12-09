@@ -153,6 +153,28 @@ class RunTests(unittest.TestCase):
         self.assertIn("RUN_DEADLINE_EXCEEDED", events)
         self.assertEqual(report["signals"]["health"], "BLOCKED")
 
+    def test_deadline_skipped_dispatch_never_reports_complete(self):
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        controller = self._controller()
+
+        def skip(contract, child_execution_id=None):
+            raise DeadlineExceeded("deadline passed before dispatch")
+
+        controller.uow.delegate = skip
+        report = controller.run(budget_seconds=600)
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("skipped", report["dispatched"])
+        self.assertIn("DELEGATION_SKIPPED", events)
+        self.assertIn("RUN_DEADLINE_EXCEEDED", events)
+        self.assertEqual(report["status"], "RUN_DEADLINE_EXCEEDED")
+        self.assertNotEqual(report["status"], "COMPLETE")
+
     def test_run_emits_delegation_failed_when_dispatch_fails(self):
         seed_tasks(
             self.store,

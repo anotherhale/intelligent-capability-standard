@@ -231,6 +231,28 @@ class LockTests(unittest.TestCase):
                 lock.force_release(reason="cleanup")
             self.assertEqual(lock.holder()["execution_id"], "ATHENA-LIVE-REMOTE")
 
+    def test_force_release_with_force_still_refuses_a_foreign_live_holder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = FakeClock()
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            path.parent.mkdir(parents=True)
+            atomic_write_json(
+                path,
+                {
+                    "execution_id": "ATHENA-LIVE-REMOTE",
+                    "pid": 1234,
+                    "hostname": "host-b",
+                    "lease_expires_at": (clock.now() + timedelta(hours=1)).isoformat(),
+                    "status": "HELD",
+                },
+            )
+            lock = make_lock(path, clock, hostname="host-a")
+            with self.assertRaises(LockError) as ctx:
+                lock.force_release(reason="cleanup", force=True)
+            self.assertIn("cannot prove", str(ctx.exception))
+            self.assertEqual(lock.holder()["execution_id"], "ATHENA-LIVE-REMOTE")
+            self.assertEqual(lock.holder()["status"], "HELD")
+
     def test_release_owned_releases_a_dead_process_lease(self):
         with tempfile.TemporaryDirectory() as tmp:
             clock = FakeClock()

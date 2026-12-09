@@ -234,6 +234,7 @@ class RunController:
             report["dispatch_task"] = task.task_id if task else None
         dispatched: dict | None = None
         dispatch_failed = False
+        dispatch_skipped = False
         if task is not None and not resources["blockers"]:
             try:
                 self.watchdog.check("dispatch")
@@ -251,6 +252,7 @@ class RunController:
                     skill=contract.skill,
                 )
             except DeadlineExceeded as exc:
+                dispatch_skipped = True
                 dispatched = {"task_id": task.task_id, "skipped": str(exc)}
                 self.observability.emit(
                     "DELEGATION_SKIPPED",
@@ -291,13 +293,17 @@ class RunController:
         # truth. Detect it here, at the single completion point, in addition to the
         # earlier check() calls at reconciliation and dispatch.
         blocked = bool(resources["blockers"])
-        if self.watchdog.expired:
+        if self.watchdog.expired or dispatch_skipped:
             report["status"] = "RUN_DEADLINE_EXCEEDED"
             self.observability.emit(
                 "RUN_DEADLINE_EXCEEDED",
                 execution_id=execution_id,
                 phase="completion",
-                reason="watchdog expired before the run reported completion",
+                reason=(
+                    "watchdog expired before the run reported completion"
+                    if self.watchdog.expired
+                    else "dispatch was skipped because the deadline had passed"
+                ),
                 elapsed_seconds=round(self.watchdog.elapsed_seconds(), 3),
                 budget_seconds=self.watchdog.budget_seconds,
             )

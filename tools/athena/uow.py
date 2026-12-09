@@ -566,6 +566,11 @@ class UnitOfWork:
             raise StateError("verification evidence is required")
         task = self.store.tasks.get(task_id)
         author = st.authoritative_author(task)
+        if author in st.REVIEW_ONLY_SKILLS:
+            raise StateError(
+                f"cannot verify {task_id}; {author} is a read-only reviewer and "
+                "cannot own completable implementation work"
+            )
         if verifier_skill == author:
             raise StateError(
                 f"{verifier_skill} cannot verify its own artifact for {task_id}; "
@@ -641,6 +646,11 @@ class UnitOfWork:
         evidence: list[str],
     ) -> st.Task:
         task = self.store.tasks.get(task_id)
+        if st.authoritative_author(task) in st.REVIEW_ONLY_SKILLS:
+            raise StateError(
+                f"cannot complete {task_id}; {st.authoritative_author(task)} is a "
+                "read-only reviewer and cannot own completable implementation work"
+            )
         if not artifact_sha:
             raise StateError("completion requires an exact artifact SHA")
         if not evidence:
@@ -683,13 +693,11 @@ class UnitOfWork:
                 f"cannot complete {task_id}; no passing APOLLO verification is recorded "
                 f"for {artifact_sha}"
             )
-        updated = self.store.tasks.transition(
+        updated = self.store.tasks.apply_completion(
             task_id,
-            st.COMPLETE,
             execution_id=self.execution_id,
             artifact_sha=artifact_sha,
             evidence=evidence,
-            next_action=None,
             completion_evidence={"review": review, "verification": verification},
         )
         for delegation in self.store.delegations.for_execution(self.execution_id or ""):

@@ -140,6 +140,10 @@ def parse_time(value: str) -> datetime:
 
 PASS_VERDICTS = {"PASS", "APPROVED", "VERIFIED"}
 
+# Read-only reviewer skills. They cannot own completable implementation work, so
+# a task attributed to one of them must never be verified or completed.
+REVIEW_ONLY_SKILLS = frozenset({"themis-independent-pr-review"})
+
 
 def effective_author_skill(task: "Task") -> str:
     """Return the immutable skill that owns the artifact.
@@ -461,6 +465,7 @@ class TaskLedger:
         completed_criteria: Iterable[str] | None = None,
         assigned_skill: str | None = None,
         completion_evidence: dict[str, Any] | None = None,
+        _allow_complete: bool = False,
     ) -> Task:
         if new_status not in TASK_STATUSES:
             raise StateError(f"unknown task status: {new_status}")
@@ -482,6 +487,12 @@ class TaskLedger:
                 "its assigned skill cannot be relabelled without owner authorization"
             )
         if new_status == COMPLETE:
+            if not _allow_complete:
+                raise StateError(
+                    "COMPLETE must be recorded through UnitOfWork.complete_task "
+                    "(TaskLedger.apply_completion); direct transition to COMPLETE is "
+                    "not permitted"
+                )
             _assert_completion_evidence(
                 task, artifact_sha or task.artifact_sha, completion_evidence
             )
@@ -527,6 +538,49 @@ class TaskLedger:
             execution_id=execution_id,
         )
         return task
+
+    def apply_completion(
+        self,
+        task_id: str,
+        *,
+        artifact_sha: str,
+        evidence: Iterable[str] | None = None,
+        completion_evidence: dict[str, Any] | None = None,
+        execution_id: str | None = None,
+        completed_criteria: Iterable[str] | None = None,
+    ) -> Task:
+        """Record COMPLETE through the dedicated completion path.
+
+        ``transition`` refuses COMPLETE outright. This is the only ledger method
+        that may complete a task, and it enforces the durable review/verification
+        evidence (bound to the artifact SHA, independent of the author) and the
+        unmet-criteria gate before delegating the mutation to ``transition``.
+        """
+        tasks = self.load()
+        task = tasks.get(task_id)
+        if task is None:
+            raise StateError(f"unknown task: {task_id}")
+        if task.status == COMPLETE:
+            raise StateError(f"task {task_id} is already complete")
+        if not artifact_sha:
+            raise StateError("completion requires an exact artifact SHA")
+        _assert_completion_evidence(task, artifact_sha, completion_evidence)
+        satisfied = set(task.completed_criteria) | set(completed_criteria or ())
+        remaining = [c for c in task.acceptance_criteria if c not in satisfied]
+        if remaining:
+            raise StateError(
+                f"cannot complete {task_id}; acceptance criteria unmet: {remaining}"
+            )
+        return self.transition(
+            task_id,
+            COMPLETE,
+            execution_id=execution_id,
+            artifact_sha=artifact_sha,
+            evidence=evidence,
+            completed_criteria=completed_criteria,
+            completion_evidence=completion_evidence,
+            _allow_complete=True,
+        )
 
     def append_review(self, task_id: str, record: dict[str, Any]) -> Task:
         tasks = self.load()
@@ -779,6 +833,14 @@ class DelegationLedger:
         child_execution_id: str | None = None,
         notes: str | None = None,
     ) -> Delegation:
+        """Record a child result against its delegation row.
+
+        Selection is deterministic. With ``child_execution_id`` the matching row
+        is chosen (legacy rows without a child id bind only when unambiguous).
+        Without it, the oldest still-pending delegation (``delegated_at``, then
+        child id) is selected so repeated calls are stable; if none are pending
+        and more than one row exists the call fails rather than guessing.
+        """
         if result_status not in RESULT_STATUSES:
             raise StateError(f"unknown delegation result status: {result_status}")
         items = self.load()
@@ -799,13 +861,17 @@ class DelegationLedger:
             candidates = matched
         else:
             pending = [d for d in candidates if d.result_status == RESULT_PENDING]
-            if len(pending) > 1:
-                raise StateError(
-                    f"{len(pending)} pending delegations for task {task_id}; "
-                    "pass child_execution_id to select one"
-                )
-            candidates = pending or candidates
-            if len(candidates) > 1:
+            if pending:
+                # No child id given: select deterministically by oldest pending
+                # delegation (delegated_at, then child id) so a repeated call is
+                # stable instead of ambiguous.
+                candidates = [
+                    min(
+                        pending,
+                        key=lambda d: (d.delegated_at or "", d.child_execution_id or ""),
+                    )
+                ]
+            elif len(candidates) > 1:
                 raise StateError(
                     f"{len(candidates)} delegations for task {task_id}; "
                     "pass child_execution_id to select one"

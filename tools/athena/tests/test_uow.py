@@ -423,6 +423,38 @@ class UnitOfWorkTests(unittest.TestCase):
             )
         uow.finish()
 
+    def test_review_only_themis_task_cannot_be_verified(self):
+        sha = "a" * 40
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                assigned_skill=REVIEW,
+                artifact_sha=sha,
+                reviews=[
+                    {
+                        "artifact_sha": sha,
+                        "reviewer_skill": REVIEW,
+                        "verdict": "PASS",
+                    }
+                ],
+            ),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        with self.assertRaises(StateError) as ctx:
+            uow.record_verification(
+                "T1",
+                artifact_sha=sha,
+                verified_sha=sha,
+                verifier_skill=VERIFY,
+                verdict="PASS",
+                evidence=["themis task is read-only"],
+            )
+        self.assertIn("read-only reviewer", str(ctx.exception))
+        uow.finish()
+
     def test_declared_author_cannot_bypass_assignee_independence(self):
         head = "a" * 40
         seed_tasks(

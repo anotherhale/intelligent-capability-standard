@@ -7,8 +7,26 @@ from pathlib import Path
 from athena import state as st
 from athena.clock import FakeClock
 from athena.errors import StateError
+from athena.experiments.interruption_recovery import _SafeResources
+from athena.recovery import RecoveryService
+from athena.run import RunController
 from athena.state import StateStore
-from athena.tests import make_config, make_task, mark_complete, seed_tasks
+from athena.tests import StubRepo, make_config, make_task, mark_complete, seed_tasks
+from athena.uow import UnitOfWork
+
+
+class _OfflineReconciler:
+    """Reconciler stub: no GitHub, no owner decisions, deterministic output."""
+
+    def reconcile(self, pr_number=81):
+        return {
+            "generated_at": "test",
+            "repository": {"dirty": False},
+            "owner_decisions": {"total": 0, "open": [], "decisions": []},
+            "github": {"available": False, "errors": ["offline"]},
+            "notes": [],
+            "authoritative": "working tree and durable state",
+        }
 
 
 class TaskTransitionTests(unittest.TestCase):
@@ -76,6 +94,68 @@ class TaskTransitionTests(unittest.TestCase):
             )
         task = mark_complete(self.store, "T1")
         self.assertEqual(task.status, st.COMPLETE)
+
+    def test_transition_to_complete_is_rejected_even_with_valid_evidence(self):
+        seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
+        sha = "a" * 40
+        review = {
+            "artifact_sha": sha,
+            "reviewer_skill": "themis-independent-pr-review",
+            "verdict": "PASS",
+        }
+        verification = {
+            "artifact_sha": sha,
+            "verifier_skill": "apollo-verification",
+            "verdict": "PASS",
+        }
+        self.store.tasks.append_review("T1", review)
+        self.store.tasks.append_verification("T1", verification)
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1",
+                st.COMPLETE,
+                artifact_sha=sha,
+                completion_evidence={"review": review, "verification": verification},
+            )
+        self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
+        task = self.store.tasks.apply_completion(
+            "T1",
+            artifact_sha=sha,
+            evidence=["completion evidence"],
+            completion_evidence={"review": review, "verification": verification},
+        )
+        self.assertEqual(task.status, st.COMPLETE)
+
+    def test_apply_completion_refuses_unmet_acceptance_criteria(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.AWAITING_VERIFICATION,
+                acceptance_criteria=["A", "B"],
+            ),
+        )
+        sha = "a" * 40
+        review = {
+            "artifact_sha": sha,
+            "reviewer_skill": "themis-independent-pr-review",
+            "verdict": "PASS",
+        }
+        verification = {
+            "artifact_sha": sha,
+            "verifier_skill": "apollo-verification",
+            "verdict": "PASS",
+        }
+        self.store.tasks.append_review("T1", review)
+        self.store.tasks.append_verification("T1", verification)
+        with self.assertRaises(StateError):
+            self.store.tasks.apply_completion(
+                "T1",
+                artifact_sha=sha,
+                evidence=["completion evidence"],
+                completion_evidence={"review": review, "verification": verification},
+            )
+        self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
 
     def test_completion_requires_themis_reviewer(self):
         seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
@@ -286,6 +366,22 @@ class LedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(rows[0].child_execution_id, "C1")
         self.assertEqual(rows[0].result_status, st.RESULT_SUCCEEDED)
 
+    def test_no_selector_records_result_on_the_oldest_pending_delegation(self):
+        older = self._delegation("C1")
+        older.delegated_at = "2026-01-01T00:00:00+00:00"
+        newer = self._delegation("C2")
+        newer.delegated_at = "2026-01-01T00:05:00+00:00"
+        self.store.delegations.add(newer)
+        self.store.delegations.add(older)
+        chosen = self.store.delegations.record_result(
+            "T1", "E1", st.RESULT_SUCCEEDED, evidence=["oldest"]
+        )
+        self.assertEqual(chosen.child_execution_id, "C1")
+        self.assertEqual(chosen.result_status, st.RESULT_SUCCEEDED)
+        remaining = [r.child_execution_id for r in self.store.delegations.active()]
+        self.assertEqual(remaining, ["C2"])
+
+
     def test_raw_json_blocker_shapes_survive_recovery(self):
         raw = {
             "schema": "athena.task-ledger.v1",
@@ -304,12 +400,34 @@ class LedgerIntegrityTests(unittest.TestCase):
                     "status": "BLOCKED",
                     "blocker": {"reason": "waiting", "retry_after": "2026-01-01T00:05:00+00:00"},
                 },
+                {
+                    "task_id": "T3",
+                    "description": "integer blocker",
+                    "priority": 4,
+                    "status": "BLOCKED",
+                    "blocker": 17,
+                },
+                {
+                    "task_id": "T4",
+                    "description": "list blocker",
+                    "priority": 5,
+                    "status": "BLOCKED",
+                    "blocker": ["a", "b"],
+                },
             ],
         }
         self.config.task_ledger_path.write_text(json.dumps(raw))
         loaded = self.store.tasks.load()
         self.assertEqual(loaded["T1"].blocker, {"reason": "needs an owner decision"})
         self.assertEqual(loaded["T2"].blocker["retry_after"], "2026-01-01T00:05:00+00:00")
+        self.assertEqual(loaded["T3"].blocker, {"reason": "17"})
+        self.assertEqual(loaded["T4"].blocker, {"reason": "['a', 'b']"})
+
+        # Recovery brief must tolerate every raw shape without raising.
+        brief = RecoveryService(
+            self.config, self.store, FakeClock()
+        ).brief("E1")
+        self.assertEqual({b["task_id"] for b in brief.blocked}, {"T1", "T2", "T3", "T4"})
 
         revived = self.store.tasks.reconsider_blocked(
             st.parse_time("2026-01-01T00:06:00+00:00")
@@ -319,6 +437,21 @@ class LedgerIntegrityTests(unittest.TestCase):
             st.parse_time("2026-01-01T00:06:00+00:00")
         )
         self.assertEqual(selected.task_id, "T2")
+
+        # A full run over the recovered ledger must not raise.
+        controller = RunController(
+            self.config,
+            clock=FakeClock(),
+            uow=UnitOfWork(
+                self.config,
+                clock=FakeClock(),
+                repo=StubRepo(),
+                resources=_SafeResources(),
+            ),
+            reconciler=_OfflineReconciler(),
+        )
+        report = controller.run(budget_seconds=600)
+        self.assertIn("status", report)
 
 
 

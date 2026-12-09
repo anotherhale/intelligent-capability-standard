@@ -214,12 +214,12 @@ def run_experiment() -> dict:
         }
         store.tasks.append_review("EXP-1", review)
         store.tasks.append_verification("EXP-1", verification)
-        store.tasks.transition(
+        store.tasks.apply_completion(
             "EXP-1",
-            st.COMPLETE,
             artifact_sha=sha,
             evidence=["experiment evidence"],
             completion_evidence={"review": review, "verification": verification},
+            completed_criteria=["evidence recorded"],
         )
         check(
             "completed task is not repeated",

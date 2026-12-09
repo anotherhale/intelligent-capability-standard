@@ -74,8 +74,6 @@ def fixed_clock() -> FakeClock:
 
 def mark_complete(store, task_id: str, sha: str = "a" * 40, reviewer: str = "themis-independent-pr-review"):
     """Record durable review and verification, then complete the task."""
-    from athena import state as st
-
     review = {
         "artifact_sha": sha,
         "reviewed_sha": sha,
@@ -97,9 +95,8 @@ def mark_complete(store, task_id: str, sha: str = "a" * 40, reviewer: str = "the
     }
     store.tasks.append_review(task_id, review)
     store.tasks.append_verification(task_id, verification)
-    return store.tasks.transition(
+    return store.tasks.apply_completion(
         task_id,
-        st.COMPLETE,
         artifact_sha=sha,
         evidence=["completion evidence"],
         completion_evidence={"review": review, "verification": verification},
