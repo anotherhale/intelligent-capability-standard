@@ -1865,14 +1865,14 @@
     {
       "acceptance_criteria": [],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
       "assigned_skill": "athena-coordination",
       "attempts": 0,
       "author_skill": null,
       "blocker": {
-        "detail": "unattended integration cannot be enabled without an adopted owner decision granting merge authority",
-        "id": "OD-10",
-        "state": "OPEN_NOT_ADOPTED",
+        "detail": "origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled",
+        "id": "OD-10/OD-11",
+        "state": "DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED",
         "type": "owner_decision"
       },
       "completed_criteria": [],
@@ -1880,8 +1880,8 @@
       "dependencies": [],
       "description": "Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)",
       "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Await owner adoption of OD-10; unattended integration stays disabled",
+      "last_execution_id": "ATHENA-ICS-20261209T1633Z-5d2582",
+      "next_action": "Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.",
       "objective_alignment": "",
       "origin": "",
       "priority": 2,
@@ -1889,7 +1889,7 @@
       "reviews": [],
       "status": "BLOCKED",
       "task_id": "ATH-AC-28",
-      "updated_at": "2026-12-09T14:36:58.141855+00:00",
+      "updated_at": "2026-12-09T16:34:04.595631+00:00",
       "verifications": []
     },
     {
@@ -2801,5 +2801,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T16:03:29.537849+00:00"
+  "updated_at": "2026-12-09T16:34:04.595813+00:00"
 }

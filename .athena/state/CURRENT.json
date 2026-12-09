@@ -4,16 +4,16 @@
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
-  "execution_id": "ATHENA-ICS-20261209T1603Z-e37f96",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/918817d5-91d4-4f42-a567-93089187a761/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1603Z-e37f96.md",
-  "next_recommended_action": "Owner+THEMIS decide ATH-AC-45 independence rule; OD-10 OPEN keeps ATH-AC-28 unattended integration disabled; do not merge PR #81",
-  "objective": "ATHENA continuation UoW: verify PR #81 AC1-9 live at e0aff53; report final configuration and operational status; no merge (OD-10 OPEN)",
+  "execution_id": "ATHENA-ICS-20261209T1633Z-5d2582",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/24f74b75-33f4-4552-9ee1-78485d44d384/intelligent-capability-standard/.athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T1633Z-5d2582.md",
+  "next_recommended_action": "Owner+THEMIS decide ATH-AC-45; optional rebase onto main in a future UoW then re-run THEMIS+APOLLO at new SHA; do not merge until Class C-authorizing owner decision",
+  "objective": "ATHENA continuation: reconcile main OD-10/OD-11 governance, re-verify PR #81 AC1-9 live at e0aff53, record final configuration/operational status; no merge; unattended integration disabled",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e0aff53818945c4fcd21cb977e9662bd2224b645",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-09T16:28:55.609392+00:00",
-  "uow_start": "2026-12-09T16:03:55.609392+00:00",
-  "updated_at": "2026-12-09T16:04:23.100937+00:00"
+  "uow_deadline": "2026-12-09T16:58:58.292406+00:00",
+  "uow_start": "2026-12-09T16:33:58.292406+00:00",
+  "updated_at": "2026-12-09T16:34:28.293630+00:00"
 }
