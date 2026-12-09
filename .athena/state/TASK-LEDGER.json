@@ -9,6 +9,7 @@
       "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "athena-coordination",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.342868+00:00",
@@ -37,6 +38,7 @@
       "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "athena-coordination",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.376849+00:00",
@@ -65,6 +67,7 @@
       "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
       "assigned_skill": "argus-observability",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.411420+00:00",
@@ -96,6 +99,7 @@
       "artifact_sha": "562fa9a55c4e40c1552a0bb90962d97b0457d252",
       "assigned_skill": "apollo-verification",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.445902+00:00",
@@ -121,14 +125,12 @@
         "fresh review+verification bound to exact SHA"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
+      "artifact_sha": "abd4c52f00bb06046888f9dd44d6f15113de3e49",
       "assigned_skill": "apollo-verification",
       "attempts": 16,
+      "author_skill": null,
       "blocker": null,
-      "completed_criteria": [
-        "fresh independent THEMIS review bound to exact code SHA",
-        "fresh independent APOLLO verification bound to exact live HEAD"
-      ],
+      "completed_criteria": [],
       "created_at": "2026-12-08T10:07:35.482150+00:00",
       "dependencies": [],
       "description": "THEMIS independent review and APOLLO verification of a4544be",
@@ -155,36 +157,18 @@
         "Independent APOLLO verification at aa61eff: PASS (158 tests, compileall 0, ATH-AC-20 14/14) \u2014 conversation 055420c5-d142-4b5a-848f-8793b1b16515",
         "AUDIT 2026-12-08T1637Z: prior aa61eff COMPLETE rows cited conversations 8e887bb2/055420c5 with no evidence artifact; those rows were removed as unsubstantiated. Replaced with genuinely independent THEMIS (REQUEST CHANGES) and APOLLO (VERIFIED) bound to aa61eff.",
         "INTEGRITY NOTE 2026-12-08T1637Z: evidence strings citing conversations 8e887bb2/055420c5 are invalid (those conversations produced no artifact). Genuinely independent APOLLO verification at aa61eff is recorded under ATH-AC-05.",
-        "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49",
-        "Independent THEMIS PASS (child ee0f0cdd) and APOLLO VERIFIED (child 5ad9df18) at abd4c52; evidence docs 2026-12-08T1745Z-* in docs/planning/athena-evidence/. Not completable this UoW: engine requires review/verification bound to LIVE HEAD (886558a) and no independent review channel is available (agent-server unreachable), so AC-21's own gate blocks transition to COMPLETE.",
-        "delegated THEMIS conv df0d1d2d-b9c6-45b5-90bc-7b28fd105be8 @3c2b0a0",
-        "delegated APOLLO conv 3ac856f5-ae92-43ac-a7b9-5a406ef58d66 @3c2b0a0"
+        "VERDICT: VERIFIED; 12/12 acceptance criteria PASS; 164 tests OK; verified sha abd4c52f00bb06046888f9dd44d6f15113de3e49"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-      "next_action": "Evidence obtained. Merge/integration disabled (OD-10 OPEN); recommendation only.",
+      "last_execution_id": "ATHENA-ICS-20261208T1732Z-07a183",
+      "next_action": "APOLLO verification at exact HEAD abd4c52",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
-      "reviews": [
-        {
-          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
-          "by": "THEMIS",
-          "conversation_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
-          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
-          "verdict": "PASS_WITH_NITS"
-        }
-      ],
-      "status": "COMPLETE",
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-05",
-      "updated_at": "2026-12-08T20:11:34.594062+00:00",
-      "verifications": [
-        {
-          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
-          "by": "APOLLO",
-          "conversation_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
-          "verdict": "VERIFIED"
-        }
-      ]
+      "updated_at": "2026-12-08T17:40:30.670707+00:00",
+      "verifications": []
     },
     {
       "acceptance_criteria": [
@@ -195,6 +179,7 @@
       "artifact_sha": "cc7bb789a1e68b4cc2f8f916175305c043dafe36",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T10:39:35.463419+00:00",
@@ -225,6 +210,7 @@
       "artifact_sha": "50cde43b93a5034bf9140513e37fffe837df1f61",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "reconsider_blocked normalizes non-dict blockers (or Task.from_dict validates the shape) and never raises",
@@ -260,7 +246,8 @@
       "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 4,
+      "attempts": 3,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "TaskLedger.transition rejects COMPLETE; completion routed through UnitOfWork.complete_task",
@@ -281,15 +268,15 @@
         "docs/planning/athena-evidence/2026-12-08T0709Z-THEMIS-REVIEW-3d25c75811b62a301573549f6aaae3fee3741364.md",
         "THEMIS review at aa61eff (2026-12-08T1637Z) blocking finding: record_review/record_verification only compare caller-supplied strings; complete_task never compares artifact_sha to live HEAD; recovery does not invalidate stale evidence. See docs/planning/athena-evidence/2026-12-08T1637Z-THEMIS-REVIEW-aa61eff.md."
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T2034Z-630deb",
-      "next_action": "await result from hephaestus-engineering",
+      "last_execution_id": "ATHENA-ICS-20261208T1245Z-76c317",
+      "next_action": "Add SHA-binding enforcement: reject review/verify/complete when artifact_sha != live repo HEAD (or recorded artifact), and invalidate task review/verification on HEAD change during recovery; regression tests.",
       "objective_alignment": "",
       "origin": "",
       "priority": 1,
       "reviews": [],
-      "status": "PARTIALLY_COMPLETE",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-08",
-      "updated_at": "2026-12-08T20:34:31.149285+00:00",
+      "updated_at": "2026-12-08T17:12:06.076261+00:00",
       "verifications": []
     },
     {
@@ -302,6 +289,7 @@
       "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
       "assigned_skill": "argus-observability",
       "attempts": 2,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T11:39:13.240523+00:00",
@@ -361,6 +349,7 @@
       "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 3,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "record_result identifies its delegation by child_execution_id or an explicit delegation id, never by position",
@@ -416,6 +405,7 @@
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 2,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "finish (and run) release the lock on every exit path, including error paths",
@@ -454,6 +444,7 @@
       "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T12:16:35.007335+00:00",
@@ -500,6 +491,7 @@
       "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T12:16:35.007335+00:00",
@@ -546,6 +538,7 @@
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": {
         "by": "themis-independent-pr-review",
         "child": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
@@ -585,6 +578,7 @@
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 2,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T12:16:35.007335+00:00",
@@ -618,6 +612,7 @@
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T12:16:35.007335+00:00",
@@ -651,6 +646,7 @@
       "artifact_sha": "6c62f5cee2bde638b00994deb4141c278339e98c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T12:16:35.007335+00:00",
@@ -685,6 +681,7 @@
       "artifact_sha": "3d25c75811b62a301573549f6aaae3fee3741364",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "finish releases the cross-process lease on the happy path",
@@ -817,6 +814,7 @@
       "artifact_sha": null,
       "assigned_skill": "apollo-verification",
       "attempts": 2,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-08T13:11:02Z",
@@ -850,6 +848,7 @@
       "artifact_sha": "aa61effd541af116ea61c1c063ef4549109f225c",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "delegation.py expire_stale tolerates empty/invalid deadline without raising",
@@ -891,6 +890,7 @@
       "artifact_sha": "abd4c52f00bb06046888f9dd44d6f15113de3e49",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "record_review and record_verification reject artifact_sha that is not the live repo HEAD (or an explicitly recorded artifact SHA)",
@@ -974,6 +974,7 @@
       "artifact_sha": "abd4c52f00bb06046888f9dd44d6f15113de3e49",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "run exits with a non-success status when resources block mid-run",
@@ -1054,6 +1055,7 @@
       "artifact_sha": "abd4c52f00bb06046888f9dd44d6f15113de3e49",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": null,
       "blocker": null,
       "completed_criteria": [
         "_assert_completion_evidence rejects a passing review whose reviewer_skill is not THEMIS",
@@ -1125,423 +1127,40 @@
     },
     {
       "acceptance_criteria": [
-        "run returns status RUN_DEADLINE_EXCEEDED (and emits the event) when the watchdog expired before the run reports COMPLETE/BLOCKED",
-        "regression test: a run whose elapsed exceeds its budget never reports COMPLETE",
-        "full suite green"
+        "relabelling a started task raises StateError via transition and upsert",
+        "unknown skills are rejected on add and transition",
+        "re-add preserves evidence and next_action",
+        "full suite and ruff F stay green",
+        "a fresh independent THEMIS review and APOLLO verification bind to the new SHA"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
+      "artifact_sha": null,
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [
-        "run returns status RUN_DEADLINE_EXCEEDED (and emits the event) when the watchdog expired before the run reports COMPLETE/BLOCKED",
-        "regression test: a run whose elapsed exceeds its budget never reports COMPLETE",
-        "full suite green"
-      ],
-      "created_at": "2026-12-08T19:40:05.106607+00:00",
+      "completed_criteria": [],
+      "created_at": "2026-12-09T01:05:21.988877+00:00",
       "dependencies": [],
-      "description": "Budget overrun reports COMPLETE instead of RUN_DEADLINE_EXCEEDED. Reproduced at HEAD 886558a: 'athena run --budget 1' finished ALL phases in elapsed 3.442s (budget 1s) with status=COMPLETE, no RUN_DEADLINE_EXCEEDED event, lock released. Cause: run.py calls watchdog.check only at reconciliation and dispatch, and _execute sets report.status=COMPLETE unconditionally (except resource block); nothing compares watchdog.elapsed_seconds()/is_expired() to budget before returning COMPLETE.",
+      "description": "THEMIS N1/N2 remediation: freeze task author at first start, validate roster, refuse relabel of a started task, and preserve evidence + next_action on re-add",
       "evidence": [
-        "3c2b0a0: suite 165 OK",
-        "docs/planning/athena-evidence/UOW-2026-12-08-ATH-AC-24.md"
+        "state.py: author_skill frozen at first start; roster validation; relabel refused in transition and upsert; evidence/next_action merged on re-add",
+        "cli.py: task add keeps the stored skill instead of defaulting to athena-coordination",
+        "5 new tests in test_state.py + iterable coverage in test_authority.py; 176 tests OK",
+        "negative control: guards removed in a throwaway copy -> 2 expected failures",
+        "CLI replay of THEMIS attacks A/B/D refused; N2 preserved"
       ],
-      "last_execution_id": "ATHENA-ICS-20261208T2005Z-fbfb72",
-      "next_action": "Complete. Merge/integration disabled (OD-10 OPEN).",
-      "objective_alignment": "single bounded run entrypoint with watchdog",
-      "origin": "THEMIS non-blocking finding at abd4c52; reproduced 2026-12-08T19:41Z at HEAD 886558a",
-      "priority": 1,
-      "reviews": [
-        {
-          "bound": "3c2b0a029b895b7cf667529dfbe43649fd1e3d39",
-          "by": "THEMIS",
-          "conversation_id": "df0d1d2d-b9c6-45b5-90bc-7b28fd105be8",
-          "note": "scoped tools/ byte-identical to HEAD 2816700ee1eed0fe8280f7659e0ef62beaa99662",
-          "verdict": "PASS_WITH_NITS"
-        }
-      ],
-      "status": "COMPLETE",
-      "task_id": "ATH-AC-24",
-      "updated_at": "2026-12-08T20:11:34.594062+00:00",
-      "verifications": [
-        {
-          "bound": "2816700ee1eed0fe8280f7659e0ef62beaa99662",
-          "by": "APOLLO",
-          "conversation_id": "869c7a9e-5ec2-446b-8440-18026b7e9e95",
-          "verdict": "VERIFIED"
-        }
-      ]
-    },
-    {
-      "acceptance_criteria": [
-        "TaskLedger.transition to COMPLETE refuses when evidence is not bound to live HEAD",
-        "experiment completes through the gated path, not raw transition",
-        "regression test covers the transition-level rejection"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T19:40:10.702452+00:00",
-      "dependencies": [],
-      "description": "TaskLedger.transition does not itself enforce the live-HEAD gate on COMPLETE; only UnitOfWork.complete_task does, and the shipped interruption-recovery experiment completes through transition. Not reachable via 'athena complete', 'athena task transition' or 'athena run', but a defence-in-depth gap.",
-      "evidence": [],
       "last_execution_id": null,
-      "next_action": "Implement the transition-level gate; needs fresh independent review/verification",
-      "objective_alignment": "completion gating / SHA binding",
-      "origin": "THEMIS MEDIUM finding at abd4c52",
-      "priority": 2,
-      "reviews": [],
-      "status": "DISCOVERED",
-      "task_id": "ATH-AC-25",
-      "updated_at": "2026-12-08T19:40:10.716177+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "default observe scopes severe-event health to the current/most-recent execution (or clearly separates historical from current)",
-        "regression test: a healthy execution is OK despite older blocked executions"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "argus-observability",
-      "attempts": 0,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T19:40:10.762138+00:00",
-      "dependencies": [],
-      "description": "observe() aggregates severe events across all executions, so repository health is sticky BLOCKED on historical UOW_BLOCKED events even when the current execution is healthy. Scoping by --execution-id returns health OK; the unscoped default does not.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Scope severe-event aggregation; needs fresh independent review/verification",
-      "objective_alignment": "ARGUS observability signals",
-      "origin": "Observed 2026-12-08T19:39Z: bounded run reported COMPLETE but signals.health=BLOCKED",
-      "priority": 2,
-      "reviews": [],
-      "status": "DISCOVERED",
-      "task_id": "ATH-AC-26",
-      "updated_at": "2026-12-08T19:40:10.762507+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        ".athena no longer tracked on the feature branch",
-        "athena/state remains the authoritative durable copy",
-        "state restore path documented and exercised"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T19:41:08.647299+00:00",
-      "dependencies": [],
-      "description": "Repository hygiene: durable state is committed twice (feature branch and athena/state). Untrack .athena from the feature branch so the PR carries only tools/tests/docs and the single durable copy lives on athena/state (or an exported bundle).",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Plan a focused commit that removes .athena from the feature branch index without deleting it on disk (git rm -r --cached .athena) after confirming athena/state is current; needs independent review",
-      "objective_alignment": "durable state persistence without PR churn",
-      "origin": "Observed 2026-12-08T19:45Z: '.athena/' is listed in .gitignore but 64 files are force-tracked on feat/athena-persistent-orchestration and duplicated on athena/state",
-      "priority": 2,
-      "reviews": [],
-      "status": "DISCOVERED",
-      "task_id": "ATH-AC-27",
-      "updated_at": "2026-12-08T19:41:08.647899+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "mnemosyne-memory",
-      "attempts": 0,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T19:43:37.735855+00:00",
-      "dependencies": [],
-      "description": "Heredoc-written artifacts can be silently corrupted in harness; require file-based writes plus readback and diff",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Add a note to ATHENA-ORCHESTRATION.md: write multi-line artifacts with a file tool, then read back and diff before commit/push; never trust bash heredoc for evidence documents or ledger payloads.",
-      "objective_alignment": "",
-      "origin": "",
-      "priority": 2,
-      "reviews": [],
-      "status": "DISCOVERED",
-      "task_id": "ATH-AC-28",
-      "updated_at": "2026-12-08T19:43:37.736531+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "THEMIS verdict recorded and bound to 8fd707b"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": "8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
-      "assigned_skill": "themis-independent-pr-review",
-      "attempts": 1,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T21:03:41.093495+00:00",
-      "dependencies": [],
-      "description": "Fresh independent THEMIS review of PR #81 bound to live HEAD 8fd707b (tools/ byte-identical to reviewed 3c2b0a0)",
-      "evidence": [
-        "THEMIS independent review @8fd707b -> REQUEST_CHANGES (blocking B1 independence bypass). 9/10 criteria PASS; criterion 9 FAIL."
-      ],
-      "last_execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
-      "next_action": "Review delivered; verdict is REQUEST_CHANGES, so PR is NOT approved. Bound to ATH-AC-31.",
-      "objective_alignment": "THEMIS review plus APOLLO verification evidence",
-      "origin": "UoW ATHENA-ICS-20261208T2103Z-a25b30",
+      "next_action": "independent THEMIS review and APOLLO verification at b9d0bd7",
+      "objective_alignment": "independence cannot be moved by relabelling; no evidence loss",
+      "origin": "THEMIS REQUEST_CHANGES at 5b7afb4",
       "priority": 1,
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-29",
-      "updated_at": "2026-12-08T21:13:20.817791+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "APOLLO VERIFIED recorded and bound to 8fd707b"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": "8fd707b7045dfcf9efa9d59740b94bbb1a4860bd",
-      "assigned_skill": "apollo-verification",
-      "attempts": 1,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T21:03:41.133499+00:00",
-      "dependencies": [],
-      "description": "Fresh independent APOLLO verification of PR #81 bound to live HEAD 8fd707b",
-      "evidence": [
-        "VERIFIED @8fd707b; 165 tests OK; 9/9 skills; run/watchdog/reconcile/observe/resource/experiment/authority all PASS; nuances: resource-block exits 0 with BLOCKED status; standalone observe budget empty"
-      ],
-      "last_execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
-      "next_action": "Independent APOLLO. Bound to ATH-AC-31 artifact task for review/verify gating.",
-      "objective_alignment": "THEMIS review plus APOLLO verification evidence",
-      "origin": "UoW ATHENA-ICS-20261208T2103Z-a25b30",
-      "priority": 1,
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
-      "task_id": "ATH-AC-30",
-      "updated_at": "2026-12-08T21:11:07.573893+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "Engine at 8fd707b reviewed by THEMIS and verified by APOLLO"
-      ],
-      "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": null,
-      "assigned_skill": "hephaestus-engineering",
-      "attempts": 1,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T21:07:48.119468+00:00",
-      "dependencies": [],
-      "description": "PR #81 ATHENA durable orchestration engine artifact at live HEAD 8fd707b (tools/ byte-identical to 3c2b0a0)",
-      "evidence": [
-        "THEMIS @8fd707b: REQUEST_CHANGES. Blocking B1: independence gate defeated by caller-supplied --author (uow.py:503,566; state.py:162; cli.py:530); APOLLO-assigned and THEMIS-assigned tasks self-review/self-verify to COMPLETE. Non-blocking: B2 task add upsert resets evidence; B3 tracked .athena/ state; B4 protected_paths config weakening + dead load_authority_config; B5 observe budget empty/RUN_ABORTED not severe/dispatch_probe constant; B6 trailing blank line test_run.py:331. Verdict file /tmp/THEMIS-VERDICT-8fd707b.md"
-      ],
-      "last_execution_id": "ATHENA-ICS-20261208T2103Z-a25b30",
-      "next_action": "address review findings: REQUEST_CHANGES",
-      "objective_alignment": "THEMIS review plus APOLLO verification evidence",
-      "origin": "UoW ATHENA-ICS-20261208T2103Z-a25b30",
-      "priority": 1,
-      "reviews": [],
-      "status": "IN_PROGRESS",
-      "task_id": "ATH-AC-31",
-      "updated_at": "2026-12-09T00:42:58.746094+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "B1 bypass reproductions fail closed; new regression tests pass; full suite green at new HEAD"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T21:13:20.854993+00:00",
-      "dependencies": [],
-      "description": "Fix B1: independence gate bypassable via caller-supplied --author. Reject when reviewer_skill==task.assigned_skill or verifier_skill==task.assigned_skill regardless of declared author; require artifact_author_skill consistent with assigned_skill (or derive author from delegation record, not CLI); add regression tests for both mirror cases.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "HEPHAESTUS: patch uow.py/state.py/cli.py independence check + tests; requires code commit on feature branch (out of this segment's docs-only scope)",
-      "objective_alignment": "completion gating: verifier != assignee",
-      "origin": "THEMIS REQUEST_CHANGES @8fd707b (/tmp/THEMIS-VERDICT-8fd707b.md)",
-      "priority": 1,
-      "reviews": [],
-      "status": "READY",
-      "task_id": "ATH-AC-32",
-      "updated_at": "2026-12-08T21:15:17.194850+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "Each finding has a fix or documented decision; suite green"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T21:13:20.890373+00:00",
-      "dependencies": [],
-      "description": "Address THEMIS non-blocking findings: B2 task-add upsert must not reset status/erase reviews+verifications for non-terminal tasks; B4 validate protected_paths retains governance defaults and remove/use dead load_authority_config + _ENGINE_GRANTABLE_SCOPES; B5 populate budget in standalone observe, add RUN_ABORTED to SEVERE_EVENTS or remove unused ERROR, use config.required_skills in dispatch_probe; B6 remove trailing blank line test_run.py:331.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "HEPHAESTUS: bundle with ATH-AC-32 code commit",
-      "objective_alignment": "durability, defense-in-depth, hygiene",
-      "origin": "THEMIS @8fd707b non-blocking B2/B4/B5/B6",
-      "priority": 3,
-      "reviews": [],
-      "status": "READY",
-      "task_id": "ATH-AC-33",
-      "updated_at": "2026-12-08T21:15:17.234208+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [
-        "THEMIS PASS and APOLLO VERIFIED both bound to the post-fix HEAD"
-      ],
-      "artifact_author_skill": null,
-      "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-      "assigned_skill": "apollo-verification",
-      "attempts": 2,
-      "blocker": null,
-      "completed_criteria": [],
-      "created_at": "2026-12-08T21:13:20.927253+00:00",
-      "dependencies": [
-        "ATH-AC-32"
-      ],
-      "description": "Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.",
-      "evidence": [
-        {
-          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-          "at": "2026-12-09T01:22:00+00:00",
-          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
-          "note": "Independent THEMIS review (REQUEST_CHANGES: N1 blocks B1 closure) and APOLLO verification (all nine claims verified) recorded against 5b7afb4."
-        }
-      ],
-      "last_execution_id": "ATHENA-ICS-20261209T0042Z-ea361d",
-      "next_action": "Implement N1: record an immutable author skill when work starts and derive independence from it; refuse or gate later --skill changes; validate assigned_skill against config.required_skills. Then re-request independent review.",
-      "objective_alignment": "evidence bound to exact artifact SHA",
-      "origin": "THEMIS B1 remediation loop",
-      "priority": 1,
-      "reviews": [
-        {
-          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-          "at": "2026-12-09T01:22:00+00:00",
-          "evidence_ref": ".athena/reports/2026-12-09/THEMIS-VERDICT-5b7afb4.md",
-          "reviewer_skill": "themis-independent-pr-review",
-          "summary": "REQUEST_CHANGES. B2, B4, B5, B6 CLOSED with reproductions. B1: the literal forged --author vector is CLOSED (rejected with StateError, not persisted), but B1 as an independence guarantee is OPEN via N1: assigned_skill is caller-mutable after work starts, so the original assignee can relabel the author and self-verify to COMPLETE (reproductions A-D), and assigned_skill is not validated against required_skills. Residuals: N2 (re-add discards append-only evidence and next_action), N3 (Iterable path of assert_independent_review untested), N4 (legitimate --author differing from assigned_skill now rejected; migration note). No merge performed.",
-          "verdict": "REQUEST_CHANGES"
-        }
-      ],
-      "status": "IN_PROGRESS",
-      "task_id": "ATH-AC-34",
-      "updated_at": "2026-12-09T01:22:00+00:00",
-      "verifications": [
-        {
-          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-          "at": "2026-12-09T01:22:00+00:00",
-          "evidence_ref": ".athena/reports/2026-12-09/APOLLO-EVIDENCE-5b7afb4.md",
-          "summary": "VERIFIED at 5b7afb4 for all nine objective claims: 170 tests OK, ruff F clean, PR-range whitespace clean, 9/9 skills dispatchable, bounded run with watchdog (normal, deadline-exceeded, abort paths), reconcile against live GitHub (OD-10 open, no standing merge authority), observe/ARGUS signals, resource guard blocking, durable state persistence, and the interruption/recovery experiment (10/10 checks). Caveats: PR head advanced to e3154f3 (docs-only) after the pin; the experiment uses a FakeClock and flock release rather than an OS-level kill; blocked-run report omits a resources object.",
-          "verdict": "VERIFIED",
-          "verifier_skill": "apollo-verification"
-        }
-      ]
-    },
-    {
-      "acceptance_criteria": [],
-      "artifact_sha": null,
-      "assigned_skill": "themis-independent-pr-review",
-      "attempts": 0,
-      "completed_criteria": [],
-      "created_at": "2026-12-09T01:22:00+00:00",
-      "depends_on": [
-        "ATH-AC-34"
-      ],
-      "description": "THEMIS N1 (blocking): assigned_skill is caller-mutable after IN_PROGRESS, so the assignee can relabel the author and self-verify to COMPLETE (reproductions A-D). Record an immutable author_skill at first transition to IN_PROGRESS/DELEGATED, derive independence from it, refuse later --skill changes without attributable owner authorization, and validate assigned_skill against config.required_skills.",
-      "evidence": [
-        {
-          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-          "at": "2026-12-09T01:22:00+00:00",
-          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
-          "note": "Raised by the independent THEMIS verdict at 5b7afb4."
-        }
-      ],
-      "next_action": "THEMIS N1 (blocking): assigned_skill is caller-mutable after IN_PROGRESS, so the assignee can relabel the author and self-verify to COMPLETE (reproductions A-D). Record an immutable author_skill at first transition to IN_PROGRESS/DELEGATED, derive independence from it, refuse later --skill changes without attributable owner authorization, and validate assigned_skill against config.required_skills.",
-      "priority": "high",
-      "reviews": [],
-      "status": "READY",
-      "task_id": "ATH-AC-35",
-      "title": "Implement N1: make the artifact author immutable",
-      "updated_at": "2026-12-09T01:22:00+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [],
-      "artifact_sha": null,
-      "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "completed_criteria": [],
-      "created_at": "2026-12-09T01:22:00+00:00",
-      "depends_on": [
-        "ATH-AC-34"
-      ],
-      "description": "THEMIS N2 (low): TaskLedger.upsert keeps status, artifact_sha, reviews, verifications, completed_criteria, attempts, last_execution_id and blocker but drops append-only evidence and next_action. Preserve both and correct the inaccurate inline comment.",
-      "evidence": [
-        {
-          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-          "at": "2026-12-09T01:22:00+00:00",
-          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
-          "note": "Raised by the independent THEMIS verdict at 5b7afb4."
-        }
-      ],
-      "next_action": "THEMIS N2 (low): TaskLedger.upsert keeps status, artifact_sha, reviews, verifications, completed_criteria, attempts, last_execution_id and blocker but drops append-only evidence and next_action. Preserve both and correct the inaccurate inline comment.",
-      "priority": "low",
-      "reviews": [],
-      "status": "READY",
-      "task_id": "ATH-AC-36",
-      "title": "Preserve evidence and next_action across task upsert",
-      "updated_at": "2026-12-09T01:22:00+00:00",
-      "verifications": []
-    },
-    {
-      "acceptance_criteria": [],
-      "artifact_sha": null,
-      "assigned_skill": "apollo-verification",
-      "attempts": 0,
-      "completed_criteria": [],
-      "created_at": "2026-12-09T01:22:00+00:00",
-      "depends_on": [
-        "ATH-AC-34"
-      ],
-      "description": "THEMIS N3/N4 (low): add tests for the str | Iterable[str] signature of assert_independent_review (own skill, independent skill, generator input), and document the migration note that a declared --author differing from assigned_skill is now rejected.",
-      "evidence": [
-        {
-          "artifact_sha": "5b7afb4162870e34f633b11dba09dfade2853b6a",
-          "at": "2026-12-09T01:22:00+00:00",
-          "execution_id": "ATHENA-ICS-20261209T0043Z-f641b5",
-          "note": "Raised by the independent THEMIS verdict at 5b7afb4."
-        }
-      ],
-      "next_action": "THEMIS N3/N4 (low): add tests for the str | Iterable[str] signature of assert_independent_review (own skill, independent skill, generator input), and document the migration note that a declared --author differing from assigned_skill is now rejected.",
-      "priority": "low",
-      "reviews": [],
-      "status": "READY",
-      "task_id": "ATH-AC-37",
-      "title": "Cover the Iterable path of assert_independent_review",
-      "updated_at": "2026-12-09T01:22:00+00:00",
+      "updated_at": "2026-12-09T01:05:59.538964+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-09T01:22:00+00:00"
+  "updated_at": "2026-12-09T01:05:59.539088+00:00"
 }

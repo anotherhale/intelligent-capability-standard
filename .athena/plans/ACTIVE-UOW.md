@@ -7,36 +7,36 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261209T0042Z-ea361d` |
+| Execution ID | `ATHENA-ICS-20261209T0105Z-f42d14` |
 | Status | FINISHED |
-| Start | 2026-12-09T00:42:58.745527+00:00 |
-| Deadline | 2026-12-09T01:07:58.745527+00:00 |
-| Objective | Adopt THEMIS B4 fix at 5b7afb4, reconcile ATH-AC-33, re-review/re-verify at new head |
+| Start | 2026-12-09T01:05:16.259159+00:00 |
+| Deadline | 2026-12-09T01:30:16.259159+00:00 |
+| Objective | (none recorded) |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `5b7afb4162870e34f633b11dba09dfade2853b6a` |
-| End SHA | `5b7afb4162870e34f633b11dba09dfade2853b6a` |
-| Finish reason | PR #81 head advanced to 5b7afb4 (concurrent run shipped B4 plus checkpoint/cli fixes); adopted it, superseded my equivalent 54a377f, suite 170 tests OK, ATH-AC-33 code complete but blocked on independent review |
+| Start SHA | `03764986af696d62474a78df30f825c35c4f2f35` |
+| End SHA | `b9d0bd709b71184e9b84a601d0f196115e326b62` |
+| Finish reason | N1/N2 remediated and committed at b9d0bd7; independent review and verification still outstanding |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/e845cfa7-9e15-47d6-9cb3-daed7e2f9ea5/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/53283b9a-31a5-4215-be16-8872dce15221/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `5b7afb4162870e34f633b11dba09dfade2853b6a`
+- HEAD: `b9d0bd709b71184e9b84a601d0f196115e326b62`
 - Working tree dirty: True
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-34 | themis-independent-pr-review | PENDING | False |
-| ATH-AC-34 | apollo-verification | PENDING | False |
+None.
 
 ## Unfinished work
 
-- `ATH-AC-08` [PARTIALLY_COMPLETE] P1 — Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
-  - next: await result from hephaestus-engineering
+- `ATH-AC-05` [AWAITING_REVIEW] P1 — THEMIS independent review and APOLLO verification of a4544be
+  - remaining: fresh review+verification bound to exact SHA
+  - next: APOLLO verification at exact HEAD abd4c52
+- `ATH-AC-08` [IN_PROGRESS] P1 — Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
+  - next: Add SHA-binding enforcement: reject review/verify/complete when artifact_sha != live repo HEAD (or recorded artifact), and invalidate task review/verification on HEAD change during recovery; regression tests.
 - `ATH-AC-11` [AWAITING_REVIEW] P1 — The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished.
   - next: fresh independent THEMIS review at 6c62f5c
 - `ATH-AC-14` [AWAITING_REVIEW] P1 — B3: release the execution lock on every finish path including exceptions
@@ -52,51 +52,25 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-20` [AWAITING_REVIEW] P1 — Guard expire_stale deadline parse against empty/legacy deadlines so finish() always checkpoints
   - remaining: full suite green
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
-- `ATH-AC-29` [AWAITING_REVIEW] P1 — Fresh independent THEMIS review of PR #81 bound to live HEAD 8fd707b (tools/ byte-identical to reviewed 3c2b0a0)
-  - remaining: THEMIS verdict recorded and bound to 8fd707b
-  - next: Review delivered; verdict is REQUEST_CHANGES, so PR is NOT approved. Bound to ATH-AC-31.
-- `ATH-AC-30` [AWAITING_REVIEW] P1 — Fresh independent APOLLO verification of PR #81 bound to live HEAD 8fd707b
-  - remaining: APOLLO VERIFIED recorded and bound to 8fd707b
-  - next: Independent APOLLO. Bound to ATH-AC-31 artifact task for review/verify gating.
-- `ATH-AC-31` [IN_PROGRESS] P1 — PR #81 ATHENA durable orchestration engine artifact at live HEAD 8fd707b (tools/ byte-identical to 3c2b0a0)
-  - remaining: Engine at 8fd707b reviewed by THEMIS and verified by APOLLO
-  - next: address review findings: REQUEST_CHANGES
-- `ATH-AC-32` [READY] P1 — Fix B1: independence gate bypassable via caller-supplied --author. Reject when reviewer_skill==task.assigned_skill or verifier_skill==task.assigned_skill regardless of declared author; require artifact_author_skill consistent with assigned_skill (or derive author from delegation record, not CLI); add regression tests for both mirror cases.
-  - remaining: B1 bypass reproductions fail closed; new regression tests pass; full suite green at new HEAD
-  - next: HEPHAESTUS: patch uow.py/state.py/cli.py independence check + tests; requires code commit on feature branch (out of this segment's docs-only scope)
-- `ATH-AC-34` [DELEGATED] P1 — Re-review and re-verify the B1 fix at the new HEAD: fresh independent THEMIS review and fresh independent APOLLO verification, both bound to the exact new HEAD SHA. Prior 8fd707b evidence is stale once HEAD moves.
-  - remaining: THEMIS PASS and APOLLO VERIFIED both bound to the post-fix HEAD
-  - next: await result from apollo-verification
+- `ATH-AC-29` [AWAITING_REVIEW] P1 — THEMIS N1/N2 remediation: freeze task author at first start, validate roster, refuse relabel of a started task, and preserve evidence + next_action on re-add
+  - remaining: relabelling a started task raises StateError via transition and upsert, unknown skills are rejected on add and transition, re-add preserves evidence and next_action, full suite and ruff F stay green, a fresh independent THEMIS review and APOLLO verification bind to the new SHA
+  - next: independent THEMIS review and APOLLO verification at b9d0bd7
 - `ATH-AC-16` [AWAITING_REVIEW] P2 — ATH-AC-07 regression must exercise a raw string/int/list blocker in TASK-LEDGER.json through recover, select and run
   - remaining: test writes raw JSON blocker shapes and runs recover/select/run without raising, test fails against the pre-fix code
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
 - `ATH-AC-17` [AWAITING_REVIEW] P2 — Lock safety: release --force must not clear a valid lease held by a foreign live host; wire heartbeat into long steps
   - remaining: force_release refuses or requires liveness proof for a foreign valid lease, heartbeat is called during long UoW steps and extends the lease, regression tests for foreign valid lease and heartbeat extension
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
-- `ATH-AC-25` [DISCOVERED] P2 — TaskLedger.transition does not itself enforce the live-HEAD gate on COMPLETE; only UnitOfWork.complete_task does, and the shipped interruption-recovery experiment completes through transition. Not reachable via 'athena complete', 'athena task transition' or 'athena run', but a defence-in-depth gap.
-  - remaining: TaskLedger.transition to COMPLETE refuses when evidence is not bound to live HEAD, experiment completes through the gated path, not raw transition, regression test covers the transition-level rejection
-  - next: Implement the transition-level gate; needs fresh independent review/verification
-- `ATH-AC-26` [DISCOVERED] P2 — observe() aggregates severe events across all executions, so repository health is sticky BLOCKED on historical UOW_BLOCKED events even when the current execution is healthy. Scoping by --execution-id returns health OK; the unscoped default does not.
-  - remaining: default observe scopes severe-event health to the current/most-recent execution (or clearly separates historical from current), regression test: a healthy execution is OK despite older blocked executions
-  - next: Scope severe-event aggregation; needs fresh independent review/verification
-- `ATH-AC-27` [DISCOVERED] P2 — Repository hygiene: durable state is committed twice (feature branch and athena/state). Untrack .athena from the feature branch so the PR carries only tools/tests/docs and the single durable copy lives on athena/state (or an exported bundle).
-  - remaining: .athena no longer tracked on the feature branch, athena/state remains the authoritative durable copy, state restore path documented and exercised
-  - next: Plan a focused commit that removes .athena from the feature branch index without deleting it on disk (git rm -r --cached .athena) after confirming athena/state is current; needs independent review
-- `ATH-AC-28` [DISCOVERED] P2 — Heredoc-written artifacts can be silently corrupted in harness; require file-based writes plus readback and diff
-  - next: Add a note to ATHENA-ORCHESTRATION.md: write multi-line artifacts with a file tool, then read back and diff before commit/push; never trust bash heredoc for evidence documents or ledger payloads.
-- `ATH-AC-33` [READY] P3 — Address THEMIS non-blocking findings: B2 task-add upsert must not reset status/erase reviews+verifications for non-terminal tasks; B4 validate protected_paths retains governance defaults and remove/use dead load_authority_config + _ENGINE_GRANTABLE_SCOPES; B5 populate budget in standalone observe, add RUN_ABORTED to SEVERE_EVENTS or remove unused ERROR, use config.required_skills in dispatch_probe; B6 remove trailing blank line test_run.py:331.
-  - remaining: Each finding has a fix or documented decision; suite green
-  - next: HEPHAESTUS: bundle with ATH-AC-32 code commit
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 6768, 'workspace_mb': 1, 'memory_percent': 75, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6440, 'workspace_mb': 1, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-08`: Enforce completion gating (THEMIS blockers F1/F2 at ec1b1a75). F1: TaskLedger.transition permits IN_PROGRESS->COMPLETE and AWAITING_VERIFICATION->COMPLETE with no review, verification or independence check; reproduced by moving a themis-assigned task to COMPLETE. F2: record_verification accepts any caller-supplied skill name, never requires a prior review bound to the same SHA, and never requires verifier != assignee; reproduced by completing a themis-assigned task with no review. Evidence: docs/planning/athena-evidence/2026-12-08T1136Z-THEMIS-APOLLO-ec1b1a75.md
-- Reason: resume interrupted work before starting new work
+- Task `ATH-AC-11`: The execution lock is never released and no CLI command releases it, although the engine's own instructions make release mandatory in the checkpoint phase (cli.py:140). locks.py:232 defines release(); no subcommand calls it, and finish does not either. Observed 2026-12-08T11:36Z after 'athena finish' returned FINISHED: .athena/locks/ATHENA.lock status=HELD, lease_expires_at 12:03:31Z (1800 s lease), CURRENT.json released_at=null. The lease outlives the UoW deadline by five minutes and equals the 30-minute schedule interval, so the next slot must defer or take over a lock whose owner has finished.
+- Reason: complete evaluation and verification of delegated work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
