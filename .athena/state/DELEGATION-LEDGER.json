@@ -661,8 +661,44 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-49"
+    },
+    {
+      "child_execution_id": "b530c403-8c85-432f-a47d-cd54074f8cb2",
+      "deadline": "2026-12-09T13:26:00+00:00",
+      "delegated_at": "2026-12-09T13:08:12.830015+00:00",
+      "deliverable_refs": [
+        "/tmp/THEMIS-REPORT-e0aff53.md"
+      ],
+      "evidence": [
+        "THEMIS APPROVE; 208 tests OK; evidence bound fea32ee"
+      ],
+      "incorporated": true,
+      "notes": "independent review APPROVE at e0aff53",
+      "objective": "Independently review commit e0aff53 (ATH-AC-50 doc/evidence correction)",
+      "parent_execution_id": "ATHENA-ICS-20261209T1306Z-559c99",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-50"
+    },
+    {
+      "child_execution_id": "309baf43-4a49-46df-9764-0f95a67b4334",
+      "deadline": "2026-12-09T13:26:00+00:00",
+      "delegated_at": "2026-12-09T13:08:12.872403+00:00",
+      "deliverable_refs": [
+        "/tmp/APOLLO-REPORT-e0aff53.md"
+      ],
+      "evidence": [
+        "APOLLO PASS; Ran 208 tests OK; ledger ATH-AC-48=fea32ee ATH-AC-49=9226c00"
+      ],
+      "incorporated": true,
+      "notes": "independent verification PASS at e0aff53",
+      "objective": "Independently verify commit e0aff53 (ATH-AC-50 doc/evidence correction)",
+      "parent_execution_id": "ATHENA-ICS-20261209T1306Z-559c99",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-50"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T12:12:43.513148+00:00"
+  "updated_at": "2026-12-09T13:09:57.583530+00:00"
 }
