@@ -241,6 +241,7 @@ class Task:
     artifact_author_skill: str | None = None
     reviews: list[dict[str, Any]] = field(default_factory=list)
     verifications: list[dict[str, Any]] = field(default_factory=list)
+    reopenings: list[dict[str, Any]] = field(default_factory=list)
     blocker: dict[str, Any] | None = None
     next_action: str | None = None
     last_execution_id: str | None = None
@@ -276,6 +277,7 @@ class Task:
             "artifact_author_skill": self.artifact_author_skill,
             "reviews": [dict(r) for r in self.reviews],
             "verifications": [dict(v) for v in self.verifications],
+            "reopenings": [dict(r) for r in self.reopenings],
             "blocker": self.blocker,
             "next_action": self.next_action,
             "last_execution_id": self.last_execution_id,
@@ -581,6 +583,79 @@ class TaskLedger:
             completion_evidence=completion_evidence,
             _allow_complete=True,
         )
+
+    def reopen(
+        self,
+        task_id: str,
+        *,
+        reason: str,
+        execution_id: str | None = None,
+        artifact_sha: str | None = None,
+        evidence: Iterable[str] | None = None,
+        next_action: str | None = None,
+    ) -> Task:
+        """Reopen a terminal task under an audited reason.
+
+        A completed or cancelled task can be reopened so evidence that no longer
+        holds (for example, self-attested completion) can be re-established at a
+        live SHA. The prior status and its review/verification records move into
+        ``reopenings`` (append-only) before the live evidence is cleared, so a
+        reopen never silently discards history. Reopening does not by itself
+        certify anything: the task returns to READY and must pass the normal
+        independent review and verification gates again.
+        """
+        if not reason or not str(reason).strip():
+            raise StateError("reopening a task requires a reason")
+        tasks = self.load()
+        if task_id not in tasks:
+            raise StateError(f"unknown task: {task_id}")
+        task = tasks[task_id]
+        if task.status not in TERMINAL_STATUSES:
+            raise StateError(
+                f"task {task_id} is {task.status}, not terminal; only COMPLETE or "
+                "CANCELLED tasks can be reopened"
+            )
+        previous_status = task.status
+        task.reopenings.append(
+            {
+                "reason": str(reason).strip(),
+                "previous_status": previous_status,
+                "artifact_sha": task.artifact_sha,
+                "author_skill": task.author_skill,
+                "artifact_author_skill": task.artifact_author_skill,
+                "completed_criteria": list(task.completed_criteria),
+                "reviews": [dict(r) for r in task.reviews],
+                "verifications": [dict(v) for v in task.verifications],
+                "execution_id": execution_id,
+                "reopened_at": _utc_iso(),
+            }
+        )
+        task.reviews = []
+        task.verifications = []
+        task.completed_criteria = []
+        task.artifact_sha = artifact_sha
+        task.blocker = None
+        task.status = READY
+        task.updated_at = _utc_iso()
+        if execution_id:
+            task.last_execution_id = execution_id
+        for item in evidence or ():
+            if item not in task.evidence:
+                task.evidence.append(item)
+        task.evidence.append(f"reopened from {previous_status}: {reason}")
+        if next_action is not None:
+            task.next_action = next_action
+        tasks[task_id] = task
+        self.save(tasks)
+        self._notify(
+            "TASK_REOPENED",
+            task_id=task_id,
+            kind="task",
+            previous=previous_status,
+            status=READY,
+            execution_id=execution_id,
+        )
+        return task
 
     def append_review(self, task_id: str, record: dict[str, Any]) -> Task:
         tasks = self.load()

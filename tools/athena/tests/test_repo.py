@@ -53,5 +53,22 @@ class RepositoryIdentityTests(unittest.TestCase):
         self.assertEqual(state.repository, self.root.name)
 
 
+class RuntimeStateIsNotTrackedTests(unittest.TestCase):
+    """B2: .athena/ is runtime state and must not be tracked in git."""
+
+    def test_no_athena_state_file_is_tracked(self) -> None:
+        root = Path(__file__).resolve().parents[3]
+        if not (root / ".git").exists():
+            return
+        tracked = subprocess.run(
+            ["git", "ls-files", ".athena"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.split()
+        self.assertEqual(tracked, [], f"runtime state is tracked: {tracked[:5]}")
+
+
 if __name__ == "__main__":
     unittest.main()

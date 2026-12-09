@@ -13,13 +13,14 @@
   "checkpoint_reserve_seconds": 300,
   "concurrency": 1,
   "overlap_policy": "defer-and-record",
-  "enabled": true,
+  "enabled": false,
   "prompt_ref": "docs/planning/ATHENA-AUTOMATION-PROMPT.md",
   "state_root": ".athena",
   "state_branch": "athena/state",
   "notes": [
     "The harness budget (1800 s) exceeds the UoW cap (1500 s) so checkpointing always completes before the run is reclaimed.",
     "The scheduler does not depend on an agent remaining alive between invocations; every invocation recovers from durable state.",
-    "Unattended integration remains disabled: OD-10 is OPEN / NOT ADOPTED and no merge authority is delegated."
+    "Unattended integration remains disabled: OD-10 is OPEN / NOT ADOPTED and no merge authority is delegated.",
+    "enabled is false: orchestration scheduling stays off until a THEMIS review and APOLLO verification are recorded at a live SHA."
   ]
 }

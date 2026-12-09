@@ -266,6 +266,21 @@ def cmd_task_select(args) -> int:
     return 0
 
 
+def cmd_task_reopen(args) -> int:
+    config = _config(args)
+    store = st.StateStore(config)
+    task = store.tasks.reopen(
+        args.task_id,
+        reason=args.reason,
+        execution_id=args.execution_id,
+        artifact_sha=args.sha,
+        evidence=args.evidence or [],
+        next_action=args.next_action,
+    )
+    _print({"ok": True, "task": task.to_dict()})
+    return 0
+
+
 def cmd_delegate(args) -> int:
     config = _config(args)
     uow = _uow(config)
@@ -503,6 +518,15 @@ def build_parser() -> argparse.ArgumentParser:
     transition.add_argument("--completed-criterion", action="append")
     transition.add_argument("--skill", default=None)
     transition.set_defaults(func=cmd_task_transition)
+
+    reopen = task_sub.add_parser("reopen")
+    reopen.add_argument("--task-id", required=True)
+    reopen.add_argument("--reason", required=True)
+    reopen.add_argument("--execution-id", default=None)
+    reopen.add_argument("--sha", default=None)
+    reopen.add_argument("--evidence", action="append")
+    reopen.add_argument("--next-action", default=None)
+    reopen.set_defaults(func=cmd_task_reopen)
 
     select = task_sub.add_parser("select")
     select.set_defaults(func=cmd_task_select)

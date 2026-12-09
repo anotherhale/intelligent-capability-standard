@@ -7,6 +7,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from athena.cli import main
+from athena.config import AthenaConfig
+from athena.state import StateStore
+from athena.tests import mark_complete
 
 
 class CliTests(unittest.TestCase):
@@ -70,6 +73,43 @@ class CliTests(unittest.TestCase):
         code, selected = self.run_cli("task", "select")
         self.assertEqual(code, 0)
         self.assertEqual(selected["task"]["task_id"], "T1")
+
+    def test_task_reopen_rejects_a_non_terminal_task(self):
+        self.run_cli(
+            "task", "add", "--task-id", "T1", "--description", "x", "--ready"
+        )
+        code, payload = self.run_cli(
+            "task", "reopen", "--task-id", "T1", "--reason", "not done"
+        )
+        self.assertEqual(code, 2)
+        self.assertIn("not terminal", payload["detail"])
+
+    def test_task_reopen_returns_a_completed_task_to_ready(self):
+        self.run_cli(
+            "task", "add", "--task-id", "T1", "--description", "x", "--ready"
+        )
+        config = AthenaConfig.load(
+            repo_root=self.repo, state_root=self.state
+        )
+        store = StateStore(config)
+        store.tasks.transition("T1", "IN_PROGRESS")
+        mark_complete(store, "T1")
+        code, payload = self.run_cli(
+            "task",
+            "reopen",
+            "--task-id",
+            "T1",
+            "--reason",
+            "evidence was self-attested",
+            "--next-action",
+            "re-review at live SHA",
+        )
+        self.assertEqual(code, 0)
+        task = payload["task"]
+        self.assertEqual(task["status"], "READY")
+        self.assertEqual(task["reviews"], [])
+        self.assertEqual(len(task["reopenings"]), 1)
+        self.assertEqual(task["reopenings"][0]["previous_status"], "COMPLETE")
 
     def test_status_reports_no_current_unit_of_work(self):
         code, payload = self.run_cli("status")

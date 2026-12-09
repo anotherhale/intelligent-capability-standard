@@ -105,6 +105,15 @@ class RunTests(unittest.TestCase):
             self.config, clock=self.clock, uow=uow, reconciler=_FakeReconciler()
         )
 
+    def test_default_watchdog_budget_is_the_harness_budget(self):
+        controller = self._controller()
+        self.assertEqual(
+            controller.watchdog.budget_seconds, self.config.harness_budget_seconds
+        )
+        self.assertGreater(
+            controller.watchdog.budget_seconds, self.config.max_uow_seconds
+        )
+
     def test_dispatch_probe_covers_all_nine_skills(self):
         controller = self._controller()
         deadline = (self.clock.now() + timedelta(minutes=10)).isoformat()

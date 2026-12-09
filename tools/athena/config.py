@@ -72,6 +72,11 @@ class AthenaConfig:
         self.state_root = Path(self.state_root).resolve()
         self._validate()
 
+    @property
+    def harness_budget_seconds(self) -> int:
+        """Wall-clock budget the harness allows per invocation (UoW cap + checkpoint reserve)."""
+        return self.max_uow_seconds + self.checkpoint_reserve_seconds
+
     def _validate(self) -> None:
         if self.max_uow_seconds <= 0:
             raise ConfigError("max_uow_seconds must be positive")

@@ -101,6 +101,15 @@ class ProtectedPathTests(unittest.TestCase):
         with self.assertRaises(AuthorityViolation):
             self.guard.assert_paths_allowed([str(protected)])
 
+    def test_protected_path_matching_is_case_insensitive(self):
+        for path in (
+            "Docs/ADR/0001-example.md",
+            "DOCS/SPECIFICATIONS/ICS-1.md",
+            "Schemas/capability.schema.json",
+        ):
+            with self.assertRaises(AuthorityViolation, msg=path):
+                self.guard.assert_paths_allowed([path])
+
     def test_normative_artifact_directories_are_protected(self):
         for path in (
             "docs/ontology/capability-ontology.md",

@@ -60,6 +60,48 @@ class TaskTransitionTests(unittest.TestCase):
         with self.assertRaises(StateError):
             self.store.tasks.upsert(make_task("T1", status=st.READY))
 
+    def test_reopen_requires_a_reason(self):
+        seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
+        mark_complete(self.store, "T1")
+        with self.assertRaises(StateError):
+            self.store.tasks.reopen("T1", reason="  ")
+
+    def test_reopen_rejects_a_non_terminal_task(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        with self.assertRaises(StateError):
+            self.store.tasks.reopen("T1", reason="not done")
+
+    def test_reopen_archives_completion_evidence_and_returns_to_ready(self):
+        seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
+        mark_complete(self.store, "T1")
+        task = self.store.tasks.reopen(
+            "T1",
+            reason="completion evidence was self-attested",
+            execution_id="E2",
+            next_action="re-review at live SHA",
+        )
+        self.assertEqual(task.status, st.READY)
+        self.assertEqual(task.reviews, [])
+        self.assertEqual(task.verifications, [])
+        self.assertIsNone(task.artifact_sha)
+        self.assertEqual(len(task.reopenings), 1)
+        archived = task.reopenings[0]
+        self.assertEqual(archived["previous_status"], st.COMPLETE)
+        self.assertEqual(archived["artifact_sha"], "a" * 40)
+        self.assertEqual(len(archived["reviews"]), 1)
+        self.assertEqual(len(archived["verifications"]), 1)
+        self.assertEqual(archived["execution_id"], "E2")
+        self.assertTrue(task.can_delegate())
+
+    def test_reopened_task_survives_reload_with_its_audit_trail(self):
+        seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
+        mark_complete(self.store, "T1")
+        self.store.tasks.reopen("T1", reason="audit")
+        reloaded = StateStore(self.config).tasks.get("T1")
+        self.assertEqual(reloaded.status, st.READY)
+        self.assertEqual(len(reloaded.reopenings), 1)
+        self.assertEqual(reloaded.reopenings[0]["previous_status"], st.COMPLETE)
+
     def test_upsert_preserves_live_task_status_and_evidence(self):
         review = {"reviewer_skill": "themis-independent-pr-review", "verdict": "PASS"}
         seed_tasks(

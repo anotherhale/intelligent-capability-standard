@@ -106,9 +106,9 @@ class AuthorityGuard:
         return any(marker in upper for marker in CONSTITUTIONAL_PATH_MARKERS)
 
     def _is_protected(self, path: str) -> bool:
-        normalised = self.normalise_path(path)
+        normalised = self.normalise_path(path).lower()
         for prefix in self.config.protected_paths:
-            prefix = prefix.replace("\\", "/").rstrip("/")
+            prefix = prefix.replace("\\", "/").rstrip("/").lower()
             if normalised == prefix or normalised.startswith(prefix + "/"):
                 return True
         return False

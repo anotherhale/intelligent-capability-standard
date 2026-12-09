@@ -33,7 +33,7 @@ class RunController:
         self.uow = uow or UnitOfWork(config, clock=self.clock)
         self.observability = observability or Observability(config, self.clock)
         self.reconciler = reconciler or Reconciler(config, self.clock)
-        self.watchdog = watchdog or Watchdog(self.clock, config.max_uow_seconds)
+        self.watchdog = watchdog or Watchdog(self.clock, config.harness_budget_seconds)
 
     def dispatch_probe(self, parent_deadline: str) -> list[dict]:
         """Validate a dispatch contract for every required skill, without persisting."""

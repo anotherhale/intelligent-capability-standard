@@ -54,7 +54,7 @@ Checkpointing is never traded for another implementation step. `finish` writes t
 └── locks/ATHENA.lock
 ```
 
-The state root is configurable, so a runtime with its own durable state mechanism can relocate it without changing engine semantics. `.athena/` is runtime state. Its canonical durable home is the `athena/state` branch or an exported bundle; this PR currently carries a tracked `.athena/` snapshot on the feature branch as a transitional measure, and `.gitignore` excludes it from fresh clones. The final tracked-state policy is owner decision ATH-AC-25.
+The state root is configurable, so a runtime with its own durable state mechanism can relocate it without changing engine semantics. `.athena/` is runtime state and is not tracked on the feature branch. Its canonical durable home is the `athena/state` branch or an exported bundle, and `.gitignore` excludes it. `tools/athena/tests/test_repo.py::RuntimeStateIsNotTrackedTests` asserts that no `.athena/` path is tracked (THEMIS B2 remediation).
 
 `locks/ATHENA.lock` is a `flock` target, not just a marker file. Stale-lock recovery copies the expired lease metadata into `locks/stale/` and leaves the lock path in place: unlinking or replacing it would let the next invocation lock a fresh inode while the previous holder still owns the old one, which is the overlap the lock exists to prevent. A stale lease is therefore reclaimed only through the file lock itself, never by removing the path.
 
@@ -120,19 +120,19 @@ python3 -m unittest discover -s tools/athena/tests -t tools
 | # | Criterion | Evidence |
 |---|---|---|
 | 1 | Nine Pantheon skills discoverable | `skills.py`, `test_skills.py` |
-| 2 | ATHENA can dispatch to each skill | `uow.py` delegation, `test_uow.py`, `test_delegation.py` |
+| 2 | ATHENA can dispatch to each skill | `uow.py` delegation, `run.py:dispatch_probe` (validates all nine), `test_uow.py`, `test_delegation.py`, `test_run.py::test_dispatch_probe_covers_all_nine_skills` |
 | 3 | 30-minute schedule configured | `scheduler.py`, `test_scheduler.py`; live automation `*/30 * * * *`, timeout 1800 s (see `tools/athena/automation.json`) |
-| 4 | UoW cannot exceed 25 minutes | `config.py` validation, `test_config.py` |
+| 4 | UoW cannot exceed 25 minutes | `config.py` validation and `harness_budget_seconds`, `run.py` watchdog default, `test_config.py`, `test_run.py::test_default_watchdog_budget_is_the_harness_budget` |
 | 5 | Concurrent invocations prevented | `locks.py`, `test_locks.py` |
 | 6 | Checkpoint after every invocation | `checkpoint.py`, `uow.finish`, `test_cli.py` |
 | 7 | Incomplete task resumes | `recovery.py`, `test_recovery.py` |
 | 8 | Completed task not repeated | `state.py` selection, `test_state.py` |
-| 9 | Blocked task reconsidered on change | `recovery.py` blocker re-evaluation |
+| 9 | Blocked task reconsidered on change | `state.py:TaskLedger.reconsider_blocked`, `test_state.py` |
 | 10 | Child results persisted and reconciled | `delegation.py`, `test_delegation.py` |
 | 11 | Exact artifact SHAs recorded | `uow.py` review/verification binding |
 | 12 | Authority boundaries enforced | `authority.py`, `test_authority.py` |
 | 13 | No PR merge without authorization | `authority.py` merge refusal, `test_authority.py` |
-| 14 | Resource exhaustion safe stop | `resources.py` |
-| 15 | Crash then recovery restores state | `test_recovery.py` simulated crash |
+| 14 | Resource exhaustion safe stop | `resources.py`, `test_uow.py::test_resource_exhaustion_blocks_and_checkpoints` |
+| 15 | Crash then recovery restores state | `experiments/interruption_recovery.py`, `test_run.py::test_interruption_recovery_experiment_passes` |
 
 Independent evidence at `639b490c26bf349cd841b826d33f37b86422ce03`: THEMIS returned REQUEST_CHANGES (all 15 criteria PASS at code/test level; blocking B1 self-attested ATH-AC-19/27 evidence and B2 tracked `.athena/`), recorded in the ledger as ATH-AC-36. APOLLO produced VERIFIED at the same SHA (`2026-12-09T0610Z-APOLLO-VERIFY-639b490.md`), but the engine does not record verification without a passing independent review. This table therefore reports test evidence, not certification, until a passing THEMIS review exists at a live SHA.
