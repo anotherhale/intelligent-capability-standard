@@ -30,6 +30,13 @@ REQUIRED_FIELDS = (
 # Fields that must be declared but may legitimately be empty ("no dependencies").
 MAY_BE_EMPTY = {"dependencies", "inputs"}
 
+# Skills that produce assurance evidence about an artifact that already exists.
+# Delegating one is not implementation work: it must attach the delegation row
+# without moving the task back to DELEGATED or relabelling its frozen author,
+# which would otherwise trip the author-relabel guard or an illegal transition
+# for a task already awaiting review (ATH-AC-48).
+ASSURANCE_SKILLS = frozenset({"themis-independent-pr-review", "apollo-verification"})
+
 
 def _parse_iso(value: str) -> datetime:
     return datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(
@@ -138,7 +145,12 @@ class DelegationService:
             child_execution_id=child_execution_id,
         )
         task = self.store.tasks.get(contract.task_id)
-        if task.status not in st.TERMINAL_STATUSES:
+        if contract.skill in ASSURANCE_SKILLS:
+            # Review and verification attach to an artifact an implementation
+            # task already produced. They neither own nor relabel that work, so
+            # the task keeps its status and its frozen author.
+            pass
+        elif task.status not in st.TERMINAL_STATUSES:
             self.store.tasks.transition(
                 contract.task_id,
                 st.DELEGATED,

@@ -102,6 +102,53 @@ class DelegationContractTests(unittest.TestCase):
         self.assertEqual(task.artifact_sha, "abc123")
         self.assertIn("pytest: 12 passed", task.evidence)
 
+    def test_assurance_delegation_on_awaiting_review_task_keeps_author_and_status(self):
+        seed_tasks(
+            self.store,
+            make_task(
+                "R1",
+                status=st.AWAITING_REVIEW,
+                assigned_skill="hephaestus-engineering",
+                author_skill="hephaestus-engineering",
+            ),
+        )
+        review = contract(
+            "R1",
+            self.parent_deadline(),
+            skill="themis-independent-pr-review",
+            objective="independently review the artifact",
+        )
+        delegation = self.service.delegate(
+            review, "E1", self.parent_deadline(), ROSTER
+        )
+        self.assertEqual(delegation.skill, "themis-independent-pr-review")
+        task = self.store.tasks.get("R1")
+        self.assertEqual(task.status, st.AWAITING_REVIEW)
+        self.assertEqual(task.assigned_skill, "hephaestus-engineering")
+        self.assertEqual(task.author_skill, "hephaestus-engineering")
+
+    def test_assurance_delegation_on_started_task_does_not_trip_frozen_author(self):
+        self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        self.assertEqual(
+            self.store.tasks.get("T1").author_skill, "hephaestus-engineering"
+        )
+        verify = contract(
+            "T1",
+            self.parent_deadline(),
+            skill="apollo-verification",
+            objective="independently verify the artifact",
+        )
+        delegation = self.service.delegate(
+            verify, "E1", self.parent_deadline(), ROSTER
+        )
+        self.assertEqual(delegation.skill, "apollo-verification")
+        task = self.store.tasks.get("T1")
+        self.assertEqual(task.status, st.DELEGATED)
+        self.assertEqual(task.assigned_skill, "hephaestus-engineering")
+        self.assertEqual(task.author_skill, "hephaestus-engineering")
+
     def test_failed_worker_is_preserved_as_blocked(self):
         self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
         self.service.record_result("T1", "E1", st.RESULT_FAILED, notes="compile error")
