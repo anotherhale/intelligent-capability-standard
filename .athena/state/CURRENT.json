@@ -1,19 +1,48 @@
 {
-  "active_delegations": [],
+  "active_delegations": [
+    {
+      "child_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
+      "deadline": "2026-12-10T01:55:00Z",
+      "delegated_at": "2026-12-10T01:35:36.661831+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Review ATHENA engine at e6d2f51 against AC1-AC9",
+      "parent_execution_id": "ATHENA-ICS-20261210T0132Z-4ffcc0",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-66"
+    },
+    {
+      "child_execution_id": "4f792483-a589-400f-8d4d-37c04ddf912f",
+      "deadline": "2026-12-10T01:55:00Z",
+      "delegated_at": "2026-12-10T01:35:42.236884+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Verify ATHENA engine at e6d2f51 against AC1-AC9 by execution",
+      "parent_execution_id": "ATHENA-ICS-20261210T0132Z-4ffcc0",
+      "result_status": "PENDING",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-66"
+    }
+  ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
-  "execution_id": "ATHENA-ICS-20261210T0102Z-a35ecb",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/595dea5c-460d-453b-be0d-244726cb4646/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0102Z-a35ecb.md",
-  "next_recommended_action": "ATH-AC-65: dispatch distinct THEMIS+APOLLO children for full AC1-AC9 at e6d2f51",
-  "objective": "Reconcile PR #81 assurance scope honestly: the e6d2f51 THEMIS/APOLLO reports cover ATH-AC-62 criteria, not directive AC1-AC9; correct durable records and PR description, reconcile stale ledger tasks, no artifact change",
+  "execution_id": "ATHENA-ICS-20261210T0132Z-4ffcc0",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23458cb3-6ef4-4886-8040-e86a48aef6c7/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0132Z-4ffcc0.md",
+  "next_recommended_action": "Collect /tmp/pr81-themis-REPORT.md and /tmp/pr81-apollo-REPORT.md; record verdicts on ATH-AC-66 via gated review/verify; keep PR #84 unmerged",
+  "objective": "Dispatch distinct THEMIS and APOLLO child executions for full AC1-AC9 independent review and verification at PR #81 head e6d2f51; record verdicts; no artifact change; no integration",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-10T01:27:40.343795+00:00",
-  "uow_start": "2026-12-10T01:02:40.343795+00:00",
-  "updated_at": "2026-12-10T01:04:47.156694+00:00"
+  "uow_deadline": "2026-12-10T01:57:05.835445+00:00",
+  "uow_start": "2026-12-10T01:32:05.835445+00:00",
+  "updated_at": "2026-12-10T01:36:39.771663+00:00"
 }

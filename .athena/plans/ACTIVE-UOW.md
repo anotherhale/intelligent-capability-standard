@@ -7,28 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0102Z-a35ecb` |
+| Execution ID | `ATHENA-ICS-20261210T0132Z-4ffcc0` |
 | Status | FINISHED |
-| Start | 2026-12-10T01:02:40.343795+00:00 |
-| Deadline | 2026-12-10T01:27:40.343795+00:00 |
-| Objective | Reconcile PR #81 assurance scope honestly: the e6d2f51 THEMIS/APOLLO reports cover ATH-AC-62 criteria, not directive AC1-AC9; correct durable records and PR description, reconcile stale ledger tasks, no artifact change |
+| Start | 2026-12-10T01:32:05.835445+00:00 |
+| Deadline | 2026-12-10T01:57:05.835445+00:00 |
+| Objective | Dispatch distinct THEMIS and APOLLO child executions for full AC1-AC9 independent review and verification at PR #81 head e6d2f51; record verdicts; no artifact change; no integration |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
 | End SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
-| Finish reason | UoW complete: assurance-scope correction recorded; no artifact change |
+| Finish reason | UoW handoff: primary AC1-AC9 probes recorded; THEMIS+APOLLO full-scope reviews dispatched as distinct children (d93b4c89, 4f792483) and still running; OD-10 remains OPEN |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/595dea5c-460d-453b-be0d-244726cb4646/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23458cb3-6ef4-4886-8040-e86a48aef6c7/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
 - HEAD: `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-66 | themis-independent-pr-review | PENDING | False |
+| ATH-AC-66 | apollo-verification | PENDING | False |
 
 ## Unfinished work
 
@@ -52,9 +55,12 @@ None.
 - `ATH-AC-59` [AWAITING_REVIEW] P1 — Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction
   - remaining: doc statements match observed engine behaviour or engine implements clamp, OD-10 contradiction escalated as owner decision brief, engine stays fail-closed
   - next: independent THEMIS/APOLLO at PR #81 head covering this task's criteria - tracked by ATH-AC-65
-- `ATH-AC-65` [READY] P1 — Obtain genuine full-scope (directive §11 AC1-AC9) independent THEMIS review and APOLLO verification at PR #81 head e6d2f51 via distinct delegated child executions. The e6d2f51 verdicts on record cover only the ATH-AC-62 delta.
+- `ATH-AC-65` [IN_PROGRESS] P1 — Obtain genuine full-scope (directive §11 AC1-AC9) independent THEMIS review and APOLLO verification at PR #81 head e6d2f51 via distinct delegated child executions. The e6d2f51 verdicts on record cover only the ATH-AC-62 delta.
   - remaining: THEMIS verdict covers AC1-AC9 at e6d2f51 and is recorded on the artifact task by a distinct delegated execution, APOLLO verdict covers AC1-AC9 at e6d2f51 and is recorded on the artifact task by a distinct delegated execution
   - next: Spawn distinct THEMIS and APOLLO children against e6d2f51 with explicit AC1-AC9 scope; record both verdicts
+- `ATH-AC-66` [IN_PROGRESS] P1 — Independent full-scope AC1-AC9 THEMIS review and APOLLO verification of the ATHENA engine at PR #81 head e6d2f51, authored by athena-coordination, performed by distinct delegated child executions
+  - remaining: THEMIS verdict covers AC1-AC9 at e6d2f51 by a distinct delegated child, APOLLO verdict covers AC1-AC9 at e6d2f51 by a distinct delegated child
+  - next: Spawn THEMIS and APOLLO children against e6d2f51
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -68,12 +74,12 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 3767, 'workspace_mb': 2, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 3034, 'workspace_mb': 2, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-53`: Gate task eligibility and completion on a PENDING ZEUS adjudication so work cannot be dispatched while a decision is open (THEMIS blocking #2)
-- Reason: complete evaluation and verification of delegated work
+- Task `ATH-AC-65`: Obtain genuine full-scope (directive §11 AC1-AC9) independent THEMIS review and APOLLO verification at PR #81 head e6d2f51 via distinct delegated child executions. The e6d2f51 verdicts on record cover only the ATH-AC-62 delta.
+- Reason: continue previously approved work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
