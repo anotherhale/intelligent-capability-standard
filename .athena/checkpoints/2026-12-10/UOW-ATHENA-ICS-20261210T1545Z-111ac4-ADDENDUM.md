@@ -107,3 +107,13 @@ Begin the next UoW and dispatch, in order:
 4. ATH-AC-133 (bind verdicts for ATH-AC-105/106).
 5. ATH-AC-124 stays blocked on the owner decision; do not retry without new
    evidence.
+
+## 7. CI status (verified this UoW)
+
+- `gh api repos/.../actions/workflows` -> `total_count: 0`; no `.github/workflows`
+  directory exists. PR #81 therefore reports zero status checks at `6da1d9a`.
+- Consequence: no automated CI gate exists. Every validation claim must be an
+  agent-run command recorded in the ledger or checkpoint; nothing is
+  machine-enforced at merge time.
+- PR #81 verified via API: `state=OPEN`, `isDraft=true`, `headRefOid=6da1d9a`,
+  `baseRefName=main`, not merged, `mergeable=UNKNOWN`.
