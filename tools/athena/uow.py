@@ -151,13 +151,17 @@ class UnitOfWork:
 
         The gate compares the artifact against the actual repository, not against
         another caller-supplied string, so evidence recorded at commit A cannot be
-        reused after HEAD advances to B. When the repository cannot be inspected
-        (not a git checkout, or git unavailable) the check degrades to a no-op so
-        offline operation still works.
+        reused after HEAD advances to B. When the live HEAD cannot be resolved
+        (not a git checkout, git unavailable, or no commit yet) the check fails
+        closed: degrading to a no-op would let unverifiable evidence through the
+        exact-SHA gate.
         """
         live = self._live_head()
         if live is None:
-            return
+            raise StateError(
+                f"{action} requires an exact-SHA binding, but the live repository "
+                "HEAD could not be resolved; refusing to record unverifiable evidence"
+            )
         if artifact_sha != live:
             raise StateError(
                 f"{action} must bind to the live HEAD {live}; {artifact_sha} is not "

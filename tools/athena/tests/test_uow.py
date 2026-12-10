@@ -363,6 +363,80 @@ class UnitOfWorkTests(unittest.TestCase):
         task = uow.complete_task("T1", artifact_sha=sha, evidence=["verified"])
         self.assertEqual(task.status, st.COMPLETE)
 
+    def test_canonical_approve_review_reaches_verification_and_completion(self):
+        """THEMIS's plain APPROVE must count as a pass, not be inverted to a block."""
+        sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.READY,
+                acceptance_criteria=["tests pass"],
+                assigned_skill="hephaestus-engineering",
+            ),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result(
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 40 passed"], artifact_sha=sha
+        )
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
+        uow.record_review(
+            "T1",
+            artifact_sha=sha,
+            reviewed_sha=sha,
+            reviewer_skill=REVIEW,
+            verdict="APPROVE",
+            evidence=["THEMIS: no blocking findings"],
+            reviewer_execution_id="rev-1",
+        )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+        uow.record_verification(
+            "T1",
+            artifact_sha=sha,
+            verified_sha=sha,
+            verifier_skill=VERIFY,
+            verdict="VERIFIED",
+            evidence=["APOLLO: 40 tests pass"],
+            completed_criteria=["tests pass"],
+            verifier_execution_id="ver-1",
+        )
+        task = uow.complete_task("T1", artifact_sha=sha, evidence=["verified"])
+        self.assertEqual(task.status, st.COMPLETE)
+
+    def test_review_fails_closed_when_live_head_is_unresolvable(self):
+        """An unresolvable HEAD must refuse evidence, not silently skip the gate."""
+        sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        repo = StubRepo(head_sha=sha)
+        uow = make_uow(self.config, self.clock, repo=repo)
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result(
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 40 passed"], artifact_sha=sha
+        )
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+
+        for unresolvable in ({"is_git": False, "head_sha": None}, {"head_sha": None}):
+            repo.set(**unresolvable)
+            with self.assertRaises(StateError):
+                uow.record_review(
+                    "T1",
+                    artifact_sha=sha,
+                    reviewed_sha=sha,
+                    reviewer_skill=REVIEW,
+                    verdict="APPROVE",
+                    evidence=["THEMIS: no blocking findings"],
+                    reviewer_execution_id="rev-1",
+                )
+
     def test_request_changes_review_keeps_task_in_progress_and_blocks_verification(self):
         sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
         seed_tasks(

@@ -152,10 +152,12 @@ def parse_time(value: str) -> datetime:
     )
 
 
-# APPROVE_WITH_NOTES is the THEMIS canonical verdict for "no blocking findings,
-# caveats recorded". Omitting it would reject the reviewer's own standard verdict
-# and leave every approved-with-notes artifact permanently unable to verify.
-PASS_VERDICTS = {"PASS", "APPROVED", "APPROVE_WITH_NOTES", "VERIFIED"}
+# The THEMIS reviewer skill returns APPROVE / APPROVE_WITH_NOTES / REQUEST CHANGES;
+# APOLLO returns VERIFIED / VERIFIED_WITH_GAPS / NOT_VERIFIED. The gate must accept
+# the reviewer's own canonical approval vocabulary, so APPROVE and APPROVE_WITH_NOTES
+# both pass. APPROVED is kept only for records written before the canonical
+# vocabulary was adopted. VERIFIED_WITH_GAPS stays out (see ATH-AC-101).
+PASS_VERDICTS = {"PASS", "APPROVE", "APPROVED", "APPROVE_WITH_NOTES", "VERIFIED"}
 
 # Read-only reviewer skills. They cannot own completable implementation work, so
 # a task attributed to one of them must never be verified or completed.

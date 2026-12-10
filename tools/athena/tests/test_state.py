@@ -814,6 +814,10 @@ class VerdictVocabularyTests(unittest.TestCase):
     def test_themis_approve_with_notes_passes(self):
         self.assertIn("APPROVE_WITH_NOTES", st.PASS_VERDICTS)
 
+    def test_themis_canonical_approve_passes(self):
+        """`APPROVE` is the THEMIS skill's plain approval and must not be inverted."""
+        self.assertIn("APPROVE", st.PASS_VERDICTS)
+
     def test_blocking_themis_verdicts_do_not_pass(self):
         for verdict in ("REQUEST_CHANGES", "REJECT", "BLOCKED", "NOT_VERIFIED"):
             self.assertNotIn(verdict, st.PASS_VERDICTS)
