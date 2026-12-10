@@ -1387,28 +1387,34 @@
         "No module emits a blanket claim that contradicts OD-11; the structural no-authority guarantee (merge_authority False, no push path) is unchanged and still tested"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "No module emits a blanket claim that contradicts OD-11; the structural no-authority guarantee (merge_authority False, no push path) is unchanged and still tested"
+      ],
       "created_at": "2026-12-10T15:11:50.975347+00:00",
       "dependencies": [
         "ATH-AC-124"
       ],
       "description": "THEMIS MEDIUM finding: operator-facing authority narrative contradicts the owner-decision register. reconcile.py:202-203 note 'OD-10 is open: no standing merge authority', authority.py:76, config.py:253 error text, automation.json notes, docs/planning/ATHENA-ORCHESTRATION.md:163 all assert blanket 'no standing merge authority' while OD-11 is DECIDED. Restate as: the engine itself holds no integration capability; OD-11's bounded delegation is exercised by the operator/designated integration function, not by this code. Do not wire OD-11 into merge_authority.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1536Z-ATHENA-REMEDIATION-ATH-AC-125-126-127-129-132.md",
+        "tests: 333 OK at 3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
+        "MEDIUM authority narrative restated to the structural guarantee; integration authority deferred to the owner-decision register (OD-10/D-023, OD-11/D-024)"
+      ],
       "last_execution_id": null,
-      "next_action": "Blocked on ATH-AC-124 authority determination, then implement and re-assure at the new SHA",
+      "next_action": "ATH-AC-124 determination is not required for this restatement: it defers to the register rather than asserting integration scope, and the structural no-merge guarantee is unchanged. Reopen if ATH-AC-124 alters that guarantee. Awaiting fresh THEMIS/APOLLO at the new head.",
       "objective_alignment": "",
       "origin": "THEMIS review of 1cc84d5 finding 1 (MEDIUM)",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-125",
-      "updated_at": "2026-12-10T15:11:50.976582+00:00",
+      "updated_at": "2026-12-10T15:37:57.051707+00:00",
       "verifications": []
     },
     {
@@ -1416,26 +1422,32 @@
         "A run-created delegation row carries artifact_sha equal to the run start SHA, asserted by test"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "A run-created delegation row carries artifact_sha equal to the run start SHA, asserted by test"
+      ],
       "created_at": "2026-12-10T15:11:51.022558+00:00",
       "dependencies": [],
       "description": "APOLLO AC9 Gap 1: run-originated delegation rows leave the structured artifact_sha field null although the SHA appears in objective/required_evidence. Set contract.artifact_sha on delegation rows created by run, and assert it in the evidence convention test.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1536Z-ATHENA-REMEDIATION-ATH-AC-125-126-127-129-132.md",
+        "tests: 333 OK at 3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
+        "artifact_sha threaded into the run-originated DelegationContract so the delegation row records the 40-hex SHA"
+      ],
       "last_execution_id": null,
-      "next_action": "Implement with ATH-AC-125 so both land in one commit",
+      "next_action": "Awaiting fresh independent THEMIS review and APOLLO verification bound to the artifact SHA.",
       "objective_alignment": "",
       "origin": "APOLLO verification of 1cc84d5, AC9 GAP",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-126",
-      "updated_at": "2026-12-10T15:11:51.023696+00:00",
+      "updated_at": "2026-12-10T15:37:57.051707+00:00",
       "verifications": []
     },
     {
@@ -1443,26 +1455,32 @@
         "Documented test count matches the measured suite size at the reviewed SHA"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "Documented test count matches the measured suite size at the reviewed SHA"
+      ],
       "created_at": "2026-12-10T15:11:51.065057+00:00",
       "dependencies": [],
       "description": "THEMIS LOW: docs/planning/ATHENA-ORCHESTRATION.md:3 states 299 tests; the suite runs 332 at 1cc84d5. Update to the measured value or make it non-specific.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1536Z-ATHENA-REMEDIATION-ATH-AC-125-126-127-129-132.md",
+        "tests: 333 OK at 3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
+        "stale 299-test claim removed from the orchestration doc"
+      ],
       "last_execution_id": null,
-      "next_action": "Fold into the ATH-AC-125 commit",
+      "next_action": "Awaiting fresh independent THEMIS review and APOLLO verification bound to the artifact SHA.",
       "objective_alignment": "",
       "origin": "THEMIS review of 1cc84d5 finding 2 (LOW); APOLLO also flagged the stale count",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-127",
-      "updated_at": "2026-12-10T15:11:51.066025+00:00",
+      "updated_at": "2026-12-10T15:37:57.051707+00:00",
       "verifications": []
     },
     {
@@ -1497,26 +1515,32 @@
         "Limitation documented next to the screen and the structural guarantee restated as primary"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "Limitation documented next to the screen and the structural guarantee restated as primary"
+      ],
       "created_at": "2026-12-10T15:11:51.148968+00:00",
       "dependencies": [],
       "description": "THEMIS LOW: prohibited-action prose screen is a denylist; paraphrases ('land it', 'ship it', 'integrate it', 'approve the pull request') evade it. Document the limitation and rely on the structural no-authority guarantee as the primary control.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1536Z-ATHENA-REMEDIATION-ATH-AC-125-126-127-129-132.md",
+        "tests: 333 OK at 3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
+        "prohibited-action denylist limitation documented; structured authority gate restated as the primary control"
+      ],
       "last_execution_id": null,
-      "next_action": "Backlog",
+      "next_action": "Awaiting fresh independent THEMIS review and APOLLO verification bound to the artifact SHA.",
       "objective_alignment": "",
       "origin": "THEMIS review of 1cc84d5 finding 3 (LOW)",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-129",
-      "updated_at": "2026-12-10T15:11:51.149977+00:00",
+      "updated_at": "2026-12-10T15:37:57.051707+00:00",
       "verifications": []
     },
     {
@@ -1626,26 +1650,32 @@
         "A rationale naming merge_authority is not rejected while inflected action verbs still are"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "A rationale naming merge_authority is not rejected while inflected action verbs still are"
+      ],
       "created_at": "2026-12-10T15:11:51.272580+00:00",
       "dependencies": [],
       "description": "THEMIS LOW: prohibited-action matcher boundary does not exclude '_', so 'merge_authority' matches 'merge' and a legitimate rationale saying 'does not confer merge authority' is rejected (fail-closed over-blocking). Exclude '_' from the boundary class.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1536Z-ATHENA-REMEDIATION-ATH-AC-125-126-127-129-132.md",
+        "tests: 333 OK at 3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
+        "'_' treated as a word character so merge_authority is a single token; inflected verbs still screened; regression test added"
+      ],
       "last_execution_id": null,
-      "next_action": "Backlog",
+      "next_action": "Awaiting fresh independent THEMIS review and APOLLO verification bound to the artifact SHA.",
       "objective_alignment": "",
       "origin": "THEMIS review of 1cc84d5 finding 7 (LOW)",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-132",
-      "updated_at": "2026-12-10T15:11:51.273571+00:00",
+      "updated_at": "2026-12-10T15:37:57.051707+00:00",
       "verifications": []
     },
     {
@@ -5923,5 +5953,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T15:11:51.358314+00:00"
+  "updated_at": "2026-12-10T15:37:57.051707+00:00"
 }

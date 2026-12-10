@@ -1,13 +1,22 @@
 {
   "active_delegations": [],
-  "blockers": [],
+  "blockers": [
+    {
+      "reason": "ATH-AC-124 (OD-11 reconciliation) is READY and awaiting ZEUS adjudication; not required for ATH-AC-125 restatement.",
+      "since": "2026-12-10T15:38:30.533765+00:00"
+    },
+    {
+      "reason": "OD-10 OPEN - NOT ADOPTED: no standing merge authority; ATHENA must not merge PR #81.",
+      "since": "2026-12-10T15:38:30.533765+00:00"
+    }
+  ],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "1cc84d5398b87d80de4fee66d3b0a1334bd60721",
-  "execution_id": "ATHENA-ICS-20261210T1502Z-44b18b",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/a95ea27a-14d0-4fb5-a3f8-c891371d6e46/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1502Z-44b18b.md",
-  "next_recommended_action": "Register THEMIS/APOLLO delegation rows for ATH-AC-105 and ATH-AC-106 against children 8584154c/8f91ed96, then record review+verify per task so the non-passing verdicts bind properly; then implement the MEDIUM authority-narrative fix (reconcile.py:202-203, authority.py:76, config.py:253, automation.json notes, ATHENA-ORCHESTRATION.md:163) plus the LOW fixes, and re-run assurance at the new SHA",
-  "objective": "Dispatch independent THEMIS review and APOLLO AC1-AC9 verification bound to PR #81 head 1cc84d5 from a run whose Agent Canvas backend is reachable (AGENT_SERVER_URL 127.0.0.1:18000), record verdicts against the exact SHA, investigate ATH-AC-121, and checkpoint durable state",
+  "end_sha": "3b1c66301e0480f4bd9b8dec86a742578ae1b6b7",
+  "execution_id": "ATHENA-ICS-20261210T1536Z-c0a1de",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/847e3171-29ab-4dbf-ba41-b54dcd6cdfb8/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1536Z-c0a1de.md",
+  "next_recommended_action": "Commit the remediation evidence report (head moves past 3b1c663), then dispatch independent THEMIS review and APOLLO AC1-AC9 verification bound to the new head; then bind recorded non-passing verdicts to ATH-AC-105/106 (ATH-AC-133) and investigate ATH-AC-121.",
+  "objective": "Remediate the residual THEMIS/APOLLO findings (ATH-AC-125/126/127/129/132) in one coherent commit at 3b1c663, record evidence, and checkpoint durable state for a fresh assurance cycle.",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "1cc84d5398b87d80de4fee66d3b0a1334bd60721",
@@ -15,5 +24,5 @@
   "task_status": null,
   "uow_deadline": "2026-12-10T15:27:56.393671+00:00",
   "uow_start": "2026-12-10T15:02:56.393671+00:00",
-  "updated_at": "2026-12-10T15:11:34.654160+00:00"
+  "updated_at": "2026-12-10T15:38:30.533765+00:00"
 }
