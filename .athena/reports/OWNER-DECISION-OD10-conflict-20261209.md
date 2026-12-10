@@ -76,3 +76,19 @@ release, certification, or deployment is authorized by this brief.
 Only a statement of which OD-10 record is authoritative, and, if Option 2, confirmation that the
 OD-11 delegation is in force with its recorded gates unchanged. No blanket merge authority for
 PR #81 or any other PR is requested.
+
+## Re-verification at the current assured head
+
+Checked again by ATHENA at `6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44` (UoW
+`ATHENA-ICS-20261210T0308Z-5d347d`): the contradiction is unchanged in
+`docs/planning/OWNER-DECISIONS.md` at this head.
+
+- Line 12 (status legend): `OPEN — NOT ADOPTED` defined as "OD-10 proposal pending explicit
+  owner approval".
+- Line 30 (register row): `OPEN — NOT ADOPTED (constitutional boundary accepted)`.
+- Line 228 (`## OD-10`): `**Status:** DECIDED — **OPTION B ADOPTED** by the project owner on 2026-12-08.`
+- Line 298 (decision log): "Remaining OD-10 policy remains OPEN — NOT ADOPTED."
+
+The question in "Decision required" above is therefore still open and still the binding blocker
+for any integration. The draft reconciliation PR #85 proposes one reading; only the owner can
+settle it. Nothing in this re-verification decides it or confers authority.
