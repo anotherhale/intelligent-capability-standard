@@ -4177,37 +4177,50 @@
         "commit c41a1df27e471a7cae53e3fefaf32af80e88bd20: evidence record 2026-12-10T0610Z-ATHENA-REMEDIATION-ATH-AC-86.md; 267 tests OK",
         "negative controls at 6613cb5: missing evidence-base header -> FAILED (failures=1); non-commit evidence base -> FAILED (failures=1)",
         "docs/planning/athena-evidence/2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md lines 7-8 bind cc15781 (artifact) and 4f3cfe9 (evidence base)",
-        "THEMIS verdict REQUEST_CHANGES (F1 HIGH, F2/F3 MEDIUM)"
+        "THEMIS verdict REQUEST_CHANGES (F1 HIGH, F2/F3 MEDIUM)",
+        "evidence record docs/planning/athena-evidence/2026-12-10T0610Z-ATHENA-REMEDIATION-ATH-AC-86.md; artifact-SHA validation hardened in e6199f9 (ATH-AC-87)"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0643Z-54817b",
-      "next_action": "address review findings: REQUEST_CHANGES",
+      "next_action": "re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed",
       "objective_alignment": "",
       "origin": "THEMIS review of 4f3cfe9 (child d8b77492), LOW finding",
       "priority": 1,
       "reopenings": [],
-      "reviews": [
-        {
-          "artifact_author_skill": "hephaestus-engineering",
-          "artifact_sha": "c41a1df27e471a7cae53e3fefaf32af80e88bd20",
-          "attestation": "ledger-only",
-          "evidence": [
-            "THEMIS verdict REQUEST_CHANGES (F1 HIGH, F2/F3 MEDIUM)"
-          ],
-          "execution_id": "ATHENA-ICS-20261210T0643Z-54817b",
-          "independence_basis": "distinct-delegated-ledger-row",
-          "process_independence_verified": false,
-          "recorded_at": "2026-12-10T06:44:22.668475+00:00",
-          "reviewed_sha": "c41a1df27e471a7cae53e3fefaf32af80e88bd20",
-          "reviewer_execution_id": "f4e175f6-8b2c-4ae0-b880-60bbb85924a3",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "REQUEST_CHANGES"
-        }
-      ],
-      "status": "IN_PROGRESS",
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-86",
-      "updated_at": "2026-12-10T06:44:22.673568+00:00",
+      "updated_at": "2026-12-10T07:07:44.369628+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "F2-F7 each remediated with a test or an in-tree artifact"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T07:07:28.458095+00:00",
+      "dependencies": [],
+      "description": "Remediate THEMIS findings F2-F7 from the c41a1df review: recovery brief self-window, evidence-convention artifact-SHA validation, guide header accuracy, authority-flag normalisation, in-tree prior-cycle reports, dispatch-probe wording",
+      "evidence": [
+        "commit e6199f9: F2-F7 remediation, 272 tests OK"
+      ],
+      "last_execution_id": null,
+      "next_action": "Dispatch independent THEMIS review at e6199f9",
+      "objective_alignment": "AC9/AC7 evidence integrity; directive sections 5-6",
+      "origin": "THEMIS review of c41a1df (REQUEST_CHANGES)",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-87",
+      "updated_at": "2026-12-10T07:07:40.389870+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T06:44:22.673595+00:00"
+  "updated_at": "2026-12-10T07:07:44.405860+00:00"
 }
