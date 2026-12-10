@@ -543,12 +543,31 @@ class StandaloneAttributionTests(unittest.TestCase):
                 self.assertFalse(payload["ok"])
                 self.assertIn(action, payload["violation"])
 
+    def test_authority_check_rejects_force_push_zeus_action(self):
+        # ZEUS-20261210T0933Z-a9029c: force-push is not bounded delivery.
+        code, payload = self.run_cli(
+            "authority-check", "--zeus-action", "force-push"
+        )
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        self.assertIn("force-push", payload["violation"])
+
     def test_authority_check_permits_bounded_push_delivery(self):
         # ZEUS-20261210T0843Z-6cb22f: PR-branch delivery is execution, not authority.
         code, payload = self.run_cli("authority-check", "--zeus-action", "push")
         self.assertEqual(code, 0)
         self.assertTrue(payload["ok"])
         self.assertEqual(payload["zeus_actions"], ["push"])
+
+    def test_authority_check_reports_merge_violation_despite_permitted_zeus_action(self):
+        # ATH-AC-92: a permitted ZEUS action must not mask a denied merge.
+        code, payload = self.run_cli(
+            "authority-check", "--merge", "--zeus-action", "push"
+        )
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        self.assertIn("OD-10", payload["violation"])
+        self.assertEqual(len(payload["violations"]), 1)
 
     def test_skills_reports_adjudication_roster(self):
         code, payload = self.run_cli("skills")

@@ -220,6 +220,32 @@ class DelegationContractTests(unittest.TestCase):
             )
         self.assertIsNone(self.store.delegations.load()[0].artifact_sha)
 
+    def test_delegate_rejects_malformed_artifact_sha_in_the_contract(self):
+        # ATH-AC-94: the SHA is validated before dispatch, so a malformed value
+        # cannot reach a reviewer in the brief.
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        for bad in ("abc123", "A" * 40, "a" * 39, "a" * 41, "g" * 40):
+            with self.subTest(sha=bad):
+                with self.assertRaises(st.StateError):
+                    self.service.delegate(
+                        contract("T1", self.parent_deadline(), artifact_sha=bad),
+                        "E1",
+                        self.parent_deadline(),
+                        ROSTER,
+                    )
+        self.assertEqual(self.store.delegations.load(), [])
+
+    def test_delegate_persists_a_valid_artifact_sha(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        sha = "a" * 40
+        self.service.delegate(
+            contract("T1", self.parent_deadline(), artifact_sha=sha),
+            "E1",
+            self.parent_deadline(),
+            ROSTER,
+        )
+        self.assertEqual(self.store.delegations.load()[0].artifact_sha, sha)
+
     def test_failed_worker_is_preserved_as_blocked(self):
         self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)
         self.service.record_result("T1", "E1", st.RESULT_FAILED, notes="compile error")

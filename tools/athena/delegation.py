@@ -70,6 +70,7 @@ class DelegationContract:
     required_evidence: list[str]
     reporting_format: str = "markdown"
     paths: list[str] = field(default_factory=list)
+    artifact_sha: str | None = None
 
     def missing(self) -> list[str]:
         problems = []
@@ -87,6 +88,11 @@ class DelegationContract:
             raise DelegationError(
                 "delegation contract is missing: " + ", ".join(problems)
             )
+        if self.artifact_sha is not None:
+            # A delegation that names the artifact it is about must name a real
+            # commit. Checking here stops a malformed SHA from reaching a
+            # reviewer in the brief, where it cannot be caught (ATH-AC-94).
+            st.validate_artifact_sha(self.artifact_sha)
         if self.skill not in roster:
             raise DelegationError(
                 f"unknown skill {self.skill!r}; roster is {sorted(roster)}"
@@ -143,6 +149,7 @@ class DelegationService:
             deadline=contract.deadline,
             objective=contract.objective,
             child_execution_id=child_execution_id,
+            artifact_sha=contract.artifact_sha,
         )
         task = self.store.tasks.get(contract.task_id)
         if contract.skill in ASSURANCE_SKILLS:

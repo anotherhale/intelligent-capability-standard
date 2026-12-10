@@ -69,8 +69,10 @@ CLASSIFICATIONS = (
 # Actions no adjudication may authorize. A ZEUS decision directs work; it never
 # confers integration, release, certification or authority-expansion rights.
 # "push" is deliberately absent: bounded delivery to a non-protected PR/feature
-# branch is execution, not authorization (ZEUS-20261210T0843Z-6cb22f). It does
-# not extend to protected branches, force-push, or merge/release.
+# branch is execution, not authorization (ZEUS-20261210T0843Z-6cb22f).
+# "force-push" is prohibited: it rewrites a shared ref and can destroy reviewed
+# work and SHA-bound evidence, so it is not bounded delivery
+# (ZEUS-20261210T0933Z-a9029c).
 PROHIBITED_ACTIONS = (
     "merge",
     "release",
@@ -79,6 +81,7 @@ PROHIBITED_ACTIONS = (
     "accredit",
     "publish",
     "tag",
+    "force-push",
     "change-branch-protection",
     "waive-review",
     "waive-verification",

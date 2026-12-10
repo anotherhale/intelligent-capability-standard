@@ -181,6 +181,13 @@ class AdjudicationTests(unittest.TestCase):
         self.assertFalse(decided.confers_integration_authority)
         self.assertFalse(decided.merge_authority_granted)
 
+    def test_force_push_authorization_is_rejected(self):
+        # ZEUS-20261210T0933Z-a9029c: force-push rewrites shared history and can
+        # destroy reviewed work, so it is not bounded delivery.
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, actions=["force-push"])
+
     def test_owner_reserved_request_cannot_be_decided_by_zeus(self):
         record = self.service.request(
             question="adopt a standing merge authority?",

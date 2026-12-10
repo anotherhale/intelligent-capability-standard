@@ -441,34 +441,36 @@ def cmd_authority_check(args) -> int:
     config = _config(args)
     guard = AuthorityGuard(config)
     result: dict = {"ok": True}
+    # Every requested probe must be able to report its own violation. Reporting
+    # only the last one would let a permitted ZEUS action mask a denied merge
+    # (ATH-AC-92).
+    violations: list[str] = []
     if args.merge:
         try:
             guard.assert_merge_allowed(None)
         except AthenaError as exc:
-            result = {"ok": False, "violation": str(exc)}
+            violations.append(str(exc))
     if args.paths:
         try:
             guard.assert_paths_allowed(args.paths)
         except AthenaError as exc:
-            result = {"ok": False, "violation": str(exc)}
+            violations.append(str(exc))
     if args.zeus_action:
         prohibited = sorted(
             {a.strip().lower() for a in args.zeus_action} & set(PROHIBITED_ACTIONS)
         )
         if prohibited:
-            result = {
-                "ok": False,
-                "violation": (
-                    "a ZEUS adjudication cannot authorize or waive: "
-                    f"{prohibited}; technical adjudication is not integration authority"
-                ),
-            }
+            violations.append(
+                "a ZEUS adjudication cannot authorize or waive: "
+                f"{prohibited}; technical adjudication is not integration authority"
+            )
         else:
-            result = {
-                "ok": True,
-                "zeus_actions": list(args.zeus_action),
-                "note": "no prohibited authorization requested",
-            }
+            result["zeus_actions"] = list(args.zeus_action)
+            result["note"] = "no prohibited authorization requested"
+    if violations:
+        result["ok"] = False
+        result["violation"] = "; ".join(violations)
+        result["violations"] = violations
     _print(result)
     return 0 if result["ok"] else 2
 
