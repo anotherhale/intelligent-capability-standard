@@ -1053,3 +1053,4 @@
 {"at": "2026-12-10T07:07:40.390983+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-87"}
 {"at": "2026-12-10T07:07:54.839267+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T0707Z-fc8205", "kind": "checkpoint", "next_task": "ATH-AC-74", "reason": "remediation complete; assurance cycle 4 not yet run"}
 {"at": "2026-12-10T07:10:06.244974+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "DISCOVERED", "source": "state", "status": "READY", "task_id": "ATH-AC-88"}
+{"at": "2026-12-10T07:45:42.349525+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T0745Z-8457f1", "kind": "checkpoint", "next_task": "ATH-AC-74", "reason": "Assurance cycle 4 evidence recorded in-tree at d552091"}

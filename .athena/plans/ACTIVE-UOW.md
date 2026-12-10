@@ -7,23 +7,23 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0707Z-fc8205` |
+| Execution ID | `ATHENA-ICS-20261210T0745Z-8457f1` |
 | Status | FINISHED |
-| Start | 2026-12-10T07:07:44.368120+00:00 |
-| Deadline | 2026-12-10T07:32:44.368120+00:00 |
-| Objective | Remediate THEMIS findings F2-F7 from the c41a1df review and hand off assurance cycle 4 |
+| Start | 2026-12-10T07:45:13.535869+00:00 |
+| Deadline | 2026-12-10T08:10:13.535869+00:00 |
+| Objective | Record assurance cycle 4 (THEMIS review + APOLLO verification at e6199f9) in-tree and checkpoint |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51` |
-| End SHA | `e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51` |
-| Finish reason | remediation complete; assurance cycle 4 not yet run |
+| Start SHA | `d552091dda831bed4d617c069a0f32268a5500bb` |
+| End SHA | `d552091dda831bed4d617c069a0f32268a5500bb` |
+| Finish reason | Assurance cycle 4 evidence recorded in-tree at d552091 |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/9aac0f4d-20df-4b62-a6a4-6430b3d2dc82/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/db3bfe8d-f9df-4cde-80ed-cb17a8878e75/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51`
+- HEAD: `d552091dda831bed4d617c069a0f32268a5500bb`
 - Working tree dirty: False
 
 ## Delegations this UoW
@@ -33,10 +33,10 @@ None.
 ## Evidence recorded
 
 
-- full suite: 272 tests OK at e6199f9 (PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools)
-- live F2 check: fresh begin after clean finish reports interrupted=false, previous_status=FINISHED in both recovery and recovery_brief; plans/ACTIVE-UOW.md now records 'Interrupted: False'
-- F6: 4f3cfe9, cc15781 and c41a1df review/verification reports committed under docs/planning/athena-evidence
-- commit e6199f9 pushed to origin/feat/athena-persistent-orchestration (PR #81 head)
+- THEMIS review of e6199f9: APPROVE_WITH_NOTES (docs/planning/athena-evidence/2026-12-10T0732Z-THEMIS-REVIEW-e6199f9.md)
+- APOLLO verification of e6199f9: PASS, AC1-AC9 (docs/planning/athena-evidence/2026-12-10T0732Z-APOLLO-VERIFY-e6199f9.md)
+- ATH-AC-87 remediation record committed (docs/planning/athena-evidence/2026-12-10T0732Z-ATHENA-REMEDIATION-ATH-AC-87.md)
+- 272 unit tests OK at d552091; athena skills ok; experiment 13/13; authority-check refusals exit 2
 
 ## Unfinished work
 
@@ -79,6 +79,9 @@ None.
 - `ATH-AC-87` [AWAITING_REVIEW] P1 — Remediate THEMIS findings F2-F7 from the c41a1df review: recovery brief self-window, evidence-convention artifact-SHA validation, guide header accuracy, authority-flag normalisation, in-tree prior-cycle reports, dispatch-probe wording
   - remaining: F2-F7 each remediated with a test or an in-tree artifact
   - next: Dispatch independent THEMIS review at e6199f9
+- `ATH-AC-88` [READY] P1 — Dispatch assurance cycle 4: independent THEMIS review and APOLLO verification bound to e6199f9, then commit both reports plus the ATH-AC-87 evidence record in-tree. Environment note: no Agent Canvas backend was reachable from this run (localhost:8001 answered 000), so no child execution could be spawned; a run with a reachable backend must perform the dispatch. ATHENA must not self-review or self-verify.
+  - remaining: THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA
+  - next: Run a UoW in an environment with a reachable agent backend and dispatch both children
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -104,7 +107,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 9753, 'workspace_mb': 3, 'memory_percent': 83, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 8772, 'workspace_mb': 3, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
