@@ -1277,26 +1277,28 @@
         "Root cause identified for the corrupt 2026-12-09 checkpoint; every state write path shown to be atomic, or the non-atomic path fixed, with a regression test"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "a078ad81fea4ba87cb7a164a9b2e7ea3251725de",
       "assigned_skill": "mnemosyne-memory",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "mnemosyne-memory",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T14:33:39.472427+00:00",
       "dependencies": [],
       "description": "Investigate how .athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0231Z-9b94db.md came to hold spliced fragments of other content plus a truncated UTF-8 sequence (evidence of an interleaved or non-atomic write); confirm every checkpoint/report/ledger write path is atomic and add a guard test",
-      "evidence": [],
+      "evidence": [
+        "Root cause: cli.py wrote .athena/config.json via Path.write_text (in-place truncate). Now store.atomic_write_text at a078ad8; source scan fails on any in-place state write. Full suite: 339 tests OK."
+      ],
       "last_execution_id": null,
-      "next_action": "Trace writers of .athena/checkpoints/2026-12-09 in the state branch history and test concurrent export/finish interleaving",
+      "next_action": "independent THEMIS review + APOLLO verification at a078ad8",
       "objective_alignment": "AC9 durable state persistence and recovery",
       "origin": "2026-12-10 UoW ATHENA-ICS-20261210T1433Z-74add5: found while fixing recover_state UTF-8 decoding; file restored byte for byte and reported as a warning",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-121",
-      "updated_at": "2026-12-10T14:36:56.445672+00:00",
+      "updated_at": "2026-12-10T15:44:51.366224+00:00",
       "verifications": []
     },
     {
@@ -1333,26 +1335,28 @@
         "A test fails if any state file is opened for in-place write, and a non-UTF-8 state file is refused at export"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "a078ad81fea4ba87cb7a164a9b2e7ea3251725de",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T15:11:51.315777+00:00",
       "dependencies": [],
       "description": "Static guard test for ATH-AC-121: assert every .athena state write path uses store.atomic_* (no in-place open of state files) and that a checkpoint round-trips UTF-8 byte-for-byte; add a read-time integrity check that refuses to export a state file that does not decode as UTF-8.",
-      "evidence": [],
+      "evidence": [
+        "test_state_write_paths.py: source scan, os.replace inode change, failed write preserves prior state with no temp residue, checkpoint round-trip. Non-UTF-8 export restores byte-for-byte with a warning (test_state_export) rather than refusing, so the only copy is not destroyed."
+      ],
       "last_execution_id": null,
-      "next_action": "Implement alongside ATH-AC-125/126",
+      "next_action": "independent THEMIS review + APOLLO verification at a078ad8",
       "objective_alignment": "",
       "origin": "ATH-AC-121 root-cause investigation, 2026-12-10",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-123",
-      "updated_at": "2026-12-10T15:11:51.316829+00:00",
+      "updated_at": "2026-12-10T15:44:51.406671+00:00",
       "verifications": []
     },
     {
@@ -5953,5 +5957,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T15:37:57.051707+00:00"
+  "updated_at": "2026-12-10T15:44:51.406909+00:00"
 }

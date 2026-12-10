@@ -1473,3 +1473,13 @@
 {"at": "2026-12-10T15:11:07.926156+00:00", "event": "TASK_TRANSITION", "execution_id": "ATHENA-ICS-20261210T1502Z-44b18b", "kind": "task", "previous": "PARTIALLY_COMPLETE", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-120"}
 {"at": "2026-12-10T15:11:07.926781+00:00", "child_execution_id": "8f91ed96-7086-4e77-845a-64da64a680a9", "event": "DELEGATION_RESULT", "execution_id": "ATHENA-ICS-20261210T1502Z-44b18b", "kind": "delegation", "result_status": "SUCCEEDED", "task_id": "ATH-AC-120"}
 {"at": "2026-12-10T15:11:34.645793+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T1502Z-44b18b", "kind": "checkpoint", "next_task": "ATH-AC-101", "reason": "RECOVERY"}
+{"at": "2026-12-10T15:44:48.016919+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "DISCOVERED", "source": "state", "status": "READY", "task_id": "ATH-AC-121"}
+{"at": "2026-12-10T15:44:48.055384+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "IN_PROGRESS", "task_id": "ATH-AC-121"}
+{"at": "2026-12-10T15:44:48.094246+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "DISCOVERED", "source": "state", "status": "READY", "task_id": "ATH-AC-123"}
+{"at": "2026-12-10T15:44:48.133190+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "IN_PROGRESS", "task_id": "ATH-AC-123"}
+{"at": "2026-12-10T15:44:51.369087+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-121"}
+{"at": "2026-12-10T15:44:51.408591+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-123"}
+{"at": "2026-12-10T15:45:08.972217+00:00", "dirty": false, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "github_available": true, "open_owner_decisions": ["OD-01", "OD-04", "OD-10"]}
+{"at": "2026-12-10T15:45:15.213399+00:00", "dirty": false, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "github_available": true, "open_owner_decisions": ["OD-01", "OD-04", "OD-10"]}
+{"at": "2026-12-10T15:45:22.983757+00:00", "dirty": false, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "github_available": true, "open_owner_decisions": ["OD-01", "OD-04", "OD-10"]}
+{"at": "2026-12-10T15:45:39.837271+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "kind": "checkpoint", "next_task": "ATH-AC-101", "reason": "State-write defect closed and evidence-record conformance repaired; pushed to PR #81."}
