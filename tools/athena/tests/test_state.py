@@ -646,3 +646,14 @@ class IndependenceFreezeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VerdictVocabularyTests(unittest.TestCase):
+    """The gate must accept the reviewer skill's own canonical vocabulary."""
+
+    def test_themis_approve_with_notes_passes(self):
+        self.assertIn("APPROVE_WITH_NOTES", st.PASS_VERDICTS)
+
+    def test_blocking_themis_verdicts_do_not_pass(self):
+        for verdict in ("REQUEST_CHANGES", "REJECT", "BLOCKED", "NOT_VERIFIED"):
+            self.assertNotIn(verdict, st.PASS_VERDICTS)

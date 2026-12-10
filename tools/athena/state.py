@@ -152,7 +152,10 @@ def parse_time(value: str) -> datetime:
     )
 
 
-PASS_VERDICTS = {"PASS", "APPROVED", "VERIFIED"}
+# APPROVE_WITH_NOTES is the THEMIS canonical verdict for "no blocking findings,
+# caveats recorded". Omitting it would reject the reviewer's own standard verdict
+# and leave every approved-with-notes artifact permanently unable to verify.
+PASS_VERDICTS = {"PASS", "APPROVED", "APPROVE_WITH_NOTES", "VERIFIED"}
 
 # Read-only reviewer skills. They cannot own completable implementation work, so
 # a task attributed to one of them must never be verified or completed.
