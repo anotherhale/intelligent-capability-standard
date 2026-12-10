@@ -146,6 +146,25 @@ class CliTests(unittest.TestCase):
         self.assertTrue(Path(finished["checkpoint"]).is_file())
         self.assertIn("ATHENA UoW REPORT", finished["report_text"])
 
+    def test_finish_records_every_evidence_item(self):
+        code, _ = self.run_cli("begin", "--objective", "evidence list")
+        self.assertEqual(code, 0)
+        code, finished = self.run_cli(
+            "finish",
+            "--reason",
+            "multi evidence",
+            "--evidence",
+            "pytest: 247 passed",
+            "--evidence",
+            "gh pr view 81: draft open",
+        )
+        self.assertEqual(code, 0)
+        checkpoint = Path(finished["checkpoint"]).read_text()
+        self.assertIn("- pytest: 247 passed", checkpoint)
+        self.assertIn("- gh pr view 81: draft open", checkpoint)
+        self.assertIn("- pytest: 247 passed", finished["report_text"])
+        self.assertIn("- gh pr view 81: draft open", finished["report_text"])
+
     def test_cross_process_begin_then_finish_releases_the_lock(self):
         import os
         import subprocess

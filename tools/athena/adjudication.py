@@ -462,8 +462,8 @@ class AdjudicationService:
         """Task ids held by an open adjudication request."""
         return {r.task_id for r in self.pending() if r.task_id}
 
-    def stopping_task_ids(self) -> set[str]:
-        """Task ids held by a decided adjudication whose latest disposition stops work."""
+    def _effective_decisions(self) -> dict[str, DecisionRecord]:
+        """Latest decided record per task; probes (no task id) are excluded."""
         latest: dict[str, DecisionRecord] = {}
         for record in self.load():
             if not record.task_id or record.status != DECIDED:
@@ -474,7 +474,15 @@ class AdjudicationService:
                 current.decision_id,
             ):
                 latest[record.task_id] = record
-        return {task_id for task_id, record in latest.items() if record.stops_work}
+        return latest
+
+    def stopping_task_ids(self) -> set[str]:
+        """Task ids held by a decided adjudication whose latest disposition stops work."""
+        return {
+            task_id
+            for task_id, record in self._effective_decisions().items()
+            if record.stops_work
+        }
 
     def held_task_ids(self) -> set[str]:
         """Task ids held by an open request or a decided stopping disposition."""
@@ -510,9 +518,11 @@ class AdjudicationService:
             "owner_decisions_required": sum(
                 1 for r in decided if r.disposition == OWNER_DECISION_REQUIRED
             ),
-            "blocking": [
-                r.decision_id for r in decided if r.disposition in STOPPING_DISPOSITIONS
-            ],
+            "blocking": sorted(
+                record.decision_id
+                for record in self._effective_decisions().values()
+                if record.stops_work
+            ),
             "confers_integration_authority": False,
             "merge_authority_granted": False,
             "decisions": [r.row() for r in records],

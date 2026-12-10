@@ -324,6 +324,38 @@ class DelegationLedgerTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_result_records_the_artifact_sha(self):
+        sha = "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44"
+        self.store.delegations.add(
+            st.Delegation(
+                parent_execution_id="E1",
+                task_id="T1",
+                skill="themis-independent-pr-review",
+                delegated_at="2026-01-01T00:00:00+00:00",
+                deadline="2026-01-01T00:20:00+00:00",
+            )
+        )
+        self.store.delegations.record_result(
+            "T1", "E1", st.RESULT_SUCCEEDED, evidence=["verdict: PASS"], artifact_sha=sha
+        )
+        self.assertEqual(self.store.delegations.load()[0].artifact_sha, sha)
+
+    def test_result_rejects_a_short_artifact_sha(self):
+        self.store.delegations.add(
+            st.Delegation(
+                parent_execution_id="E1",
+                task_id="T1",
+                skill="themis-independent-pr-review",
+                delegated_at="2026-01-01T00:00:00+00:00",
+                deadline="2026-01-01T00:20:00+00:00",
+            )
+        )
+        with self.assertRaises(st.StateError) as raised:
+            self.store.delegations.record_result(
+                "T1", "E1", st.RESULT_SUCCEEDED, artifact_sha="6bd2b4f"
+            )
+        self.assertIn("40-character", str(raised.exception))
+
     def test_result_is_persisted_and_reconciled(self):
         self.store.delegations.add(
             st.Delegation(

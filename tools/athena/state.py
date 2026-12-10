@@ -9,10 +9,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+import re
 from typing import Any, Callable, Iterable
 
 from .errors import StateError
 from .store import advisory_lock, append_jsonl, atomic_write_json, read_json, read_jsonl
+
+_FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 
 # -- task status -----------------------------------------------------------
 DISCOVERED = "DISCOVERED"
@@ -329,6 +332,7 @@ class Delegation:
     evidence: list[str] = field(default_factory=list)
     incorporated: bool = False
     notes: str | None = None
+    artifact_sha: str | None = None
 
     def __post_init__(self) -> None:
         if self.result_status not in RESULT_STATUSES:
@@ -348,6 +352,7 @@ class Delegation:
             "evidence": list(self.evidence),
             "incorporated": self.incorporated,
             "notes": self.notes,
+            "artifact_sha": self.artifact_sha,
         }
 
     @classmethod
@@ -925,6 +930,7 @@ class DelegationLedger:
         evidence: Iterable[str] | None = None,
         child_execution_id: str | None = None,
         notes: str | None = None,
+        artifact_sha: str | None = None,
     ) -> Delegation:
         """Record a child result against its delegation row.
 
@@ -936,6 +942,11 @@ class DelegationLedger:
         """
         if result_status not in RESULT_STATUSES:
             raise StateError(f"unknown delegation result status: {result_status}")
+        if artifact_sha is not None and not _FULL_SHA.match(artifact_sha):
+            raise StateError(
+                "artifact_sha must be a full 40-character lowercase hex commit SHA, "
+                f"got {artifact_sha!r}"
+            )
         items = self.load()
         candidates = [
             d
@@ -986,6 +997,8 @@ class DelegationLedger:
             )
         if child_execution_id:
             delegation.child_execution_id = child_execution_id
+        if artifact_sha:
+            delegation.artifact_sha = artifact_sha
         if notes:
             delegation.notes = notes
         self.save(items)

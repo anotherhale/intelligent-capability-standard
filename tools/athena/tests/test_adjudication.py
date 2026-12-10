@@ -244,6 +244,24 @@ class AdjudicationTests(unittest.TestCase):
         )
         self.assertIsNone(self.service.blocking_decision("T2"))
 
+    def test_summary_blocking_excludes_probes_and_superseded_stops(self):
+        probe = self._request(question="probe: does this hold anything?")
+        self._decide(probe, disposition=BLOCK, selected_option=None,
+                     rationale="probe stop")
+        superseded = self._request(task_id="T3", question="may T3 proceed?")
+        self._decide(superseded, disposition=BLOCK, selected_option=None,
+                     rationale="initial stop")
+        self.clock.advance(10)
+        released = self._request(task_id="T3", question="may T3 proceed now?")
+        self._decide(released, selected_option="option-a")
+        self.clock.advance(10)
+        effective = self._request(task_id="T4", question="may T4 proceed?")
+        self._decide(effective, disposition=BLOCK, selected_option=None,
+                     rationale="conflicts with ADR-0001")
+        summary = self.service.summary()
+        self.assertEqual(summary["blocking"], [effective.decision_id])
+        self.assertEqual(self.service.stopping_task_ids(), {"T4"})
+
     def test_owner_escalation_persists_owner_authority_class(self):
         record = self._request(question="may the runtime relax isolation?")
         self.service.escalate_owner(

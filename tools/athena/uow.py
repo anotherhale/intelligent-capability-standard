@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from typing import Iterable
 
 from . import state as st
 from .adjudication import AdjudicationService
@@ -43,6 +44,19 @@ PHASE_PLANNING = "PLANNING"
 PHASE_EXECUTION = "EXECUTION"
 PHASE_EVALUATION = "EVALUATION"
 PHASE_CHECKPOINT = "CHECKPOINT"
+
+
+def _render_evidence(evidence: Iterable[str] | str | None) -> str:
+    """Render evidence items for the checkpoint and report without dropping any."""
+    if evidence is None:
+        return "-"
+    items = [evidence] if isinstance(evidence, str) else [str(item) for item in evidence]
+    items = [item.strip() for item in items if item and item.strip() and item.strip() != "-"]
+    if not items:
+        return "-"
+    if len(items) == 1:
+        return items[0]
+    return "\n" + "\n".join(f"- {item}" for item in items)
 
 
 @dataclass
@@ -850,6 +864,7 @@ class UnitOfWork:
         *,
         reason: str,
         next_reason: str,
+        evidence: str = "-",
     ):
         tasks = self.store.tasks.load()
         delegations = self.store.delegations.for_execution(current.execution_id)
@@ -867,6 +882,7 @@ class UnitOfWork:
             reason=reason,
             next_task=next_task,
             next_reason=next_reason,
+            evidence=evidence,
         )
         self._emit(
             "CHECKPOINT_WRITTEN",
@@ -912,7 +928,7 @@ class UnitOfWork:
         end_sha: str | None = None,
         branch: str | None = None,
         next_action: str | None = None,
-        evidence: str = "-",
+        evidence: Iterable[str] | str | None = None,
         themis: str = "not run this UoW",
         apollo: str = "not run this UoW",
         hermes: str = "not run this UoW",
@@ -934,6 +950,7 @@ class UnitOfWork:
             }
 
         now = self.clock.now().astimezone(timezone.utc)
+        evidence = _render_evidence(evidence)
         repo_state = self.repo.capture()
         current.phase = PHASE_CHECKPOINT
         current.status = FINISHED
@@ -1010,7 +1027,7 @@ class UnitOfWork:
         )
 
         checkpoint = self._write_checkpoint(
-            current, reason=reason, next_reason=next_reason
+            current, reason=reason, next_reason=next_reason, evidence=evidence
         )
         current.last_checkpoint = str(checkpoint)
         current.updated_at = now.isoformat()

@@ -569,7 +569,12 @@ def build_parser() -> argparse.ArgumentParser:
     finish.add_argument("--end-sha", default=None)
     finish.add_argument("--branch", default=None)
     finish.add_argument("--next-action", default=None)
-    finish.add_argument("--evidence", default="-")
+    finish.add_argument(
+        "--evidence",
+        action="append",
+        default=None,
+        help="evidence obtained this UoW; repeat the flag to record each item",
+    )
     finish.add_argument("--themis", default="not run this UoW")
     finish.add_argument("--apollo", default="not run this UoW")
     finish.add_argument("--hermes", default="not run this UoW")

@@ -66,6 +66,7 @@ def render_checkpoint(
     reason: str,
     next_task: st.Task | None,
     next_reason: str,
+    evidence: str = "-",
 ) -> str:
     lines = [
         "# ATHENA UoW Checkpoint",
@@ -107,7 +108,8 @@ def render_checkpoint(
             )
     else:
         lines.append("None.")
-    lines += ["", "## Unfinished work", ""]
+    lines += ["", "## Evidence recorded", "", evidence, ""]
+    lines += ["## Unfinished work", ""]
     unfinished = [
         t
         for t in tasks.values()
