@@ -1792,17 +1792,19 @@
       "task_id": "ATH-AC-106"
     },
     {
-      "artifact_sha": null,
+      "artifact_sha": "e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51",
       "child_execution_id": null,
       "deadline": "2026-12-10T14:44:23.692123+00:00",
       "delegated_at": "2026-12-10T14:19:25.870118+00:00",
       "deliverable_refs": [],
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T0732Z-ATHENA-REMEDIATION-ATH-AC-87.md"
+      ],
       "incorporated": false,
-      "notes": null,
+      "notes": "F2-F7 were implemented at e6199f9 and carried forward; the row was left PENDING by a superseded dispatch.",
       "objective": "Remediate THEMIS findings F2-F7 from the c41a1df review: recovery brief self-window, evidence-convention artifact-SHA validation, guide header accuracy, authority-flag normalisation, in-tree prior-cycle reports, dispatch-probe wording (artifact 63e4bdff4f7fee08978e138ed63cf64b23dc0887)",
       "parent_execution_id": "ATHENA-ICS-20261210T1419Z-459b6f",
-      "result_status": "PENDING",
+      "result_status": "SUCCEEDED",
       "skill": "hephaestus-engineering",
       "task_id": "ATH-AC-87"
     },
@@ -1814,10 +1816,10 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
       "objective": "Adversarially review the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887",
       "parent_execution_id": "ATHENA-ICS-20261210T1421Z-36b167",
-      "result_status": "PENDING",
+      "result_status": "FAILED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-119"
     },
@@ -1829,14 +1831,14 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
       "objective": "Independently verify AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery",
       "parent_execution_id": "ATHENA-ICS-20261210T1421Z-36b167",
-      "result_status": "PENDING",
+      "result_status": "FAILED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-120"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T14:22:17.983921+00:00"
+  "updated_at": "2026-12-10T14:33:39.511904+00:00"
 }

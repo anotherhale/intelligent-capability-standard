@@ -1166,22 +1166,26 @@
       "assigned_skill": "themis-independent-pr-review",
       "attempts": 1,
       "author_skill": "themis-independent-pr-review",
-      "blocker": null,
+      "blocker": {
+        "attempts": 1,
+        "reason": "THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
+        "since": "2026-12-10T14:33:27.108865+00:00"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-10T14:21:19.854671+00:00",
       "dependencies": [],
       "description": "Independent THEMIS adversarial review of the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887",
       "evidence": [],
-      "last_execution_id": null,
-      "next_action": "await independent child report at 63e4bdff4f7fee08978e138ed63cf64b23dc0887",
+      "last_execution_id": "ATHENA-ICS-20261210T1421Z-36b167",
+      "next_action": "THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
       "objective_alignment": "Independent assurance of PR #81",
       "origin": "ATHENA UoW 2026-12-10T1419Z",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-119",
-      "updated_at": "2026-12-10T14:22:17.834789+00:00",
+      "updated_at": "2026-12-10T14:33:27.109649+00:00",
       "verifications": []
     },
     {
@@ -1243,22 +1247,53 @@
       "assigned_skill": "apollo-verification",
       "attempts": 1,
       "author_skill": "apollo-verification",
-      "blocker": null,
+      "blocker": {
+        "attempts": 1,
+        "reason": "APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
+        "since": "2026-12-10T14:33:27.151920+00:00"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-10T14:21:19.895938+00:00",
       "dependencies": [],
       "description": "Independent APOLLO verification of AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery",
       "evidence": [],
-      "last_execution_id": null,
-      "next_action": "await independent child report at 63e4bdff4f7fee08978e138ed63cf64b23dc0887",
+      "last_execution_id": "ATHENA-ICS-20261210T1421Z-36b167",
+      "next_action": "APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
       "objective_alignment": "Independent assurance of PR #81",
       "origin": "ATHENA UoW 2026-12-10T1419Z",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-120",
-      "updated_at": "2026-12-10T14:22:17.875199+00:00",
+      "updated_at": "2026-12-10T14:33:27.152693+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS and APOLLO reports name 63e4bdff4f7fee08978e138ed63cf64b23dc0887 and return explicit verdicts"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T14:33:39.472427+00:00",
+      "dependencies": [],
+      "description": "Dispatch independent THEMIS review and APOLLO verification of PR #81 head 63e4bdff4f7fee08978e138ed63cf64b23dc0887 from a run with a reachable Agent Canvas backend, then record both verdicts against that exact SHA. The 2026-12-10T1421Z dispatch (children 65625801/882d00ed) was lost with its backend; no verdict exists at the head.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "re-dispatch from a run whose localhost:8001 answers",
+      "objective_alignment": "AC1-AC9 independent assurance evidence",
+      "origin": "recovery of lost assurance dispatch",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-121",
+      "updated_at": "2026-12-10T14:33:39.473364+00:00",
       "verifications": []
     },
     {
@@ -4842,7 +4877,7 @@
         "F2-F7 each remediated with a test or an in-tree artifact"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "f7b3215829599fba2b0c9632959e3bd2eee167fa",
+      "artifact_sha": "e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 4,
       "author_skill": "hephaestus-engineering",
@@ -4856,18 +4891,19 @@
         "docs/planning/athena-evidence/2026-12-10T0810Z-THEMIS-REVIEW-d552091.md",
         "/tmp/athena-assurance-d552091/THEMIS-REVIEW-d552091.md",
         "THEMIS APPROVE_WITH_NOTES at d552091",
-        "docs/planning/athena-evidence/2026-12-10T0810Z-ATHENA-ASSURANCE-CYCLE5.md"
+        "docs/planning/athena-evidence/2026-12-10T0810Z-ATHENA-ASSURANCE-CYCLE5.md",
+        "docs/planning/athena-evidence/2026-12-10T0732Z-ATHENA-REMEDIATION-ATH-AC-87.md"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T1419Z-459b6f",
-      "next_action": "await result from hephaestus-engineering",
+      "next_action": "F2-F7 were implemented at e6199f9 and carried forward; the row was left PENDING by a superseded dispatch.",
       "objective_alignment": "AC9/AC7 evidence integrity; directive sections 5-6",
       "origin": "THEMIS review of c41a1df (REQUEST_CHANGES)",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "PARTIALLY_COMPLETE",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-87",
-      "updated_at": "2026-12-10T14:19:25.902048+00:00",
+      "updated_at": "2026-12-10T14:33:39.514962+00:00",
       "verifications": []
     },
     {
@@ -5556,5 +5592,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T14:22:17.875350+00:00"
+  "updated_at": "2026-12-10T14:33:39.514989+00:00"
 }
