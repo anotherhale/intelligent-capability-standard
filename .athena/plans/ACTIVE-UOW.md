@@ -7,43 +7,41 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1049Z-e2d1d5` |
+| Execution ID | `ATHENA-ICS-20261210T1103Z-4d1687` |
 | Status | FINISHED |
-| Start | 2026-12-10T10:49:00.415246+00:00 |
-| Deadline | 2026-12-10T11:14:00.415246+00:00 |
-| Objective | Record THEMIS review and APOLLO verification for ATH-AC-85 at 17e736e and commit assurance evidence to PR #81 |
+| Start | 2026-12-10T11:03:35.387224+00:00 |
+| Deadline | 2026-12-10T11:28:35.387224+00:00 |
+| Objective | Adjudicate the gap-bearing verdict vocabulary (ATH-AC-101) and repair the red evidence-convention gate at PR #81 head |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `17e736edec57a36000aa29fb23dcbe755a8d508f` |
-| End SHA | `d35a25dcfc065dfbd5d150f6bdf318a4682a30bd` |
-| Finish reason | Assurance cycle 8 closed: THEMIS APPROVE_WITH_NOTES and APOLLO VERIFIED_WITH_GAPS recorded against 17e736e through the enforced delegation/review/verify gates; durable evidence record committed and pushed as d35a25d. ATH-AC-85 remains IN_PROGRESS because VERIFIED_WITH_GAPS is not in PASS_VERDICTS, so completion was not claimed. |
+| Start SHA | `d35a25dcfc065dfbd5d150f6bdf318a4682a30bd` |
+| End SHA | `59e82932b0e39a2d0b78aaf756268d2071e76651` |
+| Finish reason | evidence-convention gate repaired; ZEUS adjudicated the gap-bearing verdict question |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f99fa8b9-261c-4e04-8784-eaaf779e727d/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/82d0a0fe-d78c-4c92-b789-fa08a321952d/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `d35a25dcfc065dfbd5d150f6bdf318a4682a30bd`
+- HEAD: `59e82932b0e39a2d0b78aaf756268d2071e76651`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-85 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-85 | apollo-verification | SUCCEEDED | False |
+None.
 
 ## Evidence recorded
 
 
-- delegation-result ATH-AC-85 themis agent-canvas:5ebccfe2 SUCCEEDED
-- delegation-result ATH-AC-85 apollo agent-canvas:1f1573d6 SUCCEEDED
-- review ATH-AC-85 APPROVE_WITH_NOTES at 17e736e accepted by gate
-- verify ATH-AC-85 VERIFIED_WITH_GAPS at 17e736e recorded, task routed to IN_PROGRESS (non-passing verdict)
-- docs/planning/athena-evidence/2026-12-10T1058Z-ATHENA-ASSURANCE-ATH-AC-85.md committed d35a25d and pushed to PR #81
+- ZEUS-20261210T1105Z-73f7d9 (CONDITIONAL, option A): docs/planning/athena-evidence/2026-12-10T1107Z-ZEUS-DECISION-ATH-AC-101-73f7d9.md
+- full suite: python3 -m unittest discover -s tools/athena/tests -t . -> 299 tests OK at 59e8293
+- engine refused stale assurance: athena review/verify at 17e736e rejected because live HEAD is d35a25d
 
 ## Unfinished work
 
+- `ATH-AC-101` [IN_PROGRESS] P1 — ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition
+  - remaining: A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour
+  - next: design the option C per-criterion gap model and request ZEUS adjudication before implementing it
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -89,6 +87,9 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-98` [AWAITING_REVIEW] P1 — PR #81 was red at 4e09c2f: docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md used the label 'Artifact SHA (implementation under review)' and reused b0dd4d8 as the evidence base, so test_evidence_convention.py failed and the suite reported 1 failure at head
   - remaining: suite green at head; record carries 'Artifact SHA (remediated/reviewed)' and a distinct 'Evidence base commit'
   - next: independent THEMIS review and APOLLO verification at 17e736edec57a36000aa29fb23dcbe755a8d508f
+- `ATH-AC-102` [DISCOVERED] P2 — Close APOLLO disclosed gaps at 17e736e: live out-of-process dispatch for all nine skills, stronger-than-ledger independence attestation or a documented limit, real-clock stagnation check, and non-macOS memory measurement; plus F1 torn-JSONL quarantine from THEMIS
+  - remaining: Each gap closed with reproducible evidence at an exact SHA or explicitly accepted by a ZEUS or owner decision
+  - next: plan bounded work per gap after ATH-AC-101 disposition
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -115,7 +116,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 7104, 'workspace_mb': 4, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6871, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

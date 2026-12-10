@@ -534,26 +534,28 @@
         "A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T10:52:44.533439+00:00",
       "dependencies": [],
       "description": "ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "invoke zeus-adjudication for the verdict vocabulary question",
+      "evidence": [
+        "ZEUS-20261210T1105Z-73f7d9 CONDITIONAL: option A, VERIFIED_WITH_GAPS stays non-passing; record docs/planning/athena-evidence/2026-12-10T1107Z-ZEUS-DECISION-ATH-AC-101-73f7d9.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1103Z-4d1687",
+      "next_action": "design the option C per-criterion gap model and request ZEUS adjudication before implementing it",
       "objective_alignment": "",
       "origin": "assurance cycle 8 at 17e736e",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-101",
-      "updated_at": "2026-12-10T10:52:44.534612+00:00",
+      "updated_at": "2026-12-10T11:06:38.492787+00:00",
       "verifications": []
     },
     {
@@ -4241,47 +4243,11 @@
       "origin": "UoW ATHENA-ICS-20261210T0514Z-6fd630 observation: ATH-AC-83 held verdict APPROVE_WITH_NOTES yet its status was AWAITING_REVIEW with next_action 'address review findings'",
       "priority": 3,
       "reopenings": [],
-      "reviews": [
-        {
-          "artifact_author_skill": "hephaestus-engineering",
-          "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
-          "attestation": "ledger-only",
-          "evidence": [
-            "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/",
-            "THEMIS verdict APPROVE_WITH_NOTES at 17e736e: zero BLOCKER/HIGH; F1 MEDIUM torn JSONL; F2-F5 LOW; AC1-AC8 PASS; AC9 GAP for this head; no merge or integration authority conferred"
-          ],
-          "execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
-          "independence_basis": "distinct-delegated-ledger-row",
-          "process_independence_verified": false,
-          "recorded_at": "2026-12-10T10:49:31.324026+00:00",
-          "reviewed_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
-          "reviewer_execution_id": "agent-canvas:5ebccfe2-15ee-4118-a8cb-1012c82a9782",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "APPROVE_WITH_NOTES"
-        }
-      ],
+      "reviews": [],
       "status": "IN_PROGRESS",
       "task_id": "ATH-AC-85",
-      "updated_at": "2026-12-10T10:49:35.813485+00:00",
-      "verifications": [
-        {
-          "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
-          "attestation": "ledger-only",
-          "completed_criteria": [],
-          "evidence": [
-            "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/",
-            "APOLLO verdict VERIFIED_WITH_GAPS at 17e736e: AC1-AC9 PASS; 296/296 unit tests OK; negative controls refuse merge authority, owner-reserved DECIDE, self-adjudication, zero budget; gaps environmental (ledger-only independence, 5 of 9 skills dispatch-probe only)"
-          ],
-          "execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
-          "independence_basis": "distinct-delegated-ledger-row",
-          "process_independence_verified": false,
-          "recorded_at": "2026-12-10T10:49:35.810099+00:00",
-          "verdict": "VERIFIED_WITH_GAPS",
-          "verified_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
-          "verifier_execution_id": "agent-canvas:1f1573d6-aa09-419d-bb8c-35f539256549",
-          "verifier_skill": "apollo-verification"
-        }
-      ]
+      "updated_at": "2026-12-10T11:03:35.392104+00:00",
+      "verifications": []
     },
     {
       "acceptance_criteria": [
@@ -5038,5 +5004,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T10:52:48.330183+00:00"
+  "updated_at": "2026-12-10T11:06:38.493004+00:00"
 }

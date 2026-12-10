@@ -1,0 +1,26 @@
+{
+  "schema": "athena.automation.v1",
+  "name": "ATHENA — ICS Persistent Orchestration",
+  "automation_id": "f869248e-0b57-48e3-9511-db0466c29aad",
+  "trigger": {
+    "type": "cron",
+    "schedule": "*/30 * * * *",
+    "timezone": "America/Denver"
+  },
+  "timeout_seconds": 1800,
+  "max_uow_seconds": 1500,
+  "target_uow_seconds": 1200,
+  "checkpoint_reserve_seconds": 300,
+  "concurrency": 1,
+  "overlap_policy": "defer-and-record",
+  "enabled": false,
+  "prompt_ref": "docs/planning/ATHENA-AUTOMATION-PROMPT.md",
+  "state_root": ".athena",
+  "state_branch": "athena/state",
+  "notes": [
+    "The harness budget (1800 s) exceeds the UoW cap (1500 s) so checkpointing always completes before the run is reclaimed.",
+    "The scheduler does not depend on an agent remaining alive between invocations; every invocation recovers from durable state.",
+    "Unattended integration remains disabled: OD-10 is OPEN / NOT ADOPTED and no merge authority is delegated.",
+    "enabled is false: orchestration scheduling stays off until a THEMIS review and APOLLO verification are recorded at a live SHA."
+  ]
+}
