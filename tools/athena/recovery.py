@@ -110,9 +110,17 @@ class RecoveryService:
         self.clock = clock
         self.repo = repo_inspector or RepoInspector(config.repo_root)
 
-    def brief(self, execution_id: str) -> RecoveryBrief:
+    def brief(self, execution_id: str, recovery: dict | None = None) -> RecoveryBrief:
+        """Render the recovery hint for ``execution_id``.
+
+        ``begin`` persists the new window before this runs, so ``CURRENT.json``
+        already names ``execution_id``. In that case the previous window survives
+        only in the authoritative ``recovery`` result, and reading ``CURRENT.json``
+        would report the caller's own RUNNING window as an interruption.
+        """
         now = self.clock.now().astimezone(timezone.utc)
         current = self.store.load_current()
+        self_started = bool(current and current.execution_id == execution_id)
         tasks = self.store.tasks.load()
         repo_state = self.repo.capture()
         checkpoint = latest_checkpoint(self.config)
@@ -159,16 +167,27 @@ class RecoveryService:
                 notes.append("repository HEAD differs from the checkpoint end SHA")
         if repo_state.dirty:
             notes.append("working tree has uncommitted changes; preserve them")
-        if checkpoint_id and current and checkpoint_id != current.execution_id:
+        if (
+            checkpoint_id
+            and current
+            and checkpoint_id != current.execution_id
+            and not self_started
+        ):
             needs_reconciliation = True
             notes.append(
                 "latest checkpoint belongs to a different execution than CURRENT.json"
             )
 
+        previous_status = current.status if current else None
+        interrupted = bool(current and current.status == "RUNNING")
+        if self_started:
+            previous_status = (recovery or {}).get("previous_status")
+            interrupted = bool((recovery or {}).get("interrupted"))
+
         return RecoveryBrief(
             execution_id=execution_id,
-            previous_status=current.status if current else None,
-            interrupted=bool(current and current.status == "RUNNING"),
+            previous_status=previous_status,
+            interrupted=interrupted,
             checkpoint_path=str(checkpoint) if checkpoint else None,
             checkpoint_execution_id=checkpoint_id,
             current_task_id=current.current_task_id if current else None,

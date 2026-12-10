@@ -123,7 +123,7 @@ def cmd_begin(args) -> int:
     result = uow.begin(slot=args.slot, objective=args.objective or "")
     payload = result.to_dict()
     if result.status == "RUN":
-        brief = uow.recovery.brief(result.execution_id)
+        brief = uow.recovery.brief(result.execution_id, recovery=result.recovery)
         payload["recovery_brief"] = brief.to_dict()
         payload["recovery_brief_markdown"] = brief.render_markdown()
         payload["remaining_seconds"] = uow.remaining_seconds()

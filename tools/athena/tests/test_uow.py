@@ -116,6 +116,21 @@ class UnitOfWorkTests(unittest.TestCase):
         uow.finish()
         self.assertEqual(self.store.tasks.get("T1").status, st.PARTIALLY_COMPLETE)
 
+    def test_recovery_brief_after_clean_finish_does_not_claim_interruption(self):
+        uow = make_uow(self.config, self.clock)
+        first = uow.begin(slot="2026-01-01T00:00Z", objective="first")
+        self.assertEqual(first.status, "RUN")
+        uow.finish(reason="idle", evidence="ev1")
+
+        second = make_uow(self.config, self.clock)
+        begun = second.begin(slot="2026-01-01T00:30Z", objective="second")
+        self.assertEqual(begun.status, "RUN")
+        self.assertFalse(begun.recovery["interrupted"])
+        brief = second.recovery.brief(begun.execution_id, recovery=begun.recovery)
+        self.assertFalse(brief.interrupted)
+        self.assertEqual(brief.previous_status, "FINISHED")
+        self.assertNotIn("- Interrupted: True", brief.render_markdown())
+
     def test_duplicate_invocation_is_deferred_not_competing(self):
         seed_tasks(self.store, make_task("T1", status=st.READY))
         first = make_uow(self.config, self.clock)

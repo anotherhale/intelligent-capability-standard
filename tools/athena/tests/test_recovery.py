@@ -68,6 +68,20 @@ class RecoveryTests(unittest.TestCase):
             any("different execution" in note for note in brief.notes)
         )
 
+    def test_brief_after_begin_does_not_report_self_as_interrupted(self):
+        self.store.save_current(current_state(self.clock, status="FINISHED"))
+        brief = self.service.brief(
+            "E2", recovery={"interrupted": False, "previous_status": "FINISHED"}
+        )
+        self.assertFalse(brief.interrupted)
+        self.assertEqual(brief.previous_status, "FINISHED")
+
+    def test_brief_without_recovery_on_self_never_claims_interruption(self):
+        self.store.save_current(current_state(self.clock, status="RUNNING"))
+        brief = self.service.brief("EXEC-1")
+        self.assertFalse(brief.interrupted)
+        self.assertIsNone(brief.previous_status)
+
     def test_prepare_recovery_preserves_partial_work(self):
         seed_tasks(self.store, make_task("T1", status=st.IN_PROGRESS))
         self.store.save_current(current_state(self.clock, current_task_id="T1"))

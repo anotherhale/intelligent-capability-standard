@@ -150,7 +150,12 @@ class DecisionRecord:
     @classmethod
     def from_dict(cls, data: dict) -> "DecisionRecord":
         known = {f for f in cls.__dataclass_fields__}  # type: ignore[attr-defined]
-        return cls(**{k: v for k, v in data.items() if k in known})
+        record = cls(**{k: v for k, v in data.items() if k in known})
+        # Authority is never read from persisted state: a tampered ledger must not
+        # be able to claim that a decision conferred integration or merge authority.
+        record.confers_integration_authority = False
+        record.merge_authority_granted = False
+        return record
 
     @property
     def stops_work(self) -> bool:

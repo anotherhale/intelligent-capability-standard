@@ -36,7 +36,12 @@ class RunController:
         self.watchdog = watchdog or Watchdog(self.clock, config.harness_budget_seconds)
 
     def dispatch_probe(self, parent_deadline: str) -> list[dict]:
-        """Validate a dispatch contract for every required skill, without persisting."""
+        """Probe dispatch-contract readiness for every required skill.
+
+        Each contract must validate against the roster and the parent deadline.
+        This proves readiness to dispatch, not invocation of the skill, and it
+        persists nothing.
+        """
         roster = set(self.config.required_skills)
         results: list[dict] = []
         for skill in self.config.required_skills:

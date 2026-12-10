@@ -42,7 +42,12 @@ def commit_exists(sha):
 
 
 def check_record(text, sha_is_commit=commit_exists):
-    """Return the problems with one record's SHA headers (empty when valid)."""
+    """Return the problems with one record's SHA headers (empty when valid).
+
+    Both headers must name commits that exist in this repository and they must
+    name different commits: a record that reuses one SHA for both cannot state
+    what was reviewed separately from where its evidence was produced.
+    """
     problems = []
     artifacts = ARTIFACT_RE.findall(text)
     evidence = EVIDENCE_RE.findall(text)
@@ -55,9 +60,17 @@ def check_record(text, sha_is_commit=commit_exists):
         problems.append(
             f"expected exactly one 'Evidence base commit' header, found {len(evidence)}"
         )
+    if len(artifacts) == 1 and not sha_is_commit(artifacts[0]):
+        problems.append(
+            f"artifact SHA {artifacts[0]} is not a commit in this repository"
+        )
     if len(evidence) == 1 and not sha_is_commit(evidence[0]):
         problems.append(
             f"evidence base commit {evidence[0]} is not a commit in this repository"
+        )
+    if len(artifacts) == 1 and len(evidence) == 1 and artifacts[0] == evidence[0]:
+        problems.append(
+            "artifact SHA and evidence base commit must name distinct commits"
         )
     return problems
 
@@ -101,8 +114,28 @@ class AthenaEvidenceHeaderTests(unittest.TestCase):
             "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
             "Evidence base commit: " + "b" * 40 + "\n"
         )
-        problems = check_record(text, lambda _: False)
+        problems = check_record(text, lambda sha: sha == "a" * 40)
         self.assertTrue(any("not a commit" in p for p in problems), problems)
+
+    def test_check_rejects_unknown_artifact_sha(self):
+        text = (
+            "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
+            "Evidence base commit: " + "b" * 40 + "\n"
+        )
+        problems = check_record(text, lambda sha: sha == "b" * 40)
+        self.assertTrue(
+            any("artifact SHA" in p and "not a commit" in p for p in problems),
+            problems,
+        )
+
+    def test_check_rejects_identical_artifact_and_evidence(self):
+        sha = "a" * 40
+        text = (
+            "Artifact SHA (remediated/reviewed): " + sha + "\n"
+            "Evidence base commit: " + sha + "\n"
+        )
+        problems = check_record(text, lambda _: True)
+        self.assertTrue(any("distinct" in p for p in problems), problems)
 
     def test_check_rejects_duplicate_artifact_headers(self):
         line = "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
