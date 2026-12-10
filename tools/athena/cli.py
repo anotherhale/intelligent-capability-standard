@@ -23,6 +23,7 @@ from .observability import Observability
 from .reconcile import Reconciler
 from .recovery import RecoveryService
 from .repo import RepoInspector
+from .resources import ResourceMonitor
 from .run import RunController
 from .scheduler import parse_cron, validate_schedule
 from .skills import SkillRegistry
@@ -400,6 +401,9 @@ def cmd_observe(args) -> int:
     # earlier run cannot keep a healthy UoW reported BLOCKED.
     scope = args.execution_id or (current.execution_id if current is not None else None)
     payload = observability.signals(execution_id=scope, current=current)
+    # Resource signals are live probes, not event-derived telemetry, so they are
+    # added to the CLI view rather than to the derived signal file.
+    payload["resources"] = ResourceMonitor(config).check().to_dict()
     if args.events:
         payload["events"] = observability.events(scope)
     _print(payload)

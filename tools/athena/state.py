@@ -17,6 +17,17 @@ from .store import advisory_lock, append_jsonl, atomic_write_json, read_json, re
 
 _FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 
+
+def validate_artifact_sha(artifact_sha: str) -> str:
+    """Return the SHA when it is a full 40-character lowercase hex commit id."""
+    if not _FULL_SHA.match(artifact_sha or ""):
+        raise StateError(
+            "artifact_sha must be a full 40-character lowercase hex commit SHA, "
+            f"got {artifact_sha!r}"
+        )
+    return artifact_sha
+
+
 # -- task status -----------------------------------------------------------
 DISCOVERED = "DISCOVERED"
 READY = "READY"
@@ -942,11 +953,8 @@ class DelegationLedger:
         """
         if result_status not in RESULT_STATUSES:
             raise StateError(f"unknown delegation result status: {result_status}")
-        if artifact_sha is not None and not _FULL_SHA.match(artifact_sha):
-            raise StateError(
-                "artifact_sha must be a full 40-character lowercase hex commit SHA, "
-                f"got {artifact_sha!r}"
-            )
+        if artifact_sha is not None:
+            validate_artifact_sha(artifact_sha)
         items = self.load()
         candidates = [
             d

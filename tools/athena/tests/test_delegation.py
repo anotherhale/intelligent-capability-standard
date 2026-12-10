@@ -95,11 +95,11 @@ class DelegationContractTests(unittest.TestCase):
             st.RESULT_SUCCEEDED,
             evidence=["pytest: 12 passed"],
             deliverable_refs=["commit:abc123"],
-            artifact_sha="abc123",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
         )
         task = self.store.tasks.get("T1")
         self.assertEqual(task.status, st.AWAITING_REVIEW)
-        self.assertEqual(task.artifact_sha, "abc123")
+        self.assertEqual(task.artifact_sha, "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
         self.assertIn("pytest: 12 passed", task.evidence)
 
     def test_assurance_delegation_on_awaiting_review_task_keeps_author_and_status(self):
@@ -196,6 +196,29 @@ class DelegationContractTests(unittest.TestCase):
         self.assertEqual(
             recorded.evidence, ["THEMIS: no blocking findings"]
         )
+
+    def test_result_forwards_artifact_sha_to_the_ledger(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        sha = "a" * 40
+        recorded = self.service.record_result(
+            "T1", "E1", st.RESULT_SUCCEEDED, evidence=["done"], artifact_sha=sha
+        )
+        self.assertEqual(recorded.artifact_sha, sha)
+        self.assertEqual(self.store.delegations.load()[0].artifact_sha, sha)
+
+    def test_result_rejects_malformed_artifact_sha(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        self.service.delegate(
+            contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER
+        )
+        with self.assertRaises(st.StateError):
+            self.service.record_result(
+                "T1", "E1", st.RESULT_SUCCEEDED, evidence=["done"], artifact_sha="abc123"
+            )
+        self.assertIsNone(self.store.delegations.load()[0].artifact_sha)
 
     def test_failed_worker_is_preserved_as_blocked(self):
         self.service.delegate(contract("T1", self.parent_deadline()), "E1", self.parent_deadline(), ROSTER)

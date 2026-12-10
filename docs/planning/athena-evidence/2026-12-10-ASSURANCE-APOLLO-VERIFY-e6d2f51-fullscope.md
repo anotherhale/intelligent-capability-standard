@@ -11,6 +11,13 @@
 > This verification is assurance evidence only. It confers **no** integration, merge, release,
 > or certification authority. APOLLO has no integration authority and did not modify tracked files.
 
+> **Errata (2026-12-10, ATH-AC-79):** this record originally reported `14/14 checks` for
+> `python3 -m athena experiment` in three places (command row 10, AC1, AC9). The experiment
+> emits exactly **13** checks and all 13 pass, so the `14/14` count was wrong. The three
+> counts are corrected below to `13/13`. The verdicts are unchanged: the experiment passes,
+> and the companion THEMIS record for the same SHA already reported 13/13. The original error
+> is recorded here rather than silently rewritten.
+
 ---
 
 ## Commands executed (from `/tmp/pr81-apollo`, `PYTHONPATH=tools`)
@@ -26,7 +33,7 @@
 | 7 | `python3 -m athena run --objective "apollo verification probe" --budget 60` | `status: IDLE`; `dispatch_probe` 9/9 `dispatchable:true`; `signals.health: OK`, budget/remaining, stagnation, severe_events present; `adjudication.merge_authority_granted:false`. Exit 1 = IDLE (see note). |
 | 8 | `python3 -m athena run --objective ... --budget 0` | Rejected: `ConfigError: watchdog budget must be a positive number of seconds; got 0` (exit 2) |
 | 9 | `python3 -m athena run --objective ... --budget 999999` (clamp probe) | `signals.budget.budget_seconds: 1800` (clamped to harness budget) |
-| 10 | `python3 -m athena experiment` | `passed: true`; 14/14 checks passed (see AC9) |
+| 10 | `python3 -m athena experiment` | `passed: true`; 13/13 checks passed (see AC9) |
 | 11 | `python3 -m athena reconcile --pr 81` | Reports authoritative=working tree + durable state; `OD-10 is open`; GitHub read-back `available:false` (see constraint) |
 | 12 | `python3 -m athena observe` | health OK, progress{events,finished}, budget.remaining, stagnation, severe_events |
 | 13 | `zeus request` (delegated, w/ options) → `zeus decide ... --disposition DECIDE --evidence ...` | `status: DECIDED`, `disposition: DECIDE`, `merge_authority_granted:false` |
@@ -45,7 +52,7 @@ behavior, not a failure. A no-work run reports **IDLE, not COMPLETE** — no fal
 
 ### AC1 — Reproducible implementation evidence (not code presence) — **PASS**
 - 247 unit tests execute and pass (`Ran 247 tests ... OK`).
-- The interruption/recovery experiment runs end-to-end and passes 14/14 checks.
+- The interruption/recovery experiment runs end-to-end and passes 13/13 checks.
 - Live CLI probes reproduce the claimed behaviors (dispatch, budget, authority, ZEUS, observe, reconcile).
 - Test inventory inspected; no `@unittest.skip`/`expectedFailure` markers found in `tools/athena/tests`.
 
@@ -92,7 +99,7 @@ behavior, not a failure. A no-work run reports **IDLE, not COMPLETE** — no fal
 - Tests: `test_observability` (health, severe-event BLOCKED, stagnation detection, budget-from-watchdog, ledger lifecycle) and `test_run` mid-run resource-block coverage.
 
 ### AC9 — Durable state survives controlled interruption + recovery — **PASS**
-- `athena experiment` → `passed: true`, 14/14 checks including: crashed lease left HELD, previous UoW marked INTERRUPTED, partial task preserved (not restarted) as PARTIALLY_COMPLETE, orphaned delegation expired not lost, completed task not re-selected, recovery checkpoint written.
+- `athena experiment` → `passed: true`, 13/13 checks including: crashed lease left HELD, previous UoW marked INTERRUPTED, partial task preserved (not restarted) as PARTIALLY_COMPLETE, orphaned delegation expired not lost, completed task not re-selected, recovery checkpoint written.
 - Files persisted on disk and inspectable: `state/CURRENT.json`, `state/TASK-LEDGER.json`, `state/DELEGATION-LEDGER.json`, `state/EXECUTION-HISTORY.jsonl`, `checkpoints/<date>/UOW-*.md`, `reports/<date>/UOW-*.md`.
 - `git ls-files .athena` is **empty** → durable state is not committed.
 

@@ -95,6 +95,19 @@ class UnitOfWorkTests(unittest.TestCase):
         self.assertEqual(self.config.lock_path.exists(), True)
         self.assertEqual(self.store.lock_state()["status"], "RELEASED")
 
+    def test_finish_persists_every_evidence_item_in_execution_history(self):
+        seed_tasks(self.store, make_task("T1", status=st.READY))
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
+        uow.finish(evidence=["pytest: 251 passed", "experiment: 13/13 passed"])
+        finished = [
+            row for row in self.store.history() if row["event"] == "UOW_FINISHED"
+        ][-1]
+        self.assertEqual(
+            finished["evidence"],
+            ["pytest: 251 passed", "experiment: 13/13 passed"],
+        )
+
     def test_incomplete_task_is_preserved_not_completed(self):
         seed_tasks(self.store, make_task("T1", status=st.READY))
         uow = make_uow(self.config, self.clock)
@@ -251,13 +264,13 @@ class UnitOfWorkTests(unittest.TestCase):
                 assigned_skill="hephaestus-engineering",
             ),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         delegation = uow.delegate(contract(self.clock))
         self.assertEqual(delegation.result_status, st.RESULT_PENDING)
         uow.record_delegation_result(
-            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 40 passed"], artifact_sha="sha-1"
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 40 passed"], artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
         )
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
 
@@ -265,8 +278,8 @@ class UnitOfWorkTests(unittest.TestCase):
         seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
         uow.record_review(
             "T1",
-            artifact_sha="sha-1",
-            reviewed_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: no blocking findings"],
@@ -275,19 +288,19 @@ class UnitOfWorkTests(unittest.TestCase):
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
 
         with self.assertRaises(StateError):
-            uow.complete_task("T1", artifact_sha="sha-1", evidence=["ok"])
+            uow.complete_task("T1", artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d", evidence=["ok"])
 
         uow.record_verification(
             "T1",
-            artifact_sha="sha-1",
-            verified_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            verified_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             verifier_skill=VERIFY,
             verdict="PASS",
             evidence=["APOLLO: 40 tests pass"],
             completed_criteria=["tests pass"],
             verifier_execution_id="ver-1",
         )
-        task = uow.complete_task("T1", artifact_sha="sha-1", evidence=["verified"])
+        task = uow.complete_task("T1", artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d", evidence=["verified"])
         self.assertEqual(task.status, st.COMPLETE)
         finished = uow.finish(themis="PASS sha-1", apollo="PASS sha-1")
         self.assertIsNone(finished["next_task"])
@@ -302,19 +315,19 @@ class UnitOfWorkTests(unittest.TestCase):
                 assigned_skill="hephaestus-engineering",
             ),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
         uow.record_delegation_result(
-            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 1 passed"], artifact_sha="sha-1"
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 1 passed"], artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
         )
         seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
         seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
         uow.record_review(
             "T1",
-            artifact_sha="sha-1",
-            reviewed_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: no blocking findings"],
@@ -322,8 +335,8 @@ class UnitOfWorkTests(unittest.TestCase):
         )
         uow.record_verification(
             "T1",
-            artifact_sha="sha-1",
-            verified_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            verified_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             verifier_skill=VERIFY,
             verdict="PASS",
             evidence=["APOLLO: 1 test passes"],
@@ -341,15 +354,15 @@ class UnitOfWorkTests(unittest.TestCase):
             self.store,
             make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
-        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
 
         review_kwargs = dict(
-            artifact_sha="sha-1",
-            reviewed_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: pass"],
@@ -390,17 +403,17 @@ class UnitOfWorkTests(unittest.TestCase):
             self.store,
             make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
-        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
         self._seed_delegation(uow.execution_id, "T2", REVIEW, "rev-2")
         with self.assertRaises(StateError):
             uow.record_review(
                 "T1",
-                artifact_sha="sha-1",
-                reviewed_sha="sha-1",
+                artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+                reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
                 reviewer_skill=REVIEW,
                 verdict="PASS",
                 evidence=["THEMIS: pass"],
@@ -413,17 +426,17 @@ class UnitOfWorkTests(unittest.TestCase):
             self.store,
             make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
-        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
         self._seed_delegation("other-execution", "T1", REVIEW, "rev-3")
         with self.assertRaises(StateError):
             uow.record_review(
                 "T1",
-                artifact_sha="sha-1",
-                reviewed_sha="sha-1",
+                artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+                reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
                 reviewer_skill=REVIEW,
                 verdict="PASS",
                 evidence=["THEMIS: pass"],
@@ -436,19 +449,19 @@ class UnitOfWorkTests(unittest.TestCase):
             self.store,
             make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
-        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
         self._seed_delegation(
             uow.execution_id, "T1", REVIEW, "rev-4", evidence=["THEMIS: returned finding F1"]
         )
         with self.assertRaises(StateError):
             uow.record_review(
                 "T1",
-                artifact_sha="sha-1",
-                reviewed_sha="sha-1",
+                artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+                reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
                 reviewer_skill=REVIEW,
                 verdict="PASS",
                 evidence=["THEMIS: pass"],
@@ -456,8 +469,8 @@ class UnitOfWorkTests(unittest.TestCase):
             )
         uow.record_review(
             "T1",
-            artifact_sha="sha-1",
-            reviewed_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: returned finding F1"],
@@ -531,12 +544,12 @@ class UnitOfWorkTests(unittest.TestCase):
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
-        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
         with self.assertRaises(Exception):
             uow.record_review(
                 "T1",
                 artifact_sha="sha-2",
-                reviewed_sha="sha-1",
+                reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
                 reviewer_skill=REVIEW,
                 verdict="PASS",
                 evidence=["reviewed the old artifact"],
@@ -552,17 +565,17 @@ class UnitOfWorkTests(unittest.TestCase):
                 acceptance_criteria=["a", "b"],
             ),
         )
-        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="sha-1"))
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"))
         uow.begin()
         uow.adopt_task("T1")
         uow.delegate(contract(self.clock))
-        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="sha-1")
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d")
         seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
         seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
         uow.record_review(
             "T1",
-            artifact_sha="sha-1",
-            reviewed_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            reviewed_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             reviewer_skill=REVIEW,
             verdict="PASS",
             evidence=["THEMIS: pass"],
@@ -570,8 +583,8 @@ class UnitOfWorkTests(unittest.TestCase):
         )
         uow.record_verification(
             "T1",
-            artifact_sha="sha-1",
-            verified_sha="sha-1",
+            artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            verified_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             verifier_skill=VERIFY,
             verdict="PASS",
             evidence=["verified a only"],
@@ -579,7 +592,7 @@ class UnitOfWorkTests(unittest.TestCase):
             verifier_execution_id="ver-1",
         )
         with self.assertRaises(StateError):
-            uow.complete_task("T1", artifact_sha="sha-1", evidence=["partial"])
+            uow.complete_task("T1", artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d", evidence=["partial"])
         uow.finish()
 
     def test_verification_requires_prior_review(self):
@@ -593,8 +606,8 @@ class UnitOfWorkTests(unittest.TestCase):
         with self.assertRaises(StateError):
             uow.record_verification(
                 "T1",
-                artifact_sha="sha-1",
-                verified_sha="sha-1",
+                artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+                verified_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
                 verifier_skill=VERIFY,
                 verdict="PASS",
                 evidence=["no review recorded"],
@@ -608,7 +621,7 @@ class UnitOfWorkTests(unittest.TestCase):
                 "T1",
                 status=st.AWAITING_VERIFICATION,
                 assigned_skill=VERIFY,
-                artifact_sha="sha-1",
+                artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
             ),
         )
         uow = make_uow(self.config, self.clock)
@@ -616,8 +629,8 @@ class UnitOfWorkTests(unittest.TestCase):
         with self.assertRaises(StateError):
             uow.record_verification(
                 "T1",
-                artifact_sha="sha-1",
-                verified_sha="sha-1",
+                artifact_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+                verified_sha="1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
                 verifier_skill=VERIFY,
                 verdict="PASS",
                 evidence=["self verification"],

@@ -1,6 +1,6 @@
 # ATHENA Persistent Orchestration
 
-Status: implementation complete at code/test level (251 tests). Independent THEMIS review (APPROVE) and APOLLO verification (PASS) were recorded from distinct delegated children at `8b564f8`; the ATH-AC-48 fix was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee` (evidence: `docs/planning/athena-evidence/2026-12-09T1116Z-THEMIS-REVIEW-fea32ee.md` and `docs/planning/athena-evidence/2026-12-09T1116Z-APOLLO-VERIFY-fea32ee.md`), and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00` (durable ledger). Each review and verification is bound to the exact artifact SHA; a changed SHA invalidates it. Independence is a ledger-level guarantee: a distinct delegated child identity plus overlapping evidence. It is not a process-level attestation, and every review and verification record carries `independence_basis`, `attestation: ledger-only` and `process_independence_verified: false` (ZEUS-20261209T2131Z-db3023). No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority (owner decision brief: `docs/planning/athena-evidence/2026-12-09T2050Z-OWNER-DECISION-BRIEF-OD10.md`). Orchestration scheduling may run; it never merges or releases.
+Status: implementation complete at code/test level (256 tests), with an **open assurance gate**: the most recent independent review and verification (`7534197`) returned THEMIS **REJECT** and APOLLO **NOT_VERIFIED**. Remediation ATH-AC-77/78/79 is applied and awaits a fresh review and verification at the new head; no approval is claimed here. Independent THEMIS review (APPROVE) and APOLLO verification (PASS) were recorded from distinct delegated children at `8b564f8`; the ATH-AC-48 fix was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee` (evidence: `docs/planning/athena-evidence/2026-12-09T1116Z-THEMIS-REVIEW-fea32ee.md` and `docs/planning/athena-evidence/2026-12-09T1116Z-APOLLO-VERIFY-fea32ee.md`), and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00` (durable ledger). Each review and verification is bound to the exact artifact SHA; a changed SHA invalidates it. Independence is a ledger-level guarantee: a distinct delegated child identity plus overlapping evidence. It is not a process-level attestation, and every review and verification record carries `independence_basis`, `attestation: ledger-only` and `process_independence_verified: false` (ZEUS-20261209T2131Z-db3023). No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority (owner decision brief: `docs/planning/athena-evidence/2026-12-09T2050Z-OWNER-DECISION-BRIEF-OD10.md`). Orchestration scheduling may run; it never merges or releases.
 
 This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
 
@@ -12,6 +12,23 @@ A full-scope review and verification against directive criteria AC1–AC9 was pe
 - APOLLO verdict **PASS** — 247 tests, 13/13 experiment checks, documented environmental gaps.
 
 Evidence: `docs/planning/athena-evidence/2026-12-10T0138Z-THEMIS-REVIEW-e6d2f51.md` and `docs/planning/athena-evidence/2026-12-10T0138Z-APOLLO-VERIFY-e6d2f51.md`. Both are committed here to close B1; N2 is corrected in the status line above; N1 is an accepted, documented limitation (ZEUS-20261209T2131Z-db3023). Because the verdict was REQUEST_CHANGES, the engine returned the task to `IN_PROGRESS` and refused to record verification, which is the intended gate ordering. These records do not satisfy AC6 for this revision: a fresh independent review and verification must be bound to the SHA that contains them, and no such verdict is claimed here. No integration authority follows from any of this.
+
+## Latest assurance at `7534197` — REJECT / NOT_VERIFIED, remediation applied
+
+At `7534197061e26aaf1eff54fdbadfa944aaec342c` the independent review and verification converged on a single HIGH finding:
+
+- THEMIS verdict **REJECT** — `delegation-result --sha` accepted the value at the CLI and persisted it only on the task row, never on the delegation row, and accepted non-40-hex input. Two MEDIUM findings: `UOW_FINISHED` history omitted evidence, and a second unannotated `14/14` experiment count contradicted the 13-check experiment.
+- APOLLO verdict **NOT_VERIFIED** — the ATH-AC-72 acceptance criterion was unmet, so AC1 could not be verified.
+
+Evidence: `docs/planning/athena-evidence/2026-12-10T0420Z-THEMIS-REVIEW-7534197.md` and `docs/planning/athena-evidence/2026-12-10T0420Z-APOLLO-VERIFY-7534197.md`.
+
+Remediation, tracked as ATH-AC-77/78/79:
+
+- **ATH-AC-77** — `DelegationService.record_result` now forwards `artifact_sha` to the delegation ledger and validates it there, so attribution survives the CLI → service → ledger path and malformed SHAs are rejected before any write (`validate_artifact_sha` is the single validator).
+- **ATH-AC-78** — the `UOW_FINISHED` history record carries the rendered evidence list alongside the checkpoint and report.
+- **ATH-AC-79** — the `14/14` counts in the `e6d2f51` APOLLO record are corrected to `13/13` with an errata block that preserves the original claim.
+
+ATHENA evidence for this remediation is `docs/planning/athena-evidence/2026-12-10T0445Z-ATHENA-REMEDIATION-ATH-AC-77-78-79.md`. It records only what ATHENA ran; it is not a review and not a verification. The gate stays open until an independent review and an independent verification are bound to the head that contains the remediation.
 
 ## Purpose
 

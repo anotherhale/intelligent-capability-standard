@@ -314,6 +314,47 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertTrue(events)
         self.assertEqual(events[-1].get("execution_id"), execution_id)
 
+    def test_delegation_result_forwards_artifact_sha_to_the_ledger(self):
+        self.assertEqual(self.run_cli("begin", "--objective", "sha forwarding")[0], 0)
+        self.run_cli("task", "add", "--task-id", "T1", "--description", "t", "--ready")
+        self.assertEqual(self.delegate(self.deadline())[0], 0)
+        sha = "b" * 40
+        code, payload = self.run_cli(
+            "delegation-result",
+            "--task-id",
+            "T1",
+            "--result",
+            "SUCCEEDED",
+            "--evidence",
+            "pytest: 12 passed",
+            "--sha",
+            sha,
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["delegation"]["artifact_sha"], sha)
+        ledger = json.loads((self.state / "state" / "DELEGATION-LEDGER.json").read_text())
+        self.assertEqual(ledger["delegations"][0]["artifact_sha"], sha)
+
+    def test_delegation_result_rejects_malformed_artifact_sha(self):
+        self.assertEqual(self.run_cli("begin", "--objective", "sha rejection")[0], 0)
+        self.run_cli("task", "add", "--task-id", "T1", "--description", "t", "--ready")
+        self.assertEqual(self.delegate(self.deadline())[0], 0)
+        code, payload = self.run_cli(
+            "delegation-result",
+            "--task-id",
+            "T1",
+            "--result",
+            "SUCCEEDED",
+            "--evidence",
+            "pytest: 12 passed",
+            "--sha",
+            "abc123",
+        )
+        self.assertEqual(code, 2)
+        self.assertEqual(payload["error"], "StateError")
+        ledger = json.loads((self.state / "state" / "DELEGATION-LEDGER.json").read_text())
+        self.assertIsNone(ledger["delegations"][0]["artifact_sha"])
+
     def test_delegation_result_can_target_the_owning_execution(self):
         _, first = self.run_cli("begin", "--objective", "first")
         owner = first["execution_id"]
@@ -360,6 +401,10 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertEqual(payload["execution_id"], execution_id)
         self.assertEqual(payload["health"], "OK")
         self.assertNotIn("UOW_BLOCKED", payload["severe_events"])
+        resources = payload["resources"]
+        self.assertIn("free_disk_mb", resources)
+        self.assertIn("blockers", resources)
+        self.assertEqual(resources["active_children"], 0)
 
 
     def test_zeus_request_decide_list_round_trip(self):

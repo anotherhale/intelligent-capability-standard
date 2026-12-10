@@ -181,6 +181,8 @@ class DelegationService:
         notes: str | None = None,
         artifact_sha: str | None = None,
     ) -> st.Delegation:
+        if artifact_sha is not None:
+            st.validate_artifact_sha(artifact_sha)
         if result_status == st.RESULT_SUCCEEDED and not evidence:
             rows = [
                 d
@@ -213,6 +215,7 @@ class DelegationService:
             evidence=evidence,
             child_execution_id=child_execution_id,
             notes=notes,
+            artifact_sha=artifact_sha,
         )
         task = self.store.tasks.get(task_id)
         if task.status in st.TERMINAL_STATUSES:

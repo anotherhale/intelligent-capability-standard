@@ -46,12 +46,18 @@ PHASE_EVALUATION = "EVALUATION"
 PHASE_CHECKPOINT = "CHECKPOINT"
 
 
+def _evidence_items(evidence: Iterable[str] | str | None) -> list[str]:
+    if evidence is None:
+        return []
+    items = [evidence] if isinstance(evidence, str) else [str(item) for item in evidence]
+    return [
+        item.strip() for item in items if item and item.strip() and item.strip() != "-"
+    ]
+
+
 def _render_evidence(evidence: Iterable[str] | str | None) -> str:
     """Render evidence items for the checkpoint and report without dropping any."""
-    if evidence is None:
-        return "-"
-    items = [evidence] if isinstance(evidence, str) else [str(item) for item in evidence]
-    items = [item.strip() for item in items if item and item.strip() and item.strip() != "-"]
+    items = _evidence_items(evidence)
     if not items:
         return "-"
     if len(items) == 1:
@@ -950,7 +956,8 @@ class UnitOfWork:
             }
 
         now = self.clock.now().astimezone(timezone.utc)
-        evidence = _render_evidence(evidence)
+        evidence_items = _evidence_items(evidence)
+        evidence = _render_evidence(evidence_items)
         repo_state = self.repo.capture()
         current.phase = PHASE_CHECKPOINT
         current.status = FINISHED
@@ -1062,6 +1069,7 @@ class UnitOfWork:
                 "task_status": current.task_status,
                 "checkpoint": str(checkpoint),
                 "report": str(report_path),
+                "evidence": evidence_items,
                 "next_task": next_task.task_id if next_task else None,
             }
         )
