@@ -1087,10 +1087,10 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "Stale duplicate: ATH-AC-69 was cancelled and superseded by ATH-AC-70, whose delegations at the same child execution ids SUCCEEDED and were incorporated. Cancelled during 2026-12-10T0233Z reconciliation; no result was ever produced under ATH-AC-69.",
       "objective": "Independent themis-independent-pr-review assurance of PR #81 at 6bd2b4f covering AC1-AC9 and the ATH-AC-68 remediation",
       "parent_execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
-      "result_status": "PENDING",
+      "result_status": "CANCELLED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-69"
     },
@@ -1101,10 +1101,10 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": null,
+      "notes": "Stale duplicate: ATH-AC-69 was cancelled and superseded by ATH-AC-70, whose delegations at the same child execution ids SUCCEEDED and were incorporated. Cancelled during 2026-12-10T0233Z reconciliation; no result was ever produced under ATH-AC-69.",
       "objective": "Independent apollo-verification assurance of PR #81 at 6bd2b4f covering AC1-AC9 and the ATH-AC-68 remediation",
       "parent_execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
-      "result_status": "PENDING",
+      "result_status": "CANCELLED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-69"
     },
@@ -1146,5 +1146,5 @@
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T02:12:33.105243+00:00"
+  "updated_at": "2026-12-10T02:34:34.724151+00:00"
 }

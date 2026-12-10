@@ -3696,7 +3696,115 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "acceptance_criteria": [
+        "athena status blocking list excludes probe records (no task_id) and superseded stopping dispositions"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T02:35:27.200993+00:00",
+      "dependencies": [],
+      "description": "adjudication summary reports superseded and probe decisions as permanently blocking",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Add supersession tracking to AdjudicationLedger.stopping_task_ids/summary and a regression test; request ZEUS disposition before changing summary semantics",
+      "objective_alignment": "AC3/AC4: ZEUS decisions bounded, traceable, and not misleading",
+      "origin": "2026-12-10T0233Z reconciliation of athena status at 6bd2b4f",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-71",
+      "updated_at": "2026-12-10T02:35:27.201661+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "delegation-result --sha records the SHA or is rejected with a clear validation error, covered by a test"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T02:35:27.243568+00:00",
+      "dependencies": [],
+      "description": "delegation-result --sha raises TypeError because state.record_result does not accept artifact_sha",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Thread artifact_sha through DelegationLedger.record_result or remove the CLI flag; add a regression test",
+      "objective_alignment": "AC1/AC4: recorded evidence bound to artifact SHAs",
+      "origin": "2026-12-10T0233Z static inspection of tools/athena/cli.py:330",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-72",
+      "updated_at": "2026-12-10T02:35:27.244233+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "One documented convention for where assurance reports live relative to the reviewed SHA, with citations that resolve"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "athena-coordination",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T02:36:08.243042+00:00",
+      "dependencies": [],
+      "description": "PR #81 evidence citations point to docs/planning/athena-evidence files that exist only on athena/state",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Request ZEUS adjudication on the evidence-location convention (zeus-adjudication is an adjudication authority, not a task-assignable skill); do not change the PR head while its PASS is bound to 6bd2b4f",
+      "objective_alignment": "Completion criterion 10: validation evidence recorded against exact artifact SHAs",
+      "origin": "2026-12-10T0233Z provenance check of PR #81 body and ZEUS-20261210T0213Z-923d1b",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-73",
+      "updated_at": "2026-12-10T02:36:08.243696+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "finish records every --evidence value in checkpoint, report and EXECUTION-HISTORY; a regression test asserts three supplied values are all persisted"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T02:38:41.205862+00:00",
+      "dependencies": [],
+      "description": "athena finish accepts --evidence without action=append, so only the last --evidence value reaches the checkpoint and report",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Fix cli.py:572 to action=append and thread the list through the checkpoint writer; add a regression test",
+      "objective_alignment": "Completion criterion 10 and 11: evidence provenance must survive checkpointing",
+      "origin": "2026-12-10T0238Z UoW ATHENA-ICS-20261210T0233Z-b7bb13",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-74",
+      "updated_at": "2026-12-10T02:38:41.206528+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T02:13:42.914568+00:00"
+  "updated_at": "2026-12-10T02:38:41.206559+00:00"
 }
