@@ -4134,26 +4134,31 @@
         "Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 2,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "Transition into AWAITING_VERIFICATION or COMPLETE is refused without a passing review bound to artifact_sha",
+        "Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW"
+      ],
       "created_at": "2026-12-10T05:21:59.391508+00:00",
       "dependencies": [],
       "description": "Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md"
+      ],
       "last_execution_id": null,
-      "next_action": "Implement the invariant guard in tools/athena/state.py, add the regression test, then dispatch THEMIS review",
+      "next_action": "independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c by a distinct child execution",
       "objective_alignment": "PR #81 acceptance criteria: independent review and verification bound to exact SHA",
       "origin": "UoW ATHENA-ICS-20261210T0514Z-6fd630 observation: ATH-AC-83 held verdict APPROVE_WITH_NOTES yet its status was AWAITING_REVIEW with next_action 'address review findings'",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-85",
-      "updated_at": "2026-12-10T05:21:59.392760+00:00",
+      "updated_at": "2026-12-10T10:06:56.835316+00:00",
       "verifications": []
     },
     {
@@ -4816,7 +4821,40 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "acceptance_criteria": [
+        "git ls-files .athena is empty at the branch head",
+        "full suite passes including test_no_athena_state_file_is_tracked"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [
+        "git ls-files .athena is empty at the branch head",
+        "full suite passes including test_no_athena_state_file_is_tracked"
+      ],
+      "created_at": "2026-12-10T10:07:03.736865+00:00",
+      "dependencies": [],
+      "description": "PR #81 tracked 276 .athena/ runtime-state files although .gitignore ignores .athena/ and test_no_athena_state_file_is_tracked requires none; remove tracked state from the branch and keep durable state on athena/state",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md"
+      ],
+      "last_execution_id": null,
+      "next_action": "independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c",
+      "objective_alignment": "PR #81 hygiene; durable state belongs on athena/state branch",
+      "origin": "UoW ATHENA-ICS-20261210T1005Z-325f0f: full suite failed at d49e003 with test_no_athena_state_file_is_tracked (276 tracked entries)",
+      "priority": 3,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-97",
+      "updated_at": "2026-12-10T10:07:03.821381+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T09:51:37.004511+00:00"
+  "updated_at": "2026-12-10T10:07:03.821531+00:00"
 }

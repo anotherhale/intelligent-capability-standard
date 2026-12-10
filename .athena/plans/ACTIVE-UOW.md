@@ -7,40 +7,37 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0950Z-439555` |
+| Execution ID | `ATHENA-ICS-20261210T1005Z-325f0f` |
 | Status | FINISHED |
-| Start | 2026-12-10T09:50:56.969803+00:00 |
-| Deadline | 2026-12-10T10:15:56.969803+00:00 |
-| Objective | ATH-AC-96 quarantine assurance cycle 9 and PR #81 close-out |
+| Start | 2026-12-10T10:05:23.948748+00:00 |
+| Deadline | 2026-12-10T10:30:23.948748+00:00 |
+| Objective | ATH-AC-85 state-machine review gate; PR #81 close-out |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `33332e33a4daf12734e1aeb8fbba83eb39a949d0` |
-| End SHA | `704e777b379001335f5a40acf6a88774ca2b2f71` |
-| Finish reason | ATH-AC-96 verified and complete; ATH-AC-85 identified as next bounded task |
+| Start SHA | `d49e003e930fef0831e71ada9629ebe415a31c9c` |
+| End SHA | `4e09c2fc7d9a8688477757568854a08b9c26c5c1` |
+| Finish reason | ATH-AC-85 gate implemented, tests green, evidence recorded; ATH-AC-97 runtime-state tracking fixed; both AWAITING_REVIEW |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/49ea171a-3915-4aaf-b688-adb4af78805a/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/fe327c8a-0071-4a0b-a34c-e62e2422121a/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `704e777b379001335f5a40acf6a88774ca2b2f71`
+- HEAD: `4e09c2fc7d9a8688477757568854a08b9c26c5c1`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-96 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-96 | apollo-verification | SUCCEEDED | True |
+None.
 
 ## Evidence recorded
 
 
-- 33332e3: 292 tests OK (full athena suite, PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools)
-- dd740ae + new tests: 7 failing tests (5 errors, 2 failures) in QuarantinedStatusTests, negative control for ATH-AC-96
-- 33332e3 live probe: athena status exit 0, athena task list exit 0 with a NEEDS_ADJUDICATION row; pre-fix parse raises StateError
-- docs/planning/athena-evidence/2026-12-10T1105Z-THEMIS-REVIEW-33332e3.md (APPROVE_WITH_NOTES, artifact 33332e3)
-- docs/planning/athena-evidence/2026-12-10T1106Z-APOLLO-VERIFY-33332e3.md (VERIFIED, artifact 33332e3)
+- PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools at b0dd4d8: Ran 296 tests, OK
+- athena authority-check: ok=true
+- athena observe at UoW start: health UNKNOWN, 0 blockers, 0 severe events, no stagnation
+- git ls-files .athena at b0dd4d8: 0 entries (was 276)
+- origin/feat/athena-persistent-orchestration = 4e09c2fc7d9a8688477757568854a08b9c26c5c1
 
 ## Unfinished work
 
@@ -104,14 +101,15 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-43` [BLOCKED] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
-- `ATH-AC-85` [READY] P3 — Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.
-  - remaining: Transition into AWAITING_VERIFICATION or COMPLETE is refused without a passing review bound to artifact_sha, Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW
-  - next: Implement the invariant guard in tools/athena/state.py, add the regression test, then dispatch THEMIS review
+- `ATH-AC-85` [AWAITING_REVIEW] P3 — Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.
+  - next: independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c by a distinct child execution
+- `ATH-AC-97` [AWAITING_REVIEW] P3 — PR #81 tracked 276 .athena/ runtime-state files although .gitignore ignores .athena/ and test_no_athena_state_file_is_tracked requires none; remove tracked state from the branch and keep durable state on athena/state
+  - next: independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 7681, 'workspace_mb': 3, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7457, 'workspace_mb': 3, 'memory_percent': 78, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
