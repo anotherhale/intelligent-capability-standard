@@ -601,18 +601,19 @@
       "dependencies": [],
       "description": "PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.",
       "evidence": [
-        "18dc7b2 adds APPROVE to PASS_VERDICTS; test_state pins it; suite 302 OK"
+        "18dc7b2 adds APPROVE to PASS_VERDICTS; test_state pins it; suite 302 OK",
+        "307 tests OK"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1206Z-2d7f10",
-      "next_action": "Independent THEMIS review at cd6573fa925838cc54cdee23ec74681b52732338",
+      "last_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
+      "next_action": "No THEMIS report produced; child backend unreachable; cd6573f superseded by 15f1c6bb",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M1",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-103",
-      "updated_at": "2026-12-10T12:06:46.541815+00:00",
+      "updated_at": "2026-12-10T12:49:38.173879+00:00",
       "verifications": []
     },
     {
@@ -630,18 +631,19 @@
       "dependencies": [],
       "description": "Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.",
       "evidence": [
-        "18dc7b2 fails closed on unresolvable HEAD; test_uow covers is_git=False and head_sha=None; suite 302 OK"
+        "18dc7b2 fails closed on unresolvable HEAD; test_uow covers is_git=False and head_sha=None; suite 302 OK",
+        "307 tests OK at 15f1c6bb"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1206Z-2d7f10",
-      "next_action": "Independent THEMIS review at cd6573fa925838cc54cdee23ec74681b52732338",
+      "last_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
+      "next_action": "No APOLLO report produced; child backend unreachable; cd6573f superseded by 15f1c6bb",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M2",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-104",
-      "updated_at": "2026-12-10T12:06:46.581653+00:00",
+      "updated_at": "2026-12-10T12:49:41.219838+00:00",
       "verifications": []
     },
     {
@@ -5120,5 +5122,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T12:06:46.581830+00:00"
+  "updated_at": "2026-12-10T12:49:41.219875+00:00"
 }

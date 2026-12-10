@@ -1884,10 +1884,10 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": "THEMIS child spawned (read-only, independent); report expected at /tmp/assurance-cd6573f/THEMIS-REPORT.md by 12:55Z",
+      "notes": "No THEMIS report produced; child backend unreachable; cd6573f superseded by 15f1c6bb",
       "objective": "Independent adversarial review of PR #81 at cd6573fa925838cc54cdee23ec74681b52732338 covering ATH-AC-103, ATH-AC-104, ATH-AC-85, ATH-AC-101",
       "parent_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-103"
     },
@@ -1899,14 +1899,14 @@
       "deliverable_refs": [],
       "evidence": [],
       "incorporated": false,
-      "notes": "APOLLO child spawned (read-only, independent); report expected at /tmp/assurance-cd6573f/APOLLO-REPORT.md by 12:55Z",
+      "notes": "No APOLLO report produced; child backend unreachable; cd6573f superseded by 15f1c6bb",
       "objective": "Independent verification of PR #81 at cd6573fa925838cc54cdee23ec74681b52732338 covering ATH-AC-103, ATH-AC-104, ATH-AC-85, ATH-AC-101 and AC1-AC9",
       "parent_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
-      "result_status": "PENDING",
+      "result_status": "TIMED_OUT",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-104"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T12:35:55.714157+00:00"
+  "updated_at": "2026-12-10T12:49:41.216807+00:00"
 }

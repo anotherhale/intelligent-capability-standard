@@ -7,39 +7,36 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1233Z-8eb33e` |
+| Execution ID | `ATHENA-ICS-20261210T1244Z-0ee4a4` |
 | Status | FINISHED |
-| Start | 2026-12-10T12:33:29.071953+00:00 |
-| Deadline | 2026-12-10T12:58:29.071953+00:00 |
-| Objective | Assurance cycle at cd6573f: independent THEMIS review and APOLLO verification of ATH-AC-103/104/101/85; record evidence; push to PR #81 |
+| Start | 2026-12-10T12:44:27.626250+00:00 |
+| Deadline | 2026-12-10T13:09:27.626250+00:00 |
+| Objective | Remediate THEMIS F1 (stale APPROVE bypasses later REQUEST_CHANGES), F3 (stale test count), F4 (role-specific verdict vocabularies); record assurance evidence at cd6573f; push; dispatch re-review |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `cd6573fa925838cc54cdee23ec74681b52732338` |
-| End SHA | `cd6573fa925838cc54cdee23ec74681b52732338` |
-| Finish reason | Budget reached at minute 22 of 25; assurance children (THEMIS, APOLLO) spawned and running independently at reviewed SHA cd6573f |
+| End SHA | `8c4d6a9f75e8e4c8a07129d034d668fdf314d4d8` |
+| Finish reason | ATH-AC-103/104 fail-closed verdict gate remediated; evidence recorded |
 
 ## Repository
 
 - Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/9030f18f-40f1-4db0-b52e-b3e6cb084671/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `cd6573fa925838cc54cdee23ec74681b52732338`
+- HEAD: `8c4d6a9f75e8e4c8a07129d034d668fdf314d4d8`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-103 | themis-independent-pr-review | PENDING | False |
-| ATH-AC-104 | apollo-verification | PENDING | False |
+None.
 
 ## Evidence recorded
 
 
-- Suite green at cd6573f: 302 tests OK (python3 -m unittest discover -s tools/athena/tests -t tools); earlier failure was ATHENA's own staged .athena artifact, untracked again via git rm --cached
-- GitHub reconcile: PR #81 OPEN, draft, MERGEABLE, head cd6573f, reviewDecision empty
-- Owner-decision reconcile: OD-10 Option B (D-023) bounds Class A/B delegation; PR #81 remains Class C/mixed; unattended integration disabled
-- THEMIS delegation ATH-AC-103 recorded with child agent-canvas:1ba8a1b1; APOLLO delegation ATH-AC-104 recorded with child agent-canvas:f448871e
+- code 15f1c6bb: newest-at-SHA gate, role-split verdict vocabularies, dirty-tree provenance
+- 307 tests OK via PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools
+- evidence doc docs/planning/athena-evidence/2026-12-10T1245Z-ATHENA-REMEDIATION-ATH-AC-103-104-FAIL-CLOSED.md
+- pushed 8c4d6a9 to PR #81 (draft, open)
 
 ## Unfinished work
 
@@ -48,10 +45,10 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: APOLLO verification
 - `ATH-AC-103` [AWAITING_REVIEW] P1 — PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.
   - remaining: review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged
-  - next: Independent THEMIS review at cd6573fa925838cc54cdee23ec74681b52732338
+  - next: Fresh THEMIS/APOLLO at 15f1c6bb
 - `ATH-AC-104` [AWAITING_REVIEW] P1 — Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.
   - remaining: review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False
-  - next: Independent THEMIS review at cd6573fa925838cc54cdee23ec74681b52732338
+  - next: Fresh independent THEMIS review and APOLLO verification at 15f1c6bb
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -132,7 +129,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 6318, 'workspace_mb': 4, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6091, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
