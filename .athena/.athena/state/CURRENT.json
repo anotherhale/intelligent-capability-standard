@@ -1,0 +1,19 @@
+{
+  "active_delegations": [],
+  "blockers": [],
+  "branch": "feat/athena-persistent-orchestration",
+  "current_task_id": null,
+  "end_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+  "execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/75255527-412e-4f13-a95f-d5ee081e29a4/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0514Z-6fd630.md",
+  "next_recommended_action": "ATH-AC-84: add Artifact SHA header to the remediation evidence report, commit, push, dispatch a fresh THEMIS review at the new head",
+  "objective": "Collect independent THEMIS review and APOLLO verification of PR #81 at cc15781, record ATH-AC-80 evidence, checkpoint durable state",
+  "phase": "CHECKPOINT",
+  "repository": "anotherhale/intelligent-capability-standard",
+  "start_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+  "status": "FINISHED",
+  "task_status": null,
+  "uow_deadline": "2026-12-10T05:39:27.794567+00:00",
+  "uow_start": "2026-12-10T05:14:27.794567+00:00",
+  "updated_at": "2026-12-10T05:18:46.583077+00:00"
+}

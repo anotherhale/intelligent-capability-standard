@@ -1322,8 +1322,46 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-83"
+    },
+    {
+      "artifact_sha": null,
+      "child_execution_id": "d8b77492-9d36-408c-be61-77c2d2058b92",
+      "deadline": "2026-12-10T05:58:00Z",
+      "delegated_at": "2026-12-10T05:38:43.373075+00:00",
+      "deliverable_refs": [
+        "/tmp/athena-assurance-4f3cfe9/THEMIS-REVIEW-4f3cfe9.md"
+      ],
+      "evidence": [
+        "verdict APPROVE_WITH_NOTES at 4f3cfe9; 1 LOW finding: evidence header names parent artifact, not evidence base"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial THEMIS review of PR #81 artifact at exact SHA 4f3cfe9",
+      "parent_execution_id": "ATHENA-ICS-20261210T0538Z-39e16d",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-83"
+    },
+    {
+      "artifact_sha": null,
+      "child_execution_id": "d430ed3e-b597-4ca0-9eb6-edcd914797f7",
+      "deadline": "2026-12-10T05:58:00Z",
+      "delegated_at": "2026-12-10T05:48:19.794580+00:00",
+      "deliverable_refs": [
+        "/tmp/athena-assurance-4f3cfe9/APOLLO-VERIFY-4f3cfe9.md"
+      ],
+      "evidence": [
+        "VERIFIED at 4f3cfe9; AC1-AC9 PASS; gaps: header presence not correctness, ledger-level independence"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent APOLLO verification of AC1-AC9 at exact SHA 4f3cfe9",
+      "parent_execution_id": "ATHENA-ICS-20261210T0538Z-39e16d",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-83"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T05:17:26.878543+00:00"
+  "updated_at": "2026-12-10T05:48:23.110310+00:00"
 }
