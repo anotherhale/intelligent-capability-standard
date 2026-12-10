@@ -7,38 +7,41 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1604Z-58eba6` |
+| Execution ID | `ATHENA-ICS-20261210T1647Z-c0fbb8` |
 | Status | FINISHED |
-| Start | 2026-12-10T16:04:41.211073+00:00 |
-| Deadline | 2026-12-10T16:29:41.211073+00:00 |
-| Objective | Close the PR #81 assurance gate at live head 6da1d9a: run independent THEMIS review and APOLLO verification bound to the exact SHA, reconcile GitHub and owner decisions, and checkpoint durable state. |
+| Start | 2026-12-10T16:47:43.235181+00:00 |
+| Deadline | 2026-12-10T17:12:43.235181+00:00 |
+| Objective | Adjudicate THEMIS F1, commit the assurance-role separation and bounded-push remediation to fa7d76f, and checkpoint durable state |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `6da1d9aa871cedf4a5b641166378d8148cfdcdda` |
-| End SHA | `6da1d9aa871cedf4a5b641166378d8148cfdcdda` |
-| Finish reason | Assurance gate at 6da1d9aa871cedf4a5b641166378d8148cfdcdda executed; gate remains OPEN (THEMIS REJECT, APOLLO VERIFIED_WITH_GAPS) |
+| Start SHA | `fa7d76f7a6f57d164ea2740cee3b201545988ef8` |
+| End SHA | `fa7d76f` |
+| Finish reason | F1 adjudicated and remediation committed; assurance gate still open |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/e68600fb-4171-4cc9-928a-0e99638e6f28/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/29b8264c-ace7-4239-a708-54dd1367eac4/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `6da1d9aa871cedf4a5b641166378d8148cfdcdda`
-- Working tree dirty: True
+- HEAD: `fa7d76f7a6f57d164ea2740cee3b201545988ef8`
+- Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-133 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-134 | apollo-verification | SUCCEEDED | False |
+None.
 
 ## Evidence recorded
 
 
-- docs/planning/athena-evidence/2026-12-10T1616Z-THEMIS-REVIEW-6da1d9a.md: THEMIS REJECT at 6da1d9aa871cedf4a5b641166378d8148cfdcdda
-- docs/planning/athena-evidence/2026-12-10T1607Z-APOLLO-VERIFY-6da1d9a.md: APOLLO VERIFIED_WITH_GAPS at 6da1d9aa871cedf4a5b641166378d8148cfdcdda
-- .athena/reports/UOW-2026-12-10T1624Z-ATH-AC-124.md: UoW report incl. live engine refusal evidence
+- 357 tests pass: python3 -m unittest discover -s tools/athena/tests -t tools (OK)
+- targeted: test_uow.UnitOfWorkTests.test_one_child_cannot_serve_both_assurance_roles OK
+- targeted: test_state.TaskTransitionTests.test_completion_refuses_one_child_for_both_assurance_roles OK
+- targeted: test_adjudication.AdjudicationTests.test_push_authorization_to_protected_ref_is_rejected OK
+- targeted: test_adjudication.AdjudicationTests.test_delegated_request_cannot_scope_reserved_actions OK
+- targeted: test_adjudication.AdjudicationTests.test_push_authorization_must_name_its_branch OK
+- ZEUS-20261210T1616Z-5d7ee8 closed REVISE (options recorded as one delimited string)
+- ZEUS-20261210T1645Z-acc2e8 DECIDED option B (distinct child ids + skill binding per gate)
+- pushed fa7d76f to feat/athena-persistent-orchestration (PR #81); no merge attempted
 
 ## Unfinished work
 
@@ -85,6 +88,10 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-134` [AWAITING_REVIEW] P1 — Independent APOLLO verification of PR #81 acceptance criteria AC1-AC11 at live head 6da1d9a, bound to the exact 40-char SHA.
   - remaining: APOLLO per-criterion verdict recorded against 6da1d9aa871cedf4a5b641166378d8148cfdcdda
   - next: Transcribe APOLLO verdict into evidence record
+- `ATH-AC-135` [DISCOVERED] P1 — Obtain fresh independent THEMIS review and APOLLO verification bound to fa7d76f
+  - remaining: Independent review and verification of the F1/F2/F3 remediation at the exact new head; AC3 GitHub success path (APOLLO gap) must be exercised.
+- `ATH-AC-136` [DISCOVERED] P1 — Demonstrate the assurance-role separation gate with a live negative probe
+  - remaining: Show one child id cannot serve both gates and that an assurance-skill delegation cannot satisfy the implementer gate, at the exact head.
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -195,7 +202,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 5306, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5070, 'workspace_mb': 4, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
