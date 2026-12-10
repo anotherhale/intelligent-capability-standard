@@ -1,0 +1,77 @@
+# ATHENA verification evidence
+UoW: ATHENA-ICS-20261209T1403Z-64cddf
+Generated: 2026-12-09T14:05Z
+Repository: anotherhale/intelligent-capability-standard
+Branch: feat/athena-persistent-orchestration
+HEAD: e0aff53818945c4fcd21cb977e9662bd2224b645
+Working tree: clean (only untracked .athena/)
+These are ATHENA-run checks. They are NOT independent review or verification.
+
+1. Nine-skill dispatch
+   command: python3 -m athena skills
+   exit=0  ok=true  discovered=9  problems=[]
+   required=9 (athena-coordination, themis-independent-pr-review, hephaestus-engineering,
+   apollo-verification, metis-planning, hermes-integration, argus-observability,
+   mnemosyne-memory, prometheus-research)
+
+2. Controlled interruption / recovery experiment
+   command: python3 -m athena experiment
+   exit=0  passed=true  checks=13  failed=[]
+
+3. Single bounded run entrypoint, no eligible work (budget 40)
+   command: python3 -m athena --state-dir /tmp/ath-run1 run --budget 40
+   exit=1  status=IDLE  task_selected=null  elapsed=1.904s
+   dispatch_probe: 9/9 dispatchable=true, problems=[]
+
+4. Watchdog budget (budget 8)
+   command: python3 -m athena --state-dir /tmp/ath-run2 run --budget 8
+   exit=1  status=IDLE  elapsed=1.872s
+   With no eligible work the run returns IDLE and never reports COMPLETE.
+   The watchdog-expiry path is covered by passing regression tests:
+     athena.tests.test_run.RunTests.test_budget_overrun_never_reports_complete ... ok
+     athena.tests.test_run.RunTests.test_deadline_skipped_dispatch_never_reports_complete ... ok
+     athena.tests.test_run.RunTests.test_run_emits_deadline_signal_when_the_watchdog_expires ... ok
+     athena.tests.test_run.RunTests.test_run_with_no_eligible_work_reports_idle_not_complete ... ok
+
+5. Invalid budget rejected with a structured ConfigError
+   command: python3 -m athena --state-dir /tmp/ath-run3 run --budget 0
+   exit=2  {"error":"ConfigError","detail":"watchdog budget must be a positive number of seconds; got 0"}  stderr empty
+   command: python3 -m athena --state-dir /tmp/ath-run4 run --budget -5
+   exit=2  {"error":"ConfigError","detail":"watchdog budget must be a positive number of seconds; got -5"}
+
+6. Authority boundaries
+   command: python3 -m athena authority-check --merge
+   exit=2  {"ok":false,"violation":"merge authority is not delegated: OD-10 is OPEN / NOT ADOPTED"}
+   command: python3 -m athena authority-check --paths .github/workflows docs/specifications schemas
+   exit=2  {"ok":false,"violation":"protected governance paths require owner authorization: ['.github/workflows','docs/specifications','schemas']"}
+
+7. GitHub / owner-decision reconciliation
+   command: python3 -m athena reconcile --pr 81
+   exit=0  github.available=true  github.errors=[]
+   focus_pr: #81 OPEN draft MERGEABLE head=e0aff53
+   owner_decisions: OD-10 status=OPEN resolved=false
+   authoritative: "working tree and durable state; GitHub read-back corroborates"
+   notes: ["OD-10 is open: no standing merge authority"]
+
+8. ARGUS observability
+   command: python3 -m athena observe
+   exit=0  health=OK  severe_events=[]  stagnant=false  budget.remaining_seconds=1466.8
+
+9. Resource guards
+   command: ResourceMonitor(AthenaConfig(repo_root,state_root)).check('.', active_children=0)
+   free_disk_mb=9358  workspace_mb=1  memory_percent=81  blockers=[]  warnings=[]  safe=true
+
+10. Durable state not tracked on the feature branch
+   command: git ls-files .athena | wc -l
+   0
+
+11. Full test suite
+   command: PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools
+   Ran 208 tests in 1.504s  OK  exit=0
+
+Independent verdicts bound to e0aff53 (EXISTING; NOT re-run this UoW):
+   THEMIS review: APPROVE - child b530c403-8c85-432f-a47d-cd54074f8cb2, skill themis-independent-pr-review
+     evidence .athena/reports/20261209T1309Z-THEMIS-REVIEW-e0aff53.md
+   APOLLO verification: PASS - child 309baf43-4a49-46df-9764-0f95a67b4334, skill apollo-verification
+     evidence .athena/reports/20261209T1309Z-APOLLO-VERIFY-e0aff53.md
+   HEAD is unchanged this UoW, so those verdicts remain valid.

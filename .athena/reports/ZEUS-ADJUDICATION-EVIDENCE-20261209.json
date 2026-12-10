@@ -1,0 +1,191 @@
+{
+ "execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
+ "commands": [
+  {
+   "cmd": "zeus request",
+   "exit": 0
+  },
+  {
+   "cmd": "zeus decide",
+   "exit": 0
+  },
+  {
+   "cmd": "zeus list",
+   "exit": 0
+  },
+  {
+   "cmd": "zeus request (owner-reserved, isolated state)",
+   "exit": 0
+  },
+  {
+   "cmd": "zeus escalate (owner-reserved, isolated state)",
+   "exit": 0
+  },
+  {
+   "cmd": "authority-check --zeus-action merge",
+   "exit": 2,
+   "payload": {
+    "ok": false,
+    "violation": "a ZEUS adjudication cannot authorize or waive: ['merge']; technical adjudication is not integration authority"
+   }
+  },
+  {
+   "cmd": "authority-check --zeus-action revise-proposal",
+   "exit": 0,
+   "payload": {
+    "note": "no prohibited authorization requested",
+    "ok": true,
+    "zeus_actions": [
+     "revise-proposal"
+    ]
+   }
+  }
+ ],
+ "request": {
+  "decision": {
+   "adjudicator_execution_id": null,
+   "artifact_sha": null,
+   "authority_class": "delegated",
+   "classification": "architecture",
+   "conditions": [],
+   "confers_integration_authority": false,
+   "created_at": "2026-12-09T18:41:10.505888+00:00",
+   "decision_id": "ZEUS-20261209T1841Z-ba9e4b",
+   "disposition": null,
+   "dissent": [],
+   "evidence": [
+    "docs/planning/ATHENA-ORCHESTRATION.md",
+    "tools/athena/run.py"
+   ],
+   "follow_up": [],
+   "governing_sources": [],
+   "merge_authority_granted": false,
+   "next_action": "ZEUS adjudication required",
+   "options": [
+    "report ADJUDICATION_BLOCKED",
+    "report AWAITING_REVIEW"
+   ],
+   "owner_brief_path": null,
+   "owner_escalation": null,
+   "pr_number": null,
+   "question": "Should the ATHENA run entrypoint report a pending adjudication as ADJUDICATION_BLOCKED rather than AWAITING_REVIEW?",
+   "rationale": "",
+   "repository": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/ddb36015-5405-437a-9fb7-93eb0477106c/intelligent-capability-standard",
+   "requester_execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
+   "scope": [
+    "tools/athena"
+   ],
+   "selected_option": null,
+   "specialists": [],
+   "status": "PENDING",
+   "task_id": null,
+   "updated_at": "2026-12-09T18:41:10.505888+00:00"
+  },
+  "ok": true
+ },
+ "decision": {
+  "decision": {
+   "adjudicator_execution_id": "ZEUS-ADJ-20261209",
+   "artifact_sha": null,
+   "authority_class": "delegated",
+   "classification": "architecture",
+   "conditions": [
+    "the status stays distinct and never confers integration authority"
+   ],
+   "confers_integration_authority": false,
+   "created_at": "2026-12-09T18:41:10.505888+00:00",
+   "decision_id": "ZEUS-20261209T1841Z-ba9e4b",
+   "disposition": "DECIDE",
+   "dissent": [],
+   "evidence": [
+    "tools/athena/run.py"
+   ],
+   "follow_up": [],
+   "governing_sources": [],
+   "merge_authority_granted": false,
+   "next_action": "ATHENA dispatches the next bounded action",
+   "options": [
+    "report ADJUDICATION_BLOCKED",
+    "report AWAITING_REVIEW"
+   ],
+   "owner_brief_path": null,
+   "owner_escalation": null,
+   "pr_number": null,
+   "question": "Should the ATHENA run entrypoint report a pending adjudication as ADJUDICATION_BLOCKED rather than AWAITING_REVIEW?",
+   "rationale": "A pending or blocking ZEUS decision is a distinct lifecycle gate from awaiting independent review. Conflating the two would hide an unresolved technical decision from operators and from ARGUS signals.",
+   "repository": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/ddb36015-5405-437a-9fb7-93eb0477106c/intelligent-capability-standard",
+   "requester_execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
+   "scope": [
+    "tools/athena"
+   ],
+   "selected_option": "report ADJUDICATION_BLOCKED",
+   "specialists": [],
+   "status": "DECIDED",
+   "task_id": null,
+   "updated_at": "2026-12-09T18:41:10.542662+00:00"
+  },
+  "ok": true
+ },
+ "ledger": {
+  "ok": true,
+  "summary": {
+   "blocking": [],
+   "confers_integration_authority": false,
+   "decided": 3,
+   "merge_authority_granted": false,
+   "owner_decisions_required": 0,
+   "pending": 0,
+   "total": 3
+  }
+ },
+ "owner_escalation": {
+  "decision": {
+   "adjudicator_execution_id": "ZEUS-ADJ-20261209",
+   "artifact_sha": null,
+   "authority_class": "owner",
+   "classification": "reserved",
+   "conditions": [],
+   "confers_integration_authority": false,
+   "created_at": "2026-12-09T18:41:10.620489+00:00",
+   "decision_id": "ZEUS-20261209T1841Z-2835cc",
+   "disposition": "OWNER_DECISION_REQUIRED",
+   "dissent": [],
+   "evidence": [
+    "docs/planning/OWNER-DECISIONS.md"
+   ],
+   "follow_up": [],
+   "governing_sources": [],
+   "merge_authority_granted": false,
+   "next_action": "owner decision required; do not proceed with the reserved action",
+   "options": [
+    "merge now",
+    "await owner authorization"
+   ],
+   "owner_brief_path": "/private/var/folders/ch/kzs1rg6s7z57jj0hx4x38yc00000gn/T/zeus-escalation-95aom8lm/decisions/briefs/ZEUS-20261209T1841Z-2835cc.md",
+   "owner_escalation": {
+    "authority_reason": "OD-10 is OPEN - NOT ADOPTED; no standing merge authority exists",
+    "authorization_reference": "",
+    "options": [
+     "merge now",
+     "await owner authorization"
+    ],
+    "question": "May ATHENA merge PR #81 on completion?",
+    "recommendation": "await owner authorization",
+    "required": true
+   },
+   "pr_number": null,
+   "question": "May ATHENA merge PR #81 on completion?",
+   "rationale": "Merge authority is reserved by OD-10 and is not delegated to ZEUS.",
+   "repository": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/ddb36015-5405-437a-9fb7-93eb0477106c/intelligent-capability-standard",
+   "requester_execution_id": "ATHENA-ICS-20261209T1840Z-78fa84",
+   "scope": [],
+   "selected_option": "await owner authorization",
+   "specialists": [],
+   "status": "DECIDED",
+   "task_id": null,
+   "updated_at": "2026-12-09T18:41:10.659295+00:00"
+  },
+  "ok": true
+ },
+ "escalation_state_dir": "/var/folders/ch/kzs1rg6s7z57jj0hx4x38yc00000gn/T/zeus-escalation-95aom8lm"
+}

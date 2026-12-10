@@ -1,5 +1,0 @@
-{"at": "2026-12-10T17:04:18.315541+00:00", "budget_seconds": 5, "event": "RUN_STARTED", "objective": "assurance probe 2"}
-{"at": "2026-12-10T17:04:20.219857+00:00", "dirty": false, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261210T1704Z-8973f1", "github_available": true, "open_owner_decisions": ["OD-01", "OD-04", "OD-10"]}
-{"at": "2026-12-10T17:04:20.227597+00:00", "blocking": [], "event": "ADJUDICATION_STATE", "execution_id": "ATHENA-ICS-20261210T1704Z-8973f1", "owner_decisions_required": 0, "pending": 0}
-{"at": "2026-12-10T17:04:20.228286+00:00", "dispatchable": 9, "event": "DISPATCH_PROBE", "execution_id": "ATHENA-ICS-20261210T1704Z-8973f1", "total": 9}
-{"at": "2026-12-10T17:04:20.290897+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T1704Z-8973f1", "kind": "checkpoint", "next_task": null, "reason": "bounded run complete"}
