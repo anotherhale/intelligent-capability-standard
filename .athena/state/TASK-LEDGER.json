@@ -651,26 +651,29 @@
         "explicit identity check rejects reviewer child == implementer child; test asserts the invariant; docstring states it"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "f028c5f0c0edfc9768b338f27792dffda84d2f73",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 2,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T11:44:38.360852+00:00",
       "dependencies": [],
       "description": "The 'worker cannot approve own work' guarantee is identity-blind: independence is enforced on skill names + ledger traceability, not on reviewer child id != implementer child id. It currently fails closed only because record_result selects candidates[0]. Assert the identity-level invariant explicitly (reviewer/verifier child id != author child id for the task) and document it.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "HEPHAESTUS: add identity assertion + test",
+      "evidence": [
+        "commit 1c92234; full suite 312 tests OK; test_reviewer_and_verifier_cannot_be_the_artifact_implementer asserts reviewer/verifier child id differs from implementer child id (uow._assert_reviewer_is_not_implementer)",
+        "rebased onto 9a62716; full suite 312 tests OK at f028c5f0c0edfc9768b338f27792dffda84d2f73; awaiting independent THEMIS review then APOLLO"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1307Z-3375ab",
+      "next_action": "independent THEMIS review of f028c5f (implementer cannot self-review), then APOLLO verification",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M3",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-105",
-      "updated_at": "2026-12-10T11:44:38.361675+00:00",
+      "updated_at": "2026-12-10T13:07:13.994956+00:00",
       "verifications": []
     },
     {
@@ -678,26 +681,29 @@
         "prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "f028c5f0c0edfc9768b338f27792dffda84d2f73",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 2,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T11:44:38.399817+00:00",
       "dependencies": [],
       "description": "Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "HEPHAESTUS: harden scope screening + requester requirement; add tests",
+      "evidence": [
+        "commit 1c92234; full suite 312 tests OK; test_prohibited_action_in_question_is_rejected, test_prohibited_action_in_options_or_follow_ups_is_rejected, test_task_bound_request_requires_a_requester",
+        "rebased onto 9a62716; full suite 312 tests OK at f028c5f0c0edfc9768b338f27792dffda84d2f73; awaiting independent THEMIS review then APOLLO"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1307Z-3375ab",
+      "next_action": "independent THEMIS review of f028c5f (implementer cannot self-review), then APOLLO verification",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; findings L1,L2",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-106",
-      "updated_at": "2026-12-10T11:44:38.400693+00:00",
+      "updated_at": "2026-12-10T13:07:14.037259+00:00",
       "verifications": []
     },
     {
@@ -5122,5 +5128,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T12:49:41.219875+00:00"
+  "updated_at": "2026-12-10T13:07:14.037450+00:00"
 }
