@@ -7,39 +7,40 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0402Z-f61f39` |
+| Execution ID | `ATHENA-ICS-20261210T0443Z-0d887e` |
 | Status | FINISHED |
-| Start | 2026-12-10T04:02:35.412985+00:00 |
-| Deadline | 2026-12-10T04:27:35.412985+00:00 |
-| Objective | Obtain genuine independent THEMIS review and APOLLO verification of PR #81 head 7534197 via delegated child executions, then record verdicts and checkpoint |
+| Start | 2026-12-10T04:43:59.565173+00:00 |
+| Deadline | 2026-12-10T05:08:59.565173+00:00 |
+| Objective | Remediate 7534197 assurance findings ATH-AC-77/78/79 and record durable state; independent review/verification remains the open gate at 6a37714 |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `7534197061e26aaf1eff54fdbadfa944aaec342c` |
-| End SHA | `7534197061e26aaf1eff54fdbadfa944aaec342c` |
-| Finish reason | Post-checkpoint evidence at 7534197: 251 tests OK; PR #81 MERGEABLE/CLEAN; independent THEMIS REJECT and APOLLO NOT_VERIFIED recorded; remediation ATH-AC-77/78/79 created |
+| Start SHA | `6a377145d56a711f37e5784df992bdf90e368494` |
+| End SHA | `3979984c265132eafe20b6ba2b55ba912e806bf1` |
+| Finish reason | ATH-AC-77/78/79 remediation pushed and evidenced at 3979984; independent assurance gate remains open |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/6de14add-f080-4901-a543-724025cb4b8d/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f1d93613-b286-4be2-8383-1e270f947b98/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `7534197061e26aaf1eff54fdbadfa944aaec342c`
-- Working tree dirty: True
+- HEAD: `3979984c265132eafe20b6ba2b55ba912e806bf1`
+- Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-75 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-76 | apollo-verification | SUCCEEDED | False |
+None.
 
 ## Evidence recorded
 
 
-- 251/251 tests OK at 7534197 (unittest discover tools/athena/tests)
-- PR #81 head 7534197 MERGEABLE CLEAN draft open
-- docs/planning/athena-evidence/2026-12-10T0420Z-THEMIS-REVIEW-7534197.md THEMIS REJECT
-- docs/planning/athena-evidence/2026-12-10T0420Z-APOLLO-VERIFY-7534197.md APOLLO NOT_VERIFIED
+- PR #81 head pushed at 3979984c265132eafe20b6ba2b55ba912e806bf1; gh pr view 81 -> OPEN/draft, no required checks configured
+- python3 -m unittest discover -s tools/athena/tests -t tools at 3979984 -> Ran 256 tests, OK
+- negative control: six remediation tests against 7534197 sources in detached worktree -> FAILED (failures=4, errors=2) of 256
+- docs/planning/athena-evidence/2026-12-10T0445Z-ATHENA-REMEDIATION-ATH-AC-77-78-79.md corrected to six tests / 4F+2E with original wording kept as errata (commit 3979984)
+- athena observe at 3979984 emits resources (budget, execution_id, generated_at, health, progress, resources, severe_events, stagnation)
+- reconcile --pr 81: head 3979984, working tree clean, OD-10 OPEN - NOT ADOPTED
+- PR #81 body updated for head 3979984: remediation table, exact dispatch_probe fields {skill, dispatchable, problems}, resources finding resolved, gate stated open
+- no local agent backend: curl localhost:8001 refused (exit 7); independent review/verification could not be dispatched in this runtime
 
 ## Unfinished work
 
@@ -67,8 +68,12 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-76` [AWAITING_REVIEW] P1 — Independent APOLLO verification of PR #81 acceptance criteria AC1-AC9 at exact SHA 7534197 by a delegated child execution
   - remaining: criterion-by-criterion PASS/FAIL/GAP evidence at exact SHA
   - next: independent child execution; report /tmp/assurance-7534197/APOLLO-VERIFY-7534197.md
-- `ATH-AC-77` [READY] P1 — HIGH: DelegationService.record_result drops artifact_sha, so the CLI delegation-result --sha neither validates 40-hex nor persists the SHA on the delegation row; forward the value, validate at the service/CLI boundary, add end-to-end regression tests
+- `ATH-AC-77` [AWAITING_REVIEW] P1 — HIGH: DelegationService.record_result drops artifact_sha, so the CLI delegation-result --sha neither validates 40-hex nor persists the SHA on the delegation row; forward the value, validate at the service/CLI boundary, add end-to-end regression tests
   - remaining: athena delegation-result --sha <40hex> persists artifact_sha on the delegation row; --sha 6bd2b4f exits non-zero; tests drive the CLI/UoW path
+  - next: independent THEMIS review and APOLLO verification of 6a377145d56a711f37e5784df992bdf90e368494 (ATH-AC-80)
+- `ATH-AC-80` [READY] P1 — Obtain genuine independent THEMIS review and APOLLO verification of PR #81 head 6a37714 (post-remediation of ATH-AC-77/78/79). Both must run as distinct delegated child executions with their own execution ids, bind to the exact 40-char SHA, and record verdicts via athena review/verify.
+  - remaining: THEMIS verdict APPROVE or APPROVE_WITH_FINDINGS and APOLLO verdict PASS recorded at 6a37714 with distinct child execution ids
+  - next: dispatch themis-independent-pr-review and apollo-verification as separate child executions against 6a377145d56a711f37e5784df992bdf90e368494
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -78,10 +83,12 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-72` [AWAITING_REVIEW] P2 — delegation-result --sha raises TypeError because state.record_result does not accept artifact_sha
   - remaining: delegation-result --sha records the SHA or is rejected with a clear validation error, covered by a test
   - next: independent THEMIS review and APOLLO verification at 7534197
-- `ATH-AC-78` [READY] P2 — MEDIUM: finish --evidence values are rendered to checkpoint and report but not persisted to EXECUTION-HISTORY UOW_FINISHED; add them and extend the regression test
+- `ATH-AC-78` [AWAITING_REVIEW] P2 — MEDIUM: finish --evidence values are rendered to checkpoint and report but not persisted to EXECUTION-HISTORY UOW_FINISHED; add them and extend the regression test
   - remaining: every --evidence value appears in EXECUTION-HISTORY.jsonl UOW_FINISHED record
-- `ATH-AC-79` [READY] P2 — MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance
+  - next: independent THEMIS review and APOLLO verification of 6a377145d56a711f37e5784df992bdf90e368494 (ATH-AC-80)
+- `ATH-AC-79` [AWAITING_REVIEW] P2 — MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance
   - remaining: no unannotated experiment count contradicts a reproducible run
+  - next: independent THEMIS review and APOLLO verification of 6a377145d56a711f37e5784df992bdf90e368494 (ATH-AC-80)
 - `ATH-AC-43` [BLOCKED] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
@@ -89,7 +96,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 4726, 'workspace_mb': 3, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5119, 'workspace_mb': 3, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

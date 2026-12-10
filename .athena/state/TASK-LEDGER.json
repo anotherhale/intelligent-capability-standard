@@ -3883,10 +3883,10 @@
         "athena delegation-result --sha <40hex> persists artifact_sha on the delegation row; --sha 6bd2b4f exits non-zero; tests drive the CLI/UoW path"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6a377145d56a711f37e5784df992bdf90e368494",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T04:11:27.626045+00:00",
@@ -3895,17 +3895,19 @@
         "ATH-AC-76"
       ],
       "description": "HIGH: DelegationService.record_result drops artifact_sha, so the CLI delegation-result --sha neither validates 40-hex nor persists the SHA on the delegation row; forward the value, validate at the service/CLI boundary, add end-to-end regression tests",
-      "evidence": [],
+      "evidence": [
+        "commit 6a377145d56a711f37e5784df992bdf90e368494; evidence doc 2026-12-10T0445Z-ATHENA-REMEDIATION-ATH-AC-77-78-79.md; 256 tests OK at 6a377145d56a711f37e5784df992bdf90e368494"
+      ],
       "last_execution_id": null,
-      "next_action": null,
+      "next_action": "independent THEMIS review and APOLLO verification of 6a377145d56a711f37e5784df992bdf90e368494 (ATH-AC-80)",
       "objective_alignment": "AC1",
       "origin": "themis-review",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-77",
-      "updated_at": "2026-12-10T04:11:27.626735+00:00",
+      "updated_at": "2026-12-10T04:44:15.381495+00:00",
       "verifications": []
     },
     {
@@ -3913,10 +3915,10 @@
         "every --evidence value appears in EXECUTION-HISTORY.jsonl UOW_FINISHED record"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6a377145d56a711f37e5784df992bdf90e368494",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T04:11:27.676240+00:00",
@@ -3924,17 +3926,19 @@
         "ATH-AC-75"
       ],
       "description": "MEDIUM: finish --evidence values are rendered to checkpoint and report but not persisted to EXECUTION-HISTORY UOW_FINISHED; add them and extend the regression test",
-      "evidence": [],
+      "evidence": [
+        "commit 6a377145d56a711f37e5784df992bdf90e368494; evidence doc 2026-12-10T0445Z-ATHENA-REMEDIATION-ATH-AC-77-78-79.md; 256 tests OK at 6a377145d56a711f37e5784df992bdf90e368494"
+      ],
       "last_execution_id": null,
-      "next_action": null,
+      "next_action": "independent THEMIS review and APOLLO verification of 6a377145d56a711f37e5784df992bdf90e368494 (ATH-AC-80)",
       "objective_alignment": "AC10",
       "origin": "themis-review",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-78",
-      "updated_at": "2026-12-10T04:11:27.677095+00:00",
+      "updated_at": "2026-12-10T04:44:15.462158+00:00",
       "verifications": []
     },
     {
@@ -3942,10 +3946,10 @@
         "no unannotated experiment count contradicts a reproducible run"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6a377145d56a711f37e5784df992bdf90e368494",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T04:11:27.720830+00:00",
@@ -3953,19 +3957,48 @@
         "ATH-AC-75"
       ],
       "description": "MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance",
-      "evidence": [],
+      "evidence": [
+        "commit 6a377145d56a711f37e5784df992bdf90e368494; evidence doc 2026-12-10T0445Z-ATHENA-REMEDIATION-ATH-AC-77-78-79.md; 256 tests OK at 6a377145d56a711f37e5784df992bdf90e368494"
+      ],
       "last_execution_id": null,
-      "next_action": null,
+      "next_action": "independent THEMIS review and APOLLO verification of 6a377145d56a711f37e5784df992bdf90e368494 (ATH-AC-80)",
       "objective_alignment": "AC10",
       "origin": "themis-review",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-79",
-      "updated_at": "2026-12-10T04:11:27.721582+00:00",
+      "updated_at": "2026-12-10T04:44:15.543540+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict APPROVE or APPROVE_WITH_FINDINGS and APOLLO verdict PASS recorded at 6a37714 with distinct child execution ids"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T04:44:20.365996+00:00",
+      "dependencies": [],
+      "description": "Obtain genuine independent THEMIS review and APOLLO verification of PR #81 head 6a37714 (post-remediation of ATH-AC-77/78/79). Both must run as distinct delegated child executions with their own execution ids, bind to the exact 40-char SHA, and record verdicts via athena review/verify.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "dispatch themis-independent-pr-review and apollo-verification as separate child executions against 6a377145d56a711f37e5784df992bdf90e368494",
+      "objective_alignment": "PR #81 completion criterion 10: validation evidence recorded against exact artifact SHAs",
+      "origin": "7534197 assurance gate (THEMIS REJECT / APOLLO NOT_VERIFIED) remediation",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-80",
+      "updated_at": "2026-12-10T04:44:20.366816+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T04:11:27.721612+00:00"
+  "updated_at": "2026-12-10T04:44:20.366853+00:00"
 }
