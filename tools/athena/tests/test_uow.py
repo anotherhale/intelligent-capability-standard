@@ -614,6 +614,54 @@ class UnitOfWorkTests(unittest.TestCase):
         self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
         uow.finish()
 
+    def test_reviewer_and_verifier_cannot_be_the_artifact_implementer(self):
+        """ATH-AC-105: identity independence, not just skill-name independence."""
+        sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha=sha)
+        # The artifact was produced by delegated child impl-1.
+        seed_succeeded_delegation(
+            self.store, uow.execution_id, "T1", "hephaestus-engineering", "impl-1"
+        )
+        review_kwargs = dict(
+            artifact_sha=sha,
+            reviewed_sha=sha,
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: pass"],
+        )
+        # Reusing the implementer child as reviewer is refused even though a
+        # REVIEW delegation row exists for that child.
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "impl-1")
+        with self.assertRaises(StateError):
+            uow.record_review("T1", reviewer_execution_id="impl-1", **review_kwargs)
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-2")
+        uow.record_review("T1", reviewer_execution_id="rev-2", **review_kwargs)
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+
+        verify_kwargs = dict(
+            artifact_sha=sha,
+            verified_sha=sha,
+            verifier_skill=VERIFY,
+            verdict="VERIFIED",
+            evidence=["APOLLO: pass"],
+            completed_criteria=["tests pass"],
+        )
+        # The same identity invariant holds for verification.
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "impl-1")
+        with self.assertRaises(StateError):
+            uow.record_verification("T1", verifier_execution_id="impl-1", **verify_kwargs)
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-2")
+        uow.record_verification("T1", verifier_execution_id="ver-2", **verify_kwargs)
+        uow.finish()
+
     def _seed_delegation(self, parent, task_id, skill, child, evidence=None):
         self.store.delegations.add(
             st.Delegation(

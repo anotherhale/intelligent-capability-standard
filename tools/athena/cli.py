@@ -764,7 +764,12 @@ def build_parser() -> argparse.ArgumentParser:
     zrequest.add_argument("--task", default=None)
     zrequest.add_argument("--pr", type=int, default=None)
     zrequest.add_argument("--artifact-sha", default=None)
-    zrequest.add_argument("--execution-id", default=None)
+    zrequest.add_argument(
+        "--execution-id",
+        default=None,
+        help="requester execution id; required with --task so requester/"
+        "adjudicator separation can be enforced",
+    )
     zrequest.set_defaults(func=cmd_zeus_request)
 
     zdecide = zeus_sub.add_parser("decide", help="record a ZEUS disposition")

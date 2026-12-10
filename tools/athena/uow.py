@@ -250,6 +250,37 @@ class UnitOfWork:
                     f"{skill} actually returned"
                 )
 
+    def _assert_reviewer_is_not_implementer(
+        self,
+        task_id: str,
+        child_execution_id: str | None,
+        author_skill: str | None,
+    ) -> None:
+        """ATH-AC-105: the reviewing child must not be the artifact author child.
+
+        Independence is enforced on skill names and ledger traceability, but the
+        same child execution could be reused as both implementer and reviewer.
+        This asserts the identity-level invariant directly: the cited child is
+        not a SUCCEEDED delegation that produced this task's artifact. A task
+        whose implementer was the orchestrator (no child id) has no author child
+        to collide with; the recording-execution check already covers that case.
+        """
+        if not author_skill or not child_execution_id:
+            return
+        implementer_children = {
+            d.child_execution_id
+            for d in self.store.delegations.load()
+            if d.task_id == task_id
+            and d.skill == author_skill
+            and d.result_status == st.RESULT_SUCCEEDED
+            and d.child_execution_id
+        }
+        if child_execution_id in implementer_children:
+            raise StateError(
+                f"{child_execution_id!r} produced the artifact for {task_id} as "
+                f"{author_skill}; a reviewer or verifier must be a distinct execution"
+            )
+
     # -- phase / deadline --------------------------------------------------
     def current(self) -> st.CurrentState:
         current = self.store.load_current()
@@ -650,6 +681,7 @@ class UnitOfWork:
         self._require_independent_delegated_execution(
             reviewer_skill, reviewer_execution_id, "reviewer", task_id=task_id, evidence=evidence
         )
+        self._assert_reviewer_is_not_implementer(task_id, reviewer_execution_id, author)
         record = {
             "artifact_sha": artifact_sha,
             "reviewed_sha": reviewed_sha,
@@ -749,6 +781,7 @@ class UnitOfWork:
         self._require_independent_delegated_execution(
             verifier_skill, verifier_execution_id, "verifier", task_id=task_id, evidence=evidence
         )
+        self._assert_reviewer_is_not_implementer(task_id, verifier_execution_id, author)
         record = {
             "artifact_sha": artifact_sha,
             "verified_sha": verified_sha,

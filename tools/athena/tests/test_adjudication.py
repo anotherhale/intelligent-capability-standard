@@ -188,6 +188,54 @@ class AdjudicationTests(unittest.TestCase):
         with self.assertRaises(AuthorityViolation):
             self._decide(record, actions=["force-push"])
 
+    def test_task_bound_request_requires_a_requester(self):
+        # ATH-AC-106: without a requester the requester/adjudicator separation
+        # cannot fire, so a task-bound request must name who asked.
+        with self.assertRaises(StateError):
+            self.service.request(
+                question="may T1 proceed?",
+                options=["yes", "no"],
+                evidence=["ADR-0001"],
+                task_id="T1",
+            )
+
+    def test_prohibited_action_in_question_is_rejected(self):
+        # ATH-AC-106: a merge/release/waiver request phrased in prose is not a
+        # technical adjudication; it must escalate, not be decided.
+        record = self._request(question="should ZEUS authorize the merge of PR 81?")
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record)
+
+    def test_prohibited_action_in_options_or_follow_ups_is_rejected(self):
+        record = self._request(options=["release now", "wait"])
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, selected_option="release now")
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, follow_up=["waive-review for T1"])
+
+    def test_prohibited_action_prose_is_allowed_for_owner_escalation(self):
+        # An owner escalation may name the reserved action; only a proceeding
+        # disposition is barred from adopting that prose as authorization.
+        record = self.service.request(
+            question="may ATHENA merge PR 81?",
+            classification="reserved",
+            authority_class="owner",
+            options=["merge", "keep OD-10 open"],
+            evidence=["OD-10 is OPEN"],
+            requester_execution_id="ATHENA-E1",
+        )
+        decided = self.service.escalate_owner(
+            record.decision_id,
+            adjudicator_execution_id="ZEUS-E1",
+            rationale="integration authority is owner-reserved",
+            recommendation="keep OD-10 open",
+            evidence=["docs/planning/OWNER-DECISIONS.md"],
+            authority_reason="OD-10 OPEN - no standing merge authority",
+        )
+        self.assertEqual(decided.disposition, OWNER_DECISION_REQUIRED)
+        self.assertFalse(decided.merge_authority_granted)
+
     def test_owner_reserved_request_cannot_be_decided_by_zeus(self):
         record = self.service.request(
             question="adopt a standing merge authority?",

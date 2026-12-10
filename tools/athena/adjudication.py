@@ -13,6 +13,7 @@ of a decision is the last line for its id.
 from __future__ import annotations
 
 import json
+import re
 import secrets
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -92,6 +93,24 @@ PROHIBITED_ACTIONS = (
 
 PENDING = "PENDING"
 DECIDED = "DECIDED"
+
+
+def prohibited_action_vocabulary(texts: list[str] | None) -> list[str]:
+    """Return prohibited action terms named as whole words in ``texts``.
+
+    ``actions`` is the explicit authorization channel, but a caller can also
+    phrase a request for a merge, release or waiver in the question, options or
+    follow-ups. A proceeding adjudication must not adopt that prose as
+    authorization (ATH-AC-106), so the same vocabulary is screened there too.
+    Hyphenated terms match their spaced form as well ("force push").
+    """
+    blob = " ".join(str(t or "") for t in (texts or [])).lower()
+    found: list[str] = []
+    for action in PROHIBITED_ACTIONS:
+        body = re.escape(action).replace(r"\-", "[- ]")
+        if re.search(rf"(?<![a-z0-9]){body}(?![a-z0-9])", blob):
+            found.append(action)
+    return sorted(set(found))
 
 
 def normalise_disposition(value: str) -> str:
@@ -269,6 +288,11 @@ class AdjudicationService:
                 "a 'reserved' decision is outside delegated ZEUS authority; it "
                 "must use authority_class 'owner'"
             )
+        if task_id and not str(requester_execution_id or "").strip():
+            raise StateError(
+                "a task-bound adjudication request requires requester_execution_id "
+                "so the requester/adjudicator separation can be enforced"
+            )
         now = self._now()
         record = DecisionRecord(
             decision_id=self._new_id(),
@@ -349,6 +373,16 @@ class AdjudicationService:
                 f"{prohibited}; ZEUS adjudicates work, it does not confer "
                 "integration, release, certification or authority"
             )
+        if disposition in PROCEEDING_DISPOSITIONS:
+            textual = prohibited_action_vocabulary(
+                [record.question, *record.options, selected_option or "", *(follow_up or [])]
+            )
+            if textual:
+                raise AuthorityViolation(
+                    "a proceeding adjudication cannot authorize or waive actions "
+                    f"named in its question/options/follow-ups: {textual}; return "
+                    "OWNER_DECISION_REQUIRED and escalate instead of deciding"
+                )
         evidence = list(evidence or [])
         conditions = list(conditions or [])
         rationale = str(rationale or "").strip()
