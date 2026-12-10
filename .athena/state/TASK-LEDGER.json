@@ -4139,7 +4139,35 @@
       "task_id": "ATH-AC-84",
       "updated_at": "2026-12-10T05:18:33.060954+00:00",
       "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Transition into AWAITING_VERIFICATION or COMPLETE is refused without a passing review bound to artifact_sha",
+        "Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T05:21:59.391508+00:00",
+      "dependencies": [],
+      "description": "Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Implement the invariant guard in tools/athena/state.py, add the regression test, then dispatch THEMIS review",
+      "objective_alignment": "PR #81 acceptance criteria: independent review and verification bound to exact SHA",
+      "origin": "UoW ATHENA-ICS-20261210T0514Z-6fd630 observation: ATH-AC-83 held verdict APPROVE_WITH_NOTES yet its status was AWAITING_REVIEW with next_action 'address review findings'",
+      "priority": 3,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-85",
+      "updated_at": "2026-12-10T05:21:59.392760+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T05:18:36.258069+00:00"
+  "updated_at": "2026-12-10T05:21:59.392815+00:00"
 }
