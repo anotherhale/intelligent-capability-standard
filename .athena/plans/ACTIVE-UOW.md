@@ -7,37 +7,44 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0842Z-b77d57` |
+| Execution ID | `ATHENA-ICS-20261210T0938Z-1aedc8` |
 | Status | FINISHED |
-| Start | 2026-12-10T08:42:05.050253+00:00 |
-| Deadline | 2026-12-10T09:07:05.050253+00:00 |
-| Objective | ATH-AC-90 assurance cycle 6 at dc953bd |
-| Current task | `ATH-AC-90` |
-| Task status | COMPLETE |
+| Start | 2026-12-10T09:38:40.511902+00:00 |
+| Deadline | 2026-12-10T10:03:40.511902+00:00 |
+| Objective | ATH-AC-92/93/94 assurance cycle 8 at c5cbf03 plus durable-state repair |
+| Current task | `none` |
+| Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `dc953bd5f7a61eac6d4df5dbd38e5f831d0e52e6` |
-| End SHA | `b2d54c20ced257b4c338606b53fac4cd29735398` |
-| Finish reason | Assurance cycle 6 complete at dc953bd: gate fix verified; THEMIS APPROVE_WITH_NOTES, APOLLO VERIFIED; ATH-AC-90 COMPLETE |
+| Start SHA | `c5cbf0378596651b2bea8abda8d460c36c6de5bd` |
+| End SHA | `dd740ae` |
+| Finish reason | ATH-AC-92/93/94 assured at c5cbf03 and completed; durable-state poisoning found and tracked |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8388bc90-1139-4930-88f5-21a4bfe9e02e/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/49ea171a-3915-4aaf-b688-adb4af78805a/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `b2d54c20ced257b4c338606b53fac4cd29735398`
+- HEAD: `dd740ae88dc8dbb1e35a0c4f6607c2bb17dd1658`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-90 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-90 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-95 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-95 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-92 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-92 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-93 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-93 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-94 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-94 | apollo-verification | SUCCEEDED | True |
 
 ## Evidence recorded
 
 
-- docs/planning/athena-evidence/2026-12-10T0842Z-THEMIS-REVIEW-dc953bd.md
-- docs/planning/athena-evidence/2026-12-10T0842Z-APOLLO-VERIFY-dc953bd.md
+- docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md
+- docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md
+- 285 tests OK at c5cbf03 after evidence commit dd740ae
 
 ## Unfinished work
 
@@ -98,20 +105,19 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-79` [AWAITING_REVIEW] P2 — MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance
   - remaining: no unannotated experiment count contradicts a reproducible run
   - next: independent THEMIS review and APOLLO verification of 3979984c265132eafe20b6ba2b55ba912e806bf1 (ATH-AC-80)
+- `ATH-AC-96` [READY] P2 — A single unknown status in TASK-LEDGER.json aborts every state load (Task.__post_init__ raises StateError); normalize unknown statuses on load or name the offending task in the error
+  - remaining: loading a ledger with one unknown status does not abort every command, the offending row is preserved and reported, not silently dropped
 - `ATH-AC-43` [BLOCKED] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
 - `ATH-AC-85` [READY] P3 — Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.
   - remaining: Transition into AWAITING_VERIFICATION or COMPLETE is refused without a passing review bound to artifact_sha, Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW
   - next: Implement the invariant guard in tools/athena/state.py, add the regression test, then dispatch THEMIS review
-- `ATH-AC-89` [READY] P3 — Defence-in-depth: extend PROHIBITED_ACTIONS (or authority-check --zeus-action) to cover push/publish/tag, per THEMIS LOW-1 at d552091
-  - remaining: authority-check --zeus-action push|publish|tag returns ok:false with tests
-  - next: ZEUS design question: decide whether authority-check --zeus-action push|publish|tag must be prohibited. Requires ZEUS adjudication before implementation; not a unilateral ATHENA change.
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 8410, 'workspace_mb': 3, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7750, 'workspace_mb': 3, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

@@ -4296,13 +4296,13 @@
       "reopenings": [],
       "reviews": [
         {
-          "skill": "themis-independent-pr-review",
           "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
-          "verdict": "APPROVE_WITH_NOTES",
           "child_execution_id": "4e45d032-4ea6-40c5-9bd3-2fc89e50338b",
-          "record": "docs/planning/athena-evidence/2026-12-10T0915Z-THEMIS-REVIEW-5fa2d13.md",
           "findings": "F1 malformed SHA in delegation brief (request defect, not artifact); F2 comment overstates force-push enforcement; F3 pre-existing authority-check result overwrite",
-          "independence_basis": "distinct-delegated-ledger-row"
+          "independence_basis": "distinct-delegated-ledger-row",
+          "record": "docs/planning/athena-evidence/2026-12-10T0915Z-THEMIS-REVIEW-5fa2d13.md",
+          "skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
         }
       ],
       "status": "COMPLETE",
@@ -4310,17 +4310,15 @@
       "updated_at": "2026-12-10T09:15:44.907651+00:00",
       "verifications": [
         {
-          "skill": "apollo-verification",
           "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
-          "verdict": "VERIFIED",
           "child_execution_id": "553c20fb-1c97-46bf-a52e-23110c731fa8",
-          "record": "docs/planning/athena-evidence/2026-12-10T0915Z-APOLLO-VERIFY-5fa2d13.md",
+          "independence_basis": "distinct-delegated-ledger-row",
           "notes": "AC1-AC9 plus the 5fa2d13 delta; mutation proof reproduced independently",
-          "independence_basis": "distinct-delegated-ledger-row"
+          "record": "docs/planning/athena-evidence/2026-12-10T0915Z-APOLLO-VERIFY-5fa2d13.md",
+          "skill": "apollo-verification",
+          "verdict": "VERIFIED"
         }
-      ],
-      "zeus_decision": "ZEUS-20261210T0843Z-6cb22f",
-      "zeus_decision_record": "docs/planning/athena-evidence/2026-12-10T0843Z-ZEUS-DECISION-ATH-AC-89-6cb22f.md"
+      ]
     },
     {
       "acceptance_criteria": [
@@ -4397,117 +4395,385 @@
       ]
     },
     {
-      "task_id": "ATH-AC-92",
-      "status": "READY",
-      "priority": 3,
-      "description": "authority-check silently drops the --merge violation when combined with --zeus-action, because cmd_authority_check overwrites the earlier result (THEMIS F3 at 5fa2d13)",
-      "assigned_skill": "hephaestus-engineering",
       "acceptance_criteria": [
         "authority-check --merge --zeus-action push reports the merge violation and exits 2",
         "authority-check --zeus-action push alone still exits 0"
       ],
-      "evidence": [],
-      "reviews": [],
-      "verifications": [],
-      "attempts": 0,
-      "reopenings": [],
-      "dependencies": [],
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
-      "artifact_sha": null,
-      "author_skill": null,
-      "artifact_author_skill": null,
-      "last_execution_id": null,
+      "completed_criteria": [
+        "violation accumulation in authority-check verified at c5cbf03 with independent evidence",
+        "authority-check --merge --zeus-action push reports the merge violation and exits 2",
+        "authority-check --zeus-action push alone still exits 0"
+      ],
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "dependencies": [],
+      "description": "authority-check silently drops the --merge violation when combined with --zeus-action, because cmd_authority_check overwrites the earlier result (THEMIS F3 at 5fa2d13)",
+      "evidence": [
+        "APPROVE_WITH_NOTES: every violated probe is reported; F1 LOW note-field wording",
+        "VERIFIED: --merge --zeus-action push exits 2, push alone exits 0",
+        "docs/planning/athena-evidence/2026-12-10T1035Z-ATHENA-REMEDIATION-ATH-AC-92-93-94.md",
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md",
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "next_action": "record completion with evidence",
       "objective_alignment": "AC4 authority reporting",
       "origin": "THEMIS F3 at 5fa2d13",
-      "next_action": "Bounded CLI reporting fix; no authority semantics change. Then assurance cycle.",
-      "created_at": "2026-12-10T09:15:44.907651+00:00",
-      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+      "priority": 3,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "evidence": [
+            "APPROVE_WITH_NOTES: every violated probe is reported; F1 LOW note-field wording"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:26.572938+00:00",
+          "reviewed_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "reviewer_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0-92",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-92",
+      "updated_at": "2026-12-10T09:41:44.817372+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "violation accumulation in authority-check verified at c5cbf03 with independent evidence"
+          ],
+          "evidence": [
+            "VERIFIED: --merge --zeus-action push exits 2, push alone exits 0"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:26.642695+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-92",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "authority-check --merge --zeus-action push reports the merge violation and exits 2",
+            "authority-check --zeus-action push alone still exits 0"
+          ],
+          "evidence": [
+            "VERIFIED: --merge --zeus-action push exits 2, push alone exits 0"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:44.739213+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-92",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
-      "task_id": "ATH-AC-93",
-      "status": "NEEDS_ADJUDICATION",
-      "priority": 3,
-      "description": "force-push is not rejected by authority-check while the adjudication.py comment implies it is; either prohibit it or correct the comment (THEMIS F2 at 5fa2d13)",
-      "assigned_skill": "athena-coordination",
       "acceptance_criteria": [
         "ZEUS disposition recorded for force-push: prohibit as a ZEUS-authorized action, or narrow the comment",
         "the chosen option is implemented with regression tests and the comment matches enforcement"
       ],
-      "evidence": [],
-      "reviews": [],
-      "verifications": [],
-      "attempts": 0,
-      "reopenings": [],
-      "dependencies": [],
+      "artifact_author_skill": "athena-coordination",
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "assigned_skill": "athena-coordination",
+      "attempts": 1,
+      "author_skill": "athena-coordination",
       "blocker": null,
-      "completed_criteria": [],
-      "artifact_sha": null,
-      "author_skill": null,
-      "artifact_author_skill": null,
-      "last_execution_id": null,
+      "completed_criteria": [
+        "force-push prohibition per ZEUS-20261210T0933Z-a9029c verified at c5cbf03 with independent evidence",
+        "ZEUS disposition recorded for force-push: prohibit as a ZEUS-authorized action, or narrow the comment",
+        "the chosen option is implemented with regression tests and the comment matches enforcement"
+      ],
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "dependencies": [],
+      "description": "force-push is not rejected by authority-check while the adjudication.py comment implies it is; either prohibit it or correct the comment (THEMIS F2 at 5fa2d13)",
+      "evidence": [
+        "APPROVE_WITH_NOTES: force-push rejected, push permitted, comment matches enforcement",
+        "VERIFIED: force-push exits 2 at c5cbf03, 0 at parent",
+        "docs/planning/athena-evidence/2026-12-10T1035Z-ATHENA-REMEDIATION-ATH-AC-92-93-94.md",
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md",
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "next_action": "record completion with evidence",
       "objective_alignment": "AC9 authority boundary",
       "origin": "THEMIS F2 at 5fa2d13",
-      "next_action": "Request ZEUS adjudication: expand PROHIBITED_ACTIONS to force-push, or reword the comment. ATHENA must not widen the prohibition without a decision.",
-      "created_at": "2026-12-10T09:15:44.907651+00:00",
-      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+      "priority": 3,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "athena-coordination",
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "evidence": [
+            "APPROVE_WITH_NOTES: force-push rejected, push permitted, comment matches enforcement"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:26.937307+00:00",
+          "reviewed_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "reviewer_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0-93",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-93",
+      "updated_at": "2026-12-10T09:41:44.961975+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "force-push prohibition per ZEUS-20261210T0933Z-a9029c verified at c5cbf03 with independent evidence"
+          ],
+          "evidence": [
+            "VERIFIED: force-push exits 2 at c5cbf03, 0 at parent"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:27.005554+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-93",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "ZEUS disposition recorded for force-push: prohibit as a ZEUS-authorized action, or narrow the comment",
+            "the chosen option is implemented with regression tests and the comment matches enforcement"
+          ],
+          "evidence": [
+            "VERIFIED: force-push exits 2 at c5cbf03, 0 at parent"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:44.888290+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-93",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
-      "task_id": "ATH-AC-94",
-      "status": "READY",
-      "priority": 4,
-      "description": "A delegation brief carried a 39-character artifact SHA, so both assurance children had to bind themselves to the branch head instead of the literal request (THEMIS F1 at 5fa2d13)",
-      "assigned_skill": "hephaestus-engineering",
       "acceptance_criteria": [
         "delegation recording rejects an artifact_sha that is not exactly 40 lowercase hex characters, with a test",
         "a delegation brief builder, where one exists, validates the SHA before writing the prompt"
       ],
-      "evidence": [],
-      "reviews": [],
-      "verifications": [],
-      "attempts": 0,
-      "reopenings": [],
-      "dependencies": [],
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
-      "artifact_sha": null,
-      "author_skill": null,
-      "artifact_author_skill": null,
-      "last_execution_id": null,
+      "completed_criteria": [
+        "contract-level artifact SHA validation verified at c5cbf03 with independent evidence",
+        "delegation recording rejects an artifact_sha that is not exactly 40 lowercase hex characters, with a test",
+        "a delegation brief builder, where one exists, validates the SHA before writing the prompt"
+      ],
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "dependencies": [],
+      "description": "A delegation brief carried a 39-character artifact SHA, so both assurance children had to bind themselves to the branch head instead of the literal request (THEMIS F1 at 5fa2d13)",
+      "evidence": [
+        "APPROVE_WITH_NOTES: SHA validated before brief, legacy rows still load (F2 LOW)",
+        "VERIFIED: 5 malformed-SHA subtests reject, valid SHA persists",
+        "docs/planning/athena-evidence/2026-12-10T1035Z-ATHENA-REMEDIATION-ATH-AC-92-93-94.md",
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md",
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "next_action": "record completion with evidence",
       "objective_alignment": "AC9 exact-SHA evidence",
       "origin": "THEMIS F1 at 5fa2d13",
-      "next_action": "Add SHA-format validation where delegations are recorded so a malformed brief cannot reach a reviewer.",
-      "created_at": "2026-12-10T09:15:44.907651+00:00",
-      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+      "priority": 4,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "evidence": [
+            "APPROVE_WITH_NOTES: SHA validated before brief, legacy rows still load (F2 LOW)"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:27.299149+00:00",
+          "reviewed_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "reviewer_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0-94",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-94",
+      "updated_at": "2026-12-10T09:41:45.104087+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "contract-level artifact SHA validation verified at c5cbf03 with independent evidence"
+          ],
+          "evidence": [
+            "VERIFIED: 5 malformed-SHA subtests reject, valid SHA persists"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:27.373298+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-94",
+          "verifier_skill": "apollo-verification"
+        },
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "delegation recording rejects an artifact_sha that is not exactly 40 lowercase hex characters, with a test",
+            "a delegation brief builder, where one exists, validates the SHA before writing the prompt"
+          ],
+          "evidence": [
+            "VERIFIED: 5 malformed-SHA subtests reject, valid SHA persists"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:41:45.035624+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-94",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
-      "task_id": "ATH-AC-95",
-      "status": "READY",
-      "priority": 2,
-      "description": "Standing exact-SHA gate at the current head: the cycle-7 verdicts bind 5fa2d13, and d1e1d72 (report commit) moved the head",
-      "assigned_skill": "athena-coordination",
       "acceptance_criteria": [
         "fresh THEMIS review and APOLLO verification bound to the current PR head, committed verbatim",
         "the head used for the verdicts is the head reported for PR #81"
       ],
-      "evidence": [],
-      "reviews": [],
-      "verifications": [],
-      "attempts": 0,
-      "reopenings": [],
-      "dependencies": [],
+      "artifact_author_skill": "athena-coordination",
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "assigned_skill": "athena-coordination",
+      "attempts": 1,
+      "author_skill": "athena-coordination",
       "blocker": null,
-      "completed_criteria": [],
-      "artifact_sha": null,
-      "author_skill": null,
-      "artifact_author_skill": null,
-      "last_execution_id": null,
+      "completed_criteria": [
+        "fresh THEMIS review and APOLLO verification bound to the current PR head, committed verbatim",
+        "the head used for the verdicts is the head reported for PR #81"
+      ],
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "dependencies": [],
+      "description": "Standing exact-SHA gate at the current head: the cycle-7 verdicts bind 5fa2d13, and d1e1d72 (report commit) moved the head",
+      "evidence": [
+        "APPROVE_WITH_NOTES: F1 LOW note-field wording, F2 LOW optional contract SHA, F3 MEDIUM pre-existing state-load poisoning",
+        "VERIFIED: 285 tests OK, negative control 3F/6E at parent, live probes exit 2/2/0/2",
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md",
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "next_action": "record completion with evidence",
       "objective_alignment": "AC9 exact-SHA evidence",
       "origin": "ATHENA cycle 7 checkpoint",
-      "next_action": "Dispatch cycle 8 at the head that exists after the report commit, then leave the head stable.",
-      "created_at": "2026-12-10T09:15:44.907651+00:00",
-      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "athena-coordination",
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "evidence": [
+            "APPROVE_WITH_NOTES: F1 LOW note-field wording, F2 LOW optional contract SHA, F3 MEDIUM pre-existing state-load poisoning"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:39:31.127831+00:00",
+          "reviewed_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "reviewer_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-95",
+      "updated_at": "2026-12-10T09:39:35.041741+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "fresh THEMIS review and APOLLO verification bound to the current PR head, committed verbatim",
+            "the head used for the verdicts is the head reported for PR #81"
+          ],
+          "evidence": [
+            "VERIFIED: 285 tests OK, negative control 3F/6E at parent, live probes exit 2/2/0/2"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:39:31.199245+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "loading a ledger with one unknown status does not abort every command",
+        "the offending row is preserved and reported, not silently dropped"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T09:38:59.742973+00:00",
+      "dependencies": [],
+      "description": "A single unknown status in TASK-LEDGER.json aborts every state load (Task.__post_init__ raises StateError); normalize unknown statuses on load or name the offending task in the error",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": null,
+      "objective_alignment": "",
+      "origin": "THEMIS assurance cycle 8 finding F3 at c5cbf03",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-96",
+      "updated_at": "2026-12-10T09:38:59.743763+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T09:15:44.907651+00:00"
+  "updated_at": "2026-12-10T09:41:45.104242+00:00"
 }

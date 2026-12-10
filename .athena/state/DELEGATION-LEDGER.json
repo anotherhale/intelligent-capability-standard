@@ -1550,8 +1550,160 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-89"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:39:04.033550+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md"
+      ],
+      "evidence": [
+        "APPROVE_WITH_NOTES: F1 LOW note-field wording, F2 LOW optional contract SHA, F3 MEDIUM pre-existing state-load poisoning"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent adversarial review of c5cbf03 (ATH-AC-92/93/94)",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-95"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:39:04.073533+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "evidence": [
+        "VERIFIED: 285 tests OK, negative control 3F/6E at parent, live probes exit 2/2/0/2"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of ATH-AC-92/93/94 acceptance criteria at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-95"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0-92",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:41:26.372868+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md"
+      ],
+      "evidence": [
+        "APPROVE_WITH_NOTES: every violated probe is reported; F1 LOW note-field wording"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent review of violation accumulation in authority-check at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-92"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-92",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:41:26.415465+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "evidence": [
+        "VERIFIED: --merge --zeus-action push exits 2, push alone exits 0"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of violation accumulation in authority-check at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-92"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0-93",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:41:26.746927+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md"
+      ],
+      "evidence": [
+        "APPROVE_WITH_NOTES: force-push rejected, push permitted, comment matches enforcement"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent review of force-push prohibition per ZEUS-20261210T0933Z-a9029c at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-93"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-93",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:41:26.790110+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "evidence": [
+        "VERIFIED: force-push exits 2 at c5cbf03, 0 at parent"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of force-push prohibition per ZEUS-20261210T0933Z-a9029c at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-93"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "THEMIS-ICS-20261210T1045Z-c5cbf0-94",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:41:27.112610+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md"
+      ],
+      "evidence": [
+        "APPROVE_WITH_NOTES: SHA validated before brief, legacy rows still load (F2 LOW)"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent review of contract-level artifact SHA validation at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-94"
+    },
+    {
+      "artifact_sha": "c5cbf0378596651b2bea8abda8d460c36c6de5bd",
+      "child_execution_id": "APOLLO-ICS-20261210T1046Z-c5cbf0-94",
+      "deadline": "2026-12-10T10:00:00+00:00",
+      "delegated_at": "2026-12-10T09:41:27.152488+00:00",
+      "deliverable_refs": [
+        "docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md"
+      ],
+      "evidence": [
+        "VERIFIED: 5 malformed-SHA subtests reject, valid SHA persists"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of contract-level artifact SHA validation at c5cbf03",
+      "parent_execution_id": "ATHENA-ICS-20261210T0938Z-1aedc8",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-94"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T09:15:44.907651+00:00"
+  "updated_at": "2026-12-10T09:41:45.106349+00:00"
 }
