@@ -4,6 +4,8 @@ PR: #81 (draft/open), branch feat/athena-persistent-orchestration
 Subject: ATH-AC-77 / ATH-AC-78 / ATH-AC-79 remediation of the `7534197` assurance findings
 Author: ATHENA (orchestrator). This is an implementation report, not a review and not a verification.
 Authority: no merge, release, certification or deployment authority is created or implied. OD-10 remains OPEN — NOT ADOPTED.
+Artifact SHA (evidence produced against): 3979984c265132eafe20b6ba2b55ba912e806bf1
+Identifier note: ATH-AC-79 covers the `14/14` → `13/13` correction only. The `observe.resources` addition is an unnumbered extra (ARGUS resource signal), not part of ATH-AC-79.
 
 ## What the prior assurance found (bound to `7534197061e26aaf1eff54fdbadfa944aaec342c`)
 

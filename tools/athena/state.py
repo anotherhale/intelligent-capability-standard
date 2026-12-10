@@ -20,7 +20,7 @@ _FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 
 def validate_artifact_sha(artifact_sha: str) -> str:
     """Return the SHA when it is a full 40-character lowercase hex commit id."""
-    if not _FULL_SHA.match(artifact_sha or ""):
+    if not isinstance(artifact_sha, str) or not _FULL_SHA.match(artifact_sha):
         raise StateError(
             "artifact_sha must be a full 40-character lowercase hex commit SHA, "
             f"got {artifact_sha!r}"

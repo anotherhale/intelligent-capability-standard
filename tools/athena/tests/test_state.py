@@ -29,6 +29,25 @@ class _OfflineReconciler:
         }
 
 
+class ArtifactShaValidationTests(unittest.TestCase):
+    SHA = "3979984c265132eafe20b6ba2b55ba912e806bf1"
+
+    def test_full_lowercase_sha_is_returned(self):
+        self.assertEqual(st.validate_artifact_sha(self.SHA), self.SHA)
+
+    def test_short_and_uppercase_shas_are_rejected(self):
+        for value in ("3979984", self.SHA.upper()):
+            with self.subTest(value=value):
+                with self.assertRaises(StateError):
+                    st.validate_artifact_sha(value)
+
+    def test_non_string_values_raise_state_error_not_type_error(self):
+        for value in (None, 5, ["sha"]):
+            with self.subTest(value=value):
+                with self.assertRaises(StateError):
+                    st.validate_artifact_sha(value)
+
+
 class TaskTransitionTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
