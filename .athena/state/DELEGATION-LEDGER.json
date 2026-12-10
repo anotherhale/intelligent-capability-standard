@@ -1519,14 +1519,16 @@
       "deadline": "2026-12-10T09:22:00+00:00",
       "delegated_at": "2026-12-10T09:05:30.810221+00:00",
       "deliverable_refs": [
-        "/tmp/themis-cycle7/THEMIS-REVIEW-5fa2d13.md"
+        "docs/planning/athena-evidence/2026-12-10T0915Z-THEMIS-REVIEW-5fa2d13.md"
       ],
-      "evidence": [],
-      "incorporated": false,
-      "notes": "Cycle 7 independent review of the publish/tag prohibition; running at checkpoint time, verdict not yet obtained",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T0915Z-THEMIS-REVIEW-5fa2d13.md"
+      ],
+      "incorporated": true,
+      "notes": "THEMIS APPROVE_WITH_NOTES at 5fa2d13; F1 request-SHA defect, F2/F3 LOW follow-ups (ATH-AC-92, ATH-AC-93)",
       "objective": "Independent adversarial review of 5fa2d13 (ATH-AC-89, ZEUS-20261210T0843Z-6cb22f)",
       "parent_execution_id": "ATHENA-ICS-20261210T0902Z-c7a1f9",
-      "result_status": "RUNNING",
+      "result_status": "SUCCEEDED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-89"
     },
@@ -1536,18 +1538,20 @@
       "deadline": "2026-12-10T09:22:00+00:00",
       "delegated_at": "2026-12-10T09:05:30.810221+00:00",
       "deliverable_refs": [
-        "/tmp/apollo-cycle7/APOLLO-VERIFY-5fa2d13.md"
+        "docs/planning/athena-evidence/2026-12-10T0915Z-APOLLO-VERIFY-5fa2d13.md"
       ],
-      "evidence": [],
-      "incorporated": false,
-      "notes": "Cycle 7 independent verification incl. mutation proof at ff0e931; running at checkpoint time, verdict not yet obtained",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T0915Z-APOLLO-VERIFY-5fa2d13.md"
+      ],
+      "incorporated": true,
+      "notes": "APOLLO VERIFIED at 5fa2d13; AC1-AC9 plus delta and mutation proof",
       "objective": "Independent verification of AC1-AC9 and the 5fa2d13 delta",
       "parent_execution_id": "ATHENA-ICS-20261210T0902Z-c7a1f9",
-      "result_status": "RUNNING",
+      "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-89"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T09:05:30.810221+00:00"
+  "updated_at": "2026-12-10T09:15:44.907651+00:00"
 }

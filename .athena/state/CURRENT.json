@@ -1,30 +1,19 @@
 {
-  "active_delegations": [
-    {
-      "skill": "themis-independent-pr-review",
-      "child_execution_id": "4e45d032-4ea6-40c5-9bd3-2fc89e50338b",
-      "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d"
-    },
-    {
-      "skill": "apollo-verification",
-      "child_execution_id": "553c20fb-1c97-46bf-a52e-23110c731fa8",
-      "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d"
-    }
-  ],
+  "active_delegations": [],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": "ATH-AC-89",
-  "end_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
+  "end_sha": "d1e1d72eced8536541d000861a19c07573a5d11d",
   "execution_id": "ATHENA-ICS-20261210T0902Z-c7a1f9",
   "last_checkpoint": ".athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0902Z-c7a1f9.md",
-  "next_recommended_action": "Collect the two cycle-7 child verdicts, write the review/verification records under docs/planning/athena-evidence/ for 5fa2d13, mark ATH-AC-89 COMPLETE only on APPROVE/APPROVE_WITH_NOTES + VERIFIED, then re-check the standing PR #81 gate. No merge: OD-10 remains OPEN - NOT ADOPTED.",
+  "next_recommended_action": "ATH-AC-89 COMPLETE at 5fa2d13 (THEMIS APPROVE_WITH_NOTES, APOLLO VERIFIED). Next: ATH-AC-95 cycle 8 at head d1e1d72 to restore a green standing gate; ATH-AC-93 needs ZEUS adjudication on force-push; ATH-AC-92 and ATH-AC-94 are bounded fixes. No merge: OD-10 OPEN - NOT ADOPTED.",
   "objective": "ATH-AC-89 implementation + assurance cycle 7 at 5fa2d13",
-  "phase": "CHECKPOINT",
+  "phase": "FINISHED",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "ff0e93142d7795a70a9a968965101b9646b024e0",
-  "status": "RUNNING",
-  "task_status": "AWAITING_REVIEW",
+  "status": "FINISHED",
+  "task_status": "COMPLETE",
   "uow_deadline": "2026-12-10T09:07:05.050253+00:00",
   "uow_start": "2026-12-10T08:42:05.050253+00:00",
-  "updated_at": "2026-12-10T09:05:30.810221+00:00"
+  "updated_at": "2026-12-10T09:15:44.907651+00:00"
 }

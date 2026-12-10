@@ -4281,21 +4281,44 @@
       "evidence": [
         "docs/planning/athena-evidence/2026-12-10T0902Z-ATHENA-REMEDIATION-ATH-AC-89.md",
         "docs/planning/athena-evidence/2026-12-10T0843Z-ZEUS-DECISION-ATH-AC-89-6cb22f.md",
+        "docs/planning/athena-evidence/2026-12-10T0915Z-THEMIS-REVIEW-5fa2d13.md",
+        "docs/planning/athena-evidence/2026-12-10T0915Z-APOLLO-VERIFY-5fa2d13.md",
         "PROHIBITED_ACTIONS += publish, tag (tools/athena/adjudication.py)",
-        "tests: 280 OK at af80d04; negative control reproduced at ff0e931 (4 failures: 2 AuthorityViolation not raised, 2 CLI exit 0 != 2)",
+        "tests: 280 OK at af80d04, 5fa2d13 and d1e1d72",
+        "negative control reproduced by ATHENA, THEMIS and APOLLO: 4 defect-encoding failures at ff0e931, invariant tests green",
         "live CLI probes: publish exit 2, tag exit 2, merge exit 2, push exit 0"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0902Z-c7a1f9",
-      "next_action": "Assurance cycle 7 dispatched as distinct children bound to 5fa2d13: THEMIS 4e45d032-4ea6-40c5-9bd3-2fc89e50338b, APOLLO 553c20fb-1c97-46bf-a52e-23110c731fa8. Record their verdicts, then mark COMPLETE only if THEMIS returns APPROVE/APPROVE_WITH_NOTES and APOLLO returns VERIFIED at this exact SHA.",
+      "next_action": "COMPLETE at 5fa2d13 with THEMIS APPROVE_WITH_NOTES and APOLLO VERIFIED. The reports were committed in d1e1d72, so the head moved after the verdicts; a standing green gate at the new head requires ATH-AC-95. No merge: OD-10 OPEN - NOT ADOPTED.",
       "objective_alignment": "AC9 authority boundary",
       "origin": "THEMIS review d552091 LOW-1",
       "priority": 3,
       "reopenings": [],
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "skill": "themis-independent-pr-review",
+          "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
+          "verdict": "APPROVE_WITH_NOTES",
+          "child_execution_id": "4e45d032-4ea6-40c5-9bd3-2fc89e50338b",
+          "record": "docs/planning/athena-evidence/2026-12-10T0915Z-THEMIS-REVIEW-5fa2d13.md",
+          "findings": "F1 malformed SHA in delegation brief (request defect, not artifact); F2 comment overstates force-push enforcement; F3 pre-existing authority-check result overwrite",
+          "independence_basis": "distinct-delegated-ledger-row"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-89",
-      "updated_at": "2026-12-10T09:05:30.810221+00:00",
-      "verifications": [],
+      "updated_at": "2026-12-10T09:15:44.907651+00:00",
+      "verifications": [
+        {
+          "skill": "apollo-verification",
+          "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
+          "verdict": "VERIFIED",
+          "child_execution_id": "553c20fb-1c97-46bf-a52e-23110c731fa8",
+          "record": "docs/planning/athena-evidence/2026-12-10T0915Z-APOLLO-VERIFY-5fa2d13.md",
+          "notes": "AC1-AC9 plus the 5fa2d13 delta; mutation proof reproduced independently",
+          "independence_basis": "distinct-delegated-ledger-row"
+        }
+      ],
       "zeus_decision": "ZEUS-20261210T0843Z-6cb22f",
       "zeus_decision_record": "docs/planning/athena-evidence/2026-12-10T0843Z-ZEUS-DECISION-ATH-AC-89-6cb22f.md"
     },
@@ -4372,7 +4395,119 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "task_id": "ATH-AC-92",
+      "status": "READY",
+      "priority": 3,
+      "description": "authority-check silently drops the --merge violation when combined with --zeus-action, because cmd_authority_check overwrites the earlier result (THEMIS F3 at 5fa2d13)",
+      "assigned_skill": "hephaestus-engineering",
+      "acceptance_criteria": [
+        "authority-check --merge --zeus-action push reports the merge violation and exits 2",
+        "authority-check --zeus-action push alone still exits 0"
+      ],
+      "evidence": [],
+      "reviews": [],
+      "verifications": [],
+      "attempts": 0,
+      "reopenings": [],
+      "dependencies": [],
+      "blocker": null,
+      "completed_criteria": [],
+      "artifact_sha": null,
+      "author_skill": null,
+      "artifact_author_skill": null,
+      "last_execution_id": null,
+      "objective_alignment": "AC4 authority reporting",
+      "origin": "THEMIS F3 at 5fa2d13",
+      "next_action": "Bounded CLI reporting fix; no authority semantics change. Then assurance cycle.",
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+    },
+    {
+      "task_id": "ATH-AC-93",
+      "status": "NEEDS_ADJUDICATION",
+      "priority": 3,
+      "description": "force-push is not rejected by authority-check while the adjudication.py comment implies it is; either prohibit it or correct the comment (THEMIS F2 at 5fa2d13)",
+      "assigned_skill": "athena-coordination",
+      "acceptance_criteria": [
+        "ZEUS disposition recorded for force-push: prohibit as a ZEUS-authorized action, or narrow the comment",
+        "the chosen option is implemented with regression tests and the comment matches enforcement"
+      ],
+      "evidence": [],
+      "reviews": [],
+      "verifications": [],
+      "attempts": 0,
+      "reopenings": [],
+      "dependencies": [],
+      "blocker": null,
+      "completed_criteria": [],
+      "artifact_sha": null,
+      "author_skill": null,
+      "artifact_author_skill": null,
+      "last_execution_id": null,
+      "objective_alignment": "AC9 authority boundary",
+      "origin": "THEMIS F2 at 5fa2d13",
+      "next_action": "Request ZEUS adjudication: expand PROHIBITED_ACTIONS to force-push, or reword the comment. ATHENA must not widen the prohibition without a decision.",
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+    },
+    {
+      "task_id": "ATH-AC-94",
+      "status": "READY",
+      "priority": 4,
+      "description": "A delegation brief carried a 39-character artifact SHA, so both assurance children had to bind themselves to the branch head instead of the literal request (THEMIS F1 at 5fa2d13)",
+      "assigned_skill": "hephaestus-engineering",
+      "acceptance_criteria": [
+        "delegation recording rejects an artifact_sha that is not exactly 40 lowercase hex characters, with a test",
+        "a delegation brief builder, where one exists, validates the SHA before writing the prompt"
+      ],
+      "evidence": [],
+      "reviews": [],
+      "verifications": [],
+      "attempts": 0,
+      "reopenings": [],
+      "dependencies": [],
+      "blocker": null,
+      "completed_criteria": [],
+      "artifact_sha": null,
+      "author_skill": null,
+      "artifact_author_skill": null,
+      "last_execution_id": null,
+      "objective_alignment": "AC9 exact-SHA evidence",
+      "origin": "THEMIS F1 at 5fa2d13",
+      "next_action": "Add SHA-format validation where delegations are recorded so a malformed brief cannot reach a reviewer.",
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "updated_at": "2026-12-10T09:15:44.907651+00:00"
+    },
+    {
+      "task_id": "ATH-AC-95",
+      "status": "READY",
+      "priority": 2,
+      "description": "Standing exact-SHA gate at the current head: the cycle-7 verdicts bind 5fa2d13, and d1e1d72 (report commit) moved the head",
+      "assigned_skill": "athena-coordination",
+      "acceptance_criteria": [
+        "fresh THEMIS review and APOLLO verification bound to the current PR head, committed verbatim",
+        "the head used for the verdicts is the head reported for PR #81"
+      ],
+      "evidence": [],
+      "reviews": [],
+      "verifications": [],
+      "attempts": 0,
+      "reopenings": [],
+      "dependencies": [],
+      "blocker": null,
+      "completed_criteria": [],
+      "artifact_sha": null,
+      "author_skill": null,
+      "artifact_author_skill": null,
+      "last_execution_id": null,
+      "objective_alignment": "AC9 exact-SHA evidence",
+      "origin": "ATHENA cycle 7 checkpoint",
+      "next_action": "Dispatch cycle 8 at the head that exists after the report commit, then leave the head stable.",
+      "created_at": "2026-12-10T09:15:44.907651+00:00",
+      "updated_at": "2026-12-10T09:15:44.907651+00:00"
     }
   ],
-  "updated_at": "2026-12-10T09:05:30.810221+00:00"
+  "updated_at": "2026-12-10T09:15:44.907651+00:00"
 }
