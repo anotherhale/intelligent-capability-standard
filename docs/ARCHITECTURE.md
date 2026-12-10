@@ -24,13 +24,13 @@ ICS does not prescribe a realization except where an explicit normative requirem
 4. Profiles: reusable requirement/constraint sets.
 5. Registry: publication, identity, discovery and lifecycle.
 6. Assurance: evidence, tests, verification and validation.
-7. Conformance/certification: assessment requirements and scheme governance.
+7. Conformance/certification: assessment requirements and scheme governance. ICS owns capability conformance; IEC owns evolution-framework conformance, with separate inventories per D-014.
 8. Reference tooling: validators, catalog tools and examples.
 
 ## Ecosystem boundaries
 
 - **ICS:** capability identity/semantics, classifications, contracts, realization descriptors, profiles, catalog metadata, assurance and conformance.
-- **IEC:** platform-independent software evolution governance, including its foundational Constitution and universal protected boundaries for authority, objectives, constraints, evidence, evaluation, containment, transition and recoverability. IEC may consume ICS capability definitions and evidence but does not redefine capability semantics.
+- **IEC:** platform-independent software evolution governance, including its foundational Constitution and universal protected boundaries for authority, objectives, constraints, evidence, evaluation, containment, transition and recoverability. IEC may consume ICS capability definitions and evidence but does not redefine capability semantics. IEC owns evolution-framework conformance requirements; ICS and IEC keep separate conformance inventories (D-014), and neither conformance claim implies the other.
 - **Orynth:** runtime semantics: discovery/resolution, invocation, durable orchestration, execution lifecycle, validation execution, observability, recovery and evidence collection. It may demonstrate ICS conformance but does not own the universal ontology or independently grant certification.
 - **Agent harnesses:** model interaction and agent orchestration. Their manifests may be mapped to ICS concepts but do not define ICS semantics.
 

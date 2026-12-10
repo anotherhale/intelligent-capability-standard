@@ -19,7 +19,7 @@ Normative requirements apply consistently across conforming realizations. A part
 - **Evidence:** attributable artifact/observation bound to source, subject, procedure, time, environment and versions.
 - **Verification:** determines whether requirements are satisfied through objective evidence/tests.
 - **Validation:** determines whether intended use and stakeholder needs are met in a stated context.
-- **Conformance assessment:** evaluation against a specified standard, capability contract, profile and procedure.
+- **Conformance assessment:** evaluation against a specified standard, capability contract, profile and procedure. Capability conformance is an ICS concern; evolution-framework conformance is an IEC concern (D-014).
 - **Certification:** formal attestation under an authorized scheme, requiring governance beyond a registry entry or self-run test.
 - **Registry record:** published/discoverable record with identity, version, status and provenance.
 
