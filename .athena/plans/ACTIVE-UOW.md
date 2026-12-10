@@ -7,44 +7,40 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0938Z-1aedc8` |
+| Execution ID | `ATHENA-ICS-20261210T0950Z-439555` |
 | Status | FINISHED |
-| Start | 2026-12-10T09:38:40.511902+00:00 |
-| Deadline | 2026-12-10T10:03:40.511902+00:00 |
-| Objective | ATH-AC-92/93/94 assurance cycle 8 at c5cbf03 plus durable-state repair |
+| Start | 2026-12-10T09:50:56.969803+00:00 |
+| Deadline | 2026-12-10T10:15:56.969803+00:00 |
+| Objective | ATH-AC-96 quarantine assurance cycle 9 and PR #81 close-out |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `c5cbf0378596651b2bea8abda8d460c36c6de5bd` |
-| End SHA | `dd740ae` |
-| Finish reason | ATH-AC-92/93/94 assured at c5cbf03 and completed; durable-state poisoning found and tracked |
+| Start SHA | `33332e33a4daf12734e1aeb8fbba83eb39a949d0` |
+| End SHA | `704e777b379001335f5a40acf6a88774ca2b2f71` |
+| Finish reason | ATH-AC-96 verified and complete; ATH-AC-85 identified as next bounded task |
 
 ## Repository
 
 - Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/49ea171a-3915-4aaf-b688-adb4af78805a/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `dd740ae88dc8dbb1e35a0c4f6607c2bb17dd1658`
+- HEAD: `704e777b379001335f5a40acf6a88774ca2b2f71`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-95 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-95 | apollo-verification | SUCCEEDED | True |
-| ATH-AC-92 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-92 | apollo-verification | SUCCEEDED | True |
-| ATH-AC-93 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-93 | apollo-verification | SUCCEEDED | True |
-| ATH-AC-94 | themis-independent-pr-review | SUCCEEDED | True |
-| ATH-AC-94 | apollo-verification | SUCCEEDED | True |
+| ATH-AC-96 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-96 | apollo-verification | SUCCEEDED | True |
 
 ## Evidence recorded
 
 
-- docs/planning/athena-evidence/2026-12-10T1045Z-THEMIS-REVIEW-c5cbf03.md
-- docs/planning/athena-evidence/2026-12-10T1046Z-APOLLO-VERIFY-c5cbf03.md
-- 285 tests OK at c5cbf03 after evidence commit dd740ae
+- 33332e3: 292 tests OK (full athena suite, PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools)
+- dd740ae + new tests: 7 failing tests (5 errors, 2 failures) in QuarantinedStatusTests, negative control for ATH-AC-96
+- 33332e3 live probe: athena status exit 0, athena task list exit 0 with a NEEDS_ADJUDICATION row; pre-fix parse raises StateError
+- docs/planning/athena-evidence/2026-12-10T1105Z-THEMIS-REVIEW-33332e3.md (APPROVE_WITH_NOTES, artifact 33332e3)
+- docs/planning/athena-evidence/2026-12-10T1106Z-APOLLO-VERIFY-33332e3.md (VERIFIED, artifact 33332e3)
 
 ## Unfinished work
 
@@ -105,8 +101,6 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-79` [AWAITING_REVIEW] P2 — MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance
   - remaining: no unannotated experiment count contradicts a reproducible run
   - next: independent THEMIS review and APOLLO verification of 3979984c265132eafe20b6ba2b55ba912e806bf1 (ATH-AC-80)
-- `ATH-AC-96` [READY] P2 — A single unknown status in TASK-LEDGER.json aborts every state load (Task.__post_init__ raises StateError); normalize unknown statuses on load or name the offending task in the error
-  - remaining: loading a ledger with one unknown status does not abort every command, the offending row is preserved and reported, not silently dropped
 - `ATH-AC-43` [BLOCKED] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
@@ -117,7 +111,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 7750, 'workspace_mb': 3, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7681, 'workspace_mb': 3, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

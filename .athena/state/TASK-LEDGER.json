@@ -4751,29 +4751,72 @@
         "loading a ledger with one unknown status does not abort every command",
         "the offending row is preserved and reported, not silently dropped"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "loading a ledger with one unknown status does not abort every command",
+        "the offending row is preserved and reported, not silently dropped"
+      ],
       "created_at": "2026-12-10T09:38:59.742973+00:00",
       "dependencies": [],
       "description": "A single unknown status in TASK-LEDGER.json aborts every state load (Task.__post_init__ raises StateError); normalize unknown statuses on load or name the offending task in the error",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": null,
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1105Z-THEMIS-REVIEW-33332e3.md",
+        "docs/planning/athena-evidence/2026-12-10T1106Z-APOLLO-VERIFY-33332e3.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0950Z-439555",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "THEMIS assurance cycle 8 finding F3 at c5cbf03",
       "priority": 2,
       "reopenings": [],
-      "reviews": [],
-      "status": "READY",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+          "attestation": "ledger-only",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-10T1105Z-THEMIS-REVIEW-33332e3.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0950Z-439555",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:51:24.462799+00:00",
+          "reviewed_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+          "reviewer_execution_id": "THEMIS-ICS-20261210T1105Z-33332e",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-96",
-      "updated_at": "2026-12-10T09:38:59.743763+00:00",
-      "verifications": []
+      "updated_at": "2026-12-10T09:51:37.004358+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "loading a ledger with one unknown status does not abort every command",
+            "the offending row is preserved and reported, not silently dropped"
+          ],
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-10T1106Z-APOLLO-VERIFY-33332e3.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0950Z-439555",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T09:51:24.545735+00:00",
+          "verdict": "VERIFIED",
+          "verified_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+          "verifier_execution_id": "APOLLO-ICS-20261210T1106Z-33332e",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-10T09:41:45.104242+00:00"
+  "updated_at": "2026-12-10T09:51:37.004511+00:00"
 }

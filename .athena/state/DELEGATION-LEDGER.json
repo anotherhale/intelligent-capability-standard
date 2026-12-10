@@ -1702,8 +1702,46 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-94"
+    },
+    {
+      "artifact_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+      "child_execution_id": "THEMIS-ICS-20261210T1105Z-33332e",
+      "deadline": "2026-12-10T10:12:00+00:00",
+      "delegated_at": "2026-12-10T09:51:17.199569+00:00",
+      "deliverable_refs": [
+        "APPROVE_WITH_NOTES"
+      ],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1105Z-THEMIS-REVIEW-33332e3.md"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Adversarial read-only review of the ATH-AC-96 quarantine change at 33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+      "parent_execution_id": "ATHENA-ICS-20261210T0950Z-439555",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-96"
+    },
+    {
+      "artifact_sha": "33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+      "child_execution_id": "APOLLO-ICS-20261210T1106Z-33332e",
+      "deadline": "2026-12-10T10:12:00+00:00",
+      "delegated_at": "2026-12-10T09:51:24.324044+00:00",
+      "deliverable_refs": [
+        "VERIFIED"
+      ],
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T1106Z-APOLLO-VERIFY-33332e3.md"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of ATH-AC-96 acceptance criteria at 33332e33a4daf12734e1aeb8fbba83eb39a949d0",
+      "parent_execution_id": "ATHENA-ICS-20261210T0950Z-439555",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-96"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T09:41:45.106349+00:00"
+  "updated_at": "2026-12-10T09:51:37.006803+00:00"
 }
