@@ -95,6 +95,38 @@ class StateExportTests(unittest.TestCase):
         result = recover_state(self.config)
         self.assertFalse(result["available"])
 
+    def test_recover_uses_remote_tracking_state_branch(self):
+        """A fresh clone only has origin/athena/state; recovery must still work."""
+        exported = export_state(self.config)
+        _git(self.repo, "update-ref", "-d", "refs/heads/athena/state")
+        _git(
+            self.repo,
+            "update-ref",
+            "refs/remotes/origin/athena/state",
+            exported["commit"],
+        )
+        (self.config.state_dir / "CURRENT.json").unlink()
+        result = recover_state(self.config)
+        self.assertTrue(result["available"])
+        self.assertEqual(result["commit"], exported["commit"])
+        self.assertEqual(
+            (self.config.state_dir / "CURRENT.json").read_text(encoding="utf-8"),
+            '{"execution_id": "E1"}',
+        )
+
+    def test_export_keeps_lineage_from_remote_tracking_branch(self):
+        """Export must not fork a new root commit when only origin has the branch."""
+        exported = export_state(self.config, message="one")
+        _git(self.repo, "update-ref", "-d", "refs/heads/athena/state")
+        _git(
+            self.repo,
+            "update-ref",
+            "refs/remotes/origin/athena/state",
+            exported["commit"],
+        )
+        second = export_state(self.config, message="two")
+        self.assertEqual(second["parent"], exported["commit"])
+
     def test_export_missing_state_root_fails_closed(self):
         self.config.state_root = self.root / "absent"
         with self.assertRaises(StateExportError):

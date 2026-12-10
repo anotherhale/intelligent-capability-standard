@@ -44,9 +44,25 @@ def _git(repo: Path, *args: str, env: dict[str, str] | None = None) -> str:
     return result.stdout.strip()
 
 
-def _branch_head(repo: Path, branch: str) -> str | None:
+def _local_head(repo: Path, branch: str) -> str | None:
     try:
         return _git(repo, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}")
+    except StateExportError:
+        return None
+
+
+def _branch_head(repo: Path, branch: str) -> str | None:
+    """Resolve the state branch head, preferring the local branch.
+
+    A fresh clone carries only ``origin/<branch>``. Falling back to the
+    remote-tracking ref keeps recovery working there and stops export from
+    forking a new root commit that would orphan the existing state history.
+    """
+    local = _local_head(repo, branch)
+    if local:
+        return local
+    try:
+        return _git(repo, "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}")
     except StateExportError:
         return None
 
@@ -87,7 +103,8 @@ def export_state(config, *, now: datetime | None = None, message: str | None = N
 
     branch = config.state_branch
     ref = f"refs/heads/{branch}"
-    parent = _branch_head(repo, branch)
+    local = _local_head(repo, branch)
+    parent = local or _branch_head(repo, branch)
     stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     commit_message = message or f"athena: state checkpoint {stamp.isoformat()}"
 
@@ -110,8 +127,8 @@ def export_state(config, *, now: datetime | None = None, message: str | None = N
         commit_args += ["-m", commit_message]
         commit = _git(repo, *commit_args)
         update = ["update-ref", ref, commit]
-        if parent:
-            update.append(parent)
+        if local:
+            update.append(local)
         _git(repo, *update)
     finally:
         if os.path.exists(index_path):
