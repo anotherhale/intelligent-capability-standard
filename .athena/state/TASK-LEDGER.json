@@ -4265,27 +4265,36 @@
         "authority-check --zeus-action publish and --zeus-action tag return ok:false with regression tests",
         "authority-check --zeus-action push remains permitted for bounded non-protected PR-branch delivery (ZEUS-20261210T0843Z-6cb22f)"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "authority-check --zeus-action publish and --zeus-action tag return ok:false with regression tests",
+        "authority-check --zeus-action push remains permitted for bounded non-protected PR-branch delivery (ZEUS-20261210T0843Z-6cb22f)"
+      ],
       "created_at": "2026-12-10T08:12:41.908700+00:00",
       "dependencies": [],
       "description": "Defence-in-depth: extend PROHIBITED_ACTIONS (or authority-check --zeus-action) to cover push/publish/tag, per THEMIS LOW-1 at d552091",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Implement ZEUS-20261210T0843Z-6cb22f: add publish+tag to PROHIBITED_ACTIONS with regression tests (push stays permitted); then run assurance cycle 7 (fresh THEMIS+APOLLO bound to the new SHA) before marking COMPLETE. Code presence is not completion.",
+      "evidence": [
+        "docs/planning/athena-evidence/2026-12-10T0902Z-ATHENA-REMEDIATION-ATH-AC-89.md",
+        "docs/planning/athena-evidence/2026-12-10T0843Z-ZEUS-DECISION-ATH-AC-89-6cb22f.md",
+        "PROHIBITED_ACTIONS += publish, tag (tools/athena/adjudication.py)",
+        "tests: 280 OK at af80d04; negative control reproduced at ff0e931 (4 failures: 2 AuthorityViolation not raised, 2 CLI exit 0 != 2)",
+        "live CLI probes: publish exit 2, tag exit 2, merge exit 2, push exit 0"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0902Z-c7a1f9",
+      "next_action": "Assurance cycle 7 dispatched as distinct children bound to 5fa2d13: THEMIS 4e45d032-4ea6-40c5-9bd3-2fc89e50338b, APOLLO 553c20fb-1c97-46bf-a52e-23110c731fa8. Record their verdicts, then mark COMPLETE only if THEMIS returns APPROVE/APPROVE_WITH_NOTES and APOLLO returns VERIFIED at this exact SHA.",
       "objective_alignment": "AC9 authority boundary",
       "origin": "THEMIS review d552091 LOW-1",
       "priority": 3,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-89",
-      "updated_at": "2026-12-10T08:46:32.069578+00:00",
+      "updated_at": "2026-12-10T09:05:30.810221+00:00",
       "verifications": [],
       "zeus_decision": "ZEUS-20261210T0843Z-6cb22f",
       "zeus_decision_record": "docs/planning/athena-evidence/2026-12-10T0843Z-ZEUS-DECISION-ATH-AC-89-6cb22f.md"
@@ -4365,5 +4374,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-10T08:42:05.225621+00:00"
+  "updated_at": "2026-12-10T09:05:30.810221+00:00"
 }

@@ -1,19 +1,30 @@
 {
-  "active_delegations": [],
+  "active_delegations": [
+    {
+      "skill": "themis-independent-pr-review",
+      "child_execution_id": "4e45d032-4ea6-40c5-9bd3-2fc89e50338b",
+      "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d"
+    },
+    {
+      "skill": "apollo-verification",
+      "child_execution_id": "553c20fb-1c97-46bf-a52e-23110c731fa8",
+      "artifact_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d"
+    }
+  ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
-  "current_task_id": "ATH-AC-90",
-  "end_sha": "b2d54c20ced257b4c338606b53fac4cd29735398",
-  "execution_id": "ATHENA-ICS-20261210T0842Z-b77d57",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8388bc90-1139-4930-88f5-21a4bfe9e02e/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0842Z-b77d57.md",
-  "next_recommended_action": "record completion with evidence",
-  "objective": "ATH-AC-90 assurance cycle 6 at dc953bd",
+  "current_task_id": "ATH-AC-89",
+  "end_sha": "5fa2d13200b2b1ce56e60aad8c9b83d95b4a97d",
+  "execution_id": "ATHENA-ICS-20261210T0902Z-c7a1f9",
+  "last_checkpoint": ".athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0902Z-c7a1f9.md",
+  "next_recommended_action": "Collect the two cycle-7 child verdicts, write the review/verification records under docs/planning/athena-evidence/ for 5fa2d13, mark ATH-AC-89 COMPLETE only on APPROVE/APPROVE_WITH_NOTES + VERIFIED, then re-check the standing PR #81 gate. No merge: OD-10 remains OPEN - NOT ADOPTED.",
+  "objective": "ATH-AC-89 implementation + assurance cycle 7 at 5fa2d13",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "dc953bd5f7a61eac6d4df5dbd38e5f831d0e52e6",
-  "status": "FINISHED",
-  "task_status": "COMPLETE",
+  "start_sha": "ff0e93142d7795a70a9a968965101b9646b024e0",
+  "status": "RUNNING",
+  "task_status": "AWAITING_REVIEW",
   "uow_deadline": "2026-12-10T09:07:05.050253+00:00",
   "uow_start": "2026-12-10T08:42:05.050253+00:00",
-  "updated_at": "2026-12-10T08:43:16.284392+00:00"
+  "updated_at": "2026-12-10T09:05:30.810221+00:00"
 }
