@@ -3,17 +3,17 @@
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": null,
+  "end_sha": "39ec50fd545459fb8b7ddd422ae41c71c5e89205",
   "execution_id": "ATHENA-ICS-20261210T1433Z-74add5",
-  "last_checkpoint": null,
-  "next_recommended_action": null,
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/9aa8debd-15f1-49e6-a710-5227b98b72c0/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1433Z-74add5.md",
+  "next_recommended_action": "Re-export state from the fixed tree so the non-UTF-8 checkpoint stops blocking recovery; then obtain THEMIS and APOLLO reports naming the exact head SHA",
   "objective": "Reconcile state from origin/athena/state in a fresh clone; reproduce the AC1-AC9 criterion probes at 63e4bdf; record that independent THEMIS/APOLLO assurance cannot be dispatched without a reachable Agent Canvas backend; checkpoint and export durable state",
-  "phase": "RECOVERY",
+  "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "63e4bdff4f7fee08978e138ed63cf64b23dc0887",
-  "status": "RUNNING",
+  "status": "FINISHED",
   "task_status": null,
   "uow_deadline": "2026-12-10T14:58:10.446520+00:00",
   "uow_start": "2026-12-10T14:33:10.446520+00:00",
-  "updated_at": "2026-12-10T14:33:39.516518+00:00"
+  "updated_at": "2026-12-10T14:36:03.209577+00:00"
 }
