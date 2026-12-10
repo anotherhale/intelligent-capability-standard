@@ -144,7 +144,10 @@ convention (`ZEUS-20261210T0308Z-ccb2b2`):
   The two facts are kept separate because a record may be committed together with, or after,
   the artifact it describes; one field cannot honestly state both, and an auditor who trusts
   a single field can run the suite at the wrong commit. The evidence base must be a commit
-  present in the repository history.
+  present in the repository history. One narrow exception: an `-ATHENA-ASSURANCE-` record
+  transcribes independent verdicts that are all bound to one SHA, so it has no second tree
+  and may name the same commit in both fields. Every other covered record must name two
+  distinct commits.
 - A record that supersedes another keeps the original claim visible in an errata block rather
   than rewriting it.
 - A changed SHA invalidates the evidence bound to the previous SHA; the record states that a

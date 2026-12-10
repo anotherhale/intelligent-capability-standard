@@ -1,11 +1,18 @@
 # Assurance evidence — THEMIS review and APOLLO verification of PR #81 @ 17e736e
 
-- Artifact SHA under review and verification: `17e736edec57a36000aa29fb23dcbe755a8d508f`
-- Evidence base commit: `17e736edec57a36000aa29fb23dcbe755a8d508f`
-- Branch: `feat/athena-persistent-orchestration` (PR #81, draft)
-- Recording authority: ATHENA orchestration only. This record is a transcription of
-  two independent child executions; it is not itself a review or a verification, and
-  it confers no merge, release, certification, deployment, or integration authority.
+Repository: anotherhale/intelligent-capability-standard
+Branch: feat/athena-persistent-orchestration (PR #81, draft)
+Artifact SHA (remediated/reviewed): 17e736edec57a36000aa29fb23dcbe755a8d508f
+Evidence base commit: 17e736edec57a36000aa29fb23dcbe755a8d508f
+Recording authority: ATHENA orchestration only. This record is a transcription of two
+independent child executions; it is not itself a review or a verification, and it
+confers no merge, release, certification, deployment, or integration authority.
+
+> One tree, by construction: both child executions ran in worktrees checked out at
+> `17e736e`, so the reviewed artifact and the evidence base are the same commit. A
+> transcript of verdicts bound to one SHA has no second tree, and
+> `test_evidence_convention.py` permits the shared commit only for
+> `-ATHENA-ASSURANCE-` records.
 
 ## 1. Independent executions
 

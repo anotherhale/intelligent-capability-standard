@@ -14,6 +14,12 @@ both facts, and an auditor who trusts it can run the suite at the wrong commit.
 
 Review and verification records are excluded: their verdicts belong to independent
 children and must not be edited to satisfy a formatting rule.
+
+Assurance transcription records (``-ATHENA-ASSURANCE-``) carry both headers but may
+name the same commit twice. A transcript of independent verdicts bound to one SHA has
+no second tree, so requiring distinct commits would force the record to invent one.
+The exemption is narrow: every other covered record must still name two distinct
+commits, and a negative control pins that.
 """
 
 import re
@@ -30,6 +36,7 @@ ARTIFACT_RE = re.compile(
 )
 EVIDENCE_RE = re.compile(r"^Evidence base commit: ([0-9a-f]{40})$", re.MULTILINE)
 NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{4}Z)-ATHENA-")
+ASSURANCE_RE = re.compile(r"-ATHENA-ASSURANCE-")
 
 
 def commit_exists(sha):
@@ -41,12 +48,13 @@ def commit_exists(sha):
     return result.returncode == 0
 
 
-def check_record(text, sha_is_commit=commit_exists):
+def check_record(text, sha_is_commit=commit_exists, allow_same_commit=False):
     """Return the problems with one record's SHA headers (empty when valid).
 
-    Both headers must name commits that exist in this repository and they must
-    name different commits: a record that reuses one SHA for both cannot state
-    what was reviewed separately from where its evidence was produced.
+    Both headers must name commits that exist in this repository and, unless
+    ``allow_same_commit`` is set for an assurance transcription, they must name
+    different commits: a record that reuses one SHA for both cannot state what was
+    reviewed separately from where its evidence was produced.
     """
     problems = []
     artifacts = ARTIFACT_RE.findall(text)
@@ -68,7 +76,12 @@ def check_record(text, sha_is_commit=commit_exists):
         problems.append(
             f"evidence base commit {evidence[0]} is not a commit in this repository"
         )
-    if len(artifacts) == 1 and len(evidence) == 1 and artifacts[0] == evidence[0]:
+    if (
+        not allow_same_commit
+        and len(artifacts) == 1
+        and len(evidence) == 1
+        and artifacts[0] == evidence[0]
+    ):
         problems.append(
             "artifact SHA and evidence base commit must name distinct commits"
         )
@@ -94,7 +107,10 @@ class AthenaEvidenceHeaderTests(unittest.TestCase):
     def test_records_carry_both_headers_and_a_real_evidence_base(self):
         for path in self._covered_records():
             with self.subTest(record=path.name):
-                problems = check_record(path.read_text(encoding="utf-8"))
+                problems = check_record(
+                    path.read_text(encoding="utf-8"),
+                    allow_same_commit=bool(ASSURANCE_RE.search(path.name)),
+                )
                 self.assertEqual(problems, [], f"{path.name}: {problems}")
 
     # Negative controls run the same check on synthetic text, so a broken check
@@ -126,6 +142,20 @@ class AthenaEvidenceHeaderTests(unittest.TestCase):
         self.assertTrue(
             any("artifact SHA" in p and "not a commit" in p for p in problems),
             problems,
+        )
+
+    def test_check_accepts_same_commit_when_explicitly_allowed(self):
+        sha = "a" * 40
+        text = (
+            "Artifact SHA (remediated/reviewed): " + sha + "\n"
+            "Evidence base commit: " + sha + "\n"
+        )
+        self.assertEqual(check_record(text, lambda _: True, allow_same_commit=True), [])
+
+    def test_only_assurance_records_are_exempt_from_distinct_commits(self):
+        self.assertTrue(ASSURANCE_RE.search("2026-12-10T1058Z-ATHENA-ASSURANCE-ATH-AC-85.md"))
+        self.assertFalse(
+            ASSURANCE_RE.search("2026-12-10T1035Z-ATHENA-REMEDIATION-ATH-AC-92-93-94.md")
         )
 
     def test_check_rejects_identical_artifact_and_evidence(self):

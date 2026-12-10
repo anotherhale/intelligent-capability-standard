@@ -808,10 +808,6 @@ class IndependenceFreezeTests(unittest.TestCase):
         self.assertEqual(task.description, "edited")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class VerdictVocabularyTests(unittest.TestCase):
     """The gate must accept the reviewer skill's own canonical vocabulary."""
 
@@ -821,3 +817,17 @@ class VerdictVocabularyTests(unittest.TestCase):
     def test_blocking_themis_verdicts_do_not_pass(self):
         for verdict in ("REQUEST_CHANGES", "REJECT", "BLOCKED", "NOT_VERIFIED"):
             self.assertNotIn(verdict, st.PASS_VERDICTS)
+
+    def test_gap_bearing_verification_does_not_pass(self):
+        """A verification that could not verify every criterion is not a pass.
+
+        `VERIFIED_WITH_GAPS` records what APOLLO could not verify. Admitting it to
+        `PASS_VERDICTS` would let disclosed gaps skip remediation, so it stays out
+        until the gaps are closed, or the criteria are narrowed and re-verified (see
+        the ATH-AC-101 ZEUS decision record under `docs/planning/athena-evidence/`).
+        """
+        self.assertNotIn("VERIFIED_WITH_GAPS", st.PASS_VERDICTS)
+
+
+if __name__ == "__main__":
+    unittest.main()
