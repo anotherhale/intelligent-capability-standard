@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .store import atomic_write_text
+from .store import atomic_write_bytes
 
 # Transient or machine-local state that must not travel between invocations.
 _EXCLUDED_PARTS = ("locks", "__pycache__")
@@ -164,6 +164,7 @@ def recover_state(config, *, overwrite: bool = False) -> dict:
     listing = _git(repo, "ls-tree", "-r", "--name-only", head, "--", prefix)
     written: list[str] = []
     skipped: list[str] = []
+    warnings: list[str] = []
     for relative in [line for line in listing.splitlines() if line.strip()]:
         parts = Path(relative).parts
         if any(part in _EXCLUDED_PARTS for part in parts):
@@ -177,14 +178,20 @@ def recover_state(config, *, overwrite: bool = False) -> dict:
             ["git", "show", f"{head}:{relative}"],
             cwd=str(repo),
             capture_output=True,
-            text=True,
         )
         if content.returncode != 0:
             raise StateExportError(
-                f"git show {head}:{relative} failed: {content.stderr.strip()}"
+                f"git show {head}:{relative} failed: "
+                f"{content.stderr.decode('utf-8', 'replace').strip()}"
             )
-        target.parent.mkdir(parents=True, exist_ok=True)
-        atomic_write_text(target, content.stdout)
+        try:
+            content.stdout.decode("utf-8")
+        except UnicodeDecodeError:
+            warnings.append(
+                f"{relative}: not valid UTF-8; restored byte for byte, "
+                "review it before the next export"
+            )
+        atomic_write_bytes(target, content.stdout)
         written.append(relative)
 
     return {
@@ -193,4 +200,5 @@ def recover_state(config, *, overwrite: bool = False) -> dict:
         "commit": head,
         "written": written,
         "skipped": skipped,
+        "warnings": warnings,
     }

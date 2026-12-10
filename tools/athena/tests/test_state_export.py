@@ -95,6 +95,33 @@ class StateExportTests(unittest.TestCase):
         result = recover_state(self.config)
         self.assertFalse(result["available"])
 
+    def test_recover_restores_non_utf8_blob_byte_for_byte(self):
+        """One undecodable state file must not abort recovery of the rest.
+
+        Regression: recovery decoded every blob as strict UTF-8, so a single
+        checkpoint holding invalid bytes raised UnicodeDecodeError and no state
+        was restored at all.
+        """
+        corrupt = self.config.checkpoints_dir / "2026-12-09" / "UOW-X.md"
+        corrupt.parent.mkdir(parents=True, exist_ok=True)
+        raw = b"header\n\xff\xfe invalid utf-8 \x80\n"
+        corrupt.write_bytes(raw)
+        export_state(self.config)
+        corrupt.unlink()
+        (self.config.state_dir / "CURRENT.json").unlink()
+
+        result = recover_state(self.config)
+
+        self.assertTrue(result["available"])
+        self.assertIn(".athena/checkpoints/2026-12-09/UOW-X.md", result["written"])
+        self.assertEqual(corrupt.read_bytes(), raw)
+        self.assertEqual(
+            (self.config.state_dir / "CURRENT.json").read_text(encoding="utf-8"),
+            '{"execution_id": "E1"}',
+        )
+        self.assertEqual(len(result["warnings"]), 1)
+        self.assertIn("not valid UTF-8", result["warnings"][0])
+
     def test_recover_uses_remote_tracking_state_branch(self):
         """A fresh clone only has origin/athena/state; recovery must still work."""
         exported = export_state(self.config)
