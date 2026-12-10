@@ -1483,3 +1483,4 @@
 {"at": "2026-12-10T15:45:15.213399+00:00", "dirty": false, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "github_available": true, "open_owner_decisions": ["OD-01", "OD-04", "OD-10"]}
 {"at": "2026-12-10T15:45:22.983757+00:00", "dirty": false, "event": "RECONCILED", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "github_available": true, "open_owner_decisions": ["OD-01", "OD-04", "OD-10"]}
 {"at": "2026-12-10T15:45:39.837271+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T1545Z-111ac4", "kind": "checkpoint", "next_task": "ATH-AC-101", "reason": "State-write defect closed and evidence-record conformance repaired; pushed to PR #81."}
+{"at": "2026-12-10T15:48:37.586189+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "BLOCKED", "task_id": "ATH-AC-124"}

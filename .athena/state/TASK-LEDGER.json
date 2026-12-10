@@ -1364,26 +1364,32 @@
         "An explicit authority determination exists, traceable to the owner decisions, stating whether PR #81 may be integrated under OD-11 or requires a fresh owner decision"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6da1d9aa871cedf4a5b641166378d8148cfdcdda",
       "assigned_skill": "athena-coordination",
       "attempts": 0,
       "author_skill": null,
-      "blocker": null,
+      "blocker": {
+        "authority": "owner",
+        "reason": "Owner decision pending: which instrument governs PR #81 disposition (OD-11 delegation vs directive assertion)",
+        "zeus_decision": "ZEUS-20261210T1506Z-3d9486"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-10T15:06:26.466017+00:00",
       "dependencies": [],
       "description": "Reconcile OD-11 (owner-approved bounded standing Class A/B integration delegation, 2026-12-08, gated on THEMIS and APOLLO ACCEPT at the exact SHA) with the orchestration directive's statements that no standing merge authority exists, that ATHENA must not merge PRs, and that unattended integration remains disabled. Determine which governs PR #81 disposition and record the authoritative reading.",
-      "evidence": [],
+      "evidence": [
+        "Reconciled at HEAD 6da1d9a: OWNER-DECISIONS.md:226-249 records OD-10 DECIDED (Option B, 2026-12-08); :251-267 records OD-11 DECIDED (D-024, bounded Class A/B). Directive (tools/athena/automation.json:23, docs/planning/ATHENA-AUTOMATION-PROMPT.md:25) asserts OD-10 OPEN and no standing integration authority. ZEUS-20261210T1506Z-3d9486 escalated to owner. Fail-closed applied: no merge; PR #81 draft."
+      ],
       "last_execution_id": null,
-      "next_action": "ZEUS adjudication bound to this task; escalate to the owner if the question requires interpreting owner decisions",
+      "next_action": "Obtain owner clarification; keep PR #81 unmerged meanwhile",
       "objective_alignment": "",
       "origin": "ATHENA reconciliation 2026-12-10: docs/planning/OWNER-DECISIONS.md OD-11 is DECIDED while the current directive asserts no standing merge authority",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-124",
-      "updated_at": "2026-12-10T15:06:26.467456+00:00",
+      "updated_at": "2026-12-10T15:48:37.583467+00:00",
       "verifications": []
     },
     {
@@ -5985,5 +5991,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T15:47:46.690320+00:00"
+  "updated_at": "2026-12-10T15:48:37.584056+00:00"
 }
