@@ -7,41 +7,52 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1103Z-4d1687` |
+| Execution ID | `ATHENA-ICS-20261210T1133Z-db6057` |
 | Status | FINISHED |
-| Start | 2026-12-10T11:03:35.387224+00:00 |
-| Deadline | 2026-12-10T11:28:35.387224+00:00 |
-| Objective | Adjudicate the gap-bearing verdict vocabulary (ATH-AC-101) and repair the red evidence-convention gate at PR #81 head |
+| Start | 2026-12-10T11:33:27.015028+00:00 |
+| Deadline | 2026-12-10T11:58:27.015028+00:00 |
+| Objective | Dispatch independent THEMIS review and APOLLO verification at PR #81 head 59e8293; capture deterministic acceptance evidence; close assurance gap or record honestly |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `d35a25dcfc065dfbd5d150f6bdf318a4682a30bd` |
-| End SHA | `59e82932b0e39a2d0b78aaf756268d2071e76651` |
-| Finish reason | evidence-convention gate repaired; ZEUS adjudicated the gap-bearing verdict question |
+| Start SHA | `59e82932b0e39a2d0b78aaf756268d2071e76651` |
+| End SHA | `e81b6c23caac547578e3df97dc60daae8ab3d9b9` |
+| Finish reason | Recorded assurance cycle at 59e8293 and committed evidence+doc fix; ATH-AC-85 gap-bearing verification tracked |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/82d0a0fe-d78c-4c92-b789-fa08a321952d/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/3fe51bb7-6023-4a62-b4a6-a6256bcef4ea/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `59e82932b0e39a2d0b78aaf756268d2071e76651`
+- HEAD: `e81b6c23caac547578e3df97dc60daae8ab3d9b9`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-85 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-85 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-101 | themis-independent-pr-review | SUCCEEDED | False |
 
 ## Evidence recorded
 
 
-- ZEUS-20261210T1105Z-73f7d9 (CONDITIONAL, option A): docs/planning/athena-evidence/2026-12-10T1107Z-ZEUS-DECISION-ATH-AC-101-73f7d9.md
-- full suite: python3 -m unittest discover -s tools/athena/tests -t . -> 299 tests OK at 59e8293
-- engine refused stale assurance: athena review/verify at 17e736e rejected because live HEAD is d35a25d
+- THEMIS APPROVE_WITH_NOTES @59e8293 (child edd77185)
+- APOLLO VERIFIED_WITH_GAPS @59e8293 (child 0b2d62d1)
+- 299 tests OK at e81b6c2
+- tracked tasks ATH-AC-103..106
 
 ## Unfinished work
 
-- `ATH-AC-101` [IN_PROGRESS] P1 — ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition
+- `ATH-AC-101` [AWAITING_VERIFICATION] P1 — ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition
   - remaining: A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour
-  - next: design the option C per-criterion gap model and request ZEUS adjudication before implementing it
+  - next: APOLLO verification
+- `ATH-AC-103` [READY] P1 — PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.
+  - remaining: review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged
+  - next: HEPHAESTUS: patch PASS_VERDICTS + test, run suite, record evidence at new head
+- `ATH-AC-104` [READY] P1 — Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.
+  - remaining: review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False
+  - next: HEPHAESTUS: fail-closed on unresolvable artifact; add tests; re-verify
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -90,6 +101,12 @@ None.
 - `ATH-AC-102` [DISCOVERED] P2 — Close APOLLO disclosed gaps at 17e736e: live out-of-process dispatch for all nine skills, stronger-than-ledger independence attestation or a documented limit, real-clock stagnation check, and non-macOS memory measurement; plus F1 torn-JSONL quarantine from THEMIS
   - remaining: Each gap closed with reproducible evidence at an exact SHA or explicitly accepted by a ZEUS or owner decision
   - next: plan bounded work per gap after ATH-AC-101 disposition
+- `ATH-AC-105` [READY] P2 — The 'worker cannot approve own work' guarantee is identity-blind: independence is enforced on skill names + ledger traceability, not on reviewer child id != implementer child id. It currently fails closed only because record_result selects candidates[0]. Assert the identity-level invariant explicitly (reviewer/verifier child id != author child id for the task) and document it.
+  - remaining: explicit identity check rejects reviewer child == implementer child; test asserts the invariant; docstring states it
+  - next: HEPHAESTUS: add identity assertion + test
+- `ATH-AC-106` [READY] P2 — Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.
+  - remaining: prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both
+  - next: HEPHAESTUS: harden scope screening + requester requirement; add tests
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -116,7 +133,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 6871, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6741, 'workspace_mb': 4, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

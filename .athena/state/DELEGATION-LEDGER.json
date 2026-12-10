@@ -1816,8 +1816,67 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-85"
+    },
+    {
+      "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+      "child_execution_id": "agent-canvas:edd77185-3f28-44f7-a8b3-92d7f54f6069",
+      "deadline": "2026-12-10T11:55Z",
+      "delegated_at": "2026-12-10T11:36:28.487827+00:00",
+      "deliverable_refs": [
+        "assurance-themis/THEMIS-REPORT.md"
+      ],
+      "evidence": [
+        "THEMIS-REPORT.md:APPROVE_WITH_NOTES@59e8293",
+        "findings-M1-M2-M3-L1-L2-L3-L4"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Adversarially review the hardened task state machine and ATHENA engine at 59e8293",
+      "parent_execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-85"
+    },
+    {
+      "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+      "child_execution_id": "agent-canvas:0b2d62d1-e06f-429d-8f5a-bb6bc33efb66",
+      "deadline": "2026-12-10T11:55Z",
+      "delegated_at": "2026-12-10T11:36:28.568981+00:00",
+      "deliverable_refs": [
+        "assurance-apollo/APOLLO-REPORT.md"
+      ],
+      "evidence": [
+        "APOLLO-REPORT.md:VERIFIED_WITH_GAPS@59e8293",
+        "gaps-G1-G2-G3-G4"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independently verify ATHENA engine acceptance criteria at 59e8293",
+      "parent_execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-85"
+    },
+    {
+      "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+      "child_execution_id": "agent-canvas:edd77185-3f28-44f7-a8b3-92d7f54f6069",
+      "deadline": "2026-12-10T11:55Z",
+      "delegated_at": "2026-12-10T11:36:28.616123+00:00",
+      "deliverable_refs": [
+        "assurance-themis/THEMIS-REPORT.md"
+      ],
+      "evidence": [
+        "THEMIS-REPORT.md:APPROVE_WITH_NOTES@59e8293-verdict-vocab-review"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Adversarially review the ZEUS verdict-vocabulary decision and regression test at 59e8293",
+      "parent_execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-101"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T10:49:10.088281+00:00"
+  "updated_at": "2026-12-10T11:43:31.819385+00:00"
 }

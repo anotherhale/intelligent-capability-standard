@@ -533,8 +533,8 @@
       "acceptance_criteria": [
         "A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
@@ -544,18 +544,36 @@
       "dependencies": [],
       "description": "ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition",
       "evidence": [
-        "ZEUS-20261210T1105Z-73f7d9 CONDITIONAL: option A, VERIFIED_WITH_GAPS stays non-passing; record docs/planning/athena-evidence/2026-12-10T1107Z-ZEUS-DECISION-ATH-AC-101-73f7d9.md"
+        "ZEUS-20261210T1105Z-73f7d9 CONDITIONAL: option A, VERIFIED_WITH_GAPS stays non-passing; record docs/planning/athena-evidence/2026-12-10T1107Z-ZEUS-DECISION-ATH-AC-101-73f7d9.md",
+        "THEMIS-REPORT.md:APPROVE_WITH_NOTES@59e8293-verdict-vocab-review"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1103Z-4d1687",
-      "next_action": "design the option C per-criterion gap model and request ZEUS adjudication before implementing it",
+      "last_execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+      "next_action": "APOLLO verification",
       "objective_alignment": "",
       "origin": "assurance cycle 8 at 17e736e",
       "priority": 1,
       "reopenings": [],
-      "reviews": [],
-      "status": "IN_PROGRESS",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+          "attestation": "ledger-only",
+          "evidence": [
+            "THEMIS-REPORT.md:APPROVE_WITH_NOTES@59e8293-verdict-vocab-review"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T11:43:42.982098+00:00",
+          "reviewed_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+          "reviewer_execution_id": "agent-canvas:edd77185-3f28-44f7-a8b3-92d7f54f6069",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "AWAITING_VERIFICATION",
       "task_id": "ATH-AC-101",
-      "updated_at": "2026-12-10T11:06:38.492787+00:00",
+      "updated_at": "2026-12-10T11:43:42.985020+00:00",
       "verifications": []
     },
     {
@@ -583,6 +601,114 @@
       "status": "DISCOVERED",
       "task_id": "ATH-AC-102",
       "updated_at": "2026-12-10T10:52:48.330150+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T11:44:38.245501+00:00",
+      "dependencies": [],
+      "description": "PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "HEPHAESTUS: patch PASS_VERDICTS + test, run suite, record evidence at new head",
+      "objective_alignment": "",
+      "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M1",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-103",
+      "updated_at": "2026-12-10T11:44:38.246418+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T11:44:38.312772+00:00",
+      "dependencies": [],
+      "description": "Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "HEPHAESTUS: fail-closed on unresolvable artifact; add tests; re-verify",
+      "objective_alignment": "",
+      "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M2",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-104",
+      "updated_at": "2026-12-10T11:44:38.313849+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "explicit identity check rejects reviewer child == implementer child; test asserts the invariant; docstring states it"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T11:44:38.360852+00:00",
+      "dependencies": [],
+      "description": "The 'worker cannot approve own work' guarantee is identity-blind: independence is enforced on skill names + ledger traceability, not on reviewer child id != implementer child id. It currently fails closed only because record_result selects candidates[0]. Assert the identity-level invariant explicitly (reviewer/verifier child id != author child id for the task) and document it.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "HEPHAESTUS: add identity assertion + test",
+      "objective_alignment": "",
+      "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M3",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-105",
+      "updated_at": "2026-12-10T11:44:38.361675+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T11:44:38.399817+00:00",
+      "dependencies": [],
+      "description": "Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "HEPHAESTUS: harden scope screening + requester requirement; add tests",
+      "objective_alignment": "",
+      "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; findings L1,L2",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-106",
+      "updated_at": "2026-12-10T11:44:38.400693+00:00",
       "verifications": []
     },
     {
@@ -4219,9 +4345,9 @@
         "Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 3,
+      "attempts": 4,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [
@@ -4235,19 +4361,56 @@
         "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md",
         "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/",
         "THEMIS verdict APPROVE_WITH_NOTES at 17e736e: zero BLOCKER/HIGH; F1 MEDIUM torn JSONL; F2-F5 LOW; AC1-AC8 PASS; AC9 GAP for this head; no merge or integration authority conferred",
-        "APOLLO verdict VERIFIED_WITH_GAPS at 17e736e: AC1-AC9 PASS; 296/296 unit tests OK; negative controls refuse merge authority, owner-reserved DECIDE, self-adjudication, zero budget; gaps environmental (ledger-only independence, 5 of 9 skills dispatch-probe only)"
+        "APOLLO verdict VERIFIED_WITH_GAPS at 17e736e: AC1-AC9 PASS; 296/296 unit tests OK; negative controls refuse merge authority, owner-reserved DECIDE, self-adjudication, zero budget; gaps environmental (ledger-only independence, 5 of 9 skills dispatch-probe only)",
+        "THEMIS-REPORT.md:APPROVE_WITH_NOTES@59e8293",
+        "findings-M1-M2-M3-L1-L2-L3-L4",
+        "APOLLO-REPORT.md:VERIFIED_WITH_GAPS@59e8293"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
+      "last_execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
       "next_action": "address verification findings: VERIFIED_WITH_GAPS",
       "objective_alignment": "PR #81 acceptance criteria: independent review and verification bound to exact SHA",
       "origin": "UoW ATHENA-ICS-20261210T0514Z-6fd630 observation: ATH-AC-83 held verdict APPROVE_WITH_NOTES yet its status was AWAITING_REVIEW with next_action 'address review findings'",
       "priority": 3,
       "reopenings": [],
-      "reviews": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+          "attestation": "ledger-only",
+          "evidence": [
+            "THEMIS-REPORT.md:APPROVE_WITH_NOTES@59e8293"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T11:43:42.897940+00:00",
+          "reviewed_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+          "reviewer_execution_id": "agent-canvas:edd77185-3f28-44f7-a8b3-92d7f54f6069",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
       "status": "IN_PROGRESS",
       "task_id": "ATH-AC-85",
-      "updated_at": "2026-12-10T11:03:35.392104+00:00",
-      "verifications": []
+      "updated_at": "2026-12-10T11:43:43.051462+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+          "attestation": "ledger-only",
+          "completed_criteria": [],
+          "evidence": [
+            "APOLLO-REPORT.md:VERIFIED_WITH_GAPS@59e8293"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1133Z-db6057",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T11:43:43.048614+00:00",
+          "verdict": "VERIFIED_WITH_GAPS",
+          "verified_sha": "59e82932b0e39a2d0b78aaf756268d2071e76651",
+          "verifier_execution_id": "agent-canvas:0b2d62d1-e06f-429d-8f5a-bb6bc33efb66",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -5004,5 +5167,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T11:06:38.493004+00:00"
+  "updated_at": "2026-12-10T11:44:38.400725+00:00"
 }
