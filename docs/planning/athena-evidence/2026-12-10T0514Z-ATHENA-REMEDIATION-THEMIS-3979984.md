@@ -4,6 +4,7 @@ PR: #81 (draft/open), branch feat/athena-persistent-orchestration
 Subject: LOW findings from the independent THEMIS review of `3979984`
 Author: ATHENA (orchestrator). This is an implementation report, not a review and not a verification.
 Authority: no merge, release, certification or deployment authority is created or implied. OD-10 remains OPEN — NOT ADOPTED.
+Artifact SHA (evidence produced against): cc15781faec68043cf54056b86aaa95990e425df
 Source review: docs/planning/athena-evidence/2026-12-10T0510Z-THEMIS-REVIEW-3979984.md
 Source verification: docs/planning/athena-evidence/2026-12-10T0510Z-APOLLO-VERIFY-3979984.md
 

@@ -1,6 +1,6 @@
 # ATHENA Persistent Orchestration
 
-Status: implementation complete at code/test level (256 tests), with an **open assurance gate**: the most recent independent review and verification (`7534197`) returned THEMIS **REJECT** and APOLLO **NOT_VERIFIED**. Remediation ATH-AC-77/78/79 is applied and awaits a fresh review and verification at the new head; no approval is claimed here. Independent THEMIS review (APPROVE) and APOLLO verification (PASS) were recorded from distinct delegated children at `8b564f8`; the ATH-AC-48 fix was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee` (evidence: `docs/planning/athena-evidence/2026-12-09T1116Z-THEMIS-REVIEW-fea32ee.md` and `docs/planning/athena-evidence/2026-12-09T1116Z-APOLLO-VERIFY-fea32ee.md`), and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00` (durable ledger). Each review and verification is bound to the exact artifact SHA; a changed SHA invalidates it. Independence is a ledger-level guarantee: a distinct delegated child identity plus overlapping evidence. It is not a process-level attestation, and every review and verification record carries `independence_basis`, `attestation: ledger-only` and `process_independence_verified: false` (ZEUS-20261209T2131Z-db3023). No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority (owner decision brief: `docs/planning/athena-evidence/2026-12-09T2050Z-OWNER-DECISION-BRIEF-OD10.md`). Orchestration scheduling may run; it never merges or releases.
+Status: implementation complete at code/test level (263 tests), with an **open assurance gate**: at `cc15781` the independent THEMIS review returned **APPROVE_WITH_NOTES** with one LOW finding and APOLLO returned **VERIFIED**. A notes-bearing verdict is not a passing verdict (`ZEUS-20261210T0517Z-fbd4c1`), so the finding is remediated as ATH-AC-84 in this commit and a fresh review and verification are required at the new head; no approval is claimed here. Independent THEMIS review (APPROVE) and APOLLO verification (PASS) were recorded from distinct delegated children at `8b564f8`; the ATH-AC-48 fix was independently reviewed (THEMIS APPROVE) and verified (APOLLO PASS) at `fea32ee` (evidence: `docs/planning/athena-evidence/2026-12-09T1116Z-THEMIS-REVIEW-fea32ee.md` and `docs/planning/athena-evidence/2026-12-09T1116Z-APOLLO-VERIFY-fea32ee.md`), and the ATH-AC-49 residual-findings change was reviewed and verified at `9226c00` (durable ledger). Each review and verification is bound to the exact artifact SHA; a changed SHA invalidates it. Independence is a ledger-level guarantee: a distinct delegated child identity plus overlapping evidence. It is not a process-level attestation, and every review and verification record carries `independence_basis`, `attestation: ledger-only` and `process_independence_verified: false` (ZEUS-20261209T2131Z-db3023). No certification is claimed and unattended integration (merge/release/deploy) stays disabled: OD-10 is OPEN, so the engine holds no merge authority (owner decision brief: `docs/planning/athena-evidence/2026-12-09T2050Z-OWNER-DECISION-BRIEF-OD10.md`). Orchestration scheduling may run; it never merges or releases.
 
 This document is informative. It describes how the `tools/athena` engine operates. It does not create, widen, or reinterpret ICS normative requirements or IEC constitutional authority.
 
@@ -130,6 +130,25 @@ Rules the engine enforces:
 - A worker cannot approve its own work; review and verification are separate delegations bound to the artifact SHA.
 - Partial results are recorded even when a child fails, and one failed child does not discard another child's completed work.
 - Workers are capped by `max_concurrent_workers` (default 3, hard cap 4) and no new worker starts inside the checkpoint reserve.
+
+## Evidence records
+
+Assurance and remediation records committed under `docs/planning/athena-evidence/` follow one
+convention (`ZEUS-20261210T0308Z-ccb2b2`):
+
+- The file name contains the reviewed 40-character SHA, and the body restates it.
+- Every record carries an explicit header line:
+  `Artifact SHA (evidence produced against): <40-character SHA>`.
+  It names the artifact the evidence was produced against, which is the commit the tests and
+  probes actually ran at — not necessarily the commit that adds the record, because a report
+  is always committed after the artifact it describes.
+- A record that supersedes another keeps the original claim visible in an errata block rather
+  than rewriting it.
+- A changed SHA invalidates the evidence bound to the previous SHA; the record states that a
+  fresh review and verification are required at the new head.
+
+`tools/athena/tests/test_evidence_convention.py` mechanically enforces the header on the
+records it covers, so the convention is checked rather than merely documented.
 
 ## Authority boundaries
 
