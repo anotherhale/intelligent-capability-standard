@@ -1711,6 +1711,34 @@
     },
     {
       "acceptance_criteria": [
+        "state export/recover never requires checking out athena/state in the primary worktree (use git plumbing or a temporary worktree), and a regression test proves a branch switch cannot destroy .athena",
+        "documented operational note tells operators not to check out athena/state in the primary worktree"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "mnemosyne-memory",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T15:47:46.689066+00:00",
+      "dependencies": [],
+      "description": "Checking out the athena/state branch in the primary worktree deletes the worktree .athena/ tree, because .athena is tracked on athena/state but ignored/untracked on code branches. Observed 2026-12-10T15:5xZ: git checkout athena/state then back to feat/athena-persistent-orchestration removed .athena/state/*, .athena/checkpoints/* and .athena/observability/*, leaving only untracked lock files; state was restored from b8c77f0 with state recover (321 files).",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Implement plumbing-only export plus a temp-worktree fallback and a regression test; add the operator note to docs/planning/ATHENA-ORCHESTRATION.md",
+      "objective_alignment": "Durable state persistence and safe recovery (completion criteria 9)",
+      "origin": "ATHENA execution hazard observed during this UoW",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-134",
+      "updated_at": "2026-12-10T15:47:46.690288+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
         "finish wraps checkpoint/report writes in try/finally and releases the lock",
         "negative test: forced checkpoint write error leaves lock RELEASED"
       ],
@@ -5957,5 +5985,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T15:44:51.406909+00:00"
+  "updated_at": "2026-12-10T15:47:46.690320+00:00"
 }
