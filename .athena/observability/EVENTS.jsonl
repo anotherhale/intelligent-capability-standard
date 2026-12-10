@@ -988,3 +988,6 @@
 {"at": "2026-12-10T04:44:15.505274+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "READY", "source": "state", "status": "IN_PROGRESS", "task_id": "ATH-AC-79"}
 {"at": "2026-12-10T04:44:15.544676+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "IN_PROGRESS", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-79"}
 {"at": "2026-12-10T04:47:11.280781+00:00", "event": "CHECKPOINT_WRITTEN", "execution_id": "ATHENA-ICS-20261210T0443Z-0d887e", "kind": "checkpoint", "next_task": "ATH-AC-74", "reason": "ATH-AC-77/78/79 remediation pushed and evidenced at 3979984; independent assurance gate remains open"}
+{"at": "2026-12-10T04:48:10.871679+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "AWAITING_REVIEW", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-77"}
+{"at": "2026-12-10T04:48:10.910153+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "AWAITING_REVIEW", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-78"}
+{"at": "2026-12-10T04:48:10.947880+00:00", "event": "TASK_TRANSITION", "kind": "task", "previous": "AWAITING_REVIEW", "source": "state", "status": "AWAITING_REVIEW", "task_id": "ATH-AC-79"}
