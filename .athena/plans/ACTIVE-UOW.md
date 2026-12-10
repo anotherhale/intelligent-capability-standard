@@ -7,41 +7,37 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0803Z-6a2f9e` |
+| Execution ID | `ATHENA-ICS-20261210T0842Z-b77d57` |
 | Status | FINISHED |
-| Start | 2026-12-10T08:03:13.665913+00:00 |
-| Deadline | 2026-12-10T08:28:13.665913+00:00 |
-| Objective | Assurance cycle 5: independent THEMIS review + APOLLO verification bound to d552091, recorded in-tree, then report final PR #81 status |
-| Current task | `none` |
-| Task status | none |
+| Start | 2026-12-10T08:42:05.050253+00:00 |
+| Deadline | 2026-12-10T09:07:05.050253+00:00 |
+| Objective | ATH-AC-90 assurance cycle 6 at dc953bd |
+| Current task | `ATH-AC-90` |
+| Task status | COMPLETE |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `d552091dda831bed4d617c069a0f32268a5500bb` |
-| End SHA | `f7b3215829599fba2b0c9632959e3bd2eee167fa` |
-| Finish reason | cycle 5 assurance recorded at d552091 (THEMIS APPROVE_WITH_NOTES, APOLLO PASS); gate defect found (PASS_VERDICTS lacked APPROVE_WITH_NOTES) and fixed at f7b3215; fresh cycle 6 required |
+| Start SHA | `dc953bd5f7a61eac6d4df5dbd38e5f831d0e52e6` |
+| End SHA | `b2d54c20ced257b4c338606b53fac4cd29735398` |
+| Finish reason | Assurance cycle 6 complete at dc953bd: gate fix verified; THEMIS APPROVE_WITH_NOTES, APOLLO VERIFIED; ATH-AC-90 COMPLETE |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8de4774b-973d-4140-87f9-0afdb8deb9ac/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/8388bc90-1139-4930-88f5-21a4bfe9e02e/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `f7b3215829599fba2b0c9632959e3bd2eee167fa`
+- HEAD: `b2d54c20ced257b4c338606b53fac4cd29735398`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-87 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-87 | apollo-verification | SUCCEEDED | False |
-| ATH-AC-88 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-88 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-90 | themis-independent-pr-review | SUCCEEDED | True |
+| ATH-AC-90 | apollo-verification | SUCCEEDED | True |
 
 ## Evidence recorded
 
 
-- docs/planning/athena-evidence/2026-12-10T0810Z-THEMIS-REVIEW-d552091.md
-- docs/planning/athena-evidence/2026-12-10T0810Z-APOLLO-VERIFY-d552091.md
-- docs/planning/athena-evidence/2026-12-10T0810Z-ATHENA-ASSURANCE-CYCLE5.md
-- 274 tests OK; gate vocabulary test added
+- docs/planning/athena-evidence/2026-12-10T0842Z-THEMIS-REVIEW-dc953bd.md
+- docs/planning/athena-evidence/2026-12-10T0842Z-APOLLO-VERIFY-dc953bd.md
 
 ## Unfinished work
 
@@ -83,13 +79,10 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
 - `ATH-AC-87` [PARTIALLY_COMPLETE] P1 — Remediate THEMIS findings F2-F7 from the c41a1df review: recovery brief self-window, evidence-convention artifact-SHA validation, guide header accuracy, authority-flag normalisation, in-tree prior-cycle reports, dispatch-probe wording
   - remaining: F2-F7 each remediated with a test or an in-tree artifact
-  - next: ATH-AC-90: cycle 6 assurance at f7b3215 (cycle-5 verdicts are bound to d552091 and are now stale)
+  - next: ATH-AC-90 cycle 6 at dc953bd refreshes assurance; ATH-AC-87/88 completion follows the gate results.
 - `ATH-AC-88` [PARTIALLY_COMPLETE] P1 — Dispatch assurance cycle 4: independent THEMIS review and APOLLO verification bound to e6199f9, then commit both reports plus the ATH-AC-87 evidence record in-tree. Environment note: no Agent Canvas backend was reachable from this run (localhost:8001 answered 000), so no child execution could be spawned; a run with a reachable backend must perform the dispatch. ATHENA must not self-review or self-verify.
   - remaining: THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA
-  - next: ATH-AC-90: cycle 6 assurance at f7b3215 (cycle-5 verdicts are bound to d552091 and are now stale)
-- `ATH-AC-90` [READY] P1 — Assurance cycle 6 at f7b3215: fresh independent THEMIS review and APOLLO verification of the APPROVE_WITH_NOTES gate fix plus AC1-AC9, recorded and completed through review/verify/complete
-  - remaining: THEMIS verdict and APOLLO verdict bound to f7b3215 recorded; ATH-AC-87/88 completed through the gate
-  - next: spawn themis-independent-pr-review and apollo-verification children at f7b3215, then review/verify/complete
+  - next: ATH-AC-90 cycle 6 at dc953bd refreshes assurance; ATH-AC-87/88 completion follows the gate results.
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -113,12 +106,12 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: Implement the invariant guard in tools/athena/state.py, add the regression test, then dispatch THEMIS review
 - `ATH-AC-89` [READY] P3 — Defence-in-depth: extend PROHIBITED_ACTIONS (or authority-check --zeus-action) to cover push/publish/tag, per THEMIS LOW-1 at d552091
   - remaining: authority-check --zeus-action push|publish|tag returns ok:false with tests
-  - next: implement in a bounded cycle then obtain fresh THEMIS/APOLLO at the new SHA
+  - next: ZEUS design question: decide whether authority-check --zeus-action push|publish|tag must be prohibited. Requires ZEUS adjudication before implementation; not a unilateral ATHENA change.
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 8537, 'workspace_mb': 3, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 8410, 'workspace_mb': 3, 'memory_percent': 77, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
