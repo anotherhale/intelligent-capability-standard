@@ -502,6 +502,35 @@
     },
     {
       "acceptance_criteria": [
+        "Criterion-by-criterion PASS/FAIL/GAP evidence bound to exact 40-char SHA"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "apollo-verification",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T10:32:40.511941+00:00",
+      "dependencies": [],
+      "description": "Independent APOLLO verification of PR #81 acceptance criteria AC1-AC9 at exact SHA 17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "evidence": [
+        "Superseded: assurance delegated against ATH-AC-85 (AWAITING_REVIEW at 17e736e) because the engine refuses assurance delegations on a task that has not started (no artifact). This refusal is itself recorded as assurance-gating evidence."
+      ],
+      "last_execution_id": null,
+      "next_action": "none",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "CANCELLED",
+      "task_id": "ATH-AC-100",
+      "updated_at": "2026-12-10T10:35:48.003139+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
         "finish (and run) release the lock on every exit path, including error paths",
         "a release subcommand exists so an operator can clear a lock left by a dead invocation",
         "regression test: after finish, the lock file records a released state and a fresh begin succeeds without takeover"
@@ -4133,10 +4162,10 @@
         "Transition into AWAITING_VERIFICATION or COMPLETE is refused without a passing review bound to artifact_sha",
         "Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 2,
+      "attempts": 3,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [
@@ -4147,19 +4176,58 @@
       "dependencies": [],
       "description": "Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.",
       "evidence": [
-        "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md"
+        "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md",
+        "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/",
+        "THEMIS verdict APPROVE_WITH_NOTES at 17e736e: zero BLOCKER/HIGH; F1 MEDIUM torn JSONL; F2-F5 LOW; AC1-AC8 PASS; AC9 GAP for this head; no merge or integration authority conferred",
+        "APOLLO verdict VERIFIED_WITH_GAPS at 17e736e: AC1-AC9 PASS; 296/296 unit tests OK; negative controls refuse merge authority, owner-reserved DECIDE, self-adjudication, zero budget; gaps environmental (ledger-only independence, 5 of 9 skills dispatch-probe only)"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1011Z-0544fe",
-      "next_action": "dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend",
+      "last_execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
+      "next_action": "address verification findings: VERIFIED_WITH_GAPS",
       "objective_alignment": "PR #81 acceptance criteria: independent review and verification bound to exact SHA",
       "origin": "UoW ATHENA-ICS-20261210T0514Z-6fd630 observation: ATH-AC-83 held verdict APPROVE_WITH_NOTES yet its status was AWAITING_REVIEW with next_action 'address review findings'",
       "priority": 3,
       "reopenings": [],
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+          "attestation": "ledger-only",
+          "evidence": [
+            "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/",
+            "THEMIS verdict APPROVE_WITH_NOTES at 17e736e: zero BLOCKER/HIGH; F1 MEDIUM torn JSONL; F2-F5 LOW; AC1-AC8 PASS; AC9 GAP for this head; no merge or integration authority conferred"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T10:49:31.324026+00:00",
+          "reviewed_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+          "reviewer_execution_id": "agent-canvas:5ebccfe2-15ee-4118-a8cb-1012c82a9782",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-85",
-      "updated_at": "2026-12-10T10:13:24.066071+00:00",
-      "verifications": []
+      "updated_at": "2026-12-10T10:49:35.813485+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+          "attestation": "ledger-only",
+          "completed_criteria": [],
+          "evidence": [
+            "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/",
+            "APOLLO verdict VERIFIED_WITH_GAPS at 17e736e: AC1-AC9 PASS; 296/296 unit tests OK; negative controls refuse merge authority, owner-reserved DECIDE, self-adjudication, zero budget; gaps environmental (ledger-only independence, 5 of 9 skills dispatch-probe only)"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T10:49:35.810099+00:00",
+          "verdict": "VERIFIED_WITH_GAPS",
+          "verified_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+          "verifier_execution_id": "agent-canvas:1f1573d6-aa09-419d-bb8c-35f539256549",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -4885,7 +4953,36 @@
       "task_id": "ATH-AC-98",
       "updated_at": "2026-12-10T10:13:30.421778+00:00",
       "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Verdict bound to exact 40-char SHA with findings classified and evidence paths recorded"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T10:32:40.465865+00:00",
+      "dependencies": [],
+      "description": "Independent THEMIS adversarial review of PR #81 at exact SHA 17e736edec57a36000aa29fb23dcbe755a8d508f (covers ATH-AC-85/97/98, ATH-AC-92/93/94 and full AC1-AC9)",
+      "evidence": [
+        "Superseded: assurance delegated against ATH-AC-85 (AWAITING_REVIEW at 17e736e) because the engine refuses assurance delegations on a task that has not started (no artifact). This refusal is itself recorded as assurance-gating evidence."
+      ],
+      "last_execution_id": null,
+      "next_action": "none",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "CANCELLED",
+      "task_id": "ATH-AC-99",
+      "updated_at": "2026-12-10T10:35:47.954789+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T10:13:34.451824+00:00"
+  "updated_at": "2026-12-10T10:49:35.813511+00:00"
 }

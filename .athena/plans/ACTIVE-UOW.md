@@ -7,36 +7,40 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1011Z-0544fe` |
+| Execution ID | `ATHENA-ICS-20261210T1049Z-e2d1d5` |
 | Status | FINISHED |
-| Start | 2026-12-10T10:11:21.224256+00:00 |
-| Deadline | 2026-12-10T10:36:21.224256+00:00 |
-| Objective | Reconcile post-325f0f; attempt independent child review dispatch for ATH-AC-85/97 at b0dd4d8; record blocker if no independent execution channel exists |
+| Start | 2026-12-10T10:49:00.415246+00:00 |
+| Deadline | 2026-12-10T11:14:00.415246+00:00 |
+| Objective | Record THEMIS review and APOLLO verification for ATH-AC-85 at 17e736e and commit assurance evidence to PR #81 |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `4e09c2fc7d9a8688477757568854a08b9c26c5c1` |
-| End SHA | `17e736edec57a36000aa29fb23dcbe755a8d508f` |
-| Finish reason | reconciled post-325f0f; independent review dispatch impossible (no Agent Canvas backend); fixed red suite at head caused by an evidence record violating the SHA convention |
+| Start SHA | `17e736edec57a36000aa29fb23dcbe755a8d508f` |
+| End SHA | `d35a25dcfc065dfbd5d150f6bdf318a4682a30bd` |
+| Finish reason | Assurance cycle 8 closed: THEMIS APPROVE_WITH_NOTES and APOLLO VERIFIED_WITH_GAPS recorded against 17e736e through the enforced delegation/review/verify gates; durable evidence record committed and pushed as d35a25d. ATH-AC-85 remains IN_PROGRESS because VERIFIED_WITH_GAPS is not in PASS_VERDICTS, so completion was not claimed. |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/fe327c8a-0071-4a0b-a34c-e62e2422121a/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/f99fa8b9-261c-4e04-8784-eaaf779e727d/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `17e736edec57a36000aa29fb23dcbe755a8d508f`
+- HEAD: `d35a25dcfc065dfbd5d150f6bdf318a4682a30bd`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-85 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-85 | apollo-verification | SUCCEEDED | False |
 
 ## Evidence recorded
 
 
-- suite at 4e09c2f: Ran 296 tests, FAILED (failures=1) - evidence record missing 'Artifact SHA (remediated/reviewed)' header
-- suite at 17e736e: Ran 296 tests, OK (exit 0)
-- suite at b0dd4d8 in detached worktree /tmp/wt-b0dd4d8: Ran 296 tests, OK
-- curl localhost:8001/api/conversations/search exited 7, http_code 000 - no child execution channel
+- delegation-result ATH-AC-85 themis agent-canvas:5ebccfe2 SUCCEEDED
+- delegation-result ATH-AC-85 apollo agent-canvas:1f1573d6 SUCCEEDED
+- review ATH-AC-85 APPROVE_WITH_NOTES at 17e736e accepted by gate
+- verify ATH-AC-85 VERIFIED_WITH_GAPS at 17e736e recorded, task routed to IN_PROGRESS (non-passing verdict)
+- docs/planning/athena-evidence/2026-12-10T1058Z-ATHENA-ASSURANCE-ATH-AC-85.md committed d35a25d and pushed to PR #81
 
 ## Unfinished work
 
@@ -103,15 +107,15 @@ None.
 - `ATH-AC-43` [BLOCKED] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
-- `ATH-AC-85` [AWAITING_REVIEW] P3 — Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.
-  - next: dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend
+- `ATH-AC-85` [IN_PROGRESS] P3 — Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.
+  - next: address verification findings: VERIFIED_WITH_GAPS
 - `ATH-AC-97` [AWAITING_REVIEW] P3 — PR #81 tracked 276 .athena/ runtime-state files although .gitignore ignores .athena/ and test_no_athena_state_file_is_tracked requires none; remove tracked state from the branch and keep durable state on athena/state
   - next: dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 7450, 'workspace_mb': 3, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7104, 'workspace_mb': 4, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

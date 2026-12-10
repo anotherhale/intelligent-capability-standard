@@ -1740,8 +1740,84 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-96"
+    },
+    {
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "child_execution_id": "agent-canvas:5ebccfe2-15ee-4118-a8cb-1012c82a9782",
+      "deadline": "2026-12-10T10:56:00+00:00",
+      "delegated_at": "2026-12-10T10:35:29.266493+00:00",
+      "deliverable_refs": [
+        "THEMIS review APPROVE_WITH_NOTES at 17e736e; report THEMIS-REVIEW-17e736e.md"
+      ],
+      "evidence": [
+        "APPROVE_WITH_NOTES; 0 BLOCKER/HIGH; 1 MEDIUM F1; 4 LOW; AC1-AC8 PASS, AC9 GAP"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of PR #81 at exact SHA 17e736e",
+      "parent_execution_id": "ATHENA-ICS-20261210T1032Z-d47cca",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-85"
+    },
+    {
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "child_execution_id": "agent-canvas:1f1573d6-aa09-419d-bb8c-35f539256549",
+      "deadline": "2026-12-10T10:56:00+00:00",
+      "delegated_at": "2026-12-10T10:35:33.971250+00:00",
+      "deliverable_refs": [
+        "APOLLO verification VERIFIED_WITH_GAPS at 17e736e; report APOLLO-VERIFY-17e736e.md"
+      ],
+      "evidence": [
+        "AC1-AC9 PASS; 296/296 tests OK; negative controls refuse merge/owner-reserved/self-adjudication"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent APOLLO verification of AC1-AC9 at exact SHA 17e736e",
+      "parent_execution_id": "ATHENA-ICS-20261210T1032Z-d47cca",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-85"
+    },
+    {
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "child_execution_id": "agent-canvas:5ebccfe2-15ee-4118-a8cb-1012c82a9782",
+      "deadline": "2026-12-10T11:13:00+00:00",
+      "delegated_at": "2026-12-10T10:49:06.701116+00:00",
+      "deliverable_refs": [
+        "assurance report delivered for 17e736e"
+      ],
+      "evidence": [
+        "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Record the completed independent THEMIS review of 17e736e against ATH-AC-85",
+      "parent_execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-85"
+    },
+    {
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "child_execution_id": "agent-canvas:1f1573d6-aa09-419d-bb8c-35f539256549",
+      "deadline": "2026-12-10T11:13:00+00:00",
+      "delegated_at": "2026-12-10T10:49:06.742734+00:00",
+      "deliverable_refs": [
+        "assurance report delivered for 17e736e"
+      ],
+      "evidence": [
+        "report present in /Users/andrewhale/workspace/reviews/athena-17e736e/"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Record the completed independent APOLLO verification of 17e736e against ATH-AC-85",
+      "parent_execution_id": "ATHENA-ICS-20261210T1049Z-e2d1d5",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-85"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T09:51:37.006803+00:00"
+  "updated_at": "2026-12-10T10:49:10.088281+00:00"
 }
