@@ -1,6 +1,7 @@
 {
   "delegations": [
     {
+      "artifact_sha": null,
       "child_execution_id": null,
       "deadline": "2026-12-08T11:12:58.023226+00:00",
       "delegated_at": "2026-12-08T10:48:00.556651+00:00",
@@ -15,6 +16,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": null,
       "deadline": "2026-12-08T11:14:06.727899+00:00",
       "delegated_at": "2026-12-08T10:49:08.851857+00:00",
@@ -29,6 +31,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "6de59d62-fe45-456f-86c1-467302c80d89",
       "deadline": "2026-12-08T11:52:00+00:00",
       "delegated_at": "2026-12-08T11:34:20.628578+00:00",
@@ -45,6 +48,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "d038647a-351f-4239-ab57-28316995d115",
       "deadline": "2026-12-08T11:52:00+00:00",
       "delegated_at": "2026-12-08T11:34:20.669069+00:00",
@@ -61,6 +65,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "d038647a-351f-4239-ab57-28316995d115",
       "deadline": "2026-12-08T11:52:00+00:00",
       "delegated_at": "2026-12-08T11:34:41.578048+00:00",
@@ -80,6 +85,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "bb1ec28f-2988-4888-a4d5-75d76e0fd872",
       "deadline": "2026-12-08T12:35:00+00:00",
       "delegated_at": "2026-12-08T12:15:00+00:00",
@@ -98,6 +104,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "56ec8043-98d0-4804-990c-0fc47abb7fb6",
       "deadline": "2026-12-08T12:35:00+00:00",
       "delegated_at": "2026-12-08T12:15:00+00:00",
@@ -116,6 +123,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "20568f56-b2d5-4d56-a8ec-c99da14eeae3",
       "deadline": "2026-12-08T13:11:42Z",
       "delegated_at": "2026-12-08T13:11:42Z",
@@ -134,6 +142,7 @@
       "task_id": ""
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "74ab57ba-8e8c-4d80-977c-bc73ffee8e4d",
       "deadline": "2026-12-08T13:11:42Z",
       "delegated_at": "2026-12-08T13:11:42Z",
@@ -152,6 +161,7 @@
       "task_id": ""
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "06fdb40c-2415-4c65-9296-e3b3d951cd84",
       "deadline": "2026-12-08T14:22:00Z",
       "delegated_at": "2026-12-08T14:04:01.050049+00:00",
@@ -166,6 +176,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "66e163df-bebf-4511-881b-ea6cc31bab30",
       "deadline": "2026-12-08T15:04:00Z",
       "delegated_at": "2026-12-08T14:42:59.892657+00:00",
@@ -182,6 +193,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "9c8360ce-c390-4709-b2eb-5a7ebc81317e",
       "deadline": "2026-12-08T15:04:00Z",
       "delegated_at": "2026-12-08T14:42:59.950107+00:00",
@@ -198,6 +210,7 @@
       "task_id": "ATH-AC-19"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "56c05371-e096-42df-b357-3fea597d363f",
       "deadline": "2026-12-08T15:08:06.446958+00:00",
       "delegated_at": "2026-12-08T15:07:06.446958+00:00",
@@ -212,6 +225,7 @@
       "task_id": "ATH-AC-20"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "f5bb3803-c5c7-4731-b5ce-03b865434483",
       "deadline": "2026-12-08T15:08:06.446958+00:00",
       "delegated_at": "2026-12-08T15:07:06.446958+00:00",
@@ -226,6 +240,7 @@
       "task_id": "ATH-AC-20"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "8e887bb2-bd15-45e7-8811-b52f12c4d361",
       "deadline": "2026-12-08T15:38:11.441580+00:00",
       "delegated_at": "2026-12-08T15:18:11.441580+00:00",
@@ -243,6 +258,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "055420c5-d142-4b5a-848f-8793b1b16515",
       "deadline": "2026-12-08T15:38:11.441580+00:00",
       "delegated_at": "2026-12-08T15:18:11.441580+00:00",
@@ -260,6 +276,7 @@
       "task_id": "ATH-AC-20"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "209e64b2-3105-42ba-887b-fd0072e53777",
       "deadline": "2026-12-08T16:43:56.011812+00:00",
       "delegated_at": "2026-12-08T16:18:56.011812+00:00",
@@ -280,6 +297,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a4160804-9754-4d6d-9f34-f6dfa5ec7067",
       "deadline": "2026-12-08T16:43:56.011812+00:00",
       "delegated_at": "2026-12-08T16:18:56.011812+00:00",
@@ -302,6 +320,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "ee0f0cdd-2e7a-4320-9f58-103e8ef3bb55",
       "deadline": "2026-12-08T17:52:00+00:00",
       "delegated_at": "2026-12-08T17:33:01.101483+00:00",
@@ -321,6 +340,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "5ad9df18-154b-4faf-8f6a-42547a91de12",
       "deadline": "2026-12-08T17:52:00+00:00",
       "delegated_at": "2026-12-08T17:33:06.858244+00:00",
@@ -339,6 +359,7 @@
       "task_id": "ATH-AC-05"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": null,
       "deadline": "2026-12-09T03:00:05.753479+00:00",
       "delegated_at": "2026-12-09T02:35:07.840413+00:00",
@@ -355,6 +376,7 @@
       "task_id": "ATH-AC-25"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "canvas-conv:8de51d96-1d1d-40d4-b4b8-0b6ab1e064ac",
       "deadline": "2026-12-09T07:05:00Z",
       "delegated_at": "2026-12-09T06:43:45.724824+00:00",
@@ -377,6 +399,7 @@
       "task_id": "ATH-AC-38"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "fd5f2c0c-366e-46b2-af6e-b09dbecfbb6d",
       "deadline": "2026-12-09T07:50:00Z",
       "delegated_at": "2026-12-09T07:33:53.766363+00:00",
@@ -395,6 +418,7 @@
       "task_id": "ATH-AC-37"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "ad82a6bb-d266-4dfb-aa05-645e477c2e34",
       "deadline": "2026-12-09T07:50:00Z",
       "delegated_at": "2026-12-09T07:33:57.792214+00:00",
@@ -413,6 +437,7 @@
       "task_id": "ATH-AC-39"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "264873cd-bf09-49cb-8057-bbd52f760180",
       "deadline": "2026-12-09T09:20:00Z",
       "delegated_at": "2026-12-09T09:06:57.613964+00:00",
@@ -431,6 +456,7 @@
       "task_id": "ATH-AC-43"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "5dc1ec34-297f-471f-bc31-4d3a8680b88f",
       "deadline": "2026-12-09T09:20:00Z",
       "delegated_at": "2026-12-09T09:06:57.702567+00:00",
@@ -449,6 +475,7 @@
       "task_id": "ATH-AC-44"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "1c05d1b4-7d1b-44cf-9d9c-a2cfe9ba20af",
       "deadline": "2026-12-09T10:54:06.733388+00:00",
       "delegated_at": "2026-12-09T10:44:06.733388+00:00",
@@ -467,6 +494,7 @@
       "task_id": "ATH-AC-46"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "ad25f19e-b5ab-4459-94a8-474110dda09e",
       "deadline": "2026-12-09T10:54:06.767140+00:00",
       "delegated_at": "2026-12-09T10:44:06.767140+00:00",
@@ -485,6 +513,7 @@
       "task_id": "ATH-AC-47"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "12f1e67b-67be-4a39-9e0c-d816973a3a32",
       "deadline": "2026-12-09T11:34:00+00:00",
       "delegated_at": "2026-12-09T11:16:04.118680+00:00",
@@ -501,6 +530,7 @@
       "task_id": "ATH-AC-48"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a86d3dda-7da5-4b01-959e-0ad034bc9582",
       "deadline": "2026-12-09T11:34:00+00:00",
       "delegated_at": "2026-12-09T11:16:17.835581+00:00",
@@ -517,6 +547,7 @@
       "task_id": "ATH-AC-48"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a9c73b7d-b93e-422b-a9da-1dfcb155c614",
       "deadline": "2026-12-09T11:34:00+00:00",
       "delegated_at": "2026-12-09T11:16:27.507746+00:00",
@@ -533,6 +564,7 @@
       "task_id": "ATH-AC-46"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a86d3dda-7da5-4b01-959e-0ad034bc9582",
       "deadline": "2026-12-09T11:34:00+00:00",
       "delegated_at": "2026-12-09T11:16:27.657224+00:00",
@@ -549,6 +581,7 @@
       "task_id": "ATH-AC-46"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a9c73b7d-b93e-422b-a9da-1dfcb155c614",
       "deadline": "2026-12-09T11:34:00+00:00",
       "delegated_at": "2026-12-09T11:16:34.448946+00:00",
@@ -565,6 +598,7 @@
       "task_id": "ATH-AC-47"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a86d3dda-7da5-4b01-959e-0ad034bc9582",
       "deadline": "2026-12-09T11:34:00+00:00",
       "delegated_at": "2026-12-09T11:16:34.589621+00:00",
@@ -581,6 +615,7 @@
       "task_id": "ATH-AC-47"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "heph-ac49",
       "deadline": "2026-12-09T11:50:00Z",
       "delegated_at": "2026-12-09T11:35:33.604722+00:00",
@@ -599,6 +634,7 @@
       "task_id": "ATH-AC-49"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "themis-ac49",
       "deadline": "2026-12-09T11:58:00Z",
       "delegated_at": "2026-12-09T11:35:42.142541+00:00",
@@ -613,6 +649,7 @@
       "task_id": "ATH-AC-49"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "apollo-ac49",
       "deadline": "2026-12-09T11:58:00Z",
       "delegated_at": "2026-12-09T11:35:42.186172+00:00",
@@ -627,6 +664,7 @@
       "task_id": "ATH-AC-49"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "0bf3f1d2-bfea-4f47-9225-de7d2d598d78",
       "deadline": "2026-12-09T12:23:00Z",
       "delegated_at": "2026-12-09T12:06:46.945979+00:00",
@@ -645,6 +683,7 @@
       "task_id": "ATH-AC-49"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "978d7a01-12b7-4f15-b540-564ea3e85ada",
       "deadline": "2026-12-09T12:23:00Z",
       "delegated_at": "2026-12-09T12:06:46.985423+00:00",
@@ -663,6 +702,7 @@
       "task_id": "ATH-AC-49"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "b530c403-8c85-432f-a47d-cd54074f8cb2",
       "deadline": "2026-12-09T13:26:00+00:00",
       "delegated_at": "2026-12-09T13:08:12.830015+00:00",
@@ -681,6 +721,7 @@
       "task_id": "ATH-AC-50"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "309baf43-4a49-46df-9764-0f95a67b4334",
       "deadline": "2026-12-09T13:26:00+00:00",
       "delegated_at": "2026-12-09T13:08:12.872403+00:00",
@@ -699,6 +740,7 @@
       "task_id": "ATH-AC-50"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": null,
       "deadline": "2026-12-09T15:59:04.631812+00:00",
       "delegated_at": "2026-12-09T15:34:06.870311+00:00",
@@ -713,6 +755,7 @@
       "task_id": "ATH-AC-44"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": null,
       "deadline": "2026-12-09T16:28:08.607312+00:00",
       "delegated_at": "2026-12-09T16:03:11.096913+00:00",
@@ -727,6 +770,7 @@
       "task_id": "ATH-AC-43"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "2380b828-21f3-46a4-9568-672dee9c4abf",
       "deadline": "2026-12-09T19:24:00+00:00",
       "delegated_at": "2026-12-09T19:05:04.931764+00:00",
@@ -743,6 +787,7 @@
       "task_id": "ATH-AC-51"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "a57787c8-4d47-407c-9601-2f490648c18c",
       "deadline": "2026-12-09T19:24:00+00:00",
       "delegated_at": "2026-12-09T19:05:05.461688+00:00",
@@ -759,6 +804,7 @@
       "task_id": "ATH-AC-52"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "1c4d0e20-0518-48b5-b7a0-2e3f64727d9f",
       "deadline": "2026-12-09T20:22:00+00:00",
       "delegated_at": "2026-12-09T20:07:30.886965+00:00",
@@ -777,6 +823,7 @@
       "task_id": "ATH-AC-56"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "d8d299cb-eff7-4bfb-8d60-3ade73aabf5e",
       "deadline": "2026-12-09T20:22:00+00:00",
       "delegated_at": "2026-12-09T20:07:31.109782+00:00",
@@ -795,6 +842,7 @@
       "task_id": "ATH-AC-56"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "6a2fa81c-6565-4b9e-bcc7-4d8ea5658997",
       "deadline": "2026-12-09T21:20:00+00:00",
       "delegated_at": "2026-12-09T21:04:57.521613+00:00",
@@ -811,6 +859,7 @@
       "task_id": "ATH-AC-60"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "58073bc1-5a88-49fd-9d0b-d771a07c56e9",
       "deadline": "2026-12-09T21:20:00+00:00",
       "delegated_at": "2026-12-09T21:05:02.273418+00:00",
@@ -827,6 +876,7 @@
       "task_id": "ATH-AC-60"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "HEPH-ATH-AC-61-2132",
       "deadline": "2026-12-09T21:50:00+00:00",
       "delegated_at": "2026-12-09T21:32:32.130081+00:00",
@@ -845,6 +895,7 @@
       "task_id": "ATH-AC-61"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "THEMIS-ATH-AC-61-2200",
       "deadline": "2026-12-09T22:24:00+00:00",
       "delegated_at": "2026-12-09T22:04:48.373763+00:00",
@@ -863,6 +914,7 @@
       "task_id": "ATH-AC-61"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "APOLLO-ATH-AC-61-2200",
       "deadline": "2026-12-09T22:24:00+00:00",
       "delegated_at": "2026-12-09T22:04:48.452174+00:00",
@@ -881,6 +933,7 @@
       "task_id": "ATH-AC-61"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "4efae09a-4c4d-4659-8b46-846939f0929f",
       "deadline": "2026-12-09T23:55:00Z",
       "delegated_at": "2026-12-09T23:38:14.965697+00:00",
@@ -899,6 +952,7 @@
       "task_id": "ATH-AC-63"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "4efae09a-4c4d-4659-8b46-846939f0929f",
       "deadline": "2026-12-09T23:55:00Z",
       "delegated_at": "2026-12-09T23:41:46.917754+00:00",
@@ -917,6 +971,7 @@
       "task_id": "ATH-AC-62"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "06a40785-74ce-4c55-9c06-333bd9b70a44",
       "deadline": "2026-12-09T23:58:00Z",
       "delegated_at": "2026-12-09T23:42:11.198433+00:00",
@@ -935,6 +990,7 @@
       "task_id": "ATH-AC-62"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "9dc78c5a-fdcc-4d67-867e-8a72bd3dd412",
       "deadline": "2026-12-10T00:57:00Z",
       "delegated_at": "2026-12-10T00:43:32.769374+00:00",
@@ -953,6 +1009,7 @@
       "task_id": "ATH-AC-64"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "f6fb210a-6d05-40b9-aa9c-7fe542c586a2",
       "deadline": "2026-12-10T00:57:00Z",
       "delegated_at": "2026-12-10T00:43:32.875013+00:00",
@@ -971,6 +1028,7 @@
       "task_id": "ATH-AC-64"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
       "deadline": "2026-12-10T01:55:00Z",
       "delegated_at": "2026-12-10T01:35:36.661831+00:00",
@@ -989,6 +1047,7 @@
       "task_id": "ATH-AC-66"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "4f792483-a589-400f-8d4d-37c04ddf912f",
       "deadline": "2026-12-10T01:55:00Z",
       "delegated_at": "2026-12-10T01:35:42.236884+00:00",
@@ -1007,6 +1066,7 @@
       "task_id": "ATH-AC-66"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
       "deadline": "2026-12-10T02:02:00Z",
       "delegated_at": "2026-12-10T01:40:06.412250+00:00",
@@ -1025,6 +1085,7 @@
       "task_id": "ATH-AC-66"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "4f792483-a589-400f-8d4d-37c04ddf912f",
       "deadline": "2026-12-10T02:02:00Z",
       "delegated_at": "2026-12-10T01:40:06.479999+00:00",
@@ -1043,6 +1104,7 @@
       "task_id": "ATH-AC-66"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "b34127e9-5c18-485b-bbe4-67e47dfa784e",
       "deadline": "2026-12-10T02:00:00Z",
       "delegated_at": "2026-12-10T01:43:03.728457+00:00",
@@ -1063,6 +1125,7 @@
       "task_id": "ATH-AC-67"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "b34127e9-5c18-485b-bbe4-67e47dfa784e",
       "deadline": "2026-12-10T02:10:00Z",
       "delegated_at": "2026-12-10T02:02:43.323939+00:00",
@@ -1081,6 +1144,7 @@
       "task_id": "ATH-AC-67"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "e601cb2a-0903-46d0-9b15-2b1fefc10f66",
       "deadline": "2026-12-10T02:24:03Z",
       "delegated_at": "2026-12-10T02:06:03.902212+00:00",
@@ -1095,6 +1159,7 @@
       "task_id": "ATH-AC-69"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "bef2a74f-fc6c-4419-8337-67a700b4b5cf",
       "deadline": "2026-12-10T02:24:03Z",
       "delegated_at": "2026-12-10T02:06:03.957454+00:00",
@@ -1109,6 +1174,7 @@
       "task_id": "ATH-AC-69"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "e601cb2a-0903-46d0-9b15-2b1fefc10f66",
       "deadline": "2026-12-10T02:20:27Z",
       "delegated_at": "2026-12-10T02:10:27.455957+00:00",
@@ -1127,6 +1193,7 @@
       "task_id": "ATH-AC-70"
     },
     {
+      "artifact_sha": null,
       "child_execution_id": "bef2a74f-fc6c-4419-8337-67a700b4b5cf",
       "deadline": "2026-12-10T02:25:38Z",
       "delegated_at": "2026-12-10T02:10:38.111472+00:00",
@@ -1143,8 +1210,44 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-70"
+    },
+    {
+      "artifact_sha": null,
+      "child_execution_id": "3e7b9508-cb30-4652-9863-b64917827067",
+      "deadline": "2026-12-10T04:27:00Z",
+      "delegated_at": "2026-12-10T04:04:10.106008+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "THEMIS verdict REJECT at 7534197: HIGH ATH-AC-72 CLI path drops artifact_sha; MEDIUM ATH-AC-74 EXECUTION-HISTORY omission; MEDIUM unannotated 14/14 claim; 2 LOW",
+        "docs/planning/athena-evidence/2026-12-10T0420Z-THEMIS-REVIEW-7534197.md"
+      ],
+      "incorporated": false,
+      "notes": "independent child execution; report /tmp/assurance-7534197/THEMIS-REVIEW-7534197.md",
+      "objective": "Independent adversarial review of PR #81 at 7534197",
+      "parent_execution_id": "ATHENA-ICS-20261210T0402Z-f61f39",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-75"
+    },
+    {
+      "artifact_sha": null,
+      "child_execution_id": "f5d13579-6f55-4e6e-acdb-4e749dd6b3fe",
+      "deadline": "2026-12-10T04:27:00Z",
+      "delegated_at": "2026-12-10T04:04:10.148680+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "APOLLO verdict NOT_VERIFIED at 7534197: convergent HIGH with THEMIS on ATH-AC-72 CLI path; ATH-AC-74 history gap; AC1 unmet",
+        "docs/planning/athena-evidence/2026-12-10T0420Z-APOLLO-VERIFY-7534197.md"
+      ],
+      "incorporated": false,
+      "notes": "independent child execution; report /tmp/assurance-7534197/APOLLO-VERIFY-7534197.md",
+      "objective": "Independent verification of PR #81 acceptance criteria at 7534197",
+      "parent_execution_id": "ATHENA-ICS-20261210T0402Z-f61f39",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-76"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T02:34:34.724151+00:00"
+  "updated_at": "2026-12-10T04:11:19.979056+00:00"
 }

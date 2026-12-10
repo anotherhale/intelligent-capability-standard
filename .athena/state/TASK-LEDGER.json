@@ -3817,7 +3817,155 @@
       "task_id": "ATH-AC-74",
       "updated_at": "2026-12-10T03:41:31.160054+00:00",
       "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "verdict bound to exact 40-char SHA and recorded as evidence"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "7534197061e26aaf1eff54fdbadfa944aaec342c",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "author_skill": "themis-independent-pr-review",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T04:03:55.375003+00:00",
+      "dependencies": [],
+      "description": "Independent THEMIS adversarial review of PR #81 at exact SHA 7534197 by a delegated child execution",
+      "evidence": [
+        "THEMIS verdict REJECT at 7534197: HIGH ATH-AC-72 CLI path drops artifact_sha; MEDIUM ATH-AC-74 EXECUTION-HISTORY omission; MEDIUM unannotated 14/14 claim; 2 LOW",
+        "docs/planning/athena-evidence/2026-12-10T0420Z-THEMIS-REVIEW-7534197.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0402Z-f61f39",
+      "next_action": "independent child execution; report /tmp/assurance-7534197/THEMIS-REVIEW-7534197.md",
+      "objective_alignment": "AC6",
+      "origin": "directive",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-75",
+      "updated_at": "2026-12-10T04:11:19.928645+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "criterion-by-criterion PASS/FAIL/GAP evidence at exact SHA"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "7534197061e26aaf1eff54fdbadfa944aaec342c",
+      "assigned_skill": "apollo-verification",
+      "attempts": 1,
+      "author_skill": "apollo-verification",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T04:03:55.420489+00:00",
+      "dependencies": [],
+      "description": "Independent APOLLO verification of PR #81 acceptance criteria AC1-AC9 at exact SHA 7534197 by a delegated child execution",
+      "evidence": [
+        "APOLLO verdict NOT_VERIFIED at 7534197: convergent HIGH with THEMIS on ATH-AC-72 CLI path; ATH-AC-74 history gap; AC1 unmet",
+        "docs/planning/athena-evidence/2026-12-10T0420Z-APOLLO-VERIFY-7534197.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0402Z-f61f39",
+      "next_action": "independent child execution; report /tmp/assurance-7534197/APOLLO-VERIFY-7534197.md",
+      "objective_alignment": "AC1",
+      "origin": "directive",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-76",
+      "updated_at": "2026-12-10T04:11:19.986313+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "athena delegation-result --sha <40hex> persists artifact_sha on the delegation row; --sha 6bd2b4f exits non-zero; tests drive the CLI/UoW path"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T04:11:27.626045+00:00",
+      "dependencies": [
+        "ATH-AC-75",
+        "ATH-AC-76"
+      ],
+      "description": "HIGH: DelegationService.record_result drops artifact_sha, so the CLI delegation-result --sha neither validates 40-hex nor persists the SHA on the delegation row; forward the value, validate at the service/CLI boundary, add end-to-end regression tests",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": null,
+      "objective_alignment": "AC1",
+      "origin": "themis-review",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-77",
+      "updated_at": "2026-12-10T04:11:27.626735+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "every --evidence value appears in EXECUTION-HISTORY.jsonl UOW_FINISHED record"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T04:11:27.676240+00:00",
+      "dependencies": [
+        "ATH-AC-75"
+      ],
+      "description": "MEDIUM: finish --evidence values are rendered to checkpoint and report but not persisted to EXECUTION-HISTORY UOW_FINISHED; add them and extend the regression test",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": null,
+      "objective_alignment": "AC10",
+      "origin": "themis-review",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-78",
+      "updated_at": "2026-12-10T04:11:27.677095+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "no unannotated experiment count contradicts a reproducible run"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T04:11:27.720830+00:00",
+      "dependencies": [
+        "ATH-AC-75"
+      ],
+      "description": "MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": null,
+      "objective_alignment": "AC10",
+      "origin": "themis-review",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-79",
+      "updated_at": "2026-12-10T04:11:27.721582+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T03:41:31.163470+00:00"
+  "updated_at": "2026-12-10T04:11:27.721612+00:00"
 }
