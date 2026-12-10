@@ -85,22 +85,30 @@ class AuthorityGuard:
             raise AuthorityViolation("authorization scope does not cover merging")
 
     # -- protected and constitutional artifacts ----------------------------
-    def normalise_path(self, path: str) -> str:
+    def _resolved_relative(self, path: str) -> str | None:
+        """Resolve ``path`` against the repo root; ``None`` if it escapes it.
+
+        A relative path must be interpreted against the repository, not against
+        whatever directory the process happens to run in, or ``../docs/adr``
+        would normalise to ``../docs/adr`` and evade the prefix screen (THEMIS F10).
+        """
         raw = str(path).strip().replace("\\", "/")
         if not raw:
             return ""
+        root = Path(self.config.repo_root).resolve()
         candidate = Path(raw)
-        if candidate.is_absolute():
-            try:
-                raw = (
-                    candidate.resolve()
-                    .relative_to(Path(self.config.repo_root).resolve())
-                    .as_posix()
-                )
-            except ValueError:
-                return posixpath.normpath(raw)
-        while raw.startswith("./"):
-            raw = raw[2:]
+        if not candidate.is_absolute():
+            candidate = root / candidate
+        try:
+            return candidate.resolve().relative_to(root).as_posix()
+        except ValueError:
+            return None
+
+    def normalise_path(self, path: str) -> str:
+        resolved = self._resolved_relative(path)
+        if resolved is not None:
+            return resolved
+        raw = str(path).strip().replace("\\", "/")
         return posixpath.normpath(raw)
 
     def _is_constitutional(self, path: str) -> bool:
@@ -121,6 +129,12 @@ class AuthorityGuard:
         authorization: Authorization | None = None,
     ) -> None:
         paths = list(paths)
+        escaping = [p for p in paths if self._resolved_relative(p) is None]
+        if escaping:
+            raise AuthorityViolation(
+                "paths outside the repository root are not admissible scope; a "
+                f"traversal path could evade the protected-prefix screen: {sorted(escaping)}"
+            )
         constitutional = [p for p in paths if self._is_constitutional(p)]
         if constitutional:
             allowed = (

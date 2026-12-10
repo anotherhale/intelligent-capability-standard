@@ -267,6 +267,16 @@ def _assert_completion_evidence(
         raise StateError("the recorded review did not pass")
     if str(verification.get("verdict", "")).upper() not in VERIFY_PASS_VERDICTS:
         raise StateError("the recorded verification did not pass")
+    reviewer_child = review.get("reviewer_execution_id")
+    verifier_child = verification.get("verifier_execution_id")
+    if reviewer_child and reviewer_child == verifier_child:
+        # ATH-AC-136: a ledger seeded outside UnitOfWork can still present two
+        # records that cite one child. Completion re-checks the identity
+        # invariant so the record cannot attest two roles from one execution.
+        raise StateError(
+            "the recorded review and verification cite the same child execution; "
+            "THEMIS and APOLLO verdicts must come from distinct executions"
+        )
     author = effective_author_skill(task)
     if task.artifact_author_skill and task.artifact_author_skill != author:
         raise StateError(

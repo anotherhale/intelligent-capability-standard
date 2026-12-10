@@ -39,6 +39,13 @@ FINISHED = "FINISHED"
 INDEPENDENCE_BASIS = "distinct-delegated-ledger-row"
 INDEPENDENCE_ATTESTATION = "ledger-only"
 
+# Skills that produce assurance verdicts rather than artifacts. A delegation of
+# one of these is not an implementer row, so the implementer-identity gate must
+# not treat it as one.
+ASSURANCE_SKILLS = frozenset(
+    {"themis-independent-pr-review", "apollo-verification"}
+)
+
 PHASE_RECOVERY = "RECOVERY"
 PHASE_PLANNING = "PLANNING"
 PHASE_EXECUTION = "EXECUTION"
@@ -261,9 +268,9 @@ class UnitOfWork:
         Independence is enforced on skill names and ledger traceability, but the
         same child execution could be reused as both implementer and reviewer.
         This asserts the identity-level invariant directly. The implementer-child
-        set is built from every delegation for this task and author skill,
-        regardless of result status, so a PENDING/FAILED/TIMED_OUT implementer row
-        cannot launder a self-review.
+        set is built from every non-assurance delegation for this task, regardless
+        of result status, so a PENDING/FAILED/TIMED_OUT implementer row cannot
+        launder a self-review.
 
         A delegation row that carries no child id contributes no identity to
         compare, so it cannot by itself collide with the cited child. The engine
@@ -272,19 +279,54 @@ class UnitOfWork:
         is bounded by the ledger self-attestation limit documented on
         ``_require_independent_delegated_execution``.
         """
-        if not author_skill or not child_execution_id:
+        if not child_execution_id:
             return
         implementer_children = {
             d.child_execution_id
             for d in self.store.delegations.load()
             if d.task_id == task_id
-            and d.skill == author_skill
+            and d.skill not in ASSURANCE_SKILLS
             and d.child_execution_id
         }
         if child_execution_id in implementer_children:
             raise StateError(
                 f"{child_execution_id!r} produced the artifact for {task_id} as "
-                f"{author_skill}; a reviewer or verifier must be a distinct execution"
+                f"{author_skill or 'an implementation skill'}; a reviewer or verifier "
+                "must be a distinct execution"
+            )
+
+    def _assert_assurance_roles_are_distinct(
+        self, task_id: str, child_execution_id: str | None, role: str
+    ) -> None:
+        """ATH-AC-136 / THEMIS F1: one child cannot serve both assurance roles.
+
+        ``record_review`` and ``record_verification`` each compare the cited child
+        against the orchestrator and the implementer, but not against the *other*
+        assurance child. Without this check a single delegated child can supply
+        both the THEMIS and APOLLO verdicts and the task completes, which makes the
+        claim of independent review and verification false at the identity level.
+        """
+        if not child_execution_id:
+            return
+        task = self.store.tasks.get(task_id)
+        if role == "verification":
+            other_role = "review"
+            other = {
+                r.get("reviewer_execution_id")
+                for r in task.reviews
+                if r.get("reviewer_execution_id")
+            }
+        else:
+            other_role = "verification"
+            other = {
+                v.get("verifier_execution_id")
+                for v in task.verifications
+                if v.get("verifier_execution_id")
+            }
+        if child_execution_id in other:
+            raise StateError(
+                f"{child_execution_id!r} already produced the {other_role} verdict for "
+                f"{task_id}; review and verification require distinct child executions"
             )
 
     # -- phase / deadline --------------------------------------------------
@@ -688,6 +730,7 @@ class UnitOfWork:
             reviewer_skill, reviewer_execution_id, "reviewer", task_id=task_id, evidence=evidence
         )
         self._assert_reviewer_is_not_implementer(task_id, reviewer_execution_id, author)
+        self._assert_assurance_roles_are_distinct(task_id, reviewer_execution_id, "review")
         record = {
             "artifact_sha": artifact_sha,
             "reviewed_sha": reviewed_sha,
@@ -788,6 +831,9 @@ class UnitOfWork:
             verifier_skill, verifier_execution_id, "verifier", task_id=task_id, evidence=evidence
         )
         self._assert_reviewer_is_not_implementer(task_id, verifier_execution_id, author)
+        self._assert_assurance_roles_are_distinct(
+            task_id, verifier_execution_id, "verification"
+        )
         record = {
             "artifact_sha": artifact_sha,
             "verified_sha": verified_sha,

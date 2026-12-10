@@ -224,6 +224,45 @@ class TaskTransitionTests(unittest.TestCase):
             mark_complete(self.store, "T1", reviewer="hephaestus-engineering")
         self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
 
+    def test_completion_refuses_one_child_for_both_assurance_roles(self):
+        """ATH-AC-136 / THEMIS F1: a ledger seeded outside UnitOfWork is re-checked."""
+        sha = "a" * 40
+        seed_tasks(self.store, make_task("T1", status=st.AWAITING_VERIFICATION))
+        review = {
+            "artifact_sha": sha,
+            "reviewed_sha": sha,
+            "reviewer_skill": "themis-independent-pr-review",
+            "verdict": "PASS",
+            "reviewer_execution_id": "shared-child",
+        }
+        verification = {
+            "artifact_sha": sha,
+            "verified_sha": sha,
+            "verifier_skill": "apollo-verification",
+            "verdict": "PASS",
+            "verifier_execution_id": "shared-child",
+        }
+        self.store.tasks.append_review("T1", review)
+        self.store.tasks.append_verification("T1", verification)
+        with self.assertRaises(StateError):
+            self.store.tasks.apply_completion(
+                "T1",
+                artifact_sha=sha,
+                evidence=["completion evidence"],
+                completion_evidence={"review": review, "verification": verification},
+            )
+        self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
+
+        verification["verifier_execution_id"] = "apollo-child"
+        self.store.tasks.append_verification("T1", verification)
+        task = self.store.tasks.apply_completion(
+            "T1",
+            artifact_sha=sha,
+            evidence=["completion evidence"],
+            completion_evidence={"review": review, "verification": verification},
+        )
+        self.assertEqual(task.status, st.COMPLETE)
+
     def test_string_blocker_is_normalized_and_reconsidered(self):
         seed_tasks(
             self.store,

@@ -40,6 +40,28 @@ def _section_fields(lines: list[str]) -> dict[str, str]:
     return fields
 
 
+def _is_resolved(status: str) -> bool:
+    return status.strip().upper().startswith(_RESOLVED_PREFIXES)
+
+
+def _sections(lines: list[str]) -> list[tuple[str, str, list[str]]]:
+    """Collect ``## OD-NN — Title`` sections as (id, title, body lines)."""
+    sections: list[tuple[str, str, list[str]]] = []
+    current: tuple[str, str, list[str]] | None = None
+    for line in lines:
+        heading = _OD_SECTION.match(line)
+        if heading:
+            current = (heading.group(1), heading.group(2).strip(), [])
+            sections.append(current)
+            continue
+        if line.startswith("## "):
+            current = None
+            continue
+        if current is not None:
+            current[2].append(line)
+    return sections
+
+
 @dataclass
 class OwnerDecision:
     decision_id: str
@@ -50,7 +72,7 @@ class OwnerDecision:
 
     @property
     def resolved(self) -> bool:
-        return self.status.strip().upper().startswith(_RESOLVED_PREFIXES)
+        return _is_resolved(self.status)
 
     def to_dict(self) -> dict:
         return {
@@ -98,21 +120,8 @@ def _parse_section_decisions(
     lines: list[str], seen: set[str]
 ) -> list[OwnerDecision]:
     """Parse decisions recorded only as ``## OD-NN — Title`` sections (e.g. OD-11)."""
-    sections: list[tuple[str, str, list[str]]] = []
-    current: tuple[str, str, list[str]] | None = None
-    for line in lines:
-        heading = _OD_SECTION.match(line)
-        if heading:
-            current = (heading.group(1), heading.group(2).strip(), [])
-            sections.append(current)
-            continue
-        if line.startswith("## "):
-            current = None
-            continue
-        if current is not None:
-            current[2].append(line)
     decisions: list[OwnerDecision] = []
-    for decision_id, title, body in sections:
+    for decision_id, title, body in _sections(lines):
         if decision_id in seen:
             continue
         fields = _section_fields(body)
@@ -130,6 +139,43 @@ def _parse_section_decisions(
             )
         )
     return decisions
+
+
+def owner_decision_contradictions(path: str | Path) -> list[dict]:
+    """Report decision ids whose statuses disagree between register occurrences.
+
+    The register carries both a summary table and detailed sections. A table row
+    can say a decision is open while its section records adoption (or the
+    reverse). Precedence silently picks the row, which hides the conflict from
+    the orchestrator, so the disagreement is surfaced instead (THEMIS F4).
+    """
+    register = Path(path)
+    if not register.is_file():
+        return []
+    lines = register.read_text(encoding="utf-8").splitlines()
+    occurrences: dict[str, list[dict]] = {}
+    for line in lines:
+        match = _OD_ROW.match(line.strip())
+        if not match:
+            continue
+        cells = [cell.strip() for cell in match.group(2).split("|")]
+        if len(cells) < 4:
+            continue
+        occurrences.setdefault(match.group(1), []).append(
+            {"source": "table", "status": _clean_markdown(cells[2])}
+        )
+    for decision_id, _title, body in _sections(lines):
+        status = _section_fields(body).get("status")
+        if status:
+            occurrences.setdefault(decision_id, []).append(
+                {"source": "section", "status": _clean_markdown(status)}
+            )
+    contradictions = [
+        {"decision_id": decision_id, "occurrences": entries}
+        for decision_id, entries in occurrences.items()
+        if len({_is_resolved(entry["status"]) for entry in entries}) > 1
+    ]
+    return sorted(contradictions, key=lambda item: item["decision_id"])
 
 
 class Reconciler:
@@ -163,7 +209,10 @@ class Reconciler:
             return None, f"invalid gh JSON: {exc}"
 
     def owner_decisions(self) -> list[OwnerDecision]:
-        return parse_owner_decisions(
+        return parse_owner_decisions(self.config.repo_root / "docs" / "planning" / "OWNER-DECISIONS.md")
+
+    def owner_decision_conflicts(self) -> list[dict]:
+        return owner_decision_contradictions(
             self.config.repo_root / "docs" / "planning" / "OWNER-DECISIONS.md"
         )
 
@@ -193,12 +242,20 @@ class Reconciler:
         repo_state = self.repo.capture()
         decisions = self.owner_decisions()
         open_ids = [d.decision_id for d in decisions if not d.resolved]
+        conflicts = self.owner_decision_conflicts()
         github = self.github(pr_number)
         notes: list[str] = []
         if not github["available"]:
             notes.append("; ".join(github["errors"]) or "GitHub read-back unavailable")
         if repo_state.dirty:
             notes.append("working tree has uncommitted changes; preserve them")
+        if conflicts:
+            notes.append(
+                "owner-decision register contradicts itself for "
+                + ", ".join(item["decision_id"] for item in conflicts)
+                + "; the reported status follows the register row and the conflict is "
+                "escalated to the owner, not resolved by the engine"
+            )
         if "OD-10" in open_ids:
             notes.append(
                 "this engine holds no merge capability and performs no integration; "
@@ -211,6 +268,7 @@ class Reconciler:
                 "total": len(decisions),
                 "open": open_ids,
                 "decisions": [d.to_dict() for d in decisions],
+                "contradictions": conflicts,
             },
             "github": github,
             "notes": notes,

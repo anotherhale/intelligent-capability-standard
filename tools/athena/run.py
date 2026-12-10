@@ -8,6 +8,8 @@ checkpoint before the watchdog expires.
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from . import state as st
 from .clock import SystemClock
 from .delegation import DelegationContract
@@ -15,6 +17,7 @@ from .errors import AthenaError, ConfigError, DeadlineExceeded
 from .observability import Observability
 from .reconcile import Reconciler
 from .skills import SkillRegistry
+from .state_export import export_state, recover_state
 from .uow import RUN, UnitOfWork
 from .watchdog import Watchdog
 
@@ -95,7 +98,7 @@ class RunController:
             ]
         return DelegationContract(
             task_id=task.task_id,
-            skill=task.assigned_skill,
+            skill=str(task.assigned_skill or ""),
             objective=objective,
             scope=task.acceptance_criteria or ["bounded task scope"],
             inputs=list(task.dependencies),
@@ -107,6 +110,64 @@ class RunController:
             reporting_format="markdown",
             artifact_sha=artifact_sha,
         )
+
+    def _child_deadline(self, parent_deadline: str) -> str:
+        """Clamp a child deadline to the watchdog budget (THEMIS F11).
+
+        The UoW deadline and the watchdog budget are independent: a run started
+        with a short explicit budget can otherwise hand a child a deadline that
+        outlives the run, leaving a PENDING delegation behind as an active child.
+        """
+        candidate = parent_deadline
+        budget_deadline = self.watchdog.child_deadline(self.watchdog.remaining_seconds())
+        try:
+            if datetime.fromisoformat(budget_deadline) < datetime.fromisoformat(
+                parent_deadline
+            ):
+                candidate = budget_deadline
+        except (TypeError, ValueError):
+            return parent_deadline
+        return candidate
+
+    def _recover_durable_state(self) -> dict:
+        """Restore missing durable state from the state branch before work starts.
+
+        Local ``.athena/`` is authoritative during a run; recovery only fills
+        gaps, so it never overwrites uncommitted state. Failure is recorded, not
+        raised: a run with local state is still viable.
+        """
+        try:
+            result = recover_state(self.config)
+        except Exception as exc:  # durability is best-effort at the boundary
+            self.observability.emit("STATE_RECOVERY_FAILED", error=repr(exc))
+            return {"available": False, "error": repr(exc)}
+        if result.get("written"):
+            self.observability.emit(
+                "STATE_RECOVERED",
+                branch=result.get("branch"),
+                files=len(result["written"]),
+            )
+        return result
+
+    def _export_durable_state(self, execution_id: str) -> dict:
+        """Commit the finished state to the state branch.
+
+        The export writes a local ``athena/state`` ref only; pushing that branch
+        is the automation/operator step, because the engine holds no push
+        capability (see the guide's durable-state section).
+        """
+        try:
+            result = export_state(
+                self.config, message=f"athena: run {execution_id} checkpoint"
+            )
+        except Exception as exc:
+            self.observability.emit("STATE_EXPORT_FAILED", error=repr(exc))
+            return {"exported": False, "error": repr(exc)}
+        self.observability.emit(
+            "STATE_EXPORTED", branch=result.get("branch"), commit=result.get("commit")
+        )
+        result["exported"] = True
+        return result
 
     def run(
         self,
@@ -129,6 +190,7 @@ class RunController:
             )
         self.watchdog.start()
         report: dict = {"status": "UNKNOWN", "objective": objective, "phases": []}
+        report["durable_recovery"] = self._recover_durable_state()
         self.observability.emit(
             "RUN_STARTED", objective=objective, budget_seconds=self.watchdog.budget_seconds
         )
@@ -316,13 +378,32 @@ class RunController:
         dispatched: dict | None = None
         dispatch_failed = False
         dispatch_skipped = False
+        probe_by_skill = {item["skill"]: item for item in probe}
         if task is not None and not resources["blockers"]:
+            readiness = probe_by_skill.get(task.assigned_skill or "")
+            if readiness is None or not readiness["dispatchable"]:
+                # The probe is a control, not a report: dispatching to a skill it
+                # just declared non-dispatchable would make the evidence advisory
+                # (THEMIS F2). Fail the dispatch instead of creating the delegation.
+                dispatch_failed = True
+                reason = "selected skill is not dispatchable"
+                if readiness is not None and readiness["problems"]:
+                    reason += ": " + "; ".join(readiness["problems"])
+                dispatched = {"task_id": task.task_id, "failed": reason}
+                self.observability.emit(
+                    "DELEGATION_FAILED",
+                    execution_id=execution_id,
+                    task_id=task.task_id,
+                    skill=task.assigned_skill,
+                    reason=reason,
+                )
+        if task is not None and not resources["blockers"] and not dispatch_failed:
             try:
                 self.watchdog.check("dispatch")
                 self.uow.adopt_task(task.task_id)
                 artifact_sha = self.uow.repo.capture().head_sha
                 contract = self._contract_for(
-                    task, begin.state.uow_deadline, artifact_sha
+                    task, self._child_deadline(begin.state.uow_deadline), artifact_sha
                 )
                 delegation = self.uow.delegate(contract)
                 dispatched = delegation.to_dict()
@@ -374,6 +455,7 @@ class RunController:
         finish = self.uow.finish(reason="bounded run complete", next_action=next_action)
         report["finish"] = finish
         report["phases"].append({"phase": "CHECKPOINT", "status": "done"})
+        report["durable_export"] = self._export_durable_state(execution_id)
         # The completion verdict must reflect whether the bounded run stayed within
         # its budget. A run whose watchdog expired must never report a productive
         # status (COMPLETE, or even BLOCKED): the deadline breach is the more severe

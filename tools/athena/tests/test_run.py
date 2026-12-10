@@ -1,3 +1,4 @@
+import subprocess
 import tempfile
 import unittest
 from datetime import timedelta
@@ -180,6 +181,75 @@ class RunTests(unittest.TestCase):
         self.assertTrue(all(item["dispatchable"] for item in report["dispatch_probe"]))
         self.assertTrue(Path(report["finish"]["checkpoint"]).exists())
         self.assertEqual(report["signals"]["health"], "OK")
+
+    def test_non_dispatchable_selected_skill_never_creates_a_delegation(self):
+        """THEMIS F2: the dispatch probe is a control, not an advisory report."""
+        removed = "hephaestus-engineering"
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill=removed, status="READY"),
+        )
+        (Path(self.config.repo_root) / ".agents" / "skills" / removed / "SKILL.md").unlink()
+        controller = self._controller()
+        report = controller.run(objective="bounded run", budget_seconds=600)
+        self.assertEqual(report["status"], "DISPATCH_FAILED")
+        self.assertIn("not dispatchable", report["dispatched"]["failed"])
+        self.assertNotIn("delegation_id", report["dispatched"])
+        self.assertEqual(self.store.delegations.for_execution(controller.uow.execution_id), [])
+        events = [
+            event["event"]
+            for event in controller.observability.events(report["execution_id"])
+        ]
+        self.assertIn("DELEGATION_FAILED", events)
+        self.assertNotIn("DELEGATED", events)
+
+    def test_child_deadline_never_outlives_the_watchdog(self):
+        """THEMIS F11: a child deadline is clamped to the run's own budget."""
+        from athena.watchdog import Watchdog
+
+        controller = self._controller()
+        controller.watchdog = Watchdog(self.clock, 120).start()
+        uow_deadline = (self.clock.now() + timedelta(minutes=25)).isoformat()
+        child = controller._child_deadline(uow_deadline)
+        self.assertLess(st.parse_time(child), st.parse_time(uow_deadline))
+        budget_deadline = controller.watchdog.child_deadline(
+            controller.watchdog.remaining_seconds()
+        )
+        self.assertLessEqual(st.parse_time(child), st.parse_time(budget_deadline))
+
+    def test_run_records_a_missing_state_branch_without_failing(self):
+        """THEMIS F6: recovery runs in the lifecycle and degrades honestly."""
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        report = self._controller().run(objective="bounded run", budget_seconds=600)
+        self.assertFalse(report["durable_recovery"]["available"])
+        self.assertEqual(report["status"], "COMPLETE")
+
+    def test_run_exports_durable_state_to_the_state_branch(self):
+        """THEMIS F6: the checkpoint is persisted, not only written locally."""
+        subprocess.run(["git", "init", "-q"], cwd=self.config.repo_root, check=True)
+        subprocess.run(
+            ["git", "config", "user.email", "athena@example.test"],
+            cwd=self.config.repo_root, check=True,
+        )
+        subprocess.run(
+            ["git", "config", "user.name", "ATHENA Test"],
+            cwd=self.config.repo_root, check=True,
+        )
+        seed_tasks(
+            self.store,
+            make_task("T1", assigned_skill="hephaestus-engineering", status="READY"),
+        )
+        report = self._controller().run(objective="bounded run", budget_seconds=600)
+        self.assertTrue(report["durable_export"]["exported"])
+        self.assertEqual(report["durable_export"]["branch"], self.config.state_branch)
+        listing = subprocess.run(
+            ["git", "ls-tree", "-r", "--name-only", self.config.state_branch],
+            cwd=self.config.repo_root, capture_output=True, text=True, check=True,
+        ).stdout
+        self.assertIn("CURRENT.json", listing)
 
     def test_run_emits_deadline_signal_when_the_watchdog_expires(self):
         seed_tasks(

@@ -552,6 +552,17 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertFalse(payload["ok"])
         self.assertIn("force-push", payload["violation"])
 
+    def test_authority_check_screens_prohibited_prose_variants(self):
+        # THEMIS F8: the CLI only matched exact hyphenated names, so
+        # "force push" / "merging" passed a check the service would reject.
+        for action in ("force push", "merging", "waive the review"):
+            with self.subTest(action=action):
+                code, payload = self.run_cli(
+                    "authority-check", "--zeus-action", action
+                )
+                self.assertEqual(code, 2)
+                self.assertFalse(payload["ok"])
+
     def test_authority_check_permits_bounded_push_delivery(self):
         # ZEUS-20261210T0843Z-6cb22f: PR-branch delivery is execution, not authority.
         code, payload = self.run_cli("authority-check", "--zeus-action", "push")

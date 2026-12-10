@@ -662,6 +662,50 @@ class UnitOfWorkTests(unittest.TestCase):
         uow.record_verification("T1", verifier_execution_id="ver-2", **verify_kwargs)
         uow.finish()
 
+    def test_one_child_cannot_serve_both_assurance_roles(self):
+        """ATH-AC-136 / THEMIS F1: one child cannot supply both verdicts."""
+        sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha=sha)
+        review_kwargs = dict(
+            artifact_sha=sha,
+            reviewed_sha=sha,
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: pass"],
+        )
+        verify_kwargs = dict(
+            artifact_sha=sha,
+            verified_sha=sha,
+            verifier_skill=VERIFY,
+            verdict="VERIFIED",
+            evidence=["APOLLO: pass"],
+            completed_criteria=["tests pass"],
+        )
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "shared-child")
+        uow.record_review("T1", reviewer_execution_id="shared-child", **review_kwargs)
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "shared-child")
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1", verifier_execution_id="shared-child", **verify_kwargs
+            )
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "apollo-child")
+        uow.record_verification(
+            "T1", verifier_execution_id="apollo-child", **verify_kwargs
+        )
+        # The reverse direction holds too: a verifier cannot become the reviewer.
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "apollo-child")
+        with self.assertRaises(StateError):
+            uow.record_review("T1", reviewer_execution_id="apollo-child", **review_kwargs)
+        uow.finish()
+
     def test_reviewer_cannot_reuse_nonsucceeded_implementer_child(self):
         """ATH-AC-112: identity independence holds for non-SUCCEEDED implementer rows.
 

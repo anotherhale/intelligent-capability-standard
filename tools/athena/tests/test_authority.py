@@ -110,6 +110,18 @@ class ProtectedPathTests(unittest.TestCase):
             with self.assertRaises(AuthorityViolation, msg=path):
                 self.guard.assert_paths_allowed([path])
 
+    def test_relative_paths_are_resolved_against_the_repository_root(self):
+        # THEMIS F10: a traversal relative path normalised to "../docs/adr" and
+        # evaded the prefix screen instead of being rejected.
+        for path in (
+            "../docs/adr/0001-example.md",
+            "tools/../../schemas/capability.schema.json",
+            "../../etc/passwd",
+        ):
+            with self.subTest(path=path):
+                with self.assertRaises(AuthorityViolation):
+                    self.guard.assert_paths_allowed([path])
+
     def test_normative_artifact_directories_are_protected(self):
         for path in (
             "docs/ontology/capability-ontology.md",

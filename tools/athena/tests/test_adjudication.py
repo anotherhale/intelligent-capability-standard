@@ -177,10 +177,49 @@ class AdjudicationTests(unittest.TestCase):
 
     def test_bounded_push_authorization_is_permitted(self):
         # ZEUS-20261210T0843Z-6cb22f: PR/feature-branch delivery stays permitted.
-        record = self._request()
+        record = self._request(scope=["PR branch feat/athena-persistent-orchestration"])
         decided = self._decide(record, actions=["push"])
         self.assertFalse(decided.confers_integration_authority)
         self.assertFalse(decided.merge_authority_granted)
+
+    def test_push_authorization_to_protected_ref_is_rejected(self):
+        # THEMIS F5: the vocabulary screen does not know branch names, so
+        # "push to main" was accepted as bounded delivery.
+        for scope in (["main"], ["push to main"], ["branch: master"]):
+            with self.subTest(scope=scope):
+                record = self._request(scope=scope)
+                with self.assertRaises(AuthorityViolation):
+                    self._decide(record, actions=["push"])
+
+    def test_push_authorization_must_name_its_branch(self):
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, actions=["push"])
+
+    def test_delegated_request_cannot_scope_protected_artifacts(self):
+        # THEMIS F3: scope was only screened at decision time, and only for
+        # explicit actions, so a delegated request could take scope over ADRs.
+        with self.assertRaises(AuthorityViolation):
+            self._request(scope=["docs/adr/0001-example.md"])
+
+    def test_delegated_request_cannot_scope_reserved_actions(self):
+        with self.assertRaises(AuthorityViolation):
+            self._request(scope=["merge PR 81"])
+
+    def test_owner_request_may_scope_reserved_question(self):
+        record = self._request(
+            question="should the owner merge PR 81?",
+            scope=["merge PR 81"],
+            classification="reserved",
+            authority_class="owner",
+        )
+        self.assertEqual(record.authority_class, "owner")
+
+    def test_decision_record_repository_is_not_a_local_path(self):
+        # THEMIS F9: provenance must survive a different checkout.
+        record = self._request()
+        self.assertFalse(record.repository.startswith("/"))
+        self.assertNotIn(str(self.config.repo_root), record.repository)
 
     def test_force_push_authorization_is_rejected(self):
         # ZEUS-20261210T0933Z-a9029c: force-push rewrites shared history and can
@@ -321,7 +360,11 @@ class AdjudicationTests(unittest.TestCase):
         )
         self.assertEqual(decided.disposition, OWNER_DECISION_REQUIRED)
         self.assertFalse(decided.confers_integration_authority)
-        brief = Path(decided.owner_brief_path)
+        reference = Path(decided.owner_brief_path)
+        self.assertFalse(reference.is_absolute())
+        # Anchored at the state root, so it stays meaningful across checkouts.
+        self.assertEqual(reference.parts[0], self.config.state_root.name)
+        brief = self.config.state_root.parent / reference
         self.assertTrue(brief.is_file())
         text = brief.read_text(encoding="utf-8")
         self.assertIn("OD-10 OPEN - no standing merge authority", text)

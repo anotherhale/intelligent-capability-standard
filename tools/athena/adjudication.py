@@ -15,10 +15,12 @@ from __future__ import annotations
 import json
 import re
 import secrets
+import subprocess
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .authority import AuthorityGuard
 from .errors import AuthorityViolation, ConfigError, StateError
 from .store import advisory_lock, append_jsonl, atomic_write_text, read_jsonl
 from .skills import SkillRegistry
@@ -93,6 +95,45 @@ PROHIBITED_ACTIONS = (
 
 PENDING = "PENDING"
 DECIDED = "DECIDED"
+
+# Refs a bounded push adjudication may never name: delivery is limited to a
+# non-protected PR/feature branch (ZEUS-20261210T0843Z-6cb22f).
+_PROTECTED_REF_TOKENS = ("main", "master", "protected", "production", "release")
+_BRANCH_SCOPE = re.compile(r"\b(branch|pr|feature|head|ref)\b")
+
+
+def _one_line(text: object) -> str:
+    """Collapse whitespace so a list item cannot forge brief structure.
+
+    Options and evidence are rendered as bullet items. An embedded newline could
+    start a new Markdown heading and misrepresent the owner's choices (THEMIS F4).
+    """
+    return " ".join(str(text or "").split())
+
+
+def repository_label(repo_root: str | Path) -> str:
+    """Return a stable ``owner/repo`` label instead of a machine-local path.
+
+    Decision records are provenance: they must stay meaningful when read from a
+    different checkout. An absolute sandbox path does not (THEMIS F9).
+    """
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo_root), "config", "--get", "remote.origin.url"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        url = result.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        url = ""
+    if url:
+        cleaned = re.sub(r"\.git$", "", url)
+        match = re.search(r"([^/:]+/[^/]+)$", cleaned)
+        if match:
+            return match.group(1)
+    return Path(repo_root).name
+
 
 # Surface forms (lowercase, space separated) for each prohibited action. The
 # canonical names are hyphenated; the matcher normalises hyphen/space and covers
@@ -322,6 +363,58 @@ class AdjudicationService:
         return record
 
     # -- workflow ----------------------------------------------------------
+    def _assert_scope_delegable(
+        self,
+        scope: list[str] | None,
+        governing_sources: list[str] | None,
+        classification: str,
+        authority_class: str,
+    ) -> None:
+        """Screen scope and governing sources against the delegated boundary.
+
+        ``decide`` already screens the explicit action channel, but a request can
+        take scope over protected governance or name a reserved act in prose and
+        only later receive a benign-looking action list. Screening at both
+        request and decision time stops that laundering (THEMIS F3).
+        """
+        if authority_class == OWNER or classification == "reserved":
+            return
+        AuthorityGuard(self.config).assert_paths_allowed(list(scope or []))
+        named = prohibited_action_vocabulary(
+            [*(scope or []), *(governing_sources or [])]
+        )
+        if named:
+            raise AuthorityViolation(
+                "a delegated adjudication cannot take scope over owner-reserved "
+                f"actions: {named}; request authority_class 'owner' instead"
+            )
+
+    def _assert_push_scope(self, scope: list[str] | None, actions: list[str]) -> None:
+        """A push adjudication must name a non-protected branch (THEMIS F5).
+
+        Without this, a request whose scope is ``['main']`` with action ``push``
+        was accepted: the vocabulary screen does not know branch names, so
+        "push to main" passed as bounded delivery.
+        """
+        if "push" not in actions:
+            return
+        blob = " ".join(str(s or "") for s in (scope or [])).lower()
+        protected = [
+            token
+            for token in _PROTECTED_REF_TOKENS
+            if re.search(rf"(?<![a-z0-9_]){token}(?![a-z0-9_])", blob)
+        ]
+        if protected:
+            raise AuthorityViolation(
+                f"a push adjudication cannot target a protected ref: {protected}; "
+                "bounded delivery is limited to a non-protected PR/feature branch"
+            )
+        if not _BRANCH_SCOPE.search(blob):
+            raise AuthorityViolation(
+                "a push adjudication must name the non-protected branch it delivers "
+                "to in its scope"
+            )
+
     def request(
         self,
         *,
@@ -360,6 +453,9 @@ class AdjudicationService:
                 "a 'reserved' decision is outside delegated ZEUS authority; it "
                 "must use authority_class 'owner'"
             )
+        self._assert_scope_delegable(
+            scope, governing_sources, classification, authority_class
+        )
         if task_id and not str(requester_execution_id or "").strip():
             raise StateError(
                 "a task-bound adjudication request requires requester_execution_id "
@@ -370,7 +466,7 @@ class AdjudicationService:
             decision_id=self._new_id(),
             created_at=now,
             updated_at=now,
-            repository=str(self.config.repo_root),
+            repository=repository_label(self.config.repo_root),
             question=str(question).strip(),
             scope=list(scope or []),
             classification=classification,
@@ -448,6 +544,13 @@ class AdjudicationService:
                 f"{prohibited}; ZEUS adjudicates work, it does not confer "
                 "integration, release, certification or authority"
             )
+        self._assert_scope_delegable(
+            record.scope,
+            record.governing_sources,
+            record.classification,
+            record.authority_class,
+        )
+        self._assert_push_scope(record.scope, requested_actions)
         if disposition in PROCEEDING_DISPOSITIONS:
             textual = prohibited_action_vocabulary(
                 [
@@ -571,16 +674,35 @@ class AdjudicationService:
         self.briefs_dir.mkdir(parents=True, exist_ok=True)
         brief_path = self.briefs_dir / f"{decided.decision_id}.md"
         atomic_write_text(brief_path, brief)
-        decided.owner_brief_path = str(brief_path)
+        decided.owner_brief_path = self._reference_path(brief_path)
         decided.updated_at = self._now()
         self._append(decided)
         self._emit(
             "OWNER_ESCALATION",
             decision_id=decided.decision_id,
-            brief=str(brief_path),
+            brief=decided.owner_brief_path,
             task_id=decided.task_id,
         )
         return decided
+
+    def _reference_path(self, path: Path) -> str:
+        """Repository-relative reference for a durable artifact (THEMIS F9).
+
+        Prefers a path relative to the repository root, falls back to the state
+        root (prefixed by its directory name so it stays locatable), and only
+        then to the bare filename.
+        """
+        resolved = path.resolve()
+        for root in (self.config.repo_root, self.config.state_root):
+            root = Path(root).resolve()
+            try:
+                relative = resolved.relative_to(root).as_posix()
+            except ValueError:
+                continue
+            if root == Path(self.config.state_root).resolve():
+                return f"{root.name}/{relative}"
+            return relative
+        return path.name
 
     # -- queries -----------------------------------------------------------
     def pending(self) -> list[DecisionRecord]:
@@ -686,9 +808,14 @@ class AdjudicationService:
             "",
         ]
         options = record.options or []
-        lines.extend([f"- {option}" for option in options] or ["- (none recorded)"])
+        lines.extend(
+            [f"- {_one_line(option)}" for option in options] or ["- (none recorded)"]
+        )
         lines += ["", "## Evidence", ""]
-        lines.extend([f"- {item}" for item in record.evidence] or ["- (none recorded)"])
+        lines.extend(
+            [f"- {_one_line(item)}" for item in record.evidence]
+            or ["- (none recorded)"]
+        )
         lines += ["", "## ZEUS rationale", "", record.rationale or "(none)", ""]
         if record.selected_option:
             lines += ["## ZEUS recommendation", "", record.selected_option, ""]

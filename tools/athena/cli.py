@@ -13,7 +13,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import state as st
-from .adjudication import PROHIBITED_ACTIONS, AdjudicationService
+from .adjudication import (
+    PROHIBITED_ACTIONS,
+    AdjudicationService,
+    prohibited_action_vocabulary,
+)
 from .authority import AuthorityGuard
 from .config import AthenaConfig
 from .delegation import DelegationContract
@@ -471,8 +475,13 @@ def cmd_authority_check(args) -> int:
         except AthenaError as exc:
             violations.append(str(exc))
     if args.zeus_action:
+        requested = [a.strip().lower() for a in args.zeus_action]
+        # The service screens prose variants ("force push", "merging"); the CLI
+        # must apply the same vocabulary or it green-lights an action the service
+        # would reject (THEMIS F8).
         prohibited = sorted(
-            {a.strip().lower() for a in args.zeus_action} & set(PROHIBITED_ACTIONS)
+            (set(requested) & set(PROHIBITED_ACTIONS))
+            | set(prohibited_action_vocabulary(requested))
         )
         if prohibited:
             violations.append(
