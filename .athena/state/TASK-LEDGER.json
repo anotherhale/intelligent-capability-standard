@@ -1763,18 +1763,19 @@
       "dependencies": [],
       "description": "Obtain fresh independent THEMIS review and APOLLO verification bound to fa7d76f",
       "evidence": [
-        "THEMIS REVIEW fa7d76f: APPROVE_WITH_NOTES (1 MEDIUM, 6 LOW); report /tmp/assurance-fa7d76f/themis/THEMIS-REVIEW-fa7d76f.md"
+        "THEMIS REVIEW fa7d76f: APPROVE_WITH_NOTES (1 MEDIUM, 6 LOW); report /tmp/assurance-fa7d76f/themis/THEMIS-REVIEW-fa7d76f.md",
+        "wrapper task for the fa7d76f assurance dispatch; THEMIS/APOLLO verdicts are recorded on ATH-AC-138, the implementation task actually reviewed, at fa7d76f"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T1707Z-60b07f",
-      "next_action": "Await THEMIS+APOLLO child completion (5f56d326/79e11d81) at fa7d76f, then record review/verify evidence",
+      "next_action": "none; reviews live on ATH-AC-138; ATH-AC-139 tracks the MEDIUM-1 remediation",
       "objective_alignment": "",
       "origin": "THEMIS/APOLLO assurance cycle at 6da1d9a",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-135",
-      "updated_at": "2026-12-10T17:33:45.270431+00:00",
+      "updated_at": "2026-12-10T18:31:52.734810+00:00",
       "verifications": []
     },
     {
@@ -1794,10 +1795,11 @@
       "dependencies": [],
       "description": "Demonstrate the assurance-role separation gate with a live negative probe",
       "evidence": [
-        ".athena/reports/ATH-AC-136-F1-PROBE.md"
+        ".athena/reports/ATH-AC-136-F1-PROBE.md",
+        "sub-criterion B demonstrated live at fa7d76f: complete/verify of a THEMIS-authored task refused (StateError) and THEMIS reviewing its own authored task refused (AuthorityViolation), all exit 2; transcript in docs/planning/athena-evidence/2026-12-10T1737Z-ATHENA-ASSURANCE-ATH-AC-138.md section 5"
       ],
       "last_execution_id": null,
-      "next_action": "Probe sub-criterion B: assurance-skill delegation cannot satisfy implementer gate",
+      "next_action": "closed by evidence; task is assurance-skill-assigned so it cannot itself be COMPLETE (the gate under test)",
       "objective_alignment": "",
       "origin": "THEMIS/APOLLO assurance cycle at 6da1d9a",
       "priority": 1,
@@ -1805,7 +1807,7 @@
       "reviews": [],
       "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-136",
-      "updated_at": "2026-12-10T17:10:29.434370+00:00",
+      "updated_at": "2026-12-10T18:31:47.132188+00:00",
       "verifications": []
     },
     {
@@ -6144,5 +6146,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T18:31:22.133289+00:00"
+  "updated_at": "2026-12-10T18:31:52.735011+00:00"
 }

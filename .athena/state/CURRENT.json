@@ -3,17 +3,17 @@
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": null,
+  "end_sha": "ab5f289ec408dc4f5e25fab8226714483bbda3c0",
   "execution_id": "ATHENA-ICS-20261210T1831Z-7cf00f",
-  "last_checkpoint": null,
-  "next_recommended_action": null,
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/daee8b07-071b-4fa4-b934-effbadd50750/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1831Z-7cf00f.md",
+  "next_recommended_action": "ATH-AC-139: harden push-scope screening (THEMIS MEDIUM-1/LOW-1/2/4); then fresh assurance cycle on the new head",
   "objective": "Delivery UoW: checkpoint assurance outcome, export durable state, push PR #81 branch and athena/state",
-  "phase": "RECOVERY",
+  "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "ab5f289ec408dc4f5e25fab8226714483bbda3c0",
-  "status": "RUNNING",
+  "status": "FINISHED",
   "task_status": null,
   "uow_deadline": "2026-12-10T18:56:22.099207+00:00",
   "uow_start": "2026-12-10T18:31:22.099207+00:00",
-  "updated_at": "2026-12-10T18:31:22.169653+00:00"
+  "updated_at": "2026-12-10T18:32:05.603885+00:00"
 }
