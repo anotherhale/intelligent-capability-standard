@@ -1722,8 +1722,76 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-103"
+    },
+    {
+      "artifact_sha": "a916fc1d668860f26fabe5976db6f862da657e96",
+      "child_execution_id": "9e387472-94bd-4538-991f-a67e2e80511e",
+      "deadline": "2026-12-10T14:05:00Z",
+      "delegated_at": "2026-12-10T13:43:31.585331+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "themis-review-a916fc1:/tmp/athena-assurance-a916fc1/THEMIS-REVIEW-a916fc1.md"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of ATH-AC-105/106 guarantees at a916fc1d668860f26fabe5976db6f862da657e96",
+      "parent_execution_id": "ATHENA-ICS-20261210T1342Z-2bf055",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-105"
+    },
+    {
+      "artifact_sha": "a916fc1d668860f26fabe5976db6f862da657e96",
+      "child_execution_id": "928acd5e-08e8-4d92-9fcd-b15f1571ad10",
+      "deadline": "2026-12-10T14:05:00Z",
+      "delegated_at": "2026-12-10T13:43:31.677198+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "apollo-verify-a916fc1:/tmp/athena-assurance-a916fc1/APOLLO-VERIFY-a916fc1.md"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent verification of PR #81 acceptance criteria at a916fc1d668860f26fabe5976db6f862da657e96",
+      "parent_execution_id": "ATHENA-ICS-20261210T1342Z-2bf055",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-105"
+    },
+    {
+      "artifact_sha": "a916fc1d668860f26fabe5976db6f862da657e96",
+      "child_execution_id": "9e387472-94bd-4538-991f-a67e2e80511e",
+      "deadline": "2026-12-10T14:05:00Z",
+      "delegated_at": "2026-12-10T13:43:31.971431+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "themis-review-a916fc1:/tmp/athena-assurance-a916fc1/THEMIS-REVIEW-a916fc1.md"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of ATH-AC-105/106 guarantees at a916fc1d668860f26fabe5976db6f862da657e96",
+      "parent_execution_id": "ATHENA-ICS-20261210T1342Z-2bf055",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-106"
+    },
+    {
+      "artifact_sha": "a916fc1d668860f26fabe5976db6f862da657e96",
+      "child_execution_id": "928acd5e-08e8-4d92-9fcd-b15f1571ad10",
+      "deadline": "2026-12-10T14:05:00Z",
+      "delegated_at": "2026-12-10T13:43:32.053820+00:00",
+      "deliverable_refs": [],
+      "evidence": [
+        "apollo-verify-a916fc1:/tmp/athena-assurance-a916fc1/APOLLO-VERIFY-a916fc1.md"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent verification of PR #81 acceptance criteria at a916fc1d668860f26fabe5976db6f862da657e96",
+      "parent_execution_id": "ATHENA-ICS-20261210T1342Z-2bf055",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-106"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T13:08:18.670239+00:00"
+  "updated_at": "2026-12-10T13:43:32.094707+00:00"
 }

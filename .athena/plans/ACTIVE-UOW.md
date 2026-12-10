@@ -7,49 +7,63 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1314Z-98731c` |
+| Execution ID | `ATHENA-ICS-20261210T1342Z-2bf055` |
 | Status | FINISHED |
-| Start | 2026-12-10T13:14:35.250118+00:00 |
-| Deadline | 2026-12-10T13:39:35.250118+00:00 |
-| Objective | Reconcile concurrent UoW state on latest athena/state base, verify ATH-AC-103/104 closure evidence at live head, and publish PR 81 status |
+| Start | 2026-12-10T13:42:36.071183+00:00 |
+| Deadline | 2026-12-10T14:07:36.071183+00:00 |
+| Objective | Record independent THEMIS review and APOLLO verification of ATH-AC-105/106 at a916fc1 (backend now reachable) |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `a916fc1d668860f26fabe5976db6f862da657e96` |
-| End SHA | `a916fc1d668860f26fabe5976db6f862da657e96` |
-| Finish reason | Reconciliation UoW: verified ATH-AC-103/104 closure evidence in-tree, confirmed live head and clean tree, re-ran the full suite, ran GitHub and owner-decision reconcile, and published PR 81 status |
+| End SHA | `f9c3c6534b3bdab8971f97dfb63db41f8f8f632b` |
+| Finish reason | Independent THEMIS review + APOLLO verification of ATH-AC-105/106 obtained at a916fc1 via reachable backend; gaps tracked |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/athena-ics-20261210/repo`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/0ccaf2ab-986e-4837-9fb0-5801b21e31cc/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `a916fc1d668860f26fabe5976db6f862da657e96`
+- HEAD: `f9c3c6534b3bdab8971f97dfb63db41f8f8f632b`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-105 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-105 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-106 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-106 | apollo-verification | SUCCEEDED | False |
 
 ## Evidence recorded
 
 
-- athena reconcile --pr 81: PR 81 OPEN draft MERGEABLE at head a916fc1d668860f26fabe5976db6f862da657e96, reviewDecision empty, no checks reported; OD-01, OD-04 and OD-10 open; working tree clean; head equals upstream
-- python3 -m unittest discover -s tools/athena/tests -t . -> Ran 312 tests, OK, at a916fc1
-- In-tree assurance at live head 9a62716: THEMIS APPROVE_WITH_NOTES for code artifact 15f1c6bb with delta 15f1c6bb..9a62716 documentation-only; APOLLO PASS; ATH-AC-103 and ATH-AC-104 recorded COMPLETE against 9a62716
-- PR 81 status comment published as issuecomment-7587169579 after deleting garbled issuecomment-7587156306
-- Durable state pushed to athena/state at 376a234, merged with concurrent UoW records 3375ab and f090b8 without overwriting them
+- themis-review-a916fc1
+- apollo-verify-a916fc1
+- docs/planning/athena-evidence/2026-12-10T1405Z-UOW-ASSURANCE-a916fc1.md
 
 ## Unfinished work
 
 - `ATH-AC-101` [IN_PROGRESS] P1 — ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition
   - remaining: A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour
   - next: APOLLO verification
-- `ATH-AC-107` [BLOCKED] P1 — Independent adversarial THEMIS review of PR #81 head f028c5f0c0edfc9768b338f27792dffda84d2f73 covering ATH-AC-105 (identity independence) and ATH-AC-106 (adjudication scope screening + requester requirement)
+- `ATH-AC-107` [IN_PROGRESS] P1 — Independent adversarial THEMIS review of PR #81 head f028c5f0c0edfc9768b338f27792dffda84d2f73 covering ATH-AC-105 (identity independence) and ATH-AC-106 (adjudication scope screening + requester requirement)
   - remaining: THEMIS report names f028c5f0c0edfc9768b338f27792dffda84d2f73 and returns an explicit verdict
-  - next: from a run with a reachable backend, dispatch distinct THEMIS and APOLLO children against 37f555d (or the then-current head) and record evidence with child execution ids
-  - blocker: {'detail': 'Agent Canvas backend unreachable (connection refused localhost:8001) in this invocation; independent child execution unavailable', 'kind': 'environment', 'requires': 'run from an invocation with a reachable backend'}
+  - next: Independent THEMIS+APOLLO assurance obtained at a916fc1; complete ATH-AC-107 via complete_task (its author is THEMIS, so it needs a non-THEMIS review)
 - `ATH-AC-111` [AWAITING_REVIEW] P1 — Re-assurance at the live docs-only head 9a62716 (supersedes assurance at 15f1c6b after the evidence-convention fix); THEMIS review + APOLLO verification bound to 9a62716
   - remaining: THEMIS verdict and APOLLO verdict recorded against 9a62716 with the 307-test suite green
+- `ATH-AC-112` [READY] P1 — ATH-AC-105 identity check must reject reviewer/verifier child == implementer child even when the implementer delegation is PENDING/FAILED/TIMED_OUT or carries no child id (THEMIS MEDIUM-1).
+  - remaining: Non-SUCCEEDED implementer delegations are included in the implementer-child set; negative tests for PENDING/FAILED/no-child-id pass.
+  - next: Harden _assert_reviewer_is_not_implementer in tools/athena/uow.py
+- `ATH-AC-113` [READY] P1 — ATH-AC-106 prose screen must cover conditions/rationale/dissent and inflected forms (merging/deployment), and persist screened actions (THEMIS MEDIUM-2, LOW-1).
+  - remaining: Proceeding dispositions reject prohibited action prose in question/options/follow-ups/conditions/rationale/dissent, including inflections; tests pass.
+  - next: Extend prohibited_action_vocabulary and screen fields in tools/athena/adjudication.py
+- `ATH-AC-115` [READY] P1 — APOLLO AC1 gap: the run dispatch probe must verify on-disk skill readiness, not only the delegation contract (deleted skill currently reports dispatchable).
+  - remaining: A deleted/missing skill is reported non-dispatchable by the run dispatch probe; test added.
+  - next: Harden dispatch_probe in tools/athena/run.py
+- `ATH-AC-117` [READY] P1 — APOLLO AC7 gap: implement durable state export to the athena/state branch (declared in automation.json) rather than local-only persistence.
+  - remaining: State can be committed/exported to athena/state and recovered from it; documented and tested.
+  - next: Implement state export in tools/athena/checkpoints.py or a new module
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -100,10 +114,19 @@ None.
   - next: plan bounded work per gap after ATH-AC-101 disposition
 - `ATH-AC-105` [IN_PROGRESS] P2 — The 'worker cannot approve own work' guarantee is identity-blind: independence is enforced on skill names + ledger traceability, not on reviewer child id != implementer child id. It currently fails closed only because record_result selects candidates[0]. Assert the identity-level invariant explicitly (reviewer/verifier child id != author child id for the task) and document it.
   - remaining: explicit identity check rejects reviewer child == implementer child; test asserts the invariant; docstring states it
-  - next: independent THEMIS review of f028c5f (implementer cannot self-review), then APOLLO verification
+  - next: address verification findings: VERIFIED_WITH_GAPS
 - `ATH-AC-106` [IN_PROGRESS] P2 — Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.
   - remaining: prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both
-  - next: independent THEMIS review of f028c5f (implementer cannot self-review), then APOLLO verification
+  - next: address verification findings: VERIFIED_WITH_GAPS
+- `ATH-AC-114` [READY] P2 — Add negative tests pinning residual ATH-AC-105/106 bypasses (THEMIS LOW-2).
+  - remaining: Tests cover inflections, conditions/rationale, and non-SUCCEEDED implementer delegations.
+  - next: Add tests in test_adjudication.py and test_uow.py
+- `ATH-AC-116` [READY] P2 — APOLLO AC3 gap: owner-decision reconciliation must parse section-only decisions such as OD-11, not only summary-table rows.
+  - remaining: OD-11 and other section-only decisions are parsed and reported by reconcile.
+  - next: Extend owner-decision parsing in tools/athena/reconcile.py
+- `ATH-AC-118` [READY] P2 — APOLLO AC8 gap: the interruption/recovery experiment should kill a real process rather than simulate the crash.
+  - remaining: Experiment performs a real process kill and verifies recovery; passes.
+  - next: Harden _simulate_crash/experiment in tools/athena/recovery.py
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -130,7 +153,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 6070, 'workspace_mb': 6, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5902, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
