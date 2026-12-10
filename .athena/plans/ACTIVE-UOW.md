@@ -7,40 +7,39 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1342Z-2bf055` |
+| Execution ID | `ATHENA-ICS-20261210T1421Z-36b167` |
 | Status | FINISHED |
-| Start | 2026-12-10T13:42:36.071183+00:00 |
-| Deadline | 2026-12-10T14:07:36.071183+00:00 |
-| Objective | Record independent THEMIS review and APOLLO verification of ATH-AC-105/106 at a916fc1 (backend now reachable) |
+| Start | 2026-12-10T14:21:37.673281+00:00 |
+| Deadline | 2026-12-10T14:46:37.673281+00:00 |
+| Objective | Dispatch and record independent THEMIS/APOLLO assurance of ATH-AC-112..118 remediation at 63e4bdf; durable checkpoint and state export |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `a916fc1d668860f26fabe5976db6f862da657e96` |
-| End SHA | `f9c3c6534b3bdab8971f97dfb63db41f8f8f632b` |
-| Finish reason | Independent THEMIS review + APOLLO verification of ATH-AC-105/106 obtained at a916fc1 via reachable backend; gaps tracked |
+| Start SHA | `63e4bdff4f7fee08978e138ed63cf64b23dc0887` |
+| End SHA | `63e4bdff4f7fee08978e138ed63cf64b23dc0887` |
+| Finish reason | Dispatched independent THEMIS review and APOLLO verification against exact SHA 63e4bdff4f7fee08978e138ed63cf64b23dc0887 via two separate child conversations; recorded delegations ATH-AC-119/120; no code change this UoW |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/0ccaf2ab-986e-4837-9fb0-5801b21e31cc/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c51c19c7-4e4f-48b8-a996-50d4c380e613/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `f9c3c6534b3bdab8971f97dfb63db41f8f8f632b`
+- HEAD: `63e4bdff4f7fee08978e138ed63cf64b23dc0887`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-105 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-105 | apollo-verification | SUCCEEDED | False |
-| ATH-AC-106 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-106 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-119 | themis-independent-pr-review | PENDING | False |
+| ATH-AC-120 | apollo-verification | PENDING | False |
 
 ## Evidence recorded
 
 
-- themis-review-a916fc1
-- apollo-verify-a916fc1
-- docs/planning/athena-evidence/2026-12-10T1405Z-UOW-ASSURANCE-a916fc1.md
+- child THEMIS conversation 65625801-4d85-41e3-88da-93ece5f736c8 running against detached worktree at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
+- child APOLLO conversation 882d00ed-9a6e-4594-8366-6acfbbd019a8 running against detached worktree at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
+- gh pr view 81: OPEN draft mergeable MERGEABLE headRefOid 63e4bdff4f7fee08978e138ed63cf64b23dc0887
+- delegations ATH-AC-119 (themis-independent-pr-review) and ATH-AC-120 (apollo-verification) registered with distinct child execution ids
 
 ## Unfinished work
 
@@ -52,18 +51,24 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: Independent THEMIS+APOLLO assurance obtained at a916fc1; complete ATH-AC-107 via complete_task (its author is THEMIS, so it needs a non-THEMIS review)
 - `ATH-AC-111` [AWAITING_REVIEW] P1 — Re-assurance at the live docs-only head 9a62716 (supersedes assurance at 15f1c6b after the evidence-convention fix); THEMIS review + APOLLO verification bound to 9a62716
   - remaining: THEMIS verdict and APOLLO verdict recorded against 9a62716 with the 307-test suite green
-- `ATH-AC-112` [READY] P1 — ATH-AC-105 identity check must reject reviewer/verifier child == implementer child even when the implementer delegation is PENDING/FAILED/TIMED_OUT or carries no child id (THEMIS MEDIUM-1).
+- `ATH-AC-112` [AWAITING_REVIEW] P1 — ATH-AC-105 identity check must reject reviewer/verifier child == implementer child even when the implementer delegation is PENDING/FAILED/TIMED_OUT or carries no child id (THEMIS MEDIUM-1).
   - remaining: Non-SUCCEEDED implementer delegations are included in the implementer-child set; negative tests for PENDING/FAILED/no-child-id pass.
   - next: Harden _assert_reviewer_is_not_implementer in tools/athena/uow.py
-- `ATH-AC-113` [READY] P1 — ATH-AC-106 prose screen must cover conditions/rationale/dissent and inflected forms (merging/deployment), and persist screened actions (THEMIS MEDIUM-2, LOW-1).
+- `ATH-AC-113` [AWAITING_REVIEW] P1 — ATH-AC-106 prose screen must cover conditions/rationale/dissent and inflected forms (merging/deployment), and persist screened actions (THEMIS MEDIUM-2, LOW-1).
   - remaining: Proceeding dispositions reject prohibited action prose in question/options/follow-ups/conditions/rationale/dissent, including inflections; tests pass.
   - next: Extend prohibited_action_vocabulary and screen fields in tools/athena/adjudication.py
-- `ATH-AC-115` [READY] P1 — APOLLO AC1 gap: the run dispatch probe must verify on-disk skill readiness, not only the delegation contract (deleted skill currently reports dispatchable).
+- `ATH-AC-115` [AWAITING_REVIEW] P1 — APOLLO AC1 gap: the run dispatch probe must verify on-disk skill readiness, not only the delegation contract (deleted skill currently reports dispatchable).
   - remaining: A deleted/missing skill is reported non-dispatchable by the run dispatch probe; test added.
   - next: Harden dispatch_probe in tools/athena/run.py
-- `ATH-AC-117` [READY] P1 — APOLLO AC7 gap: implement durable state export to the athena/state branch (declared in automation.json) rather than local-only persistence.
+- `ATH-AC-117` [AWAITING_REVIEW] P1 — APOLLO AC7 gap: implement durable state export to the athena/state branch (declared in automation.json) rather than local-only persistence.
   - remaining: State can be committed/exported to athena/state and recovered from it; documented and tested.
   - next: Implement state export in tools/athena/checkpoints.py or a new module
+- `ATH-AC-119` [IN_PROGRESS] P1 — Independent THEMIS adversarial review of the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
+  - remaining: THEMIS verdict recorded against the exact SHA with findings by severity
+  - next: await independent child report at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
+- `ATH-AC-120` [IN_PROGRESS] P1 — Independent APOLLO verification of AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery
+  - remaining: APOLLO per-criterion evidence and verdict recorded against the exact SHA
+  - next: await independent child report at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -102,7 +107,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
 - `ATH-AC-87` [PARTIALLY_COMPLETE] P1 — Remediate THEMIS findings F2-F7 from the c41a1df review: recovery brief self-window, evidence-convention artifact-SHA validation, guide header accuracy, authority-flag normalisation, in-tree prior-cycle reports, dispatch-probe wording
   - remaining: F2-F7 each remediated with a test or an in-tree artifact
-  - next: ATH-AC-90 cycle 6 at dc953bd refreshes assurance; ATH-AC-87/88 completion follows the gate results.
+  - next: await result from hephaestus-engineering
 - `ATH-AC-88` [PARTIALLY_COMPLETE] P1 — Dispatch assurance cycle 4: independent THEMIS review and APOLLO verification bound to e6199f9, then commit both reports plus the ATH-AC-87 evidence record in-tree. Environment note: no Agent Canvas backend was reachable from this run (localhost:8001 answered 000), so no child execution could be spawned; a run with a reachable backend must perform the dispatch. ATHENA must not self-review or self-verify.
   - remaining: THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA
   - next: run assurance dispatch from a run with a reachable Agent Canvas backend; gate ATH-AC-85/97 review at b0dd4d8
@@ -118,13 +123,13 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - `ATH-AC-106` [IN_PROGRESS] P2 — Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.
   - remaining: prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both
   - next: address verification findings: VERIFIED_WITH_GAPS
-- `ATH-AC-114` [READY] P2 — Add negative tests pinning residual ATH-AC-105/106 bypasses (THEMIS LOW-2).
+- `ATH-AC-114` [AWAITING_REVIEW] P2 — Add negative tests pinning residual ATH-AC-105/106 bypasses (THEMIS LOW-2).
   - remaining: Tests cover inflections, conditions/rationale, and non-SUCCEEDED implementer delegations.
   - next: Add tests in test_adjudication.py and test_uow.py
-- `ATH-AC-116` [READY] P2 — APOLLO AC3 gap: owner-decision reconciliation must parse section-only decisions such as OD-11, not only summary-table rows.
+- `ATH-AC-116` [AWAITING_REVIEW] P2 — APOLLO AC3 gap: owner-decision reconciliation must parse section-only decisions such as OD-11, not only summary-table rows.
   - remaining: OD-11 and other section-only decisions are parsed and reported by reconcile.
   - next: Extend owner-decision parsing in tools/athena/reconcile.py
-- `ATH-AC-118` [READY] P2 — APOLLO AC8 gap: the interruption/recovery experiment should kill a real process rather than simulate the crash.
+- `ATH-AC-118` [AWAITING_REVIEW] P2 — APOLLO AC8 gap: the interruption/recovery experiment should kill a real process rather than simulate the crash.
   - remaining: Experiment performs a real process kill and verifies recovery; passes.
   - next: Harden _simulate_crash/experiment in tools/athena/recovery.py
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
@@ -153,7 +158,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 5902, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5774, 'workspace_mb': 4, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
