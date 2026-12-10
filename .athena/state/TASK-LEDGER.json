@@ -4086,32 +4086,15 @@
         "VERIFIED at 4f3cfe9; AC1-AC9 PASS; gaps: header presence not correctness, ledger-level independence"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0538Z-39e16d",
-      "next_action": "address review findings: APPROVE_WITH_NOTES",
+      "next_action": "re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed",
       "objective_alignment": "",
       "origin": "ATH-AC-80",
       "priority": 1,
       "reopenings": [],
-      "reviews": [
-        {
-          "artifact_author_skill": "hephaestus-engineering",
-          "artifact_sha": "4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67",
-          "attestation": "ledger-only",
-          "evidence": [
-            "verdict APPROVE_WITH_NOTES at 4f3cfe9; 1 LOW finding: evidence header names parent artifact, not evidence base"
-          ],
-          "execution_id": "ATHENA-ICS-20261210T0538Z-39e16d",
-          "independence_basis": "distinct-delegated-ledger-row",
-          "process_independence_verified": false,
-          "recorded_at": "2026-12-10T05:43:58.205884+00:00",
-          "reviewed_sha": "4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67",
-          "reviewer_execution_id": "d8b77492-9d36-408c-be61-77c2d2058b92",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "APPROVE_WITH_NOTES"
-        }
-      ],
+      "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-83",
-      "updated_at": "2026-12-10T05:48:23.112709+00:00",
+      "updated_at": "2026-12-10T06:43:16.271954+00:00",
       "verifications": []
     },
     {
@@ -4182,7 +4165,7 @@
       "artifact_author_skill": "hephaestus-engineering",
       "artifact_sha": "c41a1df27e471a7cae53e3fefaf32af80e88bd20",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 1,
+      "attempts": 2,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
@@ -4193,20 +4176,38 @@
         "commit 6613cb52fa0eb2ae4203107d27ebc5fed2e129f1: two-header convention, duplicate rejection, git cat-file -e evidence-base check, docs update, three records updated; 267 tests OK",
         "commit c41a1df27e471a7cae53e3fefaf32af80e88bd20: evidence record 2026-12-10T0610Z-ATHENA-REMEDIATION-ATH-AC-86.md; 267 tests OK",
         "negative controls at 6613cb5: missing evidence-base header -> FAILED (failures=1); non-commit evidence base -> FAILED (failures=1)",
-        "docs/planning/athena-evidence/2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md lines 7-8 bind cc15781 (artifact) and 4f3cfe9 (evidence base)"
+        "docs/planning/athena-evidence/2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md lines 7-8 bind cc15781 (artifact) and 4f3cfe9 (evidence base)",
+        "THEMIS verdict REQUEST_CHANGES (F1 HIGH, F2/F3 MEDIUM)"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T0610Z-7c4e21",
-      "next_action": "dispatch themis-independent-pr-review (cycle 3 of 3) and apollo-verification against c41a1df27e471a7cae53e3fefaf32af80e88bd20",
+      "last_execution_id": "ATHENA-ICS-20261210T0643Z-54817b",
+      "next_action": "address review findings: REQUEST_CHANGES",
       "objective_alignment": "",
       "origin": "THEMIS review of 4f3cfe9 (child d8b77492), LOW finding",
       "priority": 1,
       "reopenings": [],
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "c41a1df27e471a7cae53e3fefaf32af80e88bd20",
+          "attestation": "ledger-only",
+          "evidence": [
+            "THEMIS verdict REQUEST_CHANGES (F1 HIGH, F2/F3 MEDIUM)"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0643Z-54817b",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T06:44:22.668475+00:00",
+          "reviewed_sha": "c41a1df27e471a7cae53e3fefaf32af80e88bd20",
+          "reviewer_execution_id": "f4e175f6-8b2c-4ae0-b880-60bbb85924a3",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST_CHANGES"
+        }
+      ],
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-86",
-      "updated_at": "2026-12-10T06:07:24.353765+00:00",
+      "updated_at": "2026-12-10T06:44:22.673568+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T06:07:24.353765+00:00"
+  "updated_at": "2026-12-10T06:44:22.673595+00:00"
 }

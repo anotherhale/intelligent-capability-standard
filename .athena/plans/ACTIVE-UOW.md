@@ -7,41 +7,39 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0538Z-39e16d` |
+| Execution ID | `ATHENA-ICS-20261210T0643Z-54817b` |
 | Status | FINISHED |
-| Start | 2026-12-10T05:38:11.947560+00:00 |
-| Deadline | 2026-12-10T06:03:11.947560+00:00 |
-| Objective | Remediate ATH-AC-84 evidence-header finding, push 4f3cfe9, obtain fresh independent THEMIS review and APOLLO verification at 4f3cfe9, record durable state |
+| Start | 2026-12-10T06:43:16.271030+00:00 |
+| Deadline | 2026-12-10T07:08:16.271030+00:00 |
+| Objective | Independent assurance cycle 3/3 at c41a1df: THEMIS review + APOLLO verification |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67` |
-| End SHA | `4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67` |
-| Finish reason | UoW complete: ATH-AC-83 THEMIS+APOLLO evidence obtained at 4f3cfe9; THEMIS APPROVE_WITH_NOTES (1 LOW: evidence header names parent not evidence base) so verification gate correctly remains open; ATH-AC-86 created for cycle-3 remediation |
+| Start SHA | `c41a1df27e471a7cae53e3fefaf32af80e88bd20` |
+| End SHA | `c41a1df27e471a7cae53e3fefaf32af80e88bd20` |
+| Finish reason | Independent assurance cycle 3/3 at c41a1df completed: THEMIS REQUEST_CHANGES, APOLLO NOT_VERIFIED (AC9 gap) |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/cec4fd35-b5b5-4aa6-9c83-fa762e2b0c2b/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/84694b4c-5009-4e66-b0b9-ee855d3fa7aa/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67`
+- HEAD: `c41a1df27e471a7cae53e3fefaf32af80e88bd20`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-83 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-83 | apollo-verification | SUCCEEDED | False |
+| ATH-AC-86 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-86 | apollo-verification | SUCCEEDED | False |
 
 ## Evidence recorded
 
 
-- PR #81 reconciled: OPEN, draft, head 4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67, base main, no CI checks configured (coverage gap)
-- Test suite at 4f3cfe9 (worktree /tmp/athena-assurance-4f3cfe9/apollo): Ran 263 tests OK
-- ATH-AC-84 criterion 1 verified: docs/planning/athena-evidence/2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md:7 carries Artifact SHA header
-- THEMIS independent review at 4f3cfe9 (child d8b77492): APPROVE_WITH_NOTES, 1 LOW finding (evidence header names parent cc15781 while 263-test evidence produced at 4f3cfe9; test checks presence not correctness)
-- APOLLO independent verification at 4f3cfe9 (child d430ed3e): VERIFIED, AC1-AC9 PASS, 5 documented coverage gaps
-- Engine refused athena verify at 4f3cfe9: AWAITING_REVIEW requires a passing review bound to same SHA; APPROVE_WITH_NOTES is not passing (consistent with ZEUS-20261210T0517Z-fbd4c1)
+- THEMIS review REQUEST_CHANGES bound to c41a1df
+- APOLLO verification NOT_VERIFIED bound to c41a1df
+- .athena/reports/2026-12-10/{THEMIS-REVIEW,APOLLO-VERIFY}-c41a1df.md preserved
+- Review recorded via athena review; task ATH-AC-86 moved to IN_PROGRESS (remediation required)
 
 ## Unfinished work
 
@@ -74,13 +72,13 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: independent THEMIS review and APOLLO verification of 3979984c265132eafe20b6ba2b55ba912e806bf1 (ATH-AC-80)
 - `ATH-AC-83` [AWAITING_REVIEW] P1 — Independent assurance of PR #81 artifact at cc15781: THEMIS review and APOLLO verification of the durable ATHENA engine authored by HEPHAESTUS
   - remaining: AC1-AC9 independently reviewed and verified at cc15781 by distinct child executions
-  - next: address review findings: APPROVE_WITH_NOTES
-- `ATH-AC-84` [READY] P1 — Remediate THEMIS LOW finding from cc15781: the remediation evidence report must carry an explicit Artifact SHA header; then obtain a fresh THEMIS review at the new SHA
+  - next: re-review and re-verify at the current HEAD; prior evidence was invalidated when the artifact changed
+- `ATH-AC-84` [AWAITING_REVIEW] P1 — Remediate THEMIS LOW finding from cc15781: the remediation evidence report must carry an explicit Artifact SHA header; then obtain a fresh THEMIS review at the new SHA
   - remaining: Remediation report carries Artifact SHA header; fresh THEMIS review at new head is PASS/APPROVED
-  - next: edit evidence report header, commit, push, dispatch fresh THEMIS review
-- `ATH-AC-86` [READY] P1 — Split evidence-record SHA field into 'Artifact remediated/reviewed' and 'Evidence base commit'; align ATHENA-ORCHESTRATION.md evidence convention text and test_evidence_convention.py to require both fields, with the evidence base verified to be an existing commit in history; fix 2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md which names cc15781 although its 263-test evidence was produced at 4f3cfe9.
+  - next: await the THEMIS cycle-3 verdict at c41a1df27e471a7cae53e3fefaf32af80e88bd20 (remediation tracked as ATH-AC-86)
+- `ATH-AC-86` [IN_PROGRESS] P1 — Split evidence-record SHA field into 'Artifact remediated/reviewed' and 'Evidence base commit'; align ATHENA-ORCHESTRATION.md evidence convention text and test_evidence_convention.py to require both fields, with the evidence base verified to be an existing commit in history; fix 2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md which names cc15781 although its 263-test evidence was produced at 4f3cfe9.
   - remaining: Evidence records carry both an artifact field and an evidence-base field naming an existing commit, test_evidence_convention.py fails when either field is missing or the evidence base is not a real commit (negative control reproduced), Fresh independent THEMIS review at the new head returns APPROVE (cycle 3 of 3; escalate if not)
-  - next: Implement remediation, run full suite, push to feat/athena-persistent-orchestration, dispatch THEMIS cycle-3 review at new head
+  - next: address review findings: REQUEST_CHANGES
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -106,12 +104,12 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 10615, 'workspace_mb': 5, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 10172, 'workspace_mb': 3, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
 
-- Task `ATH-AC-74`: athena finish accepts --evidence without action=append, so only the last --evidence value reaches the checkpoint and report
-- Reason: complete evaluation and verification of delegated work
+- Task `ATH-AC-86`: Split evidence-record SHA field into 'Artifact remediated/reviewed' and 'Evidence base commit'; align ATHENA-ORCHESTRATION.md evidence convention text and test_evidence_convention.py to require both fields, with the evidence base verified to be an existing commit in history; fix 2026-12-10T0532Z-ATHENA-REMEDIATION-ATH-AC-84.md which names cc15781 although its 263-test evidence was produced at 4f3cfe9.
+- Reason: continue previously approved work
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
