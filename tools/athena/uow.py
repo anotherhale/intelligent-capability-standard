@@ -658,7 +658,7 @@ class UnitOfWork:
             reviewer_skill=reviewer_skill,
             verdict=verdict.upper(),
         )
-        if verdict.upper() in ("PASS", "APPROVED"):
+        if verdict.upper() in st.PASS_VERDICTS:
             return self.store.tasks.transition(
                 task_id,
                 st.AWAITING_VERIFICATION,
@@ -758,7 +758,7 @@ class UnitOfWork:
             verifier_skill=verifier_skill,
             verdict=verdict.upper(),
         )
-        if verdict.upper() not in ("PASS", "VERIFIED", "APPROVED"):
+        if verdict.upper() not in st.PASS_VERDICTS:
             return self.store.tasks.transition(
                 task_id,
                 st.IN_PROGRESS,
