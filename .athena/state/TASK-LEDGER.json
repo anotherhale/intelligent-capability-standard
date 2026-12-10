@@ -1690,57 +1690,62 @@
     },
     {
       "acceptance_criteria": [
-        "ATH-AC-105 and ATH-AC-106 each carry a review record and a verification record bound to the live head SHA, and completion is refused while the APOLLO verdict is non-passing"
+        "THEMIS verdict recorded against 6da1d9aa871cedf4a5b641166378d8148cfdcdda"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "athena-coordination",
-      "attempts": 0,
-      "author_skill": null,
+      "artifact_sha": "6da1d9aa871cedf4a5b641166378d8148cfdcdda",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "author_skill": "themis-independent-pr-review",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T15:11:51.357270+00:00",
       "dependencies": [],
-      "description": "Bind the recorded non-passing assurance verdicts to ATH-AC-105 and ATH-AC-106: register themis-independent-pr-review and apollo-verification delegation rows for each task against children 8584154c and 8f91ed96 (or re-delegate fresh children), then record review and verify per task. The gate refuses a reviewer that is not a registered delegation of the same task, so the verdicts currently bind only to ATH-AC-119/120.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Run first in the next UoW",
-      "objective_alignment": "",
-      "origin": "ATHENA 2026-12-10: review/verify CLI refused with 'reviewer execution is not a themis delegation of task ATH-AC-105'",
+      "description": "Independent THEMIS adversarial review of PR #81 at live head 6da1d9a, bound to the exact 40-char SHA.",
+      "evidence": [
+        "Assurance review dispatched to independent child 1f027546",
+        "docs/planning/athena-evidence/2026-12-10T1616Z-THEMIS-REVIEW-6da1d9a.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1604Z-58eba6",
+      "next_action": "Transcribe THEMIS verdict into evidence record",
+      "objective_alignment": "Close the PR #81 assurance gate",
+      "origin": "athena",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "DISCOVERED",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-133",
-      "updated_at": "2026-12-10T15:11:51.358283+00:00",
+      "updated_at": "2026-12-10T16:17:40.363903+00:00",
       "verifications": []
     },
     {
       "acceptance_criteria": [
-        "state export/recover never requires checking out athena/state in the primary worktree (use git plumbing or a temporary worktree), and a regression test proves a branch switch cannot destroy .athena",
-        "documented operational note tells operators not to check out athena/state in the primary worktree"
+        "APOLLO per-criterion verdict recorded against 6da1d9aa871cedf4a5b641166378d8148cfdcdda"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "mnemosyne-memory",
-      "attempts": 0,
-      "author_skill": null,
+      "artifact_sha": "6da1d9aa871cedf4a5b641166378d8148cfdcdda",
+      "assigned_skill": "apollo-verification",
+      "attempts": 1,
+      "author_skill": "apollo-verification",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T15:47:46.689066+00:00",
       "dependencies": [],
-      "description": "Checking out the athena/state branch in the primary worktree deletes the worktree .athena/ tree, because .athena is tracked on athena/state but ignored/untracked on code branches. Observed 2026-12-10T15:5xZ: git checkout athena/state then back to feat/athena-persistent-orchestration removed .athena/state/*, .athena/checkpoints/* and .athena/observability/*, leaving only untracked lock files; state was restored from b8c77f0 with state recover (321 files).",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Implement plumbing-only export plus a temp-worktree fallback and a regression test; add the operator note to docs/planning/ATHENA-ORCHESTRATION.md",
-      "objective_alignment": "Durable state persistence and safe recovery (completion criteria 9)",
-      "origin": "ATHENA execution hazard observed during this UoW",
+      "description": "Independent APOLLO verification of PR #81 acceptance criteria AC1-AC11 at live head 6da1d9a, bound to the exact 40-char SHA.",
+      "evidence": [
+        "Assurance verification dispatched to independent child 9ab42392",
+        "docs/planning/athena-evidence/2026-12-10T1607Z-APOLLO-VERIFY-6da1d9a.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1604Z-58eba6",
+      "next_action": "Transcribe APOLLO verdict into evidence record",
+      "objective_alignment": "Close the PR #81 assurance gate",
+      "origin": "athena",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-134",
-      "updated_at": "2026-12-10T15:47:46.690288+00:00",
+      "updated_at": "2026-12-10T16:17:40.411013+00:00",
       "verifications": []
     },
     {
@@ -5991,5 +5996,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T15:48:37.584056+00:00"
+  "updated_at": "2026-12-10T16:17:40.411038+00:00"
 }
