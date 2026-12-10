@@ -1303,6 +1303,35 @@
     },
     {
       "acceptance_criteria": [
+        "State export push uses compare-and-swap semantics and re-parents plus retries on non-fast-forward rejection",
+        "Contention is reported as an ARGUS signal rather than failing silently",
+        "Regression test covers a rejected push followed by a successful retry"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "mnemosyne-memory",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T14:47:00.757535+00:00",
+      "dependencies": [],
+      "description": "Serialize athena/state writes. On 2026-12-10T14:45-15:35Z two concurrent ATHENA runs pushed refs/heads/athena/state independently; the head flapped between 2fe292d and fb58c23 and repeated plain pushes were rejected as non-fast-forward. Content was preserved (fb58c23 descends from f8b1229) but a stale-clone force-push could discard another run's records. Implement compare-and-swap state push (--force-with-lease against the fetched head, re-export and re-parent on rejection) and report contention as an ARGUS signal.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Implement lease-based state push in tools/athena and add the regression test",
+      "objective_alignment": "",
+      "origin": "",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-122",
+      "updated_at": "2026-12-10T14:47:00.758922+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
         "complete_task refuses when no verification record exists for the SHA",
         "negative test: review PASS then complete without verify is refused"
       ],
@@ -5597,5 +5626,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T14:38:31.447670+00:00"
+  "updated_at": "2026-12-10T14:47:00.758967+00:00"
 }
