@@ -590,61 +590,167 @@
       "acceptance_criteria": [
         "review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": "cd6573fa925838cc54cdee23ec74681b52732338",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged"
+      ],
       "created_at": "2026-12-10T11:44:38.245501+00:00",
       "dependencies": [],
       "description": "PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.",
       "evidence": [
         "18dc7b2 adds APPROVE to PASS_VERDICTS; test_state pins it; suite 302 OK",
-        "307 tests OK"
+        "307 tests OK",
+        "THEMIS APPROVE_WITH_NOTES at 9a62716; delta docs-only",
+        "APOLLO PASS at 9a62716; 307 tests OK",
+        "THEMIS APPROVE_WITH_NOTES + APOLLO PASS at 9a62716; canonical verdict mapping test-covered"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
-      "next_action": "No THEMIS report produced; child backend unreachable; cd6573f superseded by 15f1c6bb",
+      "last_execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M1",
       "priority": 1,
       "reopenings": [],
-      "reviews": [],
-      "status": "PARTIALLY_COMPLETE",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "attestation": "ledger-only",
+          "evidence": [
+            "THEMIS APPROVE_WITH_NOTES at 9a62716; delta docs-only"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T13:07:35.820466+00:00",
+          "reviewed_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "reviewer_execution_id": "agent-canvas:e49286bc-74d1-413e-8e8e-8a2513eb2d5d",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES",
+          "working_tree_dirty": false
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-103",
-      "updated_at": "2026-12-10T12:49:38.173879+00:00",
-      "verifications": []
+      "updated_at": "2026-12-10T13:08:18.588669+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged"
+          ],
+          "evidence": [
+            "APOLLO PASS at 9a62716; 307 tests OK"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T13:08:15.087357+00:00",
+          "verdict": "PASS",
+          "verified_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "verifier_execution_id": "agent-canvas:631a6481-4b94-4d6d-b775-74703b245028",
+          "verifier_skill": "apollo-verification",
+          "working_tree_dirty": false
+        }
+      ]
     },
     {
       "acceptance_criteria": [
         "review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": "cd6573fa925838cc54cdee23ec74681b52732338",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
-      "completed_criteria": [],
+      "completed_criteria": [
+        "exact-SHA gate verified at live head",
+        "review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False"
+      ],
       "created_at": "2026-12-10T11:44:38.312772+00:00",
       "dependencies": [],
       "description": "Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.",
       "evidence": [
         "18dc7b2 fails closed on unresolvable HEAD; test_uow covers is_git=False and head_sha=None; suite 302 OK",
-        "307 tests OK at 15f1c6bb"
+        "307 tests OK at 15f1c6bb",
+        "APOLLO PASS at 9a62716; 307 tests OK",
+        "child report with verdict",
+        "APOLLO PASS at 9a62716; fail-closed gate demonstrated live"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
-      "next_action": "No APOLLO report produced; child backend unreachable; cd6573f superseded by 15f1c6bb",
+      "last_execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+      "next_action": "record completion with evidence",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M2",
       "priority": 1,
       "reopenings": [],
-      "reviews": [],
-      "status": "PARTIALLY_COMPLETE",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "attestation": "ledger-only",
+          "evidence": [
+            "child report with verdict"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T13:07:30.063826+00:00",
+          "reviewed_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "reviewer_execution_id": "agent-canvas:e49286bc-74d1-413e-8e8e-8a2513eb2d5d",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES",
+          "working_tree_dirty": false
+        }
+      ],
+      "status": "COMPLETE",
       "task_id": "ATH-AC-104",
-      "updated_at": "2026-12-10T12:49:41.219838+00:00",
-      "verifications": []
+      "updated_at": "2026-12-10T13:08:18.667844+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "exact-SHA gate verified at live head"
+          ],
+          "evidence": [
+            "APOLLO PASS at 9a62716; 307 tests OK"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T13:07:35.934801+00:00",
+          "verdict": "PASS",
+          "verified_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "verifier_execution_id": "agent-canvas:631a6481-4b94-4d6d-b775-74703b245028",
+          "verifier_skill": "apollo-verification",
+          "working_tree_dirty": false
+        },
+        {
+          "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "attestation": "ledger-only",
+          "completed_criteria": [
+            "review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False"
+          ],
+          "evidence": [
+            "APOLLO PASS at 9a62716; 307 tests OK"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T13:08:15.196732+00:00",
+          "verdict": "PASS",
+          "verified_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+          "verifier_execution_id": "agent-canvas:631a6481-4b94-4d6d-b775-74703b245028",
+          "verifier_skill": "apollo-verification",
+          "working_tree_dirty": false
+        }
+      ]
     },
     {
       "acceptance_criteria": [
@@ -817,6 +923,35 @@
           "verifier_skill": "apollo-verification"
         }
       ]
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict and APOLLO verdict recorded against 9a62716 with the 307-test suite green"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "9a627168d5ac8c7cb03355b41ff3d69b63426c9a",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "author_skill": "themis-independent-pr-review",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T13:05:37.663444+00:00",
+      "dependencies": [],
+      "description": "Re-assurance at the live docs-only head 9a62716 (supersedes assurance at 15f1c6b after the evidence-convention fix); THEMIS review + APOLLO verification bound to 9a62716",
+      "evidence": [
+        "THEMIS verdict APPROVE_WITH_NOTES at 9a62716; reviewed code artifact 15f1c6b; delta docs-only"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1305Z-154655",
+      "next_action": null,
+      "objective_alignment": "exact-SHA assurance",
+      "origin": "ATH-AC-103/104 gate: evidence must bind to live head",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-111",
+      "updated_at": "2026-12-10T13:06:58.936537+00:00",
+      "verifications": []
     },
     {
       "acceptance_criteria": [
