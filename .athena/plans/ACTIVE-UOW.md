@@ -7,17 +7,17 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1307Z-3375ab` |
+| Execution ID | `ATHENA-ICS-20261210T1308Z-f090b8` |
 | Status | FINISHED |
-| Start | 2026-12-10T13:07:13.850325+00:00 |
-| Deadline | 2026-12-10T13:32:13.850325+00:00 |
-| Objective | Rebind AC-105/AC-106 evidence to rebased head f028c5f and checkpoint durable state |
+| Start | 2026-12-10T13:08:33.562485+00:00 |
+| Deadline | 2026-12-10T13:33:33.562485+00:00 |
+| Objective | Attempt independent THEMIS review dispatch for f028c5f; record blocker if backend unreachable |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `f028c5f0c0edfc9768b338f27792dffda84d2f73` |
 | End SHA | `f028c5f0c0edfc9768b338f27792dffda84d2f73` |
-| Finish reason | AC-105/AC-106 evidence rebound to rebased head f028c5f; pushed to PR #81 branch |
+| Finish reason | Assurance dispatch attempted and blocked: Agent Canvas backend unreachable; ATH-AC-107 recorded BLOCKED at f028c5f |
 
 ## Repository
 
@@ -33,8 +33,8 @@ None.
 ## Evidence recorded
 
 
-- full suite: 312 tests OK at f028c5f0c0edfc9768b338f27792dffda84d2f73
-- pushed 9a62716..f028c5f to origin/feat/athena-persistent-orchestration
+- backend probe: localhost:8001 connection refused (curl exit 7, http 000); no child spawned
+- ATH-AC-107 opened and marked BLOCKED with environment blocker
 
 ## Unfinished work
 
@@ -47,6 +47,10 @@ None.
 - `ATH-AC-104` [PARTIALLY_COMPLETE] P1 — Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.
   - remaining: review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False
   - next: No APOLLO report produced; child backend unreachable; cd6573f superseded by 15f1c6bb
+- `ATH-AC-107` [BLOCKED] P1 — Independent adversarial THEMIS review of PR #81 head f028c5f0c0edfc9768b338f27792dffda84d2f73 covering ATH-AC-105 (identity independence) and ATH-AC-106 (adjudication scope screening + requester requirement)
+  - remaining: THEMIS report names f028c5f0c0edfc9768b338f27792dffda84d2f73 and returns an explicit verdict
+  - next: run from an invocation whose Agent Canvas backend is reachable; then record review with child execution id distinct from implementer
+  - blocker: {'detail': 'Agent Canvas backend unreachable (connection refused on localhost:8001); independent child execution unavailable in this invocation', 'kind': 'environment', 'requires': 'run from an invocation with a reachable backend'}
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -127,7 +131,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 5880, 'workspace_mb': 4, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6058, 'workspace_mb': 4, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
