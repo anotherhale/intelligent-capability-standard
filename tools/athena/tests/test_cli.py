@@ -532,6 +532,24 @@ class StandaloneAttributionTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(payload["ok"])
 
+    def test_authority_check_rejects_release_adjacent_zeus_actions(self):
+        # ZEUS-20261210T0843Z-6cb22f: publish/tag join the prohibited set.
+        for action in ("publish", "tag"):
+            with self.subTest(action=action):
+                code, payload = self.run_cli(
+                    "authority-check", "--zeus-action", action
+                )
+                self.assertEqual(code, 2)
+                self.assertFalse(payload["ok"])
+                self.assertIn(action, payload["violation"])
+
+    def test_authority_check_permits_bounded_push_delivery(self):
+        # ZEUS-20261210T0843Z-6cb22f: PR-branch delivery is execution, not authority.
+        code, payload = self.run_cli("authority-check", "--zeus-action", "push")
+        self.assertEqual(code, 0)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["zeus_actions"], ["push"])
+
     def test_skills_reports_adjudication_roster(self):
         code, payload = self.run_cli("skills")
         self.assertEqual(code, 1)

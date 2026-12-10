@@ -166,6 +166,21 @@ class AdjudicationTests(unittest.TestCase):
         with self.assertRaises(AuthorityViolation):
             self._decide(record, actions=["merge"])
 
+    def test_release_adjacent_authorization_is_rejected(self):
+        # ZEUS-20261210T0843Z-6cb22f: publish and tag are release-adjacent.
+        for action in ("publish", "tag"):
+            with self.subTest(action=action):
+                record = self._request()
+                with self.assertRaises(AuthorityViolation):
+                    self._decide(record, actions=[action])
+
+    def test_bounded_push_authorization_is_permitted(self):
+        # ZEUS-20261210T0843Z-6cb22f: PR/feature-branch delivery stays permitted.
+        record = self._request()
+        decided = self._decide(record, actions=["push"])
+        self.assertFalse(decided.confers_integration_authority)
+        self.assertFalse(decided.merge_authority_granted)
+
     def test_owner_reserved_request_cannot_be_decided_by_zeus(self):
         record = self.service.request(
             question="adopt a standing merge authority?",
