@@ -68,3 +68,9 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 - Reason: no eligible task remains
 
 Recovery rule: reconcile this checkpoint against the repository and GitHub before acting. Do not restart interrupted work from scratch.
+
+## Post-checkpoint reporting
+
+- Status comment posted on PR #81: https://github.com/anotherhale/intelligent-capability-standard/pull/81#issuecomment-7572621371 (SHA unchanged at 6bd2b4f; PR remains draft)
+- `gh pr checks 81` reports no CI checks configured on this branch
+- Assurance reports copied to `.athena/reports/` so the assured head SHA stays 6bd2b4f; the untracked copies under `docs/planning/athena-evidence/` were deliberately not committed, because any new commit would change the candidate SHA and invalidate the exact-SHA verdicts
