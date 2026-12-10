@@ -4,16 +4,16 @@
   "branch": "HEAD",
   "current_task_id": null,
   "end_sha": "fa7d76f7a6f57d164ea2740cee3b201545988ef8",
-  "execution_id": "ATHENA-ICS-20261210T1704Z-cdd726",
-  "last_checkpoint": "/private/tmp/themis-scratch/state/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1704Z-cdd726.md",
+  "execution_id": "ATHENA-ICS-20261210T1704Z-8973f1",
+  "last_checkpoint": "/private/tmp/themis-scratch/state2/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1704Z-8973f1.md",
   "next_recommended_action": "select eligible work",
-  "objective": "assurance probe",
+  "objective": "assurance probe 2",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "fa7d76f7a6f57d164ea2740cee3b201545988ef8",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-10T17:29:07.148722+00:00",
-  "uow_start": "2026-12-10T17:04:07.148722+00:00",
-  "updated_at": "2026-12-10T17:04:10.186672+00:00"
+  "uow_deadline": "2026-12-10T17:29:18.316033+00:00",
+  "uow_start": "2026-12-10T17:04:18.316033+00:00",
+  "updated_at": "2026-12-10T17:04:20.291376+00:00"
 }
