@@ -1,19 +1,50 @@
 {
-  "active_delegations": [],
+  "active_delegations": [
+    {
+      "artifact_sha": "cd6573fa925838cc54cdee23ec74681b52732338",
+      "child_execution_id": "agent-canvas:1ba8a1b1-f6dc-4355-8531-d3bf3d920ff3",
+      "deadline": "2026-12-10T12:55Z",
+      "delegated_at": "2026-12-10T12:35:30.015533+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "THEMIS child spawned (read-only, independent); report expected at /tmp/assurance-cd6573f/THEMIS-REPORT.md by 12:55Z",
+      "objective": "Independent adversarial review of PR #81 at cd6573fa925838cc54cdee23ec74681b52732338 covering ATH-AC-103, ATH-AC-104, ATH-AC-85, ATH-AC-101",
+      "parent_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-103"
+    },
+    {
+      "artifact_sha": "cd6573fa925838cc54cdee23ec74681b52732338",
+      "child_execution_id": "agent-canvas:f448871e-9eb2-44bb-be64-ada83a1c4eed",
+      "deadline": "2026-12-10T12:55Z",
+      "delegated_at": "2026-12-10T12:35:34.178644+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": "APOLLO child spawned (read-only, independent); report expected at /tmp/assurance-cd6573f/APOLLO-REPORT.md by 12:55Z",
+      "objective": "Independent verification of PR #81 at cd6573fa925838cc54cdee23ec74681b52732338 covering ATH-AC-103, ATH-AC-104, ATH-AC-85, ATH-AC-101 and AC1-AC9",
+      "parent_execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
+      "result_status": "PENDING",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-104"
+    }
+  ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "cd6573fa925838cc54cdee23ec74681b52732338",
-  "execution_id": "ATHENA-ICS-20261210T1206Z-2d7f10",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c4717869-7090-42ff-b1f0-3b47797ac916/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1206Z-2d7f10.md",
-  "next_recommended_action": "Dispatch fresh independent THEMIS review and APOLLO verification at cd6573f for ATH-AC-103/104; ATH-AC-85 and ATH-AC-101 still need VERIFIED at the new head; ATH-AC-105/106 open",
-  "objective": "Remediate ATH-AC-103 (THEMIS canonical APPROVE) and ATH-AC-104 (fail-closed exact-SHA), record evidence, push to PR #81",
+  "execution_id": "ATHENA-ICS-20261210T1233Z-8eb33e",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/9030f18f-40f1-4db0-b52e-b3e6cb084671/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T1233Z-8eb33e.md",
+  "next_recommended_action": "Next UoW: poll children 1ba8a1b1 (THEMIS) and f448871e (APOLLO); record review/verify at cd6573f if verdicts pass; commit evidence docs as a docs-only commit; update PR #81 body; do not merge (OD-10 OPEN)",
+  "objective": "Assurance cycle at cd6573f: independent THEMIS review and APOLLO verification of ATH-AC-103/104/101/85; record evidence; push to PR #81",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "cd6573fa925838cc54cdee23ec74681b52732338",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-10T12:31:39.729461+00:00",
-  "uow_start": "2026-12-10T12:06:39.729461+00:00",
-  "updated_at": "2026-12-10T12:06:53.085011+00:00"
+  "uow_deadline": "2026-12-10T12:58:29.071953+00:00",
+  "uow_start": "2026-12-10T12:33:29.071953+00:00",
+  "updated_at": "2026-12-10T12:37:47.866444+00:00"
 }
