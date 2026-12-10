@@ -42,16 +42,16 @@ Both findings were raised by the independent THEMIS review of `cd6573f`.
 ```
 PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools
 # at 15f1c6b: Ran 307 tests ... OK   (302 at cd6573f; five added)
-# at 1d76530 (first corrected record; suite OK): Ran 307 tests ...
-#   FAILED (failures=1) -- test_evidence_convention rejected this record for a
-#   malformed Artifact SHA header and a missing Evidence base commit header.
-#   Headers corrected; the suite passes at the corrected tree (1d76530).
+# at 8c4d6a9: Ran 307 tests ... FAILED (failures=1) -- test_evidence_convention
+#   rejected the first version of this record (malformed Artifact SHA header,
+#   missing Evidence base commit header). Recorded, not hidden.
+# at 1d76530 (headers corrected): Ran 307 tests ... OK
 ```
 
 The convention failure is recorded rather than hidden: the first version of this
 record broke the two-header rule enforced by
-`tools/athena/tests/test_evidence_convention.py`. The suite result that accompanies
-this record is the re-run at the corrected evidence commit.
+`tools/athena/tests/test_evidence_convention.py`. The passing run at the evidence
+base commit above is the one this record stands on.
 
 ## Status and open gates
 
