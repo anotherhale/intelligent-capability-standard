@@ -1,11 +1,19 @@
 ATHENA UoW EVIDENCE — ATH-AC-85 review gate (implementation, not assurance)
 Repository: anotherhale/intelligent-capability-standard
 PR: #81 (draft/open), branch feat/athena-persistent-orchestration
-Artifact SHA (implementation under review): b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c
-Evidence base commit: b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c
+Artifact SHA (remediated/reviewed): b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c
+Evidence base commit: 4e09c2fc7d9a8688477757568854a08b9c26c5c1
 Author: ATHENA orchestration (implementation by hephaestus-engineering scope)
 Execution: ATHENA-ICS-20261210T1005Z-325f0f
 Assurance status: THEMIS review NOT performed at this SHA; APOLLO verification NOT performed at this SHA
+
+> Errata (UoW ATHENA-ICS-20261210T1011Z-0544fe). This record originally used the
+> label `Artifact SHA (implementation under review)` and reused `b0dd4d8` as the
+> evidence base, so it violated the convention enforced by
+> `tools/athena/tests/test_evidence_convention.py` (decision
+> ZEUS-20261210T0308Z-ccb2b2) and left the suite red at `4e09c2f`. Both headers are
+> now explicit and name distinct commits: the artifact reviewed is `b0dd4d8`, and
+> the checks below were re-run on the `4e09c2f` tree.
 
 ## Scope
 
@@ -40,6 +48,17 @@ Assurance status: THEMIS review NOT performed at this SHA; APOLLO verification N
 5. `athena authority-check` -> `{"ok": true}`; `athena observe` reported health
    UNKNOWN with 0 blockers and no severe events at the start of the UoW.
 6. `git ls-files .athena` -> empty at b0dd4d8 (previously 276 entries).
+7. Re-verified item 1 in a detached worktree at b0dd4d8
+   (`git worktree add --detach /tmp/wt-b0dd4d8 b0dd4d8`):
+   -> `Ran 296 tests in 1.798s / OK` (exit 0).
+8. Suite at `4e09c2f` (this record's evidence base) before the errata above:
+   -> `Ran 296 tests in 1.879s / FAILED (failures=1)`, the single failure being
+   `2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md: ["expected exactly one 'Artifact SHA
+   (remediated/reviewed)' header, found 0"]`. The suite was red at head because of
+   this record alone.
+9. Suite on the working tree after the errata, same commit content otherwise:
+   -> recorded in the UoW `ATHENA-ICS-20261210T1011Z-0544fe` checkpoint together
+   with the commit that carries this correction.
 
 ## Not evidence
 
