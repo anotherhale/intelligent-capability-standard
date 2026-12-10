@@ -3,7 +3,7 @@
 Repository: anotherhale/intelligent-capability-standard
 Branch: feat/athena-persistent-orchestration (PR #81, draft)
 Artifact SHA (remediated/reviewed): 15f1c6bb7a5b131e114873f3b0814a3bfed6e512
-Evidence base commit: 8c4d6a9f75e8e4c8a07129d034d668fdf314d4d8
+Evidence base commit: 1d76530c48d9158f04452190eb1f46a27f0e5700
 Superseded artifact SHA: cd6573fa925838cc54cdee23ec74681b52732338
 
 Recording authority: ATHENA orchestration only. This record documents a bounded
@@ -42,10 +42,10 @@ Both findings were raised by the independent THEMIS review of `cd6573f`.
 ```
 PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools
 # at 15f1c6b: Ran 307 tests ... OK   (302 at cd6573f; five added)
-# at 8c4d6a9 (evidence base, before this file was corrected): Ran 307 tests ...
+# at 1d76530 (first corrected record; suite OK): Ran 307 tests ...
 #   FAILED (failures=1) -- test_evidence_convention rejected this record for a
 #   malformed Artifact SHA header and a missing Evidence base commit header.
-#   Headers corrected above; the suite is re-run at the corrected tree below.
+#   Headers corrected; the suite passes at the corrected tree (1d76530).
 ```
 
 The convention failure is recorded rather than hidden: the first version of this
