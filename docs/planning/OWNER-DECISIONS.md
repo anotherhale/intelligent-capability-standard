@@ -9,7 +9,7 @@ The authoritative record of a decision is the owner's written approval on the li
 - **Maintained by:** delegated coordination/documentation functions; research and evaluation functions may prepare evidence and decision briefs
 - **Status values:** `OPEN` (no brief yet) · `OPTIONS PREPARED` (brief exists, awaiting owner)
   · `DECIDED` (owner approval recorded and linked) · `DEFERRED` (owner chose to defer, with a
-  recorded date and rationale) · `OPEN — NOT ADOPTED` (OD-10 proposal pending explicit owner approval)
+  recorded date and rationale) · `OPEN — NOT ADOPTED` (a proposal explicitly not adopted by the owner)
 - **Scope note:** OD-10 is an authorization gate rather than a standards decision. It is
   included because it is the owner action currently gating integration, and it is labelled as
   such so it is not mistaken for a normative choice.
@@ -27,7 +27,8 @@ The authoritative record of a decision is the owner's written approval on the li
 | OD-07 | Profile inheritance and composition semantics | #45 | DECIDED — Q1–Q6 | #41, #42, #43, #44 |
 | OD-08 | Certification scheme and governance | #52 | DECIDED — SCHEME DEFERRED; GOVERNANCE ACCEPTED; LEGAL DETAILS OPEN | #53, #54 |
 | OD-09 | Conformance-requirement authority (IEC vs ICS) | F1, #48 | DECIDED — (c) | #46–#54 (boundary reconciliation required) |
-| OD-10 | Merge authorization and bounded delegation | #55 | OPEN — NOT ADOPTED (constitutional boundary accepted) | integration of open PRs #57, #58, #65–#76 and #79 |
+| OD-10 | Merge authorization and bounded delegation | #55 | DECIDED — OPTION B ADOPTED (D-023) | Eligible Class A/B PR integration subject to OD-11; Class C excluded |
+| OD-11 | Bounded standing delegation for ICS PR integration | #55 | DECIDED — APPROVED (D-024) | Class A/B PRs only, subject to exact-SHA independent THEMIS/APOLLO gates and all prerequisites |
 
 ## OD-01 — Canonical capability granularity level
 
@@ -290,9 +291,9 @@ date, and the review trigger that will bring it back.
 
 ## Change log
 
-| 2026-12-08 | OD-11 approved: bounded standing Class A/B integration delegation for the ICS repository, subject to D-023 gates; Class C excluded. | Owner decision, [#55 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7541867073) |
 | Date | Change | Run |
 |---|---|---|
+| 2026-12-09 | Reconciled the register index with the already-approved OD-10 / D-023 and OD-11 / D-024 records. No decision or authority was created or changed. | Owner approvals, [#55 OD-10](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7541780543), [#55 OD-11](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7541867073) |
 | 2026-12-06 | Register created; OD-01 to OD-10 recorded from #12, #13, #17, #21, #31, #45, #52, #61, F1 and the open-PR state. | `ATHENA-ICS-2026-12-06T19:45Z` |
 | 2026-12-06 | OD-02 decided: owner approved Q1-B, Q2-C, Q3-D and Q4-A; approval recorded on #13. | Owner decision, #13 comment 7470077995 |
 | 2026-12-07 | OD-10 constitutional boundary accepted: constitutional authority remains permanently outside autonomous execution authority. Remaining OD-10 policy remains OPEN — NOT ADOPTED. | Owner decision, [#55 comment](https://github.com/anotherhale/intelligent-capability-standard/issues/55#issuecomment-7506187421) |
