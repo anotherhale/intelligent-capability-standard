@@ -200,7 +200,10 @@ class Reconciler:
         if repo_state.dirty:
             notes.append("working tree has uncommitted changes; preserve them")
         if "OD-10" in open_ids:
-            notes.append("OD-10 is open: no standing merge authority")
+            notes.append(
+                "this engine holds no merge capability and performs no integration; "
+                "integration authority is governed by the owner-decision register (OD-10/OD-11)"
+            )
         return {
             "generated_at": self.clock.now().isoformat(),
             "repository": repo_state.to_dict(),

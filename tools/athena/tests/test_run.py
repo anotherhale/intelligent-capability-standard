@@ -166,6 +166,7 @@ class RunTests(unittest.TestCase):
         contract = controller._contract_for(task, deadline, sha)
         self.assertIn(sha, contract.objective)
         self.assertTrue(any(sha in item for item in contract.required_evidence))
+        self.assertEqual(contract.artifact_sha, sha)
 
     def test_run_dispatches_selected_task_and_checkpoints(self):
         seed_tasks(

@@ -73,7 +73,9 @@ class AuthorityGuard:
     def assert_merge_allowed(self, authorization: Authorization | None) -> None:
         if not self.config.merge_authority:
             raise AuthorityViolation(
-                "merge authority is not delegated: OD-10 is OPEN / NOT ADOPTED"
+                "merge authority is not delegated to this engine: it holds no merge "
+                "capability and performs no integration (see OD-10/D-023 and "
+                "OD-11/D-024 in the owner-decision register)"
             )
         if authorization is None or not authorization.is_complete():
             raise AuthorityViolation(

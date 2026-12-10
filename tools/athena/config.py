@@ -251,7 +251,7 @@ class AthenaConfig:
         if requested:
             raise ConfigError(
                 "merge authority cannot be granted by config file or environment: "
-                "OD-10 is OPEN / NOT ADOPTED and execution never creates authority"
+                "this engine holds no merge capability and execution never creates authority"
             )
 
         data.pop("repo_root", None)

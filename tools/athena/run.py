@@ -105,6 +105,7 @@ class RunController:
             deadline=parent_deadline,
             required_evidence=evidence,
             reporting_format="markdown",
+            artifact_sha=artifact_sha,
         )
 
     def run(

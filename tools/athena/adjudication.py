@@ -166,13 +166,18 @@ def prohibited_action_vocabulary(texts: list[str] | None) -> list[str]:
     vocabulary is screened there too. Matching normalises hyphen/space
     ("force push" / "force-push") and covers inflected and nominal forms
     ("merging", "deployment", "waiving the review").
+
+    This is a vocabulary screen, not a semantic analyser: a paraphrase that
+    names no prohibited term ("get it landed", "make it live") passes. The
+    structured authority gate remains the primary control; this screen only
+    catches the common explicit phrasings (ATH-AC-129).
     """
     blob = " ".join(str(t or "") for t in (texts or [])).lower()
     found: list[str] = []
     for action in PROHIBITED_ACTIONS:
         forms = _ACTION_FORMS.get(action, (action.replace("-", " "),))
         if any(
-            re.search(rf"(?<![a-z0-9]){_form_pattern(form)}(?![a-z0-9])", blob)
+            re.search(rf"(?<![a-z0-9_]){_form_pattern(form)}(?![a-z0-9_])", blob)
             for form in forms
         ):
             found.append(action)

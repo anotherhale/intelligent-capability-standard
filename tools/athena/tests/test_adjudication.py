@@ -12,6 +12,7 @@ from athena.adjudication import (
     DEFER,
     OWNER_DECISION_REQUIRED,
     AdjudicationService,
+    prohibited_action_vocabulary,
 )
 from athena.clock import FakeClock
 from athena.config import ADJUDICATION_SKILL
@@ -274,6 +275,13 @@ class AdjudicationTests(unittest.TestCase):
         record = self._request()
         with self.assertRaises(AuthorityViolation):
             self._decide(record, actions=["merging"])
+
+    def test_prohibited_action_vocabulary_respects_identifier_boundaries(self):
+        # ATH-AC-132: an underscore is a word boundary, so a prohibited term
+        # embedded in an identifier ("pre_deploy_check") is not a prose request.
+        self.assertEqual(prohibited_action_vocabulary(["pre_deploy_check"]), [])
+        self.assertEqual(prohibited_action_vocabulary(["deploy"]), ["deploy"])
+        self.assertEqual(prohibited_action_vocabulary(["we will deploy it"]), ["deploy"])
 
     def test_screened_actions_are_persisted(self):
         # ATH-AC-113 / THEMIS LOW-1: what was screened is durable on the record.

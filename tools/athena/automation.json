@@ -20,7 +20,7 @@
   "notes": [
     "The harness budget (1800 s) exceeds the UoW cap (1500 s) so checkpointing always completes before the run is reclaimed.",
     "The scheduler does not depend on an agent remaining alive between invocations; every invocation recovers from durable state.",
-    "Unattended integration remains disabled: OD-10 is OPEN / NOT ADOPTED and no merge authority is delegated.",
+    "Unattended integration remains disabled for this engine: it holds no merge capability and performs no integration; OD-10/D-023 and OD-11/D-024 record owner governance of integration outside this code.",
     "enabled is false: orchestration scheduling stays off until a THEMIS review and APOLLO verification are recorded at a live SHA."
   ]
 }
