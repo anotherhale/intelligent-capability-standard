@@ -108,7 +108,7 @@ recorded verification strategy. All are `proposed` pending ADR-0007 approval.
 
 | Area code | Workstream | Current high-water mark | Notes |
 |---|---|---:|---|
-| `ONT` | WS-01 Ontology and identity | 000 | none allocated yet |
+| `ONT` | WS-01 Ontology and identity | 035 | 001–012 allocated by #12; 013–035 allocated by #13 |
 | `TAX` | WS-02 Controlled taxonomy | 000 | none allocated yet |
 | `SPC` | WS-03 Capability specification | 000 | none allocated yet |
 | `RLM` | WS-04 Realization and declaration | 000 | none allocated yet |
@@ -148,8 +148,13 @@ requirements are added. Example rows:
 | `ICS-XC-001` | #17 | ADR-0007 | identifier regex check | proposed |
 | `ICS-XC-005` | #17 | ADR-0007 | missing-strategy report | proposed |
 | `ICS-XC-010` | #17, #55 | ADR-0007 | milestone traceability check | proposed |
+| `ICS-ONT-001`–`ICS-ONT-012` | #12 | `docs/ontology/capability-definition.md` §2 | per-requirement verification in that document; traceability table in §5 | proposed |
+| `ICS-ONT-013`–`ICS-ONT-035` | #13 | `docs/ontology/identity.md` §2 | per-requirement verification in that document; traceability table in §10 | proposed |
 
-Workstream requirements are added to this matrix as their owning issues produce them.
+Workstream requirements are added to this matrix as their owning issues produce them. Each
+range row is expanded by the per-requirement traceability table in the owning document; the
+range row records the allocation and its source, not a substitute for the per-requirement
+record.
 
 ## 5. Cross-workstream traceability check
 
