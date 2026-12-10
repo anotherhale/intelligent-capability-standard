@@ -27,6 +27,7 @@ from .resources import ResourceMonitor
 from .run import RunController
 from .scheduler import parse_cron, validate_schedule
 from .skills import SkillRegistry
+from .store import atomic_write_text
 from .uow import UnitOfWork
 
 
@@ -64,9 +65,9 @@ def cmd_init(args) -> int:
     config_path = config.repo_root / ".athena" / "config.json"
     if args.write_config and not config_path.exists():
         config_path.parent.mkdir(parents=True, exist_ok=True)
-        config_path.write_text(
+        atomic_write_text(
+            config_path,
             json.dumps(config.to_dict(), indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
         )
     registry = SkillRegistry.discover(config.repo_root / ".agents" / "skills")
     problems = registry.validate(config.required_skills)
@@ -134,7 +135,6 @@ def cmd_begin(args) -> int:
 
 
 def _write_active_plan(config: AthenaConfig, result, brief_markdown: str) -> None:
-    from .store import atomic_write_text
 
     state = result.state
     text = "\n".join(
@@ -442,7 +442,6 @@ def cmd_state_recover(args) -> int:
 
 def cmd_experiment(args) -> int:
     from .experiments.interruption_recovery import run_experiment
-    from .store import atomic_write_text
 
     payload = run_experiment()
     if args.out:
