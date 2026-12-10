@@ -7,23 +7,23 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1433Z-74add5` |
+| Execution ID | `ATHENA-ICS-20261210T1438Z-9403e6` |
 | Status | FINISHED |
-| Start | 2026-12-10T14:33:10.446520+00:00 |
-| Deadline | 2026-12-10T14:58:10.446520+00:00 |
-| Objective | Reconcile state from origin/athena/state in a fresh clone; reproduce the AC1-AC9 criterion probes at 63e4bdf; record that independent THEMIS/APOLLO assurance cannot be dispatched without a reachable Agent Canvas backend; checkpoint and export durable state |
+| Start | 2026-12-10T14:38:17.901560+00:00 |
+| Deadline | 2026-12-10T15:03:17.901560+00:00 |
+| Objective | Reconcile the a916fc1 assurance artifacts: record their non-passing verdicts against ATH-AC-105/106, bind post-remediation assurance to the live head 554054d, land the ledger-lock export fix evidence, and checkpoint durable state |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `63e4bdff4f7fee08978e138ed63cf64b23dc0887` |
-| End SHA | `39ec50fd545459fb8b7ddd422ae41c71c5e89205` |
-| Finish reason | Recovered durable state from a fresh clone, found and fixed a recovery defect that blocked state restore, committed and pushed the fix |
+| Start SHA | `554054d11336f79a3ea7a26f7ab0c8bbda35da05` |
+| End SHA | `1cc84d5398b87d80de4fee66d3b0a1334bd60721` |
+| Finish reason | Reconciled the a916fc1 assurance artifacts against the ledger, landed the state-export round-trip evidence and checkpointed |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/9aa8debd-15f1-49e6-a710-5227b98b72c0/intelligent-capability-standard`
+- Root: `/Users/andrewhale/athena-work/pr81`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `39ec50fd545459fb8b7ddd422ae41c71c5e89205`
+- HEAD: `1cc84d5398b87d80de4fee66d3b0a1334bd60721`
 - Working tree dirty: False
 
 ## Delegations this UoW
@@ -33,10 +33,10 @@ None.
 ## Evidence recorded
 
 
-- Fresh full clone (file://) of the repo had no .athena: state recover raised UnicodeDecodeError from strict UTF-8 decoding of .athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0231Z-9b94db.md
-- After the fix, state recover in that clone restored 312/312 files from athena/state and reported one non-UTF-8 warning
-- python3 -m unittest discover -s tools/athena/tests -t . -> Ran 331 tests, OK (330 before this UoW; new test_recover_restores_non_utf8_blob_byte_for_byte)
-- Pushed 39ec50f to origin/feat/athena-persistent-orchestration (63e4bdf..39ec50f)
+- a916fc1 THEMIS APPROVE_WITH_NOTES and APOLLO VERIFIED_WITH_GAPS confirmed by reading both in-tree reports; neither is a passing verdict
+- 332 tests OK at 554054d just now: PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools
+- fresh-clone export/recover probe at 554054d: 2 files exported, no lock in athena/state tree, recovery byte-identical, no lock recreated
+- PR #81 OPEN isDraft=true head 554054d with empty statusCheckRollup before this commit
 
 ## Unfinished work
 
@@ -59,18 +59,15 @@ None.
   - next: Harden dispatch_probe in tools/athena/run.py
 - `ATH-AC-117` [AWAITING_REVIEW] P1 — APOLLO AC7 gap: implement durable state export to the athena/state branch (declared in automation.json) rather than local-only persistence.
   - remaining: State can be committed/exported to athena/state and recovered from it; documented and tested.
-  - next: Implement state export in tools/athena/checkpoints.py or a new module
+  - next: independent review of the state-export path at 554054d
 - `ATH-AC-119` [BLOCKED] P1 — Independent THEMIS adversarial review of the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
   - remaining: THEMIS verdict recorded against the exact SHA with findings by severity
-  - next: THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.
-  - blocker: {'attempts': 1, 'reason': "THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.", 'since': '2026-12-10T14:33:27.108865+00:00'}
+  - next: dispatch THEMIS review of 554054d from a run with a reachable backend; record via athena review with a distinct reviewer execution id
+  - blocker: {'reason': 'no independent child execution can be dispatched: the Agent Canvas backend is unreachable from this run, so no THEMIS report exists at 554054d'}
 - `ATH-AC-120` [BLOCKED] P1 — Independent APOLLO verification of AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery
   - remaining: APOLLO per-criterion evidence and verdict recorded against the exact SHA
-  - next: APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.
-  - blocker: {'attempts': 1, 'reason': "APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.", 'since': '2026-12-10T14:33:27.151920+00:00'}
-- `ATH-AC-121` [DISCOVERED] P1 — Dispatch independent THEMIS review and APOLLO verification of PR #81 head 63e4bdff4f7fee08978e138ed63cf64b23dc0887 from a run with a reachable Agent Canvas backend, then record both verdicts against that exact SHA. The 2026-12-10T1421Z dispatch (children 65625801/882d00ed) was lost with its backend; no verdict exists at the head.
-  - remaining: THEMIS and APOLLO reports name 63e4bdff4f7fee08978e138ed63cf64b23dc0887 and return explicit verdicts
-  - next: re-dispatch from a run whose localhost:8001 answers
+  - next: dispatch APOLLO verification of AC1-AC9 at 554054d from a run with a reachable backend
+  - blocker: {'reason': 'no independent child execution can be dispatched: the Agent Canvas backend is unreachable from this run, so no APOLLO per-criterion report exists at 554054d'}
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -119,12 +116,12 @@ None.
 - `ATH-AC-102` [DISCOVERED] P2 — Close APOLLO disclosed gaps at 17e736e: live out-of-process dispatch for all nine skills, stronger-than-ledger independence attestation or a documented limit, real-clock stagnation check, and non-macOS memory measurement; plus F1 torn-JSONL quarantine from THEMIS
   - remaining: Each gap closed with reproducible evidence at an exact SHA or explicitly accepted by a ZEUS or owner decision
   - next: plan bounded work per gap after ATH-AC-101 disposition
-- `ATH-AC-105` [IN_PROGRESS] P2 — The 'worker cannot approve own work' guarantee is identity-blind: independence is enforced on skill names + ledger traceability, not on reviewer child id != implementer child id. It currently fails closed only because record_result selects candidates[0]. Assert the identity-level invariant explicitly (reviewer/verifier child id != author child id for the task) and document it.
+- `ATH-AC-105` [AWAITING_REVIEW] P2 — The 'worker cannot approve own work' guarantee is identity-blind: independence is enforced on skill names + ledger traceability, not on reviewer child id != implementer child id. It currently fails closed only because record_result selects candidates[0]. Assert the identity-level invariant explicitly (reviewer/verifier child id != author child id for the task) and document it.
   - remaining: explicit identity check rejects reviewer child == implementer child; test asserts the invariant; docstring states it
-  - next: address verification findings: VERIFIED_WITH_GAPS
-- `ATH-AC-106` [IN_PROGRESS] P2 — Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.
+  - next: independent THEMIS re-review ATH-AC-119 and APOLLO re-verification ATH-AC-120 at 554054d; close only on a passing verdict naming that SHA
+- `ATH-AC-106` [AWAITING_REVIEW] P2 — Adjudication scope check intersects PROHIBITED_ACTIONS with 'actions' only (adjudication.py:344-351); a merge-authorization request in question/options/follow_ups is accepted (record still cannot confer authority). Also requester/adjudicator separation only fires when requester_execution_id is set, and 'zeus request' makes it optional (adjudication.py:331-338). Screen question/options/follow_ups for prohibited vocabulary and require a requester id for task-bound requests.
   - remaining: prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both
-  - next: address verification findings: VERIFIED_WITH_GAPS
+  - next: independent THEMIS re-review ATH-AC-119 and APOLLO re-verification ATH-AC-120 at 554054d; close only on a passing verdict naming that SHA
 - `ATH-AC-114` [AWAITING_REVIEW] P2 — Add negative tests pinning residual ATH-AC-105/106 bypasses (THEMIS LOW-2).
   - remaining: Tests cover inflections, conditions/rationale, and non-SUCCEEDED implementer delegations.
   - next: Add tests in test_adjudication.py and test_uow.py
@@ -149,6 +146,9 @@ None.
 - `ATH-AC-79` [AWAITING_REVIEW] P2 — MEDIUM: docs/planning/athena-evidence/2026-12-10-ASSURANCE-APOLLO-VERIFY-e6d2f51-fullscope.md states 14/14 checks in 3 places but athena experiment emits 13; correct to 13/13 with an errata block preserving provenance
   - remaining: no unannotated experiment count contradicts a reproducible run
   - next: independent THEMIS review and APOLLO verification of 3979984c265132eafe20b6ba2b55ba912e806bf1 (ATH-AC-80)
+- `ATH-AC-121` [DISCOVERED] P3 — Investigate how .athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0231Z-9b94db.md came to hold spliced fragments of other content plus a truncated UTF-8 sequence (evidence of an interleaved or non-atomic write); confirm every checkpoint/report/ledger write path is atomic and add a guard test
+  - remaining: Root cause identified for the corrupt 2026-12-09 checkpoint; every state write path shown to be atomic, or the non-atomic path fixed, with a regression test
+  - next: Trace writers of .athena/checkpoints/2026-12-09 in the state branch history and test concurrent export/finish interleaving
 - `ATH-AC-43` [BLOCKED] P3 — Independent THEMIS review of ATHENA engine at 8b564f8
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
@@ -160,7 +160,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 5580, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5581, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

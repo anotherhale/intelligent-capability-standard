@@ -757,7 +757,7 @@
         "explicit identity check rejects reviewer child == implementer child; test asserts the invariant; docstring states it"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "a916fc1d668860f26fabe5976db6f862da657e96",
+      "artifact_sha": "554054d11336f79a3ea7a26f7ab0c8bbda35da05",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 3,
       "author_skill": "hephaestus-engineering",
@@ -770,18 +770,20 @@
         "commit 1c92234; full suite 312 tests OK; test_reviewer_and_verifier_cannot_be_the_artifact_implementer asserts reviewer/verifier child id differs from implementer child id (uow._assert_reviewer_is_not_implementer)",
         "rebased onto 9a62716; full suite 312 tests OK at f028c5f0c0edfc9768b338f27792dffda84d2f73; awaiting independent THEMIS review then APOLLO",
         "themis-review-a916fc1:/tmp/athena-assurance-a916fc1/THEMIS-REVIEW-a916fc1.md",
-        "apollo-verify-a916fc1:/tmp/athena-assurance-a916fc1/APOLLO-VERIFY-a916fc1.md"
+        "apollo-verify-a916fc1:/tmp/athena-assurance-a916fc1/APOLLO-VERIFY-a916fc1.md",
+        "a916fc1 THEMIS verdict APPROVE_WITH_NOTES and APOLLO verdict VERIFIED_WITH_GAPS are both non-passing, so ATH-AC-105 cannot be closed on that evidence",
+        "remediation landed in 9bcfa83 as ATH-AC-112/113/114 and head is now 554054d; no independent review exists at the post-remediation head"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1342Z-2bf055",
-      "next_action": "address verification findings: VERIFIED_WITH_GAPS",
+      "last_execution_id": "ATHENA-ICS-20261210T1438Z-9403e6",
+      "next_action": "independent THEMIS re-review ATH-AC-119 and APOLLO re-verification ATH-AC-120 at 554054d; close only on a passing verdict naming that SHA",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; finding M3",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-105",
-      "updated_at": "2026-12-10T14:19:23.692539+00:00",
+      "updated_at": "2026-12-10T14:38:31.286673+00:00",
       "verifications": []
     },
     {
@@ -789,7 +791,7 @@
         "prohibited action vocabulary in question/options/follow_ups is rejected; task-bound zeus request requires requester id; tests cover both"
       ],
       "artifact_author_skill": "hephaestus-engineering",
-      "artifact_sha": "a916fc1d668860f26fabe5976db6f862da657e96",
+      "artifact_sha": "554054d11336f79a3ea7a26f7ab0c8bbda35da05",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 3,
       "author_skill": "hephaestus-engineering",
@@ -802,18 +804,20 @@
         "commit 1c92234; full suite 312 tests OK; test_prohibited_action_in_question_is_rejected, test_prohibited_action_in_options_or_follow_ups_is_rejected, test_task_bound_request_requires_a_requester",
         "rebased onto 9a62716; full suite 312 tests OK at f028c5f0c0edfc9768b338f27792dffda84d2f73; awaiting independent THEMIS review then APOLLO",
         "themis-review-a916fc1:/tmp/athena-assurance-a916fc1/THEMIS-REVIEW-a916fc1.md",
-        "apollo-verify-a916fc1:/tmp/athena-assurance-a916fc1/APOLLO-VERIFY-a916fc1.md"
+        "apollo-verify-a916fc1:/tmp/athena-assurance-a916fc1/APOLLO-VERIFY-a916fc1.md",
+        "a916fc1 THEMIS verdict APPROVE_WITH_NOTES and APOLLO verdict VERIFIED_WITH_GAPS are both non-passing, so ATH-AC-106 cannot be closed on that evidence",
+        "remediation landed in 9bcfa83 as ATH-AC-113 prose screen and ATH-AC-114 negative tests; head is now 554054d and no independent review exists there"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T1342Z-2bf055",
-      "next_action": "address verification findings: VERIFIED_WITH_GAPS",
+      "last_execution_id": "ATHENA-ICS-20261210T1438Z-9403e6",
+      "next_action": "independent THEMIS re-review ATH-AC-119 and APOLLO re-verification ATH-AC-120 at 554054d; close only on a passing verdict naming that SHA",
       "objective_alignment": "",
       "origin": "THEMIS review of 59e8293 (APPROVE_WITH_NOTES) at PR #81; findings L1,L2",
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-106",
-      "updated_at": "2026-12-10T14:19:23.692539+00:00",
+      "updated_at": "2026-12-10T14:38:31.325698+00:00",
       "verifications": []
     },
     {
@@ -1104,7 +1108,7 @@
         "State can be committed/exported to athena/state and recovered from it; documented and tested."
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "63e4bdff4f7fee08978e138ed63cf64b23dc0887",
+      "artifact_sha": "554054d11336f79a3ea7a26f7ab0c8bbda35da05",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
@@ -1114,10 +1118,11 @@
       "dependencies": [],
       "description": "APOLLO AC7 gap: implement durable state export to the athena/state branch (declared in automation.json) rather than local-only persistence.",
       "evidence": [
-        "Export implemented at 9bcfa83; fresh-clone recovery/lineage fix at 63e4bdf (parent resolved via refs/remotes/origin/athena/state; CAS only against existing local ref) with regression tests; 330 tests pass; recover reports available=true in a fresh clone"
+        "Export implemented at 9bcfa83; fresh-clone recovery/lineage fix at 63e4bdf (parent resolved via refs/remotes/origin/athena/state; CAS only against existing local ref) with regression tests; 330 tests pass; recover reports available=true in a fresh clone",
+        "554054d excludes *.lock beside the ledgers from export and recovery; 39ec50f restores non-UTF-8 blobs byte for byte; fresh-clone probe exported 2 files, tree carried no lock, recovery wrote both files byte-identically and recreated no lock; 332 tests OK"
       ],
-      "last_execution_id": null,
-      "next_action": "Implement state export in tools/athena/checkpoints.py or a new module",
+      "last_execution_id": "ATHENA-ICS-20261210T1438Z-9403e6",
+      "next_action": "independent review of the state-export path at 554054d",
       "objective_alignment": "PR #81 acceptance closure",
       "origin": "THEMIS/APOLLO assurance at a916fc1d668860f26fabe5976db6f862da657e96",
       "priority": 1,
@@ -1125,7 +1130,7 @@
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-117",
-      "updated_at": "2026-12-10T14:20:04.130894+00:00",
+      "updated_at": "2026-12-10T14:38:31.447392+00:00",
       "verifications": []
     },
     {
@@ -1162,22 +1167,22 @@
         "THEMIS verdict recorded against the exact SHA with findings by severity"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "63e4bdff4f7fee08978e138ed63cf64b23dc0887",
+      "artifact_sha": "554054d11336f79a3ea7a26f7ab0c8bbda35da05",
       "assigned_skill": "themis-independent-pr-review",
       "attempts": 1,
       "author_skill": "themis-independent-pr-review",
       "blocker": {
-        "attempts": 1,
-        "reason": "THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
-        "since": "2026-12-10T14:33:27.108865+00:00"
+        "reason": "no independent child execution can be dispatched: the Agent Canvas backend is unreachable from this run, so no THEMIS report exists at 554054d"
       },
       "completed_criteria": [],
       "created_at": "2026-12-10T14:21:19.854671+00:00",
       "dependencies": [],
       "description": "Independent THEMIS adversarial review of the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887",
-      "evidence": [],
-      "last_execution_id": "ATHENA-ICS-20261210T1421Z-36b167",
-      "next_action": "THEMIS child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
+      "evidence": [
+        "re-bound from 63e4bdf to 554054d: 39ec50f and 554054d changed tools/athena/state_export.py, store.py and tests, which are inside the state-export scope"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1438Z-9403e6",
+      "next_action": "dispatch THEMIS review of 554054d from a run with a reachable backend; record via athena review with a distinct reviewer execution id",
       "objective_alignment": "Independent assurance of PR #81",
       "origin": "ATHENA UoW 2026-12-10T1419Z",
       "priority": 1,
@@ -1185,7 +1190,7 @@
       "reviews": [],
       "status": "BLOCKED",
       "task_id": "ATH-AC-119",
-      "updated_at": "2026-12-10T14:33:27.109649+00:00",
+      "updated_at": "2026-12-10T14:38:31.364875+00:00",
       "verifications": []
     },
     {
@@ -1243,22 +1248,22 @@
         "APOLLO per-criterion evidence and verdict recorded against the exact SHA"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "63e4bdff4f7fee08978e138ed63cf64b23dc0887",
+      "artifact_sha": "554054d11336f79a3ea7a26f7ab0c8bbda35da05",
       "assigned_skill": "apollo-verification",
       "attempts": 1,
       "author_skill": "apollo-verification",
       "blocker": {
-        "attempts": 1,
-        "reason": "APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
-        "since": "2026-12-10T14:33:27.151920+00:00"
+        "reason": "no independent child execution can be dispatched: the Agent Canvas backend is unreachable from this run, so no APOLLO per-criterion report exists at 554054d"
       },
       "completed_criteria": [],
       "created_at": "2026-12-10T14:21:19.895938+00:00",
       "dependencies": [],
       "description": "Independent APOLLO verification of AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery",
-      "evidence": [],
-      "last_execution_id": "ATHENA-ICS-20261210T1421Z-36b167",
-      "next_action": "APOLLO child conversation was dispatched from workspace run c51c19c7 against detached worktree 63e4bdf, but that run's Agent Canvas backend (localhost:8001) is unreachable from this run (curl exit 7). No per-criterion report was collected and no verdict exists at 63e4bdf. Re-dispatch tracked as ATH-AC-121.",
+      "evidence": [
+        "re-bound from 63e4bdf to 554054d: the head moved by two commits since the last dispatch attempt"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1438Z-9403e6",
+      "next_action": "dispatch APOLLO verification of AC1-AC9 at 554054d from a run with a reachable backend",
       "objective_alignment": "Independent assurance of PR #81",
       "origin": "ATHENA UoW 2026-12-10T1419Z",
       "priority": 1,
@@ -1266,7 +1271,7 @@
       "reviews": [],
       "status": "BLOCKED",
       "task_id": "ATH-AC-120",
-      "updated_at": "2026-12-10T14:33:27.152693+00:00",
+      "updated_at": "2026-12-10T14:38:31.407371+00:00",
       "verifications": []
     },
     {
@@ -5592,5 +5597,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T14:36:56.445712+00:00"
+  "updated_at": "2026-12-10T14:38:31.447670+00:00"
 }
