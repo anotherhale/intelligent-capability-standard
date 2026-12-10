@@ -27,12 +27,15 @@ THEMIS REJECT, APOLLO NOT_VERIFIED. Convergent findings:
 ## Validation actually run by ATHENA (local, macOS, Python 3.13, `PYTHONPATH=tools`)
 
 1. `python3 -m unittest discover -s tools/athena/tests -t tools` → `Ran 256 tests ... OK` (10.2 s; the `observe` test now probes disk, memory and workspace size).
-2. Negative control — the five new/changed regression tests were run against the `7534197` versions of `delegation.py`, `state.py` and `uow.py` (copied to `/tmp/prefix`): 4 failures and 1 error, i.e. they fail without the fix and pass with it. Not a test that passes either way.
+2. Negative control — the six regression tests added or changed for this remediation were run against the complete `7534197` engine sources, checked out in a detached worktree (`git worktree add --detach /tmp/athena-7534197 7534197`), with only the three `6a37714` test files copied in: `FAILED (failures=4, errors=2)` out of 256. They fail without the fix and pass with it; this is not a test that passes either way.
    - `test_result_forwards_artifact_sha_to_the_ledger` — FAIL (`artifact_sha` is None)
    - `test_result_rejects_malformed_artifact_sha` — FAIL (no rejection)
    - `test_delegation_result_forwards_artifact_sha_to_the_ledger` — FAIL (ledger row null)
    - `test_delegation_result_rejects_malformed_artifact_sha` — FAIL (`exit 0 != 2`)
    - `test_finish_persists_every_evidence_item_in_execution_history` — ERROR (no `evidence` key)
+   - `test_observe_defaults_health_to_current_execution` — ERROR (no `resources` key in `observe`)
+
+   Errata: an earlier revision of this section said "five new/changed regression tests ... 4 failures and 1 error" and described copying individual modules to `/tmp/prefix`. That undercounted the suite (`test_observe_defaults_health_to_current_execution` also fails at `7534197`) and described a weaker method. The counts and method above are the reproduced result; the original wording is preserved here so the correction is visible rather than rewritten.
 3. Live CLI probe in a throwaway state dir (`--repo $(mktemp -d)`), never the repository state dir:
    - `delegate ... --deliverable commit --criterion "sha bound" --evidence "pytest output"` → exit 0.
    - `delegation-result --task-id PRB-1 --result SUCCEEDED --evidence "pytest: 256 passed" --sha 9f2c1ab34d5e6f708192a3b4c5d6e7f8091a2b3c` → exit 0; CLI echo `artifact_sha: 9f2c1ab34d5e6f708192a3b4c5d6e7f8091a2b3c`; `DELEGATION-LEDGER.json` row `artifact_sha: 9f2c1ab34d5e6f708192a3b4c5d6e7f8091a2b3c`.
