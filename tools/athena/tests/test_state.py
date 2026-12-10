@@ -240,6 +240,73 @@ class TaskTransitionTests(unittest.TestCase):
             make_task("T1", status="DONE")
 
 
+class ReviewGateTests(unittest.TestCase):
+    """ATH-AC-85: a non-passing verdict cannot unlock verification or completion."""
+
+    SHA = "a" * 40
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _awaiting_review(self, verdict: str | None = None, sha: str | None = None) -> None:
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.AWAITING_REVIEW, artifact_sha=sha or self.SHA),
+        )
+        if verdict is not None:
+            self.store.tasks.append_review(
+                "T1",
+                {
+                    "artifact_sha": sha or self.SHA,
+                    "reviewed_sha": sha or self.SHA,
+                    "reviewer_skill": "themis-independent-pr-review",
+                    "verdict": verdict,
+                },
+            )
+
+    def test_transition_to_verification_without_a_review_is_refused(self):
+        self._awaiting_review()
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+            )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
+
+    def test_non_passing_verdict_cannot_unlock_verification(self):
+        for verdict in ("REJECT", "CHANGES_REQUESTED", "FAIL"):
+            with self.subTest(verdict=verdict):
+                self._awaiting_review(verdict=verdict)
+                with self.assertRaises(StateError):
+                    self.store.tasks.transition(
+                        "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+                    )
+                self.assertEqual(
+                    self.store.tasks.get("T1").status, st.AWAITING_REVIEW
+                )
+
+    def test_review_bound_to_a_different_sha_cannot_unlock_verification(self):
+        self._awaiting_review(verdict="PASS", sha="b" * 40)
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+            )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
+
+    def test_passing_review_bound_to_the_artifact_unlocks_verification(self):
+        for verdict in ("PASS", "APPROVE_WITH_NOTES"):
+            with self.subTest(verdict=verdict):
+                self._awaiting_review(verdict=verdict)
+                task = self.store.tasks.transition(
+                    "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+                )
+                self.assertEqual(task.status, st.AWAITING_VERIFICATION)
+
+
 class QuarantinedStatusTests(unittest.TestCase):
     """ATH-AC-96: one unknown status must not abort every state load."""
 

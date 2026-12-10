@@ -938,19 +938,35 @@ class IndependentGateTests(unittest.TestCase):
         uow = make_uow(self.config, self.clock)
         uow.begin()
         uow.adopt_task("T1")
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": sha,
+                "reviewed_sha": sha,
+                "reviewer_skill": REVIEW,
+                "verdict": "PASS",
+            },
+        )
         self.store.tasks.transition(
             "T1", st.AWAITING_VERIFICATION, execution_id=uow.execution_id, artifact_sha=sha
         )
         return uow
 
     def test_verification_requires_a_recorded_passing_review(self):
-        # A status label alone is not review evidence.
-        uow = self._awaiting_verification()
+        # A status label alone is not review evidence: seed the status directly,
+        # bypassing the transition gate, and prove record_verification refuses.
+        sha = "a" * 40
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.AWAITING_VERIFICATION, artifact_sha=sha),
+        )
+        uow = make_uow(self.config, self.clock)
+        uow.begin()
         with self.assertRaises(StateError):
             uow.record_verification(
                 "T1",
-                artifact_sha="a" * 40,
-                verified_sha="a" * 40,
+                artifact_sha=sha,
+                verified_sha=sha,
                 verifier_skill=VERIFY,
                 verdict="PASS",
                 evidence=["pytest: 128 passed"],

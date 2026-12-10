@@ -322,6 +322,15 @@ class MultiChildResultTests(unittest.TestCase):
         self.service.record_result(
             "T1", "E1", st.RESULT_SUCCEEDED, child_execution_id="C1", evidence=["c1"]
         )
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": "a" * 40,
+                "reviewed_sha": "a" * 40,
+                "reviewer_skill": "themis-independent-pr-review",
+                "verdict": "PASS",
+            },
+        )
         self.store.tasks.transition("T1", st.AWAITING_VERIFICATION, artifact_sha="a" * 40)
         self.service.record_result(
             "T1", "E1", st.RESULT_FAILED, child_execution_id="C2", notes="boom"

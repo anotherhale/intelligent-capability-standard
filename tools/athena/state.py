@@ -240,6 +240,31 @@ def _assert_completion_evidence(
         raise StateError("independent verification must be performed by APOLLO")
 
 
+def _assert_passing_review_bound(task: "Task", artifact_sha: str | None) -> None:
+    """Refuse AWAITING_VERIFICATION unless a passing review backs the artifact.
+
+    A status label is not review evidence. The only legitimate edge into
+    verification is a recorded review whose verdict passes and whose artifact
+    SHA matches, so ``task transition`` cannot carry a rejected artifact past
+    the review gate.
+    """
+    sha = artifact_sha or task.artifact_sha
+    if not sha:
+        raise StateError(
+            f"cannot move {task.task_id} to {AWAITING_VERIFICATION} without an "
+            "artifact SHA and a passing review bound to it"
+        )
+    if not any(
+        r.get("artifact_sha") == sha
+        and str(r.get("verdict", "")).upper() in PASS_VERDICTS
+        for r in task.reviews
+    ):
+        raise StateError(
+            f"cannot move {task.task_id} to {AWAITING_VERIFICATION} without a "
+            f"passing review bound to {sha}"
+        )
+
+
 @dataclass
 class Task:
     task_id: str
@@ -582,6 +607,8 @@ class TaskLedger:
             _assert_completion_evidence(
                 task, artifact_sha or task.artifact_sha, completion_evidence
             )
+        if new_status == AWAITING_VERIFICATION and new_status != task.status:
+            _assert_passing_review_bound(task, artifact_sha)
         if new_status != task.status and new_status not in ALLOWED_TRANSITIONS[task.status]:
             raise StateError(
                 f"illegal transition for {task_id}: {task.status} -> {new_status}"
