@@ -7,31 +7,31 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T0132Z-4ffcc0` |
+| Execution ID | `ATHENA-ICS-20261210T0139Z-689239` |
 | Status | FINISHED |
-| Start | 2026-12-10T01:32:05.835445+00:00 |
-| Deadline | 2026-12-10T01:57:05.835445+00:00 |
-| Objective | Dispatch distinct THEMIS and APOLLO child executions for full AC1-AC9 independent review and verification at PR #81 head e6d2f51; record verdicts; no artifact change; no integration |
+| Start | 2026-12-10T01:39:47.326897+00:00 |
+| Deadline | 2026-12-10T02:04:47.326897+00:00 |
+| Objective | Record genuine full-scope THEMIS/APOLLO assurance at PR #81 head e6d2f51845f5e71cfb1c37b95f72234b2fb1f166 and checkpoint |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
 | Start SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
-| End SHA | `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166` |
-| Finish reason | UoW handoff: primary AC1-AC9 probes recorded; THEMIS+APOLLO full-scope reviews dispatched as distinct children (d93b4c89, 4f792483) and still running; OD-10 remains OPEN |
+| End SHA | `59ea5f5707419be2eefb703fd27bb63cbddbe9be` |
+| Finish reason | recorded genuine full-scope assurance at e6d2f51 and closed B1/N2 at 59ea5f5707419be2eefb703fd27bb63cbddbe9be |
 
 ## Repository
 
 - Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23458cb3-6ef4-4886-8040-e86a48aef6c7/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `e6d2f51845f5e71cfb1c37b95f72234b2fb1f166`
+- HEAD: `59ea5f5707419be2eefb703fd27bb63cbddbe9be`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
 | Task | Skill | Result | Incorporated |
 |---|---|---|---|
-| ATH-AC-66 | themis-independent-pr-review | PENDING | False |
-| ATH-AC-66 | apollo-verification | PENDING | False |
+| ATH-AC-66 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-66 | apollo-verification | SUCCEEDED | False |
 
 ## Unfinished work
 
@@ -60,7 +60,10 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
   - next: Spawn distinct THEMIS and APOLLO children against e6d2f51 with explicit AC1-AC9 scope; record both verdicts
 - `ATH-AC-66` [IN_PROGRESS] P1 — Independent full-scope AC1-AC9 THEMIS review and APOLLO verification of the ATHENA engine at PR #81 head e6d2f51, authored by athena-coordination, performed by distinct delegated child executions
   - remaining: THEMIS verdict covers AC1-AC9 at e6d2f51 by a distinct delegated child, APOLLO verdict covers AC1-AC9 at e6d2f51 by a distinct delegated child
-  - next: Spawn THEMIS and APOLLO children against e6d2f51
+  - next: address review findings: REQUEST_CHANGES
+- `ATH-AC-67` [READY] P1 — Fresh independent full-scope THEMIS review and APOLLO verification of ATHENA engine at PR #81 head 59ea5f5707419be2eefb703fd27bb63cbddbe9be, which adds the e6d2f51 assurance records (B1) and corrects the test count (N2); must be performed by distinct delegated child executions and recorded through athena review/verify
+  - remaining: THEMIS verdict covers AC1-AC9 at 59ea5f5707419be2eefb703fd27bb63cbddbe9be by a distinct delegated child, APOLLO verdict covers AC1-AC9 at 59ea5f5707419be2eefb703fd27bb63cbddbe9be by a distinct delegated child, review and verification recorded via athena review/verify bound to 59ea5f5707419be2eefb703fd27bb63cbddbe9be
+  - next: delegate themis-independent-pr-review and apollo-verification children against 59ea5f5707419be2eefb703fd27bb63cbddbe9be, then record verdicts
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -74,7 +77,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 3034, 'workspace_mb': 2, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 2905, 'workspace_mb': 2, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

@@ -974,13 +974,17 @@
       "child_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
       "deadline": "2026-12-10T01:55:00Z",
       "delegated_at": "2026-12-10T01:35:36.661831+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
+      "deliverable_refs": [
+        ".athena/reports/THEMIS-e6d2f51-fullscope-review.md"
+      ],
+      "evidence": [
+        "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: verdict REQUEST_CHANGES (AC6 FAIL, B1 blocking)"
+      ],
       "incorporated": false,
-      "notes": null,
+      "notes": "child produced report; verdict recorded via review",
       "objective": "Review ATHENA engine at e6d2f51 against AC1-AC9",
       "parent_execution_id": "ATHENA-ICS-20261210T0132Z-4ffcc0",
-      "result_status": "PENDING",
+      "result_status": "SUCCEEDED",
       "skill": "themis-independent-pr-review",
       "task_id": "ATH-AC-66"
     },
@@ -988,17 +992,57 @@
       "child_execution_id": "4f792483-a589-400f-8d4d-37c04ddf912f",
       "deadline": "2026-12-10T01:55:00Z",
       "delegated_at": "2026-12-10T01:35:42.236884+00:00",
-      "deliverable_refs": [],
-      "evidence": [],
+      "deliverable_refs": [
+        ".athena/reports/APOLLO-e6d2f51-fullscope-verification.md"
+      ],
+      "evidence": [
+        "full AC1-AC9 verification at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: verdict PASS (14/14 experiment checks, 247 tests)"
+      ],
       "incorporated": false,
-      "notes": null,
+      "notes": "child produced report; verdict recorded via verify",
       "objective": "Verify ATHENA engine at e6d2f51 against AC1-AC9 by execution",
       "parent_execution_id": "ATHENA-ICS-20261210T0132Z-4ffcc0",
-      "result_status": "PENDING",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-66"
+    },
+    {
+      "child_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
+      "deadline": "2026-12-10T02:02:00Z",
+      "delegated_at": "2026-12-10T01:40:06.412250+00:00",
+      "deliverable_refs": [
+        ".athena/reports/THEMIS-e6d2f51-fullscope-review.md"
+      ],
+      "evidence": [
+        "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: REQUEST_CHANGES (AC6 FAIL, B1 blocking)"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Review ATHENA engine at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166 against AC1-AC9",
+      "parent_execution_id": "ATHENA-ICS-20261210T0139Z-689239",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-66"
+    },
+    {
+      "child_execution_id": "4f792483-a589-400f-8d4d-37c04ddf912f",
+      "deadline": "2026-12-10T02:02:00Z",
+      "delegated_at": "2026-12-10T01:40:06.479999+00:00",
+      "deliverable_refs": [
+        ".athena/reports/APOLLO-e6d2f51-fullscope-verification.md"
+      ],
+      "evidence": [
+        "full AC1-AC9 verification at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: PASS (247 tests, experiment 14/14)"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Verify ATHENA engine at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166 against AC1-AC9 by execution",
+      "parent_execution_id": "ATHENA-ICS-20261210T0139Z-689239",
+      "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-66"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T01:35:42.238201+00:00"
+  "updated_at": "2026-12-10T01:40:10.623582+00:00"
 }
