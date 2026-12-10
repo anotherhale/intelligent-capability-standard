@@ -711,12 +711,12 @@
         "THEMIS report names f028c5f0c0edfc9768b338f27792dffda84d2f73 and returns an explicit verdict"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "f028c5f0c0edfc9768b338f27792dffda84d2f73",
+      "artifact_sha": "37f555db98df07e4c53a5fe33371b1d37d3ca78d",
       "assigned_skill": "themis-independent-pr-review",
       "attempts": 1,
       "author_skill": "themis-independent-pr-review",
       "blocker": {
-        "detail": "Agent Canvas backend unreachable (connection refused on localhost:8001); independent child execution unavailable in this invocation",
+        "detail": "Agent Canvas backend unreachable (connection refused localhost:8001) in this invocation; independent child execution unavailable",
         "kind": "environment",
         "requires": "run from an invocation with a reachable backend"
       },
@@ -726,10 +726,11 @@
       "description": "Independent adversarial THEMIS review of PR #81 head f028c5f0c0edfc9768b338f27792dffda84d2f73 covering ATH-AC-105 (identity independence) and ATH-AC-106 (adjudication scope screening + requester requirement)",
       "evidence": [
         "dispatch attempt: local Agent Canvas backend probe http://localhost:8001/api/conversations/search returned curl exit 7 (connection refused), no child conversation spawned",
-        "no independent THEMIS review recorded for f028c5f; implementer cannot self-review"
+        "no independent THEMIS review recorded for f028c5f; implementer cannot self-review",
+        "live head reconciled: origin/feat/athena-persistent-orchestration advanced f028c5f -> 37f555d (2 assurance evidence docs only, no code change); existing THEMIS/APOLLO reports bind to 9a62716 and therefore do not cover f028c5f's code changes; no independent review recorded for f028c5f or 37f555d"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T1308Z-f090b8",
-      "next_action": "run from an invocation whose Agent Canvas backend is reachable; then record review with child execution id distinct from implementer",
+      "next_action": "from a run with a reachable backend, dispatch distinct THEMIS and APOLLO children against 37f555d (or the then-current head) and record evidence with child execution ids",
       "objective_alignment": "",
       "origin": "ATHENA UoW ATHENA-ICS-20261210T1308Z-f090b8; implementer (hephaestus) cannot self-review",
       "priority": 1,
@@ -737,7 +738,7 @@
       "reviews": [],
       "status": "BLOCKED",
       "task_id": "ATH-AC-107",
-      "updated_at": "2026-12-10T13:08:41.857244+00:00",
+      "updated_at": "2026-12-10T13:09:40.847323+00:00",
       "verifications": []
     },
     {
@@ -5162,5 +5163,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T13:08:41.857422+00:00"
+  "updated_at": "2026-12-10T13:09:40.847469+00:00"
 }
