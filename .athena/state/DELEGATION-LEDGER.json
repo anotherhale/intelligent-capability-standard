@@ -1837,8 +1837,46 @@
       "result_status": "FAILED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-120"
+    },
+    {
+      "artifact_sha": "1cc84d5398b87d80de4fee66d3b0a1334bd60721",
+      "child_execution_id": "8584154c-359c-4841-a3d1-426b7fde8d8d",
+      "deadline": "2026-12-10T15:20:00+00:00",
+      "delegated_at": "2026-12-10T15:03:53.120559+00:00",
+      "deliverable_refs": [
+        "/tmp/assurance-1cc84d5/THEMIS-REVIEW-1cc84d5.md"
+      ],
+      "evidence": [
+        "THEMIS APPROVE_WITH_NOTES at 1cc84d5; 1 MEDIUM + 6 LOW findings; AC1-AC9 assessed"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial THEMIS review of PR #81 at 1cc84d5 covering AC1-AC9 and the ATH-AC-105/106/112-118 remediation, with findings by severity",
+      "parent_execution_id": "ATHENA-ICS-20261210T1502Z-44b18b",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-119"
+    },
+    {
+      "artifact_sha": "1cc84d5398b87d80de4fee66d3b0a1334bd60721",
+      "child_execution_id": "8f91ed96-7086-4e77-845a-64da64a680a9",
+      "deadline": "2026-12-10T15:20:00+00:00",
+      "delegated_at": "2026-12-10T15:03:58.421611+00:00",
+      "deliverable_refs": [
+        "/tmp/assurance-1cc84d5/APOLLO-VERIFY-1cc84d5.md"
+      ],
+      "evidence": [
+        "APOLLO VERIFIED_WITH_GAPS at 1cc84d5; AC1-AC8 PASS; AC9 GAP"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent APOLLO verification of PR #81 acceptance criteria AC1-AC9 at 1cc84d5 including a bounded run probe, interruption/recovery experiment, reconcile, observe, authority refusal and state round trip",
+      "parent_execution_id": "ATHENA-ICS-20261210T1502Z-44b18b",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-120"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T14:33:39.511904+00:00"
+  "updated_at": "2026-12-10T15:11:07.920139+00:00"
 }

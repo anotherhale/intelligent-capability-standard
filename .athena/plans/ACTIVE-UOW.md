@@ -7,36 +7,40 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1438Z-9403e6` |
+| Execution ID | `ATHENA-ICS-20261210T1502Z-44b18b` |
 | Status | FINISHED |
-| Start | 2026-12-10T14:38:17.901560+00:00 |
-| Deadline | 2026-12-10T15:03:17.901560+00:00 |
-| Objective | Reconcile the a916fc1 assurance artifacts: record their non-passing verdicts against ATH-AC-105/106, bind post-remediation assurance to the live head 554054d, land the ledger-lock export fix evidence, and checkpoint durable state |
+| Start | 2026-12-10T15:02:56.393671+00:00 |
+| Deadline | 2026-12-10T15:27:56.393671+00:00 |
+| Objective | Dispatch independent THEMIS review and APOLLO AC1-AC9 verification bound to PR #81 head 1cc84d5 from a run whose Agent Canvas backend is reachable (AGENT_SERVER_URL 127.0.0.1:18000), record verdicts against the exact SHA, investigate ATH-AC-121, and checkpoint durable state |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `554054d11336f79a3ea7a26f7ab0c8bbda35da05` |
+| Start SHA | `1cc84d5398b87d80de4fee66d3b0a1334bd60721` |
 | End SHA | `1cc84d5398b87d80de4fee66d3b0a1334bd60721` |
-| Finish reason | Reconciled the a916fc1 assurance artifacts against the ledger, landed the state-export round-trip evidence and checkpointed |
+| Finish reason | RECOVERY |
 
 ## Repository
 
-- Root: `/Users/andrewhale/athena-work/pr81`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/a95ea27a-14d0-4fb5-a3f8-c891371d6e46/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
 - HEAD: `1cc84d5398b87d80de4fee66d3b0a1334bd60721`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-None.
+| Task | Skill | Result | Incorporated |
+|---|---|---|---|
+| ATH-AC-119 | themis-independent-pr-review | SUCCEEDED | False |
+| ATH-AC-120 | apollo-verification | SUCCEEDED | False |
 
 ## Evidence recorded
 
 
-- a916fc1 THEMIS APPROVE_WITH_NOTES and APOLLO VERIFIED_WITH_GAPS confirmed by reading both in-tree reports; neither is a passing verdict
-- 332 tests OK at 554054d just now: PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools
-- fresh-clone export/recover probe at 554054d: 2 files exported, no lock in athena/state tree, recovery byte-identical, no lock recreated
-- PR #81 OPEN isDraft=true head 554054d with empty statusCheckRollup before this commit
+- THEMIS review report /tmp/assurance-1cc84d5/THEMIS-REVIEW-1cc84d5.md (12001 bytes) verdict APPROVE_WITH_NOTES
+- APOLLO verification report /tmp/assurance-1cc84d5/APOLLO-VERIFY-1cc84d5.md (19870 bytes) verdict VERIFIED_WITH_GAPS
+- ATH-AC-121 root cause: tools/athena state writes are atomic (tempfile+fsync+os.replace, advisory locks); corrupt 2026-12-09 checkpoint shows 76 in-place '- Branc' fragments at one offset and a mid-character truncation, i.e. an external non-atomic writer, not the engine
+- ZEUS-20261210T1506Z-3d9486 disposition OWNER_DECISION_REQUIRED: OD-11 (DECIDED, bounded standing integration delegation) conflicts with the orchestration directive's 'no standing merge authority' assertion; ZEUS may not interpret owner decisions
+- Fail-closed gate refusals observed: review author is not caller-selectable; apollo-verification cannot verify its own task; reviewer/verifier must be a registered delegation of the same task under the parent execution, so ATH-AC-105/106 need their own delegation rows
 
 ## Unfinished work
 
@@ -60,14 +64,18 @@ None.
 - `ATH-AC-117` [AWAITING_REVIEW] P1 — APOLLO AC7 gap: implement durable state export to the athena/state branch (declared in automation.json) rather than local-only persistence.
   - remaining: State can be committed/exported to athena/state and recovered from it; documented and tested.
   - next: independent review of the state-export path at 554054d
-- `ATH-AC-119` [BLOCKED] P1 — Independent THEMIS adversarial review of the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
+- `ATH-AC-119` [AWAITING_REVIEW] P1 — Independent THEMIS adversarial review of the ATH-AC-112..118 remediation at 63e4bdff4f7fee08978e138ed63cf64b23dc0887
   - remaining: THEMIS verdict recorded against the exact SHA with findings by severity
   - next: dispatch THEMIS review of 554054d from a run with a reachable backend; record via athena review with a distinct reviewer execution id
-  - blocker: {'reason': 'no independent child execution can be dispatched: the Agent Canvas backend is unreachable from this run, so no THEMIS report exists at 554054d'}
-- `ATH-AC-120` [BLOCKED] P1 — Independent APOLLO verification of AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery
+- `ATH-AC-120` [AWAITING_REVIEW] P1 — Independent APOLLO verification of AC1-AC9 at 63e4bdff4f7fee08978e138ed63cf64b23dc0887 including fresh-clone state recovery
   - remaining: APOLLO per-criterion evidence and verdict recorded against the exact SHA
   - next: dispatch APOLLO verification of AC1-AC9 at 554054d from a run with a reachable backend
-  - blocker: {'reason': 'no independent child execution can be dispatched: the Agent Canvas backend is unreachable from this run, so no APOLLO per-criterion report exists at 554054d'}
+- `ATH-AC-122` [DISCOVERED] P1 — Serialize athena/state writes. On 2026-12-10T14:45-15:35Z two concurrent ATHENA runs pushed refs/heads/athena/state independently; the head flapped between 2fe292d and fb58c23 and repeated plain pushes were rejected as non-fast-forward. Content was preserved (fb58c23 descends from f8b1229) but a stale-clone force-push could discard another run's records. Implement compare-and-swap state push (--force-with-lease against the fetched head, re-export and re-parent on rejection) and report contention as an ARGUS signal.
+  - remaining: State export push uses compare-and-swap semantics and re-parents plus retries on non-fast-forward rejection, Contention is reported as an ARGUS signal rather than failing silently, Regression test covers a rejected push followed by a successful retry
+  - next: Implement lease-based state push in tools/athena and add the regression test
+- `ATH-AC-124` [READY] P1 — Reconcile OD-11 (owner-approved bounded standing Class A/B integration delegation, 2026-12-08, gated on THEMIS and APOLLO ACCEPT at the exact SHA) with the orchestration directive's statements that no standing merge authority exists, that ATHENA must not merge PRs, and that unattended integration remains disabled. Determine which governs PR #81 disposition and record the authoritative reading.
+  - remaining: An explicit authority determination exists, traceable to the owner decisions, stating whether PR #81 may be integrated under OD-11 or requires a fresh owner decision
+  - next: ZEUS adjudication bound to this task; escalate to the owner if the question requires interpreting owner decisions
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -160,7 +168,7 @@ None.
 ## Resource state
 
 ```json
-{'free_disk_mb': 5581, 'workspace_mb': 4, 'memory_percent': 82, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 5384, 'workspace_mb': 4, 'memory_percent': 81, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
