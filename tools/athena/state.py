@@ -153,11 +153,43 @@ def parse_time(value: str) -> datetime:
 
 
 # The THEMIS reviewer skill returns APPROVE / APPROVE_WITH_NOTES / REQUEST CHANGES;
-# APOLLO returns VERIFIED / VERIFIED_WITH_GAPS / NOT_VERIFIED. The gate must accept
-# the reviewer's own canonical approval vocabulary, so APPROVE and APPROVE_WITH_NOTES
-# both pass. APPROVED is kept only for records written before the canonical
-# vocabulary was adopted. VERIFIED_WITH_GAPS stays out (see ATH-AC-101).
-PASS_VERDICTS = {"PASS", "APPROVE", "APPROVED", "APPROVE_WITH_NOTES", "VERIFIED"}
+# APOLLO returns VERIFIED / VERIFIED_WITH_GAPS / NOT_VERIFIED. Each role has its own
+# pass vocabulary: a review recorded as VERIFIED, or a verification recorded as
+# APPROVE, is a role mismatch and does not pass. PASS and APPROVED are role-neutral
+# legacy tokens kept only for records written before the canonical vocabulary was
+# adopted. VERIFIED_WITH_GAPS stays out (see ATH-AC-101).
+REVIEW_PASS_VERDICTS = frozenset(
+    {"APPROVE", "APPROVE_WITH_NOTES", "PASS", "APPROVED"}
+)
+VERIFY_PASS_VERDICTS = frozenset({"VERIFIED", "PASS", "APPROVED"})
+PASS_VERDICTS = REVIEW_PASS_VERDICTS | VERIFY_PASS_VERDICTS
+
+
+def latest_review_at(task: "Task", artifact_sha: str | None) -> dict[str, Any] | None:
+    """Return the most recent review bound to ``artifact_sha``, or ``None``.
+
+    The gate must read the newest verdict, not any verdict: an approval followed
+    by a blocking review at the same SHA leaves the artifact rejected.
+    """
+    if not artifact_sha:
+        return None
+    for record in reversed(task.reviews):
+        if record.get("artifact_sha") == artifact_sha:
+            return record
+    return None
+
+
+def latest_verification_at(
+    task: "Task", artifact_sha: str | None
+) -> dict[str, Any] | None:
+    """Return the most recent verification bound to ``artifact_sha``."""
+    if not artifact_sha:
+        return None
+    for record in reversed(task.verifications):
+        if record.get("artifact_sha") == artifact_sha:
+            return record
+    return None
+
 
 # Read-only reviewer skills. They cannot own completable implementation work, so
 # a task attributed to one of them must never be verified or completed.
@@ -221,9 +253,19 @@ def _assert_completion_evidence(
         raise StateError("the recorded review is not bound to the artifact SHA")
     if verification.get("artifact_sha") != artifact_sha:
         raise StateError("the recorded verification is not bound to the artifact SHA")
-    if str(review.get("verdict", "")).upper() not in PASS_VERDICTS:
+    if latest_review_at(task, artifact_sha) != review:
+        raise StateError(
+            "a later review bound to the artifact SHA exists; completion must use "
+            "the most recent review verdict"
+        )
+    if latest_verification_at(task, artifact_sha) != verification:
+        raise StateError(
+            "a later verification bound to the artifact SHA exists; completion must "
+            "use the most recent verification verdict"
+        )
+    if str(review.get("verdict", "")).upper() not in REVIEW_PASS_VERDICTS:
         raise StateError("the recorded review did not pass")
-    if str(verification.get("verdict", "")).upper() not in PASS_VERDICTS:
+    if str(verification.get("verdict", "")).upper() not in VERIFY_PASS_VERDICTS:
         raise StateError("the recorded verification did not pass")
     author = effective_author_skill(task)
     if task.artifact_author_skill and task.artifact_author_skill != author:
@@ -243,12 +285,14 @@ def _assert_completion_evidence(
 
 
 def _assert_passing_review_bound(task: "Task", artifact_sha: str | None) -> None:
-    """Refuse AWAITING_VERIFICATION unless a passing review backs the artifact.
+    """Refuse AWAITING_VERIFICATION unless the newest review backs the artifact.
 
     A status label is not review evidence. The only legitimate edge into
     verification is a recorded review whose verdict passes and whose artifact
     SHA matches, so ``task transition`` cannot carry a rejected artifact past
-    the review gate.
+    the review gate. Only the most recent review at the SHA counts: a blocking
+    review recorded after an approval leaves the artifact rejected, so a stale
+    approval cannot be reused.
     """
     sha = artifact_sha or task.artifact_sha
     if not sha:
@@ -256,14 +300,17 @@ def _assert_passing_review_bound(task: "Task", artifact_sha: str | None) -> None
             f"cannot move {task.task_id} to {AWAITING_VERIFICATION} without an "
             "artifact SHA and a passing review bound to it"
         )
-    if not any(
-        r.get("artifact_sha") == sha
-        and str(r.get("verdict", "")).upper() in PASS_VERDICTS
-        for r in task.reviews
-    ):
+    review = latest_review_at(task, sha)
+    if review is None:
         raise StateError(
             f"cannot move {task.task_id} to {AWAITING_VERIFICATION} without a "
             f"passing review bound to {sha}"
+        )
+    verdict = str(review.get("verdict", "")).upper()
+    if verdict not in REVIEW_PASS_VERDICTS:
+        raise StateError(
+            f"cannot move {task.task_id} to {AWAITING_VERIFICATION}; the most recent "
+            f"review bound to {sha} returns {verdict}, which does not pass"
         )
 
 

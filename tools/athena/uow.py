@@ -146,6 +146,18 @@ class UnitOfWork:
             return None
         return state.head_sha if state.is_git and state.head_sha else None
 
+    def _working_tree_dirty(self) -> bool:
+        """Whether the live checkout has uncommitted changes.
+
+        Recorded with each review and verification so evidence provenance shows
+        whether the assessed tree matched the commit: a dirty tree means the
+        reviewer may have seen changes that are not in the artifact SHA.
+        """
+        try:
+            return bool(self.repo.capture().dirty)
+        except Exception:
+            return False
+
     def _assert_artifact_is_live_head(self, artifact_sha: str, action: str) -> None:
         """Bind review, verification and completion to the live repository HEAD.
 
@@ -650,6 +662,7 @@ class UnitOfWork:
             "independence_basis": INDEPENDENCE_BASIS,
             "attestation": INDEPENDENCE_ATTESTATION,
             "process_independence_verified": False,
+            "working_tree_dirty": self._working_tree_dirty(),
             "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
         }
         self.store.tasks.append_review(task_id, record)
@@ -662,7 +675,7 @@ class UnitOfWork:
             reviewer_skill=reviewer_skill,
             verdict=verdict.upper(),
         )
-        if verdict.upper() in st.PASS_VERDICTS:
+        if verdict.upper() in st.REVIEW_PASS_VERDICTS:
             return self.store.tasks.transition(
                 task_id,
                 st.AWAITING_VERIFICATION,
@@ -716,19 +729,17 @@ class UnitOfWork:
                 f"cannot verify {task_id} from {task.status}; an independent review "
                 "bound to the same SHA must be recorded first"
             )
-        review = next(
-            (
-                r
-                for r in reversed(task.reviews)
-                if r.get("artifact_sha") == artifact_sha
-                and str(r.get("verdict", "")).upper() in st.PASS_VERDICTS
-            ),
-            None,
-        )
+        review = st.latest_review_at(task, artifact_sha)
         if review is None:
             raise StateError(
                 f"cannot verify {task_id}; no passing independent review bound to "
                 f"{artifact_sha} is recorded (status alone is not review evidence)"
+            )
+        review_verdict = str(review.get("verdict", "")).upper()
+        if review_verdict not in st.REVIEW_PASS_VERDICTS:
+            raise StateError(
+                f"cannot verify {task_id}; the most recent review bound to "
+                f"{artifact_sha} returns {review_verdict}, which does not pass"
             )
         if task.artifact_sha != artifact_sha:
             raise StateError(
@@ -750,6 +761,7 @@ class UnitOfWork:
             "independence_basis": INDEPENDENCE_BASIS,
             "attestation": INDEPENDENCE_ATTESTATION,
             "process_independence_verified": False,
+            "working_tree_dirty": self._working_tree_dirty(),
             "recorded_at": self.clock.now().astimezone(timezone.utc).isoformat(),
         }
         self.store.tasks.append_verification(task_id, record)
@@ -762,7 +774,7 @@ class UnitOfWork:
             verifier_skill=verifier_skill,
             verdict=verdict.upper(),
         )
-        if verdict.upper() not in st.PASS_VERDICTS:
+        if verdict.upper() not in st.VERIFY_PASS_VERDICTS:
             return self.store.tasks.transition(
                 task_id,
                 st.IN_PROGRESS,
@@ -808,24 +820,8 @@ class UnitOfWork:
             raise StateError(
                 f"cannot complete {task_id}; acceptance criteria unmet: {remaining}"
             )
-        review = next(
-            (
-                r
-                for r in reversed(task.reviews)
-                if r.get("artifact_sha") == artifact_sha
-                and str(r.get("verdict", "")).upper() in st.PASS_VERDICTS
-            ),
-            None,
-        )
-        verification = next(
-            (
-                v
-                for v in reversed(task.verifications)
-                if v.get("artifact_sha") == artifact_sha
-                and str(v.get("verdict", "")).upper() in st.PASS_VERDICTS
-            ),
-            None,
-        )
+        review = st.latest_review_at(task, artifact_sha)
+        verification = st.latest_verification_at(task, artifact_sha)
         if review is None:
             raise StateError(
                 f"cannot complete {task_id}; no passing review is recorded for {artifact_sha}"
@@ -834,6 +830,18 @@ class UnitOfWork:
             raise StateError(
                 f"cannot complete {task_id}; no passing APOLLO verification is recorded "
                 f"for {artifact_sha}"
+            )
+        review_verdict = str(review.get("verdict", "")).upper()
+        verification_verdict = str(verification.get("verdict", "")).upper()
+        if review_verdict not in st.REVIEW_PASS_VERDICTS:
+            raise StateError(
+                f"cannot complete {task_id}; the most recent review bound to "
+                f"{artifact_sha} returns {review_verdict}, which does not pass"
+            )
+        if verification_verdict not in st.VERIFY_PASS_VERDICTS:
+            raise StateError(
+                f"cannot complete {task_id}; the most recent verification bound to "
+                f"{artifact_sha} returns {verification_verdict}, which does not pass"
             )
         blocking = self.adjudication.blocking_decision(task_id)
         if blocking is not None:

@@ -833,5 +833,90 @@ class VerdictVocabularyTests(unittest.TestCase):
         self.assertNotIn("VERIFIED_WITH_GAPS", st.PASS_VERDICTS)
 
 
+class LatestVerdictGateTests(unittest.TestCase):
+    """THEMIS F1: the newest verdict at the SHA decides; a stale pass cannot win."""
+
+    SHA = "c" * 40
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _seed(self, *verdicts):
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.AWAITING_REVIEW, artifact_sha=self.SHA),
+        )
+        for verdict in verdicts:
+            self.store.tasks.append_review(
+                "T1",
+                {
+                    "artifact_sha": self.SHA,
+                    "reviewed_sha": self.SHA,
+                    "reviewer_skill": "themis-independent-pr-review",
+                    "verdict": verdict,
+                },
+            )
+
+    def test_later_blocking_review_overrides_earlier_approval(self):
+        self._seed("APPROVE", "REQUEST_CHANGES")
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+            )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_REVIEW)
+
+    def test_later_approval_after_blocking_review_unlocks(self):
+        self._seed("REQUEST_CHANGES", "APPROVE")
+        task = self.store.tasks.transition(
+            "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+        )
+        self.assertEqual(task.status, st.AWAITING_VERIFICATION)
+
+    def test_completion_refuses_a_stale_approval(self):
+        self._seed("APPROVE")
+        stale = dict(self.store.tasks.get("T1").reviews[-1])
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": self.SHA,
+                "reviewed_sha": self.SHA,
+                "reviewer_skill": "themis-independent-pr-review",
+                "verdict": "REQUEST_CHANGES",
+            },
+        )
+        self.store.tasks.append_verification(
+            "T1",
+            {
+                "artifact_sha": self.SHA,
+                "verifier_skill": "apollo-verification",
+                "verdict": "VERIFIED",
+            },
+        )
+        with self.assertRaises(StateError):
+            self.store.tasks.apply_completion(
+                "T1",
+                artifact_sha=self.SHA,
+                evidence=["done"],
+                completion_evidence={
+                    "review": stale,
+                    "verification": dict(self.store.tasks.get("T1").verifications[-1]),
+                },
+            )
+
+    def test_role_mismatched_verdicts_do_not_pass(self):
+        self.assertNotIn("VERIFIED", st.REVIEW_PASS_VERDICTS)
+        self.assertNotIn("APPROVE", st.VERIFY_PASS_VERDICTS)
+        self._seed("VERIFIED")
+        with self.assertRaises(StateError):
+            self.store.tasks.transition(
+                "T1", st.AWAITING_VERIFICATION, artifact_sha=self.SHA
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

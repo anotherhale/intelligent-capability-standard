@@ -320,6 +320,62 @@ class UnitOfWorkTests(unittest.TestCase):
         finished = uow.finish(themis="PASS sha-1", apollo="PASS sha-1")
         self.assertIsNone(finished["next_task"])
 
+    def test_blocking_review_after_approval_blocks_verification_and_completion(self):
+        """THEMIS F1: a later blocking review invalidates an earlier approval."""
+        sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        seed_tasks(
+            self.store,
+            make_task(
+                "T1",
+                status=st.READY,
+                acceptance_criteria=["tests pass"],
+                assigned_skill="hephaestus-engineering",
+            ),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result(
+            "T1", st.RESULT_SUCCEEDED, evidence=["pytest: 40 passed"], artifact_sha=sha
+        )
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, "rev-1")
+        seed_succeeded_delegation(self.store, uow.execution_id, "T1", VERIFY, "ver-1")
+        uow.record_review(
+            "T1",
+            artifact_sha=sha,
+            reviewed_sha=sha,
+            reviewer_skill=REVIEW,
+            verdict="APPROVE",
+            evidence=["THEMIS: approved"],
+            reviewer_execution_id="rev-1",
+        )
+        self.assertEqual(self.store.tasks.get("T1").status, st.AWAITING_VERIFICATION)
+
+        self.store.tasks.append_review(
+            "T1",
+            {
+                "artifact_sha": sha,
+                "reviewed_sha": sha,
+                "reviewer_skill": REVIEW,
+                "verdict": "REQUEST_CHANGES",
+            },
+        )
+        with self.assertRaises(StateError):
+            uow.record_verification(
+                "T1",
+                artifact_sha=sha,
+                verified_sha=sha,
+                verifier_skill=VERIFY,
+                verdict="VERIFIED",
+                evidence=["APOLLO: 40 tests pass"],
+                completed_criteria=["tests pass"],
+                verifier_execution_id="ver-1",
+            )
+        with self.assertRaises(StateError):
+            uow.complete_task("T1", artifact_sha=sha, evidence=["verified"])
+        self.assertNotEqual(self.store.tasks.get("T1").status, st.COMPLETE)
+
     def test_approve_with_notes_review_reaches_verification_and_completion(self):
         sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
         seed_tasks(
