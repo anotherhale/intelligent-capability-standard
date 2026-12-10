@@ -158,3 +158,20 @@ class StateExportTests(unittest.TestCase):
         self.config.state_root = self.root / "absent"
         with self.assertRaises(StateExportError):
             export_state(self.config)
+
+    def test_export_and_recover_skip_lock_files_beside_ledgers(self):
+        """Ledger locks live beside the ledgers, not only under locks/."""
+        lock = self.config.state_dir / "TASK-LEDGER.json.lock"
+        lock.write_text("held", encoding="utf-8")
+        exported = export_state(self.config, message="checkpoint")
+        self.assertEqual(exported["files"], 2)
+        tree = _git(
+            self.repo, "ls-tree", "-r", "--name-only", "athena/state"
+        ).splitlines()
+        self.assertNotIn(".athena/state/TASK-LEDGER.json.lock", tree)
+
+        for path in self.config.state_dir.glob("*.lock"):
+            path.unlink()
+        result = recover_state(self.config)
+        self.assertNotIn(".athena/state/TASK-LEDGER.json.lock", result["written"])
+        self.assertFalse(lock.exists())

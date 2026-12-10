@@ -25,6 +25,18 @@ class StateExportError(RuntimeError):
     """Raised when a git plumbing step fails during export or recovery."""
 
 
+def _is_excluded(relative: Path) -> bool:
+    """Transient state never travels: lock files and excluded directories.
+
+    Ledger locks are written beside the ledgers (``TASK-LEDGER.json.lock``), not
+    only under ``locks/``, so a tree walk that skips directories alone exports
+    them and recovery resurrects a stale lock in the next invocation's tree.
+    """
+    if any(part in _EXCLUDED_PARTS for part in relative.parts):
+        return True
+    return relative.suffix == ".lock"
+
+
 def _git(repo: Path, *args: str, env: dict[str, str] | None = None) -> str:
     merged = dict(os.environ)
     if env:
@@ -81,7 +93,7 @@ def _exportable_files(state_root: Path) -> list[Path]:
         if not path.is_file():
             continue
         relative = path.relative_to(state_root)
-        if any(part in _EXCLUDED_PARTS for part in relative.parts):
+        if _is_excluded(relative):
             continue
         files.append(path)
     return files
@@ -167,9 +179,9 @@ def recover_state(config, *, overwrite: bool = False) -> dict:
     warnings: list[str] = []
     for relative in [line for line in listing.splitlines() if line.strip()]:
         parts = Path(relative).parts
-        if any(part in _EXCLUDED_PARTS for part in parts):
-            continue
         remainder = Path(*parts[len(Path(prefix).parts):])
+        if _is_excluded(remainder):
+            continue
         target = state_root / remainder
         if target.exists() and not overwrite:
             skipped.append(relative)
