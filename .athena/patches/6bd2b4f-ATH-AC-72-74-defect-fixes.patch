@@ -1,0 +1,251 @@
+diff --git a/tools/athena/checkpoint.py b/tools/athena/checkpoint.py
+index 7b9be2b..2d7e12a 100644
+--- a/tools/athena/checkpoint.py
++++ b/tools/athena/checkpoint.py
+@@ -66,6 +66,7 @@ def render_checkpoint(
+     reason: str,
+     next_task: st.Task | None,
+     next_reason: str,
++    evidence: str = "-",
+ ) -> str:
+     lines = [
+         "# ATHENA UoW Checkpoint",
+@@ -107,7 +108,8 @@ def render_checkpoint(
+             )
+     else:
+         lines.append("None.")
+-    lines += ["", "## Unfinished work", ""]
++    lines += ["", "## Evidence recorded", "", evidence, ""]
++    lines += ["## Unfinished work", ""]
+     unfinished = [
+         t
+         for t in tasks.values()
+diff --git a/tools/athena/cli.py b/tools/athena/cli.py
+index fb4d1e2..52a565b 100644
+--- a/tools/athena/cli.py
++++ b/tools/athena/cli.py
+@@ -569,7 +569,12 @@ def build_parser() -> argparse.ArgumentParser:
+     finish.add_argument("--end-sha", default=None)
+     finish.add_argument("--branch", default=None)
+     finish.add_argument("--next-action", default=None)
+-    finish.add_argument("--evidence", default="-")
++    finish.add_argument(
++        "--evidence",
++        action="append",
++        default=None,
++        help="evidence obtained this UoW; repeat the flag to record each item",
++    )
+     finish.add_argument("--themis", default="not run this UoW")
+     finish.add_argument("--apollo", default="not run this UoW")
+     finish.add_argument("--hermes", default="not run this UoW")
+diff --git a/tools/athena/state.py b/tools/athena/state.py
+index 01b3db3..c709dc5 100644
+--- a/tools/athena/state.py
++++ b/tools/athena/state.py
+@@ -9,11 +9,14 @@ from __future__ import annotations
+ from dataclasses import dataclass, field
+ from datetime import datetime, timezone
+ from pathlib import Path
++import re
+ from typing import Any, Callable, Iterable
+ 
+ from .errors import StateError
+ from .store import advisory_lock, append_jsonl, atomic_write_json, read_json, read_jsonl
+ 
++_FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
++
+ # -- task status -----------------------------------------------------------
+ DISCOVERED = "DISCOVERED"
+ READY = "READY"
+@@ -329,6 +332,7 @@ class Delegation:
+     evidence: list[str] = field(default_factory=list)
+     incorporated: bool = False
+     notes: str | None = None
++    artifact_sha: str | None = None
+ 
+     def __post_init__(self) -> None:
+         if self.result_status not in RESULT_STATUSES:
+@@ -348,6 +352,7 @@ class Delegation:
+             "evidence": list(self.evidence),
+             "incorporated": self.incorporated,
+             "notes": self.notes,
++            "artifact_sha": self.artifact_sha,
+         }
+ 
+     @classmethod
+@@ -925,6 +930,7 @@ class DelegationLedger:
+         evidence: Iterable[str] | None = None,
+         child_execution_id: str | None = None,
+         notes: str | None = None,
++        artifact_sha: str | None = None,
+     ) -> Delegation:
+         """Record a child result against its delegation row.
+ 
+@@ -936,6 +942,11 @@ class DelegationLedger:
+         """
+         if result_status not in RESULT_STATUSES:
+             raise StateError(f"unknown delegation result status: {result_status}")
++        if artifact_sha is not None and not _FULL_SHA.match(artifact_sha):
++            raise StateError(
++                "artifact_sha must be a full 40-character lowercase hex commit SHA, "
++                f"got {artifact_sha!r}"
++            )
+         items = self.load()
+         candidates = [
+             d
+@@ -986,6 +997,8 @@ class DelegationLedger:
+             )
+         if child_execution_id:
+             delegation.child_execution_id = child_execution_id
++        if artifact_sha:
++            delegation.artifact_sha = artifact_sha
+         if notes:
+             delegation.notes = notes
+         self.save(items)
+diff --git a/tools/athena/tests/test_cli.py b/tools/athena/tests/test_cli.py
+index 9dc093c..e78d84e 100644
+--- a/tools/athena/tests/test_cli.py
++++ b/tools/athena/tests/test_cli.py
+@@ -146,6 +146,25 @@ class CliTests(unittest.TestCase):
+         self.assertTrue(Path(finished["checkpoint"]).is_file())
+         self.assertIn("ATHENA UoW REPORT", finished["report_text"])
+ 
++    def test_finish_records_every_evidence_item(self):
++        code, _ = self.run_cli("begin", "--objective", "evidence list")
++        self.assertEqual(code, 0)
++        code, finished = self.run_cli(
++            "finish",
++            "--reason",
++            "multi evidence",
++            "--evidence",
++            "pytest: 247 passed",
++            "--evidence",
++            "gh pr view 81: draft open",
++        )
++        self.assertEqual(code, 0)
++        checkpoint = Path(finished["checkpoint"]).read_text()
++        self.assertIn("- pytest: 247 passed", checkpoint)
++        self.assertIn("- gh pr view 81: draft open", checkpoint)
++        self.assertIn("- pytest: 247 passed", finished["report_text"])
++        self.assertIn("- gh pr view 81: draft open", finished["report_text"])
++
+     def test_cross_process_begin_then_finish_releases_the_lock(self):
+         import os
+         import subprocess
+diff --git a/tools/athena/tests/test_state.py b/tools/athena/tests/test_state.py
+index dc6cccf..68c83b3 100644
+--- a/tools/athena/tests/test_state.py
++++ b/tools/athena/tests/test_state.py
+@@ -324,6 +324,38 @@ class DelegationLedgerTests(unittest.TestCase):
+     def tearDown(self):
+         self.tmp.cleanup()
+ 
++    def test_result_records_the_artifact_sha(self):
++        sha = "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44"
++        self.store.delegations.add(
++            st.Delegation(
++                parent_execution_id="E1",
++                task_id="T1",
++                skill="themis-independent-pr-review",
++                delegated_at="2026-01-01T00:00:00+00:00",
++                deadline="2026-01-01T00:20:00+00:00",
++            )
++        )
++        self.store.delegations.record_result(
++            "T1", "E1", st.RESULT_SUCCEEDED, evidence=["verdict: PASS"], artifact_sha=sha
++        )
++        self.assertEqual(self.store.delegations.load()[0].artifact_sha, sha)
++
++    def test_result_rejects_a_short_artifact_sha(self):
++        self.store.delegations.add(
++            st.Delegation(
++                parent_execution_id="E1",
++                task_id="T1",
++                skill="themis-independent-pr-review",
++                delegated_at="2026-01-01T00:00:00+00:00",
++                deadline="2026-01-01T00:20:00+00:00",
++            )
++        )
++        with self.assertRaises(st.StateError) as raised:
++            self.store.delegations.record_result(
++                "T1", "E1", st.RESULT_SUCCEEDED, artifact_sha="6bd2b4f"
++            )
++        self.assertIn("40-character", str(raised.exception))
++
+     def test_result_is_persisted_and_reconciled(self):
+         self.store.delegations.add(
+             st.Delegation(
+diff --git a/tools/athena/uow.py b/tools/athena/uow.py
+index b819a42..46128ec 100644
+--- a/tools/athena/uow.py
++++ b/tools/athena/uow.py
+@@ -10,6 +10,7 @@ from __future__ import annotations
+ 
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
++from typing import Iterable
+ 
+ from . import state as st
+ from .adjudication import AdjudicationService
+@@ -45,6 +46,19 @@ PHASE_EVALUATION = "EVALUATION"
+ PHASE_CHECKPOINT = "CHECKPOINT"
+ 
+ 
++def _render_evidence(evidence: Iterable[str] | str | None) -> str:
++    """Render evidence items for the checkpoint and report without dropping any."""
++    if evidence is None:
++        return "-"
++    items = [evidence] if isinstance(evidence, str) else [str(item) for item in evidence]
++    items = [item.strip() for item in items if item and item.strip() and item.strip() != "-"]
++    if not items:
++        return "-"
++    if len(items) == 1:
++        return items[0]
++    return "\n" + "\n".join(f"- {item}" for item in items)
++
++
+ @dataclass
+ class BeginResult:
+     status: str
+@@ -850,6 +864,7 @@ class UnitOfWork:
+         *,
+         reason: str,
+         next_reason: str,
++        evidence: str = "-",
+     ):
+         tasks = self.store.tasks.load()
+         delegations = self.store.delegations.for_execution(current.execution_id)
+@@ -867,6 +882,7 @@ class UnitOfWork:
+             reason=reason,
+             next_task=next_task,
+             next_reason=next_reason,
++            evidence=evidence,
+         )
+         self._emit(
+             "CHECKPOINT_WRITTEN",
+@@ -912,7 +928,7 @@ class UnitOfWork:
+         end_sha: str | None = None,
+         branch: str | None = None,
+         next_action: str | None = None,
+-        evidence: str = "-",
++        evidence: Iterable[str] | str | None = None,
+         themis: str = "not run this UoW",
+         apollo: str = "not run this UoW",
+         hermes: str = "not run this UoW",
+@@ -934,6 +950,7 @@ class UnitOfWork:
+             }
+ 
+         now = self.clock.now().astimezone(timezone.utc)
++        evidence = _render_evidence(evidence)
+         repo_state = self.repo.capture()
+         current.phase = PHASE_CHECKPOINT
+         current.status = FINISHED
+@@ -1010,7 +1027,7 @@ class UnitOfWork:
+         )
+ 
+         checkpoint = self._write_checkpoint(
+-            current, reason=reason, next_reason=next_reason
++            current, reason=reason, next_reason=next_reason, evidence=evidence
+         )
+         current.last_checkpoint = str(checkpoint)
+         current.updated_at = now.isoformat()

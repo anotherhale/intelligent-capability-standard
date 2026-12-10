@@ -3702,7 +3702,7 @@
         "athena status blocking list excludes probe records (no task_id) and superseded stopping dispositions"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
@@ -3711,9 +3711,11 @@
       "created_at": "2026-12-10T02:35:27.200993+00:00",
       "dependencies": [],
       "description": "adjudication summary reports superseded and probe decisions as permanently blocking",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Add supersession tracking to AdjudicationLedger.stopping_task_ids/summary and a regression test; request ZEUS disposition before changing summary semantics",
+      "evidence": [
+        "requires a ZEUS disposition on adjudication-summary semantics and a head change, so it is held with ATH-AC-72/74"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0308Z-5d347d",
+      "next_action": "obtain a ZEUS disposition on summary semantics in a window with a distinct ZEUS execution, then apply with the prepared patch",
       "objective_alignment": "AC3/AC4: ZEUS decisions bounded, traceable, and not misleading",
       "origin": "2026-12-10T0233Z reconciliation of athena status at 6bd2b4f",
       "priority": 2,
@@ -3721,7 +3723,7 @@
       "reviews": [],
       "status": "READY",
       "task_id": "ATH-AC-71",
-      "updated_at": "2026-12-10T02:35:27.201661+00:00",
+      "updated_at": "2026-12-10T03:10:33.140538+00:00",
       "verifications": []
     },
     {
@@ -3729,7 +3731,7 @@
         "delegation-result --sha records the SHA or is rejected with a clear validation error, covered by a test"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
@@ -3738,9 +3740,11 @@
       "created_at": "2026-12-10T02:35:27.243568+00:00",
       "dependencies": [],
       "description": "delegation-result --sha raises TypeError because state.record_result does not accept artifact_sha",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Thread artifact_sha through DelegationLedger.record_result or remove the CLI flag; add a regression test",
+      "evidence": [
+        "fix verified locally (247 baseline tests plus new regression tests, 250 OK) and preserved as .athena/patches/6bd2b4f-ATH-AC-72-74-defect-fixes.patch; not applied so the assured head 6bd2b4f (THEMIS PASS + APOLLO PASS, athena/state@2a5fdbd) is not invalidated while independent review capacity is unavailable (no child-execution backend reachable)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0308Z-5d347d",
+      "next_action": "on the next head-change window apply the patch and commission fresh THEMIS and APOLLO bound to the new SHA",
       "objective_alignment": "AC1/AC4: recorded evidence bound to artifact SHAs",
       "origin": "2026-12-10T0233Z static inspection of tools/athena/cli.py:330",
       "priority": 2,
@@ -3748,7 +3752,7 @@
       "reviews": [],
       "status": "READY",
       "task_id": "ATH-AC-72",
-      "updated_at": "2026-12-10T02:35:27.244233+00:00",
+      "updated_at": "2026-12-10T03:10:33.016492+00:00",
       "verifications": []
     },
     {
@@ -3756,26 +3760,32 @@
         "One documented convention for where assurance reports live relative to the reviewed SHA, with citations that resolve"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
       "assigned_skill": "athena-coordination",
       "attempts": 0,
       "author_skill": null,
-      "blocker": null,
+      "blocker": {
+        "decision_id": "ZEUS-20261210T0308Z-ccb2b2",
+        "kind": "adjudication",
+        "reason": "ZEUS adjudication requires a distinct adjudicator execution id and the requesting execution may not decide; no child-execution backend is reachable in this environment"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-10T02:36:08.243042+00:00",
       "dependencies": [],
       "description": "PR #81 evidence citations point to docs/planning/athena-evidence files that exist only on athena/state",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Request ZEUS adjudication on the evidence-location convention (zeus-adjudication is an adjudication authority, not a task-assignable skill); do not change the PR head while its PASS is bound to 6bd2b4f",
+      "evidence": [
+        "reconciliation correction: docs/planning/athena-evidence/ does exist in the PR tree at 6bd2b4f and holds records up to e6d2f51; only the 6bd2b4f THEMIS/APOLLO reports are state-only (athena/state@2a5fdbdfd86757d46ad19c670225c1266b7c3a4c:.athena/reports/)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0308Z-5d347d",
+      "next_action": "a ZEUS execution decides ZEUS-20261210T0308Z-ccb2b2, then update PR #81 citations to the chosen convention",
       "objective_alignment": "Completion criterion 10: validation evidence recorded against exact artifact SHAs",
       "origin": "2026-12-10T0233Z provenance check of PR #81 body and ZEUS-20261210T0213Z-923d1b",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-73",
-      "updated_at": "2026-12-10T02:36:08.243696+00:00",
+      "updated_at": "2026-12-10T03:10:33.184505+00:00",
       "verifications": []
     },
     {
@@ -3783,7 +3793,7 @@
         "finish records every --evidence value in checkpoint, report and EXECUTION-HISTORY; a regression test asserts three supplied values are all persisted"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 0,
       "author_skill": null,
@@ -3792,9 +3802,11 @@
       "created_at": "2026-12-10T02:38:41.205862+00:00",
       "dependencies": [],
       "description": "athena finish accepts --evidence without action=append, so only the last --evidence value reaches the checkpoint and report",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Fix cli.py:572 to action=append and thread the list through the checkpoint writer; add a regression test",
+      "evidence": [
+        "fix verified locally (247 baseline tests plus new regression tests, 250 OK) and preserved as .athena/patches/6bd2b4f-ATH-AC-72-74-defect-fixes.patch; not applied so the assured head 6bd2b4f (THEMIS PASS + APOLLO PASS, athena/state@2a5fdbd) is not invalidated while independent review capacity is unavailable (no child-execution backend reachable)"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0308Z-5d347d",
+      "next_action": "on the next head-change window apply the patch and commission fresh THEMIS and APOLLO bound to the new SHA",
       "objective_alignment": "Completion criterion 10 and 11: evidence provenance must survive checkpointing",
       "origin": "2026-12-10T0238Z UoW ATHENA-ICS-20261210T0233Z-b7bb13",
       "priority": 1,
@@ -3802,9 +3814,9 @@
       "reviews": [],
       "status": "READY",
       "task_id": "ATH-AC-74",
-      "updated_at": "2026-12-10T02:38:41.206528+00:00",
+      "updated_at": "2026-12-10T03:10:33.100827+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T02:38:41.206559+00:00"
+  "updated_at": "2026-12-10T03:10:33.184660+00:00"
 }
