@@ -7,52 +7,47 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1133Z-db6057` |
+| Execution ID | `ATHENA-ICS-20261210T1206Z-2d7f10` |
 | Status | FINISHED |
-| Start | 2026-12-10T11:33:27.015028+00:00 |
-| Deadline | 2026-12-10T11:58:27.015028+00:00 |
-| Objective | Dispatch independent THEMIS review and APOLLO verification at PR #81 head 59e8293; capture deterministic acceptance evidence; close assurance gap or record honestly |
+| Start | 2026-12-10T12:06:39.729461+00:00 |
+| Deadline | 2026-12-10T12:31:39.729461+00:00 |
+| Objective | Remediate ATH-AC-103 (THEMIS canonical APPROVE) and ATH-AC-104 (fail-closed exact-SHA), record evidence, push to PR #81 |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `59e82932b0e39a2d0b78aaf756268d2071e76651` |
-| End SHA | `e81b6c23caac547578e3df97dc60daae8ab3d9b9` |
-| Finish reason | Recorded assurance cycle at 59e8293 and committed evidence+doc fix; ATH-AC-85 gap-bearing verification tracked |
+| Start SHA | `cd6573fa925838cc54cdee23ec74681b52732338` |
+| End SHA | `cd6573fa925838cc54cdee23ec74681b52732338` |
+| Finish reason | Remediated ATH-AC-103 and ATH-AC-104; pushed to PR #81; awaiting independent review at new head |
 
 ## Repository
 
-- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/3fe51bb7-6023-4a62-b4a6-a6256bcef4ea/intelligent-capability-standard`
+- Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/c4717869-7090-42ff-b1f0-3b47797ac916/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `e81b6c23caac547578e3df97dc60daae8ab3d9b9`
+- HEAD: `cd6573fa925838cc54cdee23ec74681b52732338`
 - Working tree dirty: False
 
 ## Delegations this UoW
 
-| Task | Skill | Result | Incorporated |
-|---|---|---|---|
-| ATH-AC-85 | themis-independent-pr-review | SUCCEEDED | False |
-| ATH-AC-85 | apollo-verification | SUCCEEDED | False |
-| ATH-AC-101 | themis-independent-pr-review | SUCCEEDED | False |
+None.
 
 ## Evidence recorded
 
 
-- THEMIS APPROVE_WITH_NOTES @59e8293 (child edd77185)
-- APOLLO VERIFIED_WITH_GAPS @59e8293 (child 0b2d62d1)
-- 299 tests OK at e81b6c2
-- tracked tasks ATH-AC-103..106
+- commit 18dc7b2: PASS_VERDICTS accepts THEMIS APPROVE; exact-SHA gate fails closed on unresolvable HEAD
+- suite at 18dc7b2: 302 tests OK, 30 subtests
+- docs/planning/athena-evidence/2026-12-10T1205Z-ATHENA-REMEDIATION-ATH-AC-103-104.md committed at cd6573f
 
 ## Unfinished work
 
-- `ATH-AC-101` [AWAITING_VERIFICATION] P1 — ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition
+- `ATH-AC-101` [IN_PROGRESS] P1 — ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition
   - remaining: A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour
   - next: APOLLO verification
-- `ATH-AC-103` [READY] P1 — PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.
+- `ATH-AC-103` [AWAITING_REVIEW] P1 — PASS_VERDICTS accepts APPROVED but not the THEMIS skill's canonical APPROVE, inverting a passing review (state.py:158; test_state.py VerdictVocabularyTests asserts the property but not APPROVE). Add APPROVE to accepted reviewer vocabulary, keep negative controls, add regression test that the exact THEMIS token passes.
   - remaining: review --verdict APPROVE transitions task to AWAITING_VERIFICATION; regression test pins it; APPROVE_WITH_NOTES/REJECT/BLOCKED semantics unchanged
-  - next: HEPHAESTUS: patch PASS_VERDICTS + test, run suite, record evidence at new head
-- `ATH-AC-104` [READY] P1 — Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.
+  - next: Independent THEMIS review at cd6573fa925838cc54cdee23ec74681b52732338
+- `ATH-AC-104` [AWAITING_REVIEW] P1 — Exact-SHA binding silently degrades to a no-op when RepoInspector reports is_git=False (uow.py _assert_artifact_is_live_head/_live_head returns None and skips). A non-git workspace can complete a task with review/verification bound to a SHA that was never the artifact, violating OD-10 safeguard 6. Make 'cannot resolve live commit' a blocker, not a pass; if offline is needed, make it an explicit annotated mode.
   - remaining: review/verify/complete refuse when artifact cannot resolve to a live commit in git; explicit offline mode annotates the record; test covers is_git=False
-  - next: HEPHAESTUS: fail-closed on unresolvable artifact; add tests; re-verify
+  - next: Independent THEMIS review at cd6573fa925838cc54cdee23ec74681b52732338
 - `ATH-AC-44` [BLOCKED] P1 — Independent APOLLO verification of ATHENA engine at 8b564f8
   - remaining: APOLLO verdict recorded at exact SHA 8b564f8
   - next: Dispatch-contract probe only; no child conversation was spawned in this UoW. ATH-AC-44 remains gated by ATH-AC-45 (owner+THEMIS independence rule).
@@ -133,7 +128,7 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 ## Resource state
 
 ```json
-{'free_disk_mb': 6741, 'workspace_mb': 4, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 6510, 'workspace_mb': 4, 'memory_percent': 80, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action
