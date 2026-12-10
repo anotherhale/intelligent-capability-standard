@@ -1271,29 +1271,29 @@
     },
     {
       "acceptance_criteria": [
-        "THEMIS and APOLLO reports name 63e4bdff4f7fee08978e138ed63cf64b23dc0887 and return explicit verdicts"
+        "Root cause identified for the corrupt 2026-12-09 checkpoint; every state write path shown to be atomic, or the non-atomic path fixed, with a regression test"
       ],
       "artifact_author_skill": null,
       "artifact_sha": null,
-      "assigned_skill": "themis-independent-pr-review",
+      "assigned_skill": "mnemosyne-memory",
       "attempts": 0,
       "author_skill": null,
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T14:33:39.472427+00:00",
       "dependencies": [],
-      "description": "Dispatch independent THEMIS review and APOLLO verification of PR #81 head 63e4bdff4f7fee08978e138ed63cf64b23dc0887 from a run with a reachable Agent Canvas backend, then record both verdicts against that exact SHA. The 2026-12-10T1421Z dispatch (children 65625801/882d00ed) was lost with its backend; no verdict exists at the head.",
+      "description": "Investigate how .athena/checkpoints/2026-12-09/UOW-ATHENA-ICS-20261209T0231Z-9b94db.md came to hold spliced fragments of other content plus a truncated UTF-8 sequence (evidence of an interleaved or non-atomic write); confirm every checkpoint/report/ledger write path is atomic and add a guard test",
       "evidence": [],
       "last_execution_id": null,
-      "next_action": "re-dispatch from a run whose localhost:8001 answers",
-      "objective_alignment": "AC1-AC9 independent assurance evidence",
-      "origin": "recovery of lost assurance dispatch",
-      "priority": 1,
+      "next_action": "Trace writers of .athena/checkpoints/2026-12-09 in the state branch history and test concurrent export/finish interleaving",
+      "objective_alignment": "AC9 durable state persistence and recovery",
+      "origin": "2026-12-10 UoW ATHENA-ICS-20261210T1433Z-74add5: found while fixing recover_state UTF-8 decoding; file restored byte for byte and reported as a warning",
+      "priority": 3,
       "reopenings": [],
       "reviews": [],
       "status": "DISCOVERED",
       "task_id": "ATH-AC-121",
-      "updated_at": "2026-12-10T14:33:39.473364+00:00",
+      "updated_at": "2026-12-10T14:36:56.445672+00:00",
       "verifications": []
     },
     {
@@ -5592,5 +5592,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T14:33:39.514989+00:00"
+  "updated_at": "2026-12-10T14:36:56.445712+00:00"
 }
