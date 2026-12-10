@@ -933,8 +933,44 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-62"
+    },
+    {
+      "child_execution_id": "9dc78c5a-fdcc-4d67-867e-8a72bd3dd412",
+      "deadline": "2026-12-10T00:57:00Z",
+      "delegated_at": "2026-12-10T00:43:32.769374+00:00",
+      "deliverable_refs": [
+        "THEMIS verdict PASS"
+      ],
+      "evidence": [
+        "child 9dc78c5a finished 0 errors VERDICT PASS"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent read-only adversarial review of PR #81 head e6d2f51",
+      "parent_execution_id": "ATHENA-ICS-20261210T0033Z-1d180f",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-64"
+    },
+    {
+      "child_execution_id": "f6fb210a-6d05-40b9-aa9c-7fe542c586a2",
+      "deadline": "2026-12-10T00:57:00Z",
+      "delegated_at": "2026-12-10T00:43:32.875013+00:00",
+      "deliverable_refs": [
+        "APOLLO verification PASS AC1-AC9"
+      ],
+      "evidence": [
+        "child f6fb210a finished 0 errors VERDICT PASS"
+      ],
+      "incorporated": true,
+      "notes": null,
+      "objective": "Independent verification of PR #81 head e6d2f51 against AC1-AC9",
+      "parent_execution_id": "ATHENA-ICS-20261210T0033Z-1d180f",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-64"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-09T23:46:04.825284+00:00"
+  "updated_at": "2026-12-10T00:44:14.741100+00:00"
 }
