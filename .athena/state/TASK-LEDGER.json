@@ -2885,7 +2885,8 @@
       "dependencies": [],
       "description": "Gate task eligibility and completion on a PENDING ZEUS adjudication so work cannot be dispatched while a decision is open (THEMIS blocking #2)",
       "evidence": [
-        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0102Z-a35ecb",
       "next_action": "independent THEMIS/APOLLO at PR #81 head covering this task's criteria - tracked by ATH-AC-65",
@@ -2894,9 +2895,9 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-53",
-      "updated_at": "2026-12-10T01:04:00.351176+00:00",
+      "updated_at": "2026-12-10T02:13:35.841670+00:00",
       "verifications": []
     },
     {
@@ -2915,7 +2916,8 @@
       "dependencies": [],
       "description": "Correct ATHENA-ORCHESTRATION.md disposition semantics (REVISE/DEFER are stopping in code) and stale 208 to 228 test count (THEMIS non-blocking findings)",
       "evidence": [
-        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0102Z-a35ecb",
       "next_action": "independent THEMIS/APOLLO at PR #81 head covering this task's criteria - tracked by ATH-AC-65",
@@ -2924,9 +2926,9 @@
       "priority": 2,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-54",
-      "updated_at": "2026-12-10T01:04:00.388483+00:00",
+      "updated_at": "2026-12-10T02:13:35.944184+00:00",
       "verifications": []
     },
     {
@@ -2945,7 +2947,8 @@
       "dependencies": [],
       "description": "Register the ZEUS-integration artifact task for dfd863d and commit exact-SHA THEMIS+APOLLO evidence under docs/planning/athena-evidence so evidence binds the reviewed SHA (THEMIS blocking #1)",
       "evidence": [
-        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK"
+        "remediation committed at efc17ac03c11fd7a25e063eeea1795d056c88e0f; 234 tests OK",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0102Z-a35ecb",
       "next_action": "independent THEMIS/APOLLO at PR #81 head covering this task's criteria - tracked by ATH-AC-65",
@@ -2954,9 +2957,9 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-55",
-      "updated_at": "2026-12-10T01:04:00.430636+00:00",
+      "updated_at": "2026-12-10T02:13:35.984520+00:00",
       "verifications": []
     },
     {
@@ -3044,7 +3047,8 @@
       "dependencies": [],
       "description": "Enforce adjudication hold in the delegate primitive and consider stopping decisions in selection/adoption/checkpoint next_task",
       "evidence": [
-        "docs/planning/athena-evidence/2026-12-09T2035Z-ATHENA-REMEDIATION-ATH-AC-58-59-2d78807.md"
+        "docs/planning/athena-evidence/2026-12-09T2035Z-ATHENA-REMEDIATION-ATH-AC-58-59-2d78807.md",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0102Z-a35ecb",
       "next_action": "independent THEMIS/APOLLO at PR #81 head covering this task's criteria - tracked by ATH-AC-65",
@@ -3053,9 +3057,9 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-58",
-      "updated_at": "2026-12-10T01:04:00.473197+00:00",
+      "updated_at": "2026-12-10T02:13:36.024297+00:00",
       "verifications": []
     },
     {
@@ -3068,13 +3072,18 @@
       "assigned_skill": "hermes-integration",
       "attempts": 2,
       "author_skill": "hermes-integration",
-      "blocker": null,
+      "blocker": {
+        "blocked_scope": "integration only; assurance work complete at 6bd2b4f",
+        "owner_question": "ZEUS-20261209T2020Z-5570f3",
+        "reason": "owner decision open: OD-10 register row says OPEN - NOT ADOPTED while docs/DECISIONS.md D-023/D-024 record an accepted bounded Class A/B integration delegation (Class C excluded); ATHENA takes no integration action until the owner clarifies"
+      },
       "completed_criteria": [],
       "created_at": "2026-12-09T20:18:31.505060+00:00",
       "dependencies": [],
       "description": "Correct ATHENA-ORCHESTRATION.md claims (--budget clamp, held-task behaviour, adopt_task refusal) and raise OWNER_DECISION_REQUIRED for OD-10/OD-11/D-023/D-024 contradiction",
       "evidence": [
-        "docs/planning/athena-evidence/2026-12-09T2035Z-ATHENA-REMEDIATION-ATH-AC-58-59-2d78807.md"
+        "docs/planning/athena-evidence/2026-12-09T2035Z-ATHENA-REMEDIATION-ATH-AC-58-59-2d78807.md",
+        "assurance superseded by ATH-AC-70 PASS at 6bd2b4f; only the authority question remains"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0102Z-a35ecb",
       "next_action": "independent THEMIS/APOLLO at PR #81 head covering this task's criteria - tracked by ATH-AC-65",
@@ -3083,9 +3092,9 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "status": "BLOCKED",
       "task_id": "ATH-AC-59",
-      "updated_at": "2026-12-10T01:04:00.513810+00:00",
+      "updated_at": "2026-12-10T02:13:42.914365+00:00",
       "verifications": []
     },
     {
@@ -3452,7 +3461,9 @@
       "created_at": "2026-12-10T01:03:44.102302+00:00",
       "dependencies": [],
       "description": "Obtain genuine full-scope (directive \u00a711 AC1-AC9) independent THEMIS review and APOLLO verification at PR #81 head e6d2f51 via distinct delegated child executions. The e6d2f51 verdicts on record cover only the ATH-AC-62 delta.",
-      "evidence": [],
+      "evidence": [
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
+      ],
       "last_execution_id": "ATHENA-ICS-20261210T0132Z-4ffcc0",
       "next_action": "Spawn distinct THEMIS and APOLLO children against e6d2f51 with explicit AC1-AC9 scope; record both verdicts",
       "objective_alignment": "Directive \u00a711: validation evidence recorded against exact artifact SHAs",
@@ -3460,9 +3471,9 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-65",
-      "updated_at": "2026-12-10T01:32:19.503646+00:00",
+      "updated_at": "2026-12-10T02:13:36.114617+00:00",
       "verifications": []
     },
     {
@@ -3482,7 +3493,8 @@
       "description": "Independent full-scope AC1-AC9 THEMIS review and APOLLO verification of the ATHENA engine at PR #81 head e6d2f51, authored by athena-coordination, performed by distinct delegated child executions",
       "evidence": [
         "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: verdict REQUEST_CHANGES (AC6 FAIL, B1 blocking)",
-        "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: REQUEST_CHANGES (AC6 FAIL, B1 blocking)"
+        "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: REQUEST_CHANGES (AC6 FAIL, B1 blocking)",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
       ],
       "last_execution_id": "ATHENA-ICS-20261210T0139Z-689239",
       "next_action": "address review findings: REQUEST_CHANGES",
@@ -3491,9 +3503,9 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "IN_PROGRESS",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-66",
-      "updated_at": "2026-12-10T01:42:46.997401+00:00",
+      "updated_at": "2026-12-10T02:13:36.159194+00:00",
       "verifications": []
     },
     {
@@ -3502,10 +3514,10 @@
         "APOLLO verdict covers AC1-AC9 at 59ea5f5707419be2eefb703fd27bb63cbddbe9be by a distinct delegated child",
         "review and verification recorded via athena review/verify bound to 59ea5f5707419be2eefb703fd27bb63cbddbe9be"
       ],
-      "artifact_author_skill": null,
+      "artifact_author_skill": "athena-coordination",
       "artifact_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
       "assigned_skill": "athena-coordination",
-      "attempts": 1,
+      "attempts": 2,
       "author_skill": "athena-coordination",
       "blocker": null,
       "completed_criteria": [],
@@ -3513,20 +3525,178 @@
       "dependencies": [],
       "description": "Fresh independent full-scope THEMIS review and APOLLO verification of ATHENA engine at PR #81 head 59ea5f5707419be2eefb703fd27bb63cbddbe9be, which adds the e6d2f51 assurance records (B1) and corrects the test count (N2); must be performed by distinct delegated child executions and recorded through athena review/verify",
       "evidence": [
-        "PR #81 head 59ea5f5 contains the e6d2f51 assurance records and the corrected test count"
+        "PR #81 head 59ea5f5 contains the e6d2f51 assurance records and the corrected test count",
+        "child conversation b34127e9 finished on agent-server 127.0.0.1:18000; report verified present at /tmp/pr81-themis-2/THEMIS-REPORT.md",
+        "report present; child finished; verdict REQUEST_CHANGES",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
-      "next_action": "delegate fresh THEMIS review and APOLLO verification bound to 59ea5f5",
+      "last_execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+      "next_action": "address review findings: REQUEST_CHANGES",
       "objective_alignment": "",
       "origin": "THEMIS finding B1/N2 at e6d2f51 (REQUEST_CHANGES on AC6)",
       "priority": 1,
       "reopenings": [],
-      "reviews": [],
-      "status": "IN_PROGRESS",
+      "reviews": [
+        {
+          "artifact_author_skill": "athena-coordination",
+          "artifact_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
+          "attestation": "ledger-only",
+          "evidence": [
+            "report present; child finished; verdict REQUEST_CHANGES"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T02:03:01.145498+00:00",
+          "reviewed_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
+          "reviewer_execution_id": "b34127e9-5c18-485b-bbe4-67e47dfa784e",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "REQUEST_CHANGES"
+        }
+      ],
+      "status": "CANCELLED",
       "task_id": "ATH-AC-67",
-      "updated_at": "2026-12-10T01:43:03.687167+00:00",
+      "updated_at": "2026-12-10T02:13:36.198863+00:00",
       "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "B2 and N1 remediated with provenance preserved"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T02:04:18.884070+00:00",
+      "dependencies": [],
+      "description": "Remediate THEMIS 59ea5f5 findings: correct experiment count 14/14->13/13 with errata in APOLLO e6d2f51 record and ATHENA-ORCHESTRATION.md (B2); cross-reference the OD-10 owner brief next to the OD-10 assertion (N1); transcribe the 59ea5f5 THEMIS review into in-repo evidence",
+      "evidence": [
+        "editing docs/planning/ATHENA-ORCHESTRATION.md and APOLLO e6d2f51 record; adding 59ea5f5 THEMIS transcription",
+        "pushed 6bd2b4f; B2/N1 fixed; awaiting independent review of remediation",
+        "superseded by ATH-AC-70: fresh full-scope THEMIS PASS and APOLLO PASS bound to 6bd2b4f (PR #81 head) recorded via athena review/verify"
+      ],
+      "last_execution_id": null,
+      "next_action": "covered by fresh full-scope assurance ATH-AC-69 at 6bd2b4f",
+      "objective_alignment": "",
+      "origin": "THEMIS REQUEST_CHANGES at 59ea5f5 (B2,N1)",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "CANCELLED",
+      "task_id": "ATH-AC-68",
+      "updated_at": "2026-12-10T02:13:36.074005+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict and APOLLO verdict both bound to exact SHA 6bd2b4f with per-AC evidence"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "author_skill": "themis-independent-pr-review",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T02:05:25.661959+00:00",
+      "dependencies": [
+        "ATH-AC-68"
+      ],
+      "description": "Obtain fresh independent full-scope THEMIS review and APOLLO verification at remediated head 6bd2b4f (covers AC1-AC9 and the ATH-AC-68 remediation), then record via athena review and athena verify",
+      "evidence": [
+        "remediation pushed as 6bd2b4f; fresh assurance children spawned",
+        "superseded by ATH-AC-70: an assurance task assigned to themis-independent-pr-review cannot be reviewed by THEMIS (author-skill invariant). Assurance re-recorded on ATH-AC-70 with author hephaestus-engineering at 6bd2b4f."
+      ],
+      "last_execution_id": null,
+      "next_action": "delegate THEMIS and APOLLO children at 6bd2b4f",
+      "objective_alignment": "",
+      "origin": "PR81 completion criteria; prior 59ea5f5 review returned REQUEST_CHANGES",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "CANCELLED",
+      "task_id": "ATH-AC-69",
+      "updated_at": "2026-12-10T02:12:05.614872+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "both verdicts PASS and bound to 6bd2b4f; recorded via athena review/verify"
+      ],
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [
+        "both verdicts PASS and bound to 6bd2b4f; recorded via athena review/verify"
+      ],
+      "created_at": "2026-12-10T02:10:19.664681+00:00",
+      "dependencies": [],
+      "description": "Record fresh independent THEMIS review and APOLLO verification of the ATH-AC-68 remediation at head 6bd2b4f covering AC1-AC9",
+      "evidence": [
+        "remediation 6bd2b4f is the artifact under assurance",
+        "THEMIS verdict PASS at 6bd2b4f; AC1-AC9 PASS; F1 non-blocking",
+        "docs/planning/athena-evidence/2026-12-10T0206Z-THEMIS-REVIEW-6bd2b4f.md",
+        "APOLLO verdict PASS at 6bd2b4f; 247 tests OK; 13/13 experiment; R1 non-blocking",
+        "docs/planning/athena-evidence/2026-12-10T0206Z-APOLLO-VERIFY-6bd2b4f.md",
+        "THEMIS PASS + APOLLO PASS recorded at 6bd2b4f",
+        "THEMIS PASS docs/planning/athena-evidence/2026-12-10T0206Z-THEMIS-REVIEW-6bd2b4f.md",
+        "APOLLO PASS docs/planning/athena-evidence/2026-12-10T0206Z-APOLLO-VERIFY-6bd2b4f.md",
+        "247 tests OK; 13/13 interruption-recovery experiment; AC1-AC9 verified at exact SHA"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+      "next_action": "record completion with evidence",
+      "objective_alignment": "",
+      "origin": "ATH-AC-69 author-skill invariant: an assurance task assigned to THEMIS cannot be reviewed by THEMIS",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+          "attestation": "ledger-only",
+          "evidence": [
+            "THEMIS verdict PASS at 6bd2b4f; AC1-AC9 PASS; F1 non-blocking",
+            "docs/planning/athena-evidence/2026-12-10T0206Z-THEMIS-REVIEW-6bd2b4f.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T02:11:59.508186+00:00",
+          "reviewed_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+          "reviewer_execution_id": "e601cb2a-0903-46d0-9b15-2b1fefc10f66",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "PASS"
+        }
+      ],
+      "status": "COMPLETE",
+      "task_id": "ATH-AC-70",
+      "updated_at": "2026-12-10T02:12:33.103344+00:00",
+      "verifications": [
+        {
+          "artifact_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+          "attestation": "ledger-only",
+          "completed_criteria": [],
+          "evidence": [
+            "APOLLO verdict PASS at 6bd2b4f; 247 tests OK; 13/13 experiment; R1 non-blocking",
+            "docs/planning/athena-evidence/2026-12-10T0206Z-APOLLO-VERIFY-6bd2b4f.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T02:11:59.580303+00:00",
+          "verdict": "PASS",
+          "verified_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+          "verifier_execution_id": "bef2a74f-fc6c-4419-8337-67a700b4b5cf",
+          "verifier_skill": "apollo-verification"
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-10T01:43:03.687301+00:00"
+  "updated_at": "2026-12-10T02:13:42.914568+00:00"
 }

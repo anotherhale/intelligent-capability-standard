@@ -1,38 +1,48 @@
 {
   "active_delegations": [
     {
-      "child_execution_id": "b34127e9-5c18-485b-bbe4-67e47dfa784e",
-      "deadline": "2026-12-10T02:00:00Z",
-      "delegated_at": "2026-12-10T01:43:03.728457+00:00",
-      "deliverable_refs": [
-        "THEMIS review report in progress at /tmp/pr81-themis-2/THEMIS-REPORT.md"
-      ],
-      "evidence": [
-        "child conversation b34127e9 running on agent-server 127.0.0.1:18000"
-      ],
+      "child_execution_id": "e601cb2a-0903-46d0-9b15-2b1fefc10f66",
+      "deadline": "2026-12-10T02:24:03Z",
+      "delegated_at": "2026-12-10T02:06:03.902212+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
       "incorporated": false,
-      "notes": "delegated to an independent child execution",
-      "objective": "Independently review PR #81 head 59ea5f5707419be2eefb703fd27bb63cbddbe9be against directive completion criteria AC1-AC9 and return a verdict",
-      "parent_execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
+      "notes": null,
+      "objective": "Independent themis-independent-pr-review assurance of PR #81 at 6bd2b4f covering AC1-AC9 and the ATH-AC-68 remediation",
+      "parent_execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
       "result_status": "PENDING",
       "skill": "themis-independent-pr-review",
-      "task_id": "ATH-AC-67"
+      "task_id": "ATH-AC-69"
+    },
+    {
+      "child_execution_id": "bef2a74f-fc6c-4419-8337-67a700b4b5cf",
+      "deadline": "2026-12-10T02:24:03Z",
+      "delegated_at": "2026-12-10T02:06:03.957454+00:00",
+      "deliverable_refs": [],
+      "evidence": [],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent apollo-verification assurance of PR #81 at 6bd2b4f covering AC1-AC9 and the ATH-AC-68 remediation",
+      "parent_execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+      "result_status": "PENDING",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-69"
     }
   ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
-  "end_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
-  "execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23458cb3-6ef4-4886-8040-e86a48aef6c7/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0142Z-f69f8e.md",
-  "next_recommended_action": "Poll child conversation b34127e9 for THEMIS verdict at 59ea5f5, record via athena review with --reviewer-execution-id b34127e9, then delegate APOLLO verification at 59ea5f5 and reconcile OD-10/OD-11 and D-023/D-024 scope",
-  "objective": "Obtain fresh independent THEMIS review and APOLLO verification of PR #81 at 59ea5f5 (ATH-AC-67)",
+  "end_sha": "6bd2b4f52070ed6e1d3f41a1b04e96d13b305c44",
+  "execution_id": "ATHENA-ICS-20261210T0202Z-cb3f87",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/befac4d1-5c0c-455b-891d-fcc0215d3755/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0202Z-cb3f87.md",
+  "next_recommended_action": "Owner assessment of PR #81; no merge, release, certification, or branch-protection change. Owner question on OD-10 register wording vs D-023/D-024 remains open at ZEUS-20261209T2347Z-e94205.",
+  "objective": "Recover genuine THEMIS full-scope verdict at 59ea5f5, remediate B1/B2, obtain fresh exact-SHA THEMIS+APOLLO at the remediated head, and checkpoint (ATH-AC-67/68)",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
   "start_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-10T02:07:46.996801+00:00",
-  "uow_start": "2026-12-10T01:42:46.996801+00:00",
-  "updated_at": "2026-12-10T01:47:52.792431+00:00"
+  "uow_deadline": "2026-12-10T02:27:25.175042+00:00",
+  "uow_start": "2026-12-10T02:02:25.175042+00:00",
+  "updated_at": "2026-12-10T02:14:40.562077+00:00"
 }
