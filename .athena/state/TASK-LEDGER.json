@@ -4220,7 +4220,36 @@
       "task_id": "ATH-AC-87",
       "updated_at": "2026-12-10T07:07:40.389870+00:00",
       "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T07:10:06.186516+00:00",
+      "dependencies": [
+        "ATH-AC-87"
+      ],
+      "description": "Dispatch assurance cycle 4: independent THEMIS review and APOLLO verification bound to e6199f9, then commit both reports plus the ATH-AC-87 evidence record in-tree. Environment note: no Agent Canvas backend was reachable from this run (localhost:8001 answered 000), so no child execution could be spawned; a run with a reachable backend must perform the dispatch. ATHENA must not self-review or self-verify.",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "Run a UoW in an environment with a reachable agent backend and dispatch both children",
+      "objective_alignment": "AC9 evidence bound to exact artifact SHA",
+      "origin": "Assurance gate for PR #81; THEMIS AC9/F1",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-88",
+      "updated_at": "2026-12-10T07:10:06.229763+00:00",
+      "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T07:07:44.405860+00:00"
+  "updated_at": "2026-12-10T07:10:06.229954+00:00"
 }
