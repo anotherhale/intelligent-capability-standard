@@ -240,6 +240,103 @@ class TaskTransitionTests(unittest.TestCase):
             make_task("T1", status="DONE")
 
 
+class QuarantinedStatusTests(unittest.TestCase):
+    """ATH-AC-96: one unknown status must not abort every state load."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.config = make_config(Path(self.tmp.name))
+        self.store = StateStore(self.config)
+        self.clock = FakeClock()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _write_ledger(self, *rows):
+        self.store.tasks.path.write_text(
+            json.dumps({"schema": "athena.task-ledger.v1", "tasks": list(rows)})
+        )
+
+    def _row(self, task_id, status, **extra):
+        row = {
+            "task_id": task_id,
+            "description": task_id,
+            "assigned_skill": "hephaestus-engineering",
+            "status": status,
+        }
+        row.update(extra)
+        return row
+
+    def test_unknown_status_does_not_abort_load_and_is_reported(self):
+        self._write_ledger(
+            self._row("BAD", "NEEDS_ADJUDICATION", hand_written_field="keep me"),
+            self._row("OK", st.READY),
+        )
+        tasks = self.store.tasks.load()
+
+        self.assertEqual(set(tasks), {"BAD", "OK"})
+        quarantined = tasks["BAD"]
+        self.assertEqual(quarantined.status, st.BLOCKED)
+        self.assertEqual(quarantined.blocker["kind"], st.TaskLedger.QUARANTINE_KIND)
+        self.assertEqual(quarantined.blocker["raw_status"], "NEEDS_ADJUDICATION")
+        self.assertEqual(
+            quarantined.blocker["unrecognized_fields"],
+            {"hand_written_field": "keep me"},
+        )
+        self.assertEqual(tasks["OK"].status, st.READY)
+
+    def test_quarantined_row_is_never_selected(self):
+        self._write_ledger(
+            self._row("BAD", "NEEDS_ADJUDICATION", priority=1),
+            self._row("OK", st.READY, priority=5),
+        )
+        selected = self.store.tasks.select_next(self.clock.now())
+        self.assertEqual(selected.task_id, "OK")
+
+    def test_quarantine_emits_an_observable_event(self):
+        events = []
+        self.store.tasks.on_event = lambda event, **fields: events.append((event, fields))
+        self._write_ledger(self._row("BAD", "NEEDS_ADJUDICATION"))
+        self.store.tasks.load()
+        self.assertEqual([e[0] for e in events], ["task.quarantined"])
+        self.assertEqual(events[0][1]["raw_status"], "NEEDS_ADJUDICATION")
+
+    def test_quarantine_survives_save_and_reload(self):
+        self._write_ledger(self._row("BAD", "NEEDS_ADJUDICATION"))
+        self.store.tasks.save(self.store.tasks.load())
+
+        reloaded = self.store.tasks.load()["BAD"]
+        self.assertEqual(reloaded.status, st.BLOCKED)
+        self.assertEqual(reloaded.blocker["raw_status"], "NEEDS_ADJUDICATION")
+
+    def test_quarantine_keeps_the_blocker_it_superseded(self):
+        row = self._row("BAD", "NEEDS_ADJUDICATION")
+        row["blocker"] = "waiting on the owner"
+        self._write_ledger(row)
+
+        task = self.store.tasks.load()["BAD"]
+        self.assertEqual(task.blocker["kind"], st.TaskLedger.QUARANTINE_KIND)
+        self.assertEqual(task.blocker["superseded_blocker"], "waiting on the owner")
+
+    def test_repeated_loads_do_not_repeat_the_quarantine_event(self):
+        events = []
+        self.store.tasks.on_event = lambda event, **fields: events.append(event)
+        self._write_ledger(self._row("BAD", "NEEDS_ADJUDICATION"))
+
+        self.store.tasks.load()
+        self.store.tasks.save(self.store.tasks.load())
+        for _ in range(3):
+            self.store.tasks.load()
+
+        self.assertEqual(events.count("task.quarantined"), 1)
+
+    def test_other_unreadable_row_still_fails_closed_and_names_the_task(self):
+        self._write_ledger(self._row("BROKEN", st.READY, priority=99))
+        with self.assertRaises(StateError) as ctx:
+            self.store.tasks.load()
+        self.assertIn("BROKEN", str(ctx.exception))
+
+
 class EligibilityAndSelectionTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

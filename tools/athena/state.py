@@ -392,6 +392,7 @@ class TaskLedger:
         self._lock = self.path.with_suffix(self.path.suffix + ".lock")
         self._roster = tuple(roster) if roster is not None else None
         self.on_event: Callable[..., None] | None = None
+        self._announced_quarantine: set[str] = set()
 
     def _validate_skill(self, skill: str) -> None:
         if self._roster is not None and skill not in self._roster:
@@ -408,6 +409,49 @@ class TaskLedger:
             # Telemetry is observation; it must never abort a state mutation.
             pass
 
+    QUARANTINE_KIND = "unrecognized_status"
+
+    def _quarantine(
+        self, item: dict[str, Any], error: StateError, *, announce: bool
+    ) -> Task:
+        """Preserve a row whose status is unknown and keep it out of selection.
+
+        ZEUS-20261210T0944Z-5a1ff8: one unreadable row must not abort every
+        command, and an unknown status must never become selectable work.
+        """
+        raw_status = item.get("status")
+        known = set(Task.__dataclass_fields__)  # type: ignore[attr-defined]
+        fields = {k: v for k, v in item.items() if k in known}
+        fields["status"] = BLOCKED
+        try:
+            task = Task(**fields)
+        except (StateError, TypeError) as exc:
+            raise StateError(
+                f"task row with status {raw_status!r} in {self.path.name} "
+                f"cannot be quarantined: {exc}"
+            ) from exc
+        task.blocker = {
+            "kind": self.QUARANTINE_KIND,
+            "reason": f"unrecognized status {raw_status!r}: {error}",
+            "raw_status": raw_status,
+            "unrecognized_fields": {
+                k: v for k, v in item.items() if k not in known
+            },
+        }
+        if item.get("blocker"):
+            task.blocker["superseded_blocker"] = item["blocker"]
+        # load() runs on every command, so only the first observation of a
+        # quarantined row is an event; later loads must not flood telemetry.
+        if announce and task.task_id not in self._announced_quarantine:
+            self._announced_quarantine.add(task.task_id)
+            self._notify(
+                "task.quarantined",
+                task_id=task.task_id,
+                raw_status=raw_status,
+                reason=str(error),
+            )
+        return task
+
     def load(self) -> dict[str, Task]:
         try:
             with advisory_lock(self._lock):
@@ -418,7 +462,20 @@ class TaskLedger:
             data = {"tasks": []}
         tasks: dict[str, Task] = {}
         for item in data.get("tasks", []):
-            task = Task.from_dict(item)
+            try:
+                task = Task.from_dict(item)
+            except StateError as exc:
+                if item.get("status") in TASK_STATUSES:
+                    raise StateError(
+                        f"task {item.get('task_id')!r} in {self.path.name} is "
+                        f"unreadable: {exc}"
+                    ) from exc
+                blocker = item.get("blocker")
+                known_quarantine = (
+                    isinstance(blocker, dict)
+                    and blocker.get("kind") == self.QUARANTINE_KIND
+                )
+                task = self._quarantine(item, exc, announce=not known_quarantine)
             tasks[task.task_id] = task
         return tasks
 
