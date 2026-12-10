@@ -4196,10 +4196,10 @@
       "acceptance_criteria": [
         "F2-F7 each remediated with a test or an in-tree artifact"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": "e6199f9abdf7c5acca9dcedc7c483c1ecdf5ee51",
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "f7b3215829599fba2b0c9632959e3bd2eee167fa",
       "assigned_skill": "hephaestus-engineering",
-      "attempts": 1,
+      "attempts": 2,
       "author_skill": "hephaestus-engineering",
       "blocker": null,
       "completed_criteria": [],
@@ -4207,29 +4207,51 @@
       "dependencies": [],
       "description": "Remediate THEMIS findings F2-F7 from the c41a1df review: recovery brief self-window, evidence-convention artifact-SHA validation, guide header accuracy, authority-flag normalisation, in-tree prior-cycle reports, dispatch-probe wording",
       "evidence": [
-        "commit e6199f9: F2-F7 remediation, 272 tests OK"
+        "commit e6199f9: F2-F7 remediation, 272 tests OK",
+        "docs/planning/athena-evidence/2026-12-10T0810Z-THEMIS-REVIEW-d552091.md",
+        "/tmp/athena-assurance-d552091/THEMIS-REVIEW-d552091.md",
+        "THEMIS APPROVE_WITH_NOTES at d552091",
+        "docs/planning/athena-evidence/2026-12-10T0810Z-ATHENA-ASSURANCE-CYCLE5.md"
       ],
-      "last_execution_id": null,
-      "next_action": "Dispatch independent THEMIS review at e6199f9",
+      "last_execution_id": "ATHENA-ICS-20261210T0803Z-6a2f9e",
+      "next_action": "ATH-AC-90: cycle 6 assurance at f7b3215 (cycle-5 verdicts are bound to d552091 and are now stale)",
       "objective_alignment": "AC9/AC7 evidence integrity; directive sections 5-6",
       "origin": "THEMIS review of c41a1df (REQUEST_CHANGES)",
       "priority": 1,
       "reopenings": [],
-      "reviews": [],
-      "status": "AWAITING_REVIEW",
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "d552091dda831bed4d617c069a0f32268a5500bb",
+          "attestation": "ledger-only",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-10T0810Z-THEMIS-REVIEW-d552091.md",
+            "/tmp/athena-assurance-d552091/THEMIS-REVIEW-d552091.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0803Z-6a2f9e",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T08:10:15.774509+00:00",
+          "reviewed_sha": "d552091dda831bed4d617c069a0f32268a5500bb",
+          "reviewer_execution_id": "6182b8ee-0879-4111-a27b-fcf85aca28c5",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-87",
-      "updated_at": "2026-12-10T07:07:40.389870+00:00",
+      "updated_at": "2026-12-10T08:12:46.114413+00:00",
       "verifications": []
     },
     {
       "acceptance_criteria": [
         "THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA"
       ],
-      "artifact_author_skill": null,
-      "artifact_sha": null,
-      "assigned_skill": "themis-independent-pr-review",
-      "attempts": 0,
-      "author_skill": null,
+      "artifact_author_skill": "athena-coordination",
+      "artifact_sha": "f7b3215829599fba2b0c9632959e3bd2eee167fa",
+      "assigned_skill": "athena-coordination",
+      "attempts": 2,
+      "author_skill": "athena-coordination",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T07:10:06.186516+00:00",
@@ -4237,19 +4259,97 @@
         "ATH-AC-87"
       ],
       "description": "Dispatch assurance cycle 4: independent THEMIS review and APOLLO verification bound to e6199f9, then commit both reports plus the ATH-AC-87 evidence record in-tree. Environment note: no Agent Canvas backend was reachable from this run (localhost:8001 answered 000), so no child execution could be spawned; a run with a reachable backend must perform the dispatch. ATHENA must not self-review or self-verify.",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "Run a UoW in an environment with a reachable agent backend and dispatch both children",
+      "evidence": [
+        "Assurance cycle 5 dispatched at d552091: THEMIS child 6182b8ee, APOLLO child 974579a1",
+        "/tmp/athena-assurance-d552091/THEMIS-REVIEW-d552091.md",
+        "docs/planning/athena-evidence/2026-12-10T0810Z-THEMIS-REVIEW-d552091.md",
+        "THEMIS APPROVE_WITH_NOTES at d552091",
+        "docs/planning/athena-evidence/2026-12-10T0810Z-ATHENA-ASSURANCE-CYCLE5.md"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0803Z-6a2f9e",
+      "next_action": "ATH-AC-90: cycle 6 assurance at f7b3215 (cycle-5 verdicts are bound to d552091 and are now stale)",
       "objective_alignment": "AC9 evidence bound to exact artifact SHA",
       "origin": "Assurance gate for PR #81; THEMIS AC9/F1",
       "priority": 1,
       "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "athena-coordination",
+          "artifact_sha": "d552091dda831bed4d617c069a0f32268a5500bb",
+          "attestation": "ledger-only",
+          "evidence": [
+            "docs/planning/athena-evidence/2026-12-10T0810Z-THEMIS-REVIEW-d552091.md",
+            "/tmp/athena-assurance-d552091/THEMIS-REVIEW-d552091.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0803Z-6a2f9e",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T08:10:15.842628+00:00",
+          "reviewed_sha": "d552091dda831bed4d617c069a0f32268a5500bb",
+          "reviewer_execution_id": "6182b8ee-0879-4111-a27b-fcf85aca28c5",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "PARTIALLY_COMPLETE",
+      "task_id": "ATH-AC-88",
+      "updated_at": "2026-12-10T08:12:46.157174+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "authority-check --zeus-action push|publish|tag returns ok:false with tests"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T08:12:41.908700+00:00",
+      "dependencies": [],
+      "description": "Defence-in-depth: extend PROHIBITED_ACTIONS (or authority-check --zeus-action) to cover push/publish/tag, per THEMIS LOW-1 at d552091",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "implement in a bounded cycle then obtain fresh THEMIS/APOLLO at the new SHA",
+      "objective_alignment": "AC9 authority boundary",
+      "origin": "THEMIS review d552091 LOW-1",
+      "priority": 3,
+      "reopenings": [],
       "reviews": [],
       "status": "READY",
-      "task_id": "ATH-AC-88",
-      "updated_at": "2026-12-10T07:10:06.229763+00:00",
+      "task_id": "ATH-AC-89",
+      "updated_at": "2026-12-10T08:12:41.909453+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "THEMIS verdict and APOLLO verdict bound to f7b3215 recorded; ATH-AC-87/88 completed through the gate"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "athena-coordination",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T08:12:41.949437+00:00",
+      "dependencies": [],
+      "description": "Assurance cycle 6 at f7b3215: fresh independent THEMIS review and APOLLO verification of the APPROVE_WITH_NOTES gate fix plus AC1-AC9, recorded and completed through review/verify/complete",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "spawn themis-independent-pr-review and apollo-verification children at f7b3215, then review/verify/complete",
+      "objective_alignment": "AC9 exact-SHA assurance",
+      "origin": "ATHENA cycle 5 -> head moved by gate fix",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-90",
+      "updated_at": "2026-12-10T08:12:41.950212+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T07:10:06.229954+00:00"
+  "updated_at": "2026-12-10T08:12:46.157366+00:00"
 }
