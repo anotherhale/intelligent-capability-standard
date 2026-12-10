@@ -3490,43 +3490,10 @@
       "origin": "",
       "priority": 1,
       "reopenings": [],
-      "reviews": [
-        {
-          "artifact_author_skill": "athena-coordination",
-          "artifact_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
-          "attestation": "ledger-only",
-          "evidence": [
-            "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: REQUEST_CHANGES (AC6 FAIL, B1 blocking)"
-          ],
-          "execution_id": "ATHENA-ICS-20261210T0139Z-689239",
-          "independence_basis": "distinct-delegated-ledger-row",
-          "process_independence_verified": false,
-          "recorded_at": "2026-12-10T01:40:16.682806+00:00",
-          "reviewed_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
-          "reviewer_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "REQUEST_CHANGES"
-        },
-        {
-          "artifact_author_skill": "athena-coordination",
-          "artifact_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
-          "attestation": "ledger-only",
-          "evidence": [
-            "full AC1-AC9 review at e6d2f51845f5e71cfb1c37b95f72234b2fb1f166: REQUEST_CHANGES (AC6 FAIL, B1 blocking)"
-          ],
-          "execution_id": "ATHENA-ICS-20261210T0139Z-689239",
-          "independence_basis": "distinct-delegated-ledger-row",
-          "process_independence_verified": false,
-          "recorded_at": "2026-12-10T01:40:22.722510+00:00",
-          "reviewed_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
-          "reviewer_execution_id": "d93b4c89-6706-43d9-a4b8-dd38738efcb3",
-          "reviewer_skill": "themis-independent-pr-review",
-          "verdict": "REQUEST_CHANGES"
-        }
-      ],
+      "reviews": [],
       "status": "IN_PROGRESS",
       "task_id": "ATH-AC-66",
-      "updated_at": "2026-12-10T01:40:22.724945+00:00",
+      "updated_at": "2026-12-10T01:42:46.997401+00:00",
       "verifications": []
     },
     {
@@ -3536,28 +3503,30 @@
         "review and verification recorded via athena review/verify bound to 59ea5f5707419be2eefb703fd27bb63cbddbe9be"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": null,
+      "artifact_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
       "assigned_skill": "athena-coordination",
-      "attempts": 0,
-      "author_skill": null,
+      "attempts": 1,
+      "author_skill": "athena-coordination",
       "blocker": null,
       "completed_criteria": [],
       "created_at": "2026-12-10T01:41:30.300100+00:00",
       "dependencies": [],
       "description": "Fresh independent full-scope THEMIS review and APOLLO verification of ATHENA engine at PR #81 head 59ea5f5707419be2eefb703fd27bb63cbddbe9be, which adds the e6d2f51 assurance records (B1) and corrects the test count (N2); must be performed by distinct delegated child executions and recorded through athena review/verify",
-      "evidence": [],
-      "last_execution_id": null,
-      "next_action": "delegate themis-independent-pr-review and apollo-verification children against 59ea5f5707419be2eefb703fd27bb63cbddbe9be, then record verdicts",
+      "evidence": [
+        "PR #81 head 59ea5f5 contains the e6d2f51 assurance records and the corrected test count"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
+      "next_action": "delegate fresh THEMIS review and APOLLO verification bound to 59ea5f5",
       "objective_alignment": "",
       "origin": "THEMIS finding B1/N2 at e6d2f51 (REQUEST_CHANGES on AC6)",
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "task_id": "ATH-AC-67",
-      "updated_at": "2026-12-10T01:41:30.300802+00:00",
+      "updated_at": "2026-12-10T01:43:03.687167+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T01:41:30.300845+00:00"
+  "updated_at": "2026-12-10T01:43:03.687301+00:00"
 }

@@ -1041,8 +1041,26 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-66"
+    },
+    {
+      "child_execution_id": "b34127e9-5c18-485b-bbe4-67e47dfa784e",
+      "deadline": "2026-12-10T02:00:00Z",
+      "delegated_at": "2026-12-10T01:43:03.728457+00:00",
+      "deliverable_refs": [
+        "THEMIS review report in progress at /tmp/pr81-themis-2/THEMIS-REPORT.md"
+      ],
+      "evidence": [
+        "child conversation b34127e9 running on agent-server 127.0.0.1:18000"
+      ],
+      "incorporated": false,
+      "notes": "delegated to an independent child execution",
+      "objective": "Independently review PR #81 head 59ea5f5707419be2eefb703fd27bb63cbddbe9be against directive completion criteria AC1-AC9 and return a verdict",
+      "parent_execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-67"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T01:40:10.623582+00:00"
+  "updated_at": "2026-12-10T01:47:42.767946+00:00"
 }

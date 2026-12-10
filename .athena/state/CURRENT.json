@@ -1,19 +1,38 @@
 {
-  "active_delegations": [],
+  "active_delegations": [
+    {
+      "child_execution_id": "b34127e9-5c18-485b-bbe4-67e47dfa784e",
+      "deadline": "2026-12-10T02:00:00Z",
+      "delegated_at": "2026-12-10T01:43:03.728457+00:00",
+      "deliverable_refs": [
+        "THEMIS review report in progress at /tmp/pr81-themis-2/THEMIS-REPORT.md"
+      ],
+      "evidence": [
+        "child conversation b34127e9 running on agent-server 127.0.0.1:18000"
+      ],
+      "incorporated": false,
+      "notes": "delegated to an independent child execution",
+      "objective": "Independently review PR #81 head 59ea5f5707419be2eefb703fd27bb63cbddbe9be against directive completion criteria AC1-AC9 and return a verdict",
+      "parent_execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
+      "result_status": "PENDING",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-67"
+    }
+  ],
   "blockers": [],
   "branch": "feat/athena-persistent-orchestration",
   "current_task_id": null,
   "end_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
-  "execution_id": "ATHENA-ICS-20261210T0139Z-689239",
-  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23458cb3-6ef4-4886-8040-e86a48aef6c7/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0139Z-689239.md",
-  "next_recommended_action": "ATH-AC-67: delegate fresh themis-independent-pr-review and apollo-verification children against 59ea5f5707419be2eefb703fd27bb63cbddbe9be, then record verdicts via athena review/verify",
-  "objective": "Record genuine full-scope THEMIS/APOLLO assurance at PR #81 head e6d2f51845f5e71cfb1c37b95f72234b2fb1f166 and checkpoint",
+  "execution_id": "ATHENA-ICS-20261210T0142Z-f69f8e",
+  "last_checkpoint": "/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/23458cb3-6ef4-4886-8040-e86a48aef6c7/intelligent-capability-standard/.athena/checkpoints/2026-12-10/UOW-ATHENA-ICS-20261210T0142Z-f69f8e.md",
+  "next_recommended_action": "Poll child conversation b34127e9 for THEMIS verdict at 59ea5f5, record via athena review with --reviewer-execution-id b34127e9, then delegate APOLLO verification at 59ea5f5 and reconcile OD-10/OD-11 and D-023/D-024 scope",
+  "objective": "Obtain fresh independent THEMIS review and APOLLO verification of PR #81 at 59ea5f5 (ATH-AC-67)",
   "phase": "CHECKPOINT",
   "repository": "anotherhale/intelligent-capability-standard",
-  "start_sha": "e6d2f51845f5e71cfb1c37b95f72234b2fb1f166",
+  "start_sha": "59ea5f5707419be2eefb703fd27bb63cbddbe9be",
   "status": "FINISHED",
   "task_status": null,
-  "uow_deadline": "2026-12-10T02:04:47.326897+00:00",
-  "uow_start": "2026-12-10T01:39:47.326897+00:00",
-  "updated_at": "2026-12-10T01:41:37.226554+00:00"
+  "uow_deadline": "2026-12-10T02:07:46.996801+00:00",
+  "uow_start": "2026-12-10T01:42:46.996801+00:00",
+  "updated_at": "2026-12-10T01:47:52.792431+00:00"
 }
