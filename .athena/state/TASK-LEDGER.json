@@ -531,6 +531,60 @@
     },
     {
       "acceptance_criteria": [
+        "A ZEUS decision record fixes the verdict vocabulary and a regression test asserts the chosen behaviour"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T10:52:44.533439+00:00",
+      "dependencies": [],
+      "description": "ZEUS adjudication: PASS_VERDICTS treats APOLLO VERIFIED_WITH_GAPS as non-passing, so ATH-AC-85 cannot complete while gaps stay open; decide whether gap-bearing verdicts are passing-with-follow-ups or gaps must be closed first, and record the disposition",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "invoke zeus-adjudication for the verdict vocabulary question",
+      "objective_alignment": "",
+      "origin": "assurance cycle 8 at 17e736e",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-101",
+      "updated_at": "2026-12-10T10:52:44.534612+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Each gap closed with reproducible evidence at an exact SHA or explicitly accepted by a ZEUS or owner decision"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T10:52:48.329296+00:00",
+      "dependencies": [],
+      "description": "Close APOLLO disclosed gaps at 17e736e: live out-of-process dispatch for all nine skills, stronger-than-ledger independence attestation or a documented limit, real-clock stagnation check, and non-macOS memory measurement; plus F1 torn-JSONL quarantine from THEMIS",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "plan bounded work per gap after ATH-AC-101 disposition",
+      "objective_alignment": "",
+      "origin": "APOLLO-VERIFY-17e736e gaps; THEMIS F1",
+      "priority": 2,
+      "reopenings": [],
+      "reviews": [],
+      "status": "DISCOVERED",
+      "task_id": "ATH-AC-102",
+      "updated_at": "2026-12-10T10:52:48.330150+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
         "finish (and run) release the lock on every exit path, including error paths",
         "a release subcommand exists so an operator can clear a lock left by a dead invocation",
         "regression test: after finish, the lock file records a released state and a fresh begin succeeds without takeover"
@@ -4984,5 +5038,5 @@
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T10:49:35.813511+00:00"
+  "updated_at": "2026-12-10T10:52:48.330183+00:00"
 }
