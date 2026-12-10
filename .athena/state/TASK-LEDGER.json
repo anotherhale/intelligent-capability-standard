@@ -3986,7 +3986,9 @@
       "created_at": "2026-12-10T04:44:20.365996+00:00",
       "dependencies": [],
       "description": "Obtain genuine independent THEMIS review and APOLLO verification of PR #81 head 6a37714 (post-remediation of ATH-AC-77/78/79). Both must run as distinct delegated child executions with their own execution ids, bind to the exact 40-char SHA, and record verdicts via athena review/verify.",
-      "evidence": [],
+      "evidence": [
+        "superseded by ATH-AC-83; ATH-AC-80 was created before an implementation-authored artifact existed"
+      ],
       "last_execution_id": null,
       "next_action": "dispatch themis-independent-pr-review and apollo-verification as separate child executions against 6a377145d56a711f37e5784df992bdf90e368494",
       "objective_alignment": "PR #81 completion criterion 10: validation evidence recorded against exact artifact SHAs",
@@ -3994,11 +3996,150 @@
       "priority": 1,
       "reopenings": [],
       "reviews": [],
-      "status": "READY",
+      "status": "CANCELLED",
       "task_id": "ATH-AC-80",
-      "updated_at": "2026-12-10T04:44:20.366816+00:00",
+      "updated_at": "2026-12-10T05:18:36.257900+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Exact 40-char SHA cc15781; verdict per LOW finding; AC1-AC9 assessment"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "assigned_skill": "themis-independent-pr-review",
+      "attempts": 1,
+      "author_skill": "themis-independent-pr-review",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T05:14:52.448384+00:00",
+      "dependencies": [],
+      "description": "Independent THEMIS adversarial review of PR #81 at exact SHA cc15781 by a delegated child execution",
+      "evidence": [
+        "child conversation 8d6b9c8d-b4fe-4ba5-81f7-4ba91e65dc9a launched",
+        "THEMIS APPROVE_WITH_NOTES at cc15781faec68043cf54056b86aaa95990e425df; 259/259 tests; 1 new LOW (evidence header SHA binding)",
+        "mis-modeled: assurance skills cannot author the artifact; superseded by ATH-AC-83 which carries both THEMIS and APOLLO delegations"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "next_action": "delegate themis-independent-pr-review to child 8d6b9c8d",
+      "objective_alignment": "",
+      "origin": "ATH-AC-80",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "CANCELLED",
+      "task_id": "ATH-AC-81",
+      "updated_at": "2026-12-10T05:18:36.176606+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Exact 40-char SHA cc15781; every check reproduced; verdict VERIFIED/NOT_VERIFIED"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "assigned_skill": "apollo-verification",
+      "attempts": 1,
+      "author_skill": "apollo-verification",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T05:14:52.584118+00:00",
+      "dependencies": [],
+      "description": "Independent APOLLO verification of PR #81 AC1-AC9 at exact SHA cc15781 by a delegated child execution",
+      "evidence": [
+        "child conversation 660a21d6-6d9a-4303-bd3b-a39059577a34 launched",
+        "APOLLO VERIFIED at cc15781faec68043cf54056b86aaa95990e425df; AC1-AC9 PASS; 259/259 tests",
+        "mis-modeled: assurance skills cannot author the artifact; superseded by ATH-AC-83 which carries both THEMIS and APOLLO delegations"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "next_action": "delegate apollo-verification to child 660a21d6",
+      "objective_alignment": "",
+      "origin": "ATH-AC-80",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "CANCELLED",
+      "task_id": "ATH-AC-82",
+      "updated_at": "2026-12-10T05:18:36.220104+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "AC1-AC9 independently reviewed and verified at cc15781 by distinct child executions"
+      ],
+      "artifact_author_skill": "hephaestus-engineering",
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 2,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T05:16:57.345519+00:00",
+      "dependencies": [],
+      "description": "Independent assurance of PR #81 artifact at cc15781: THEMIS review and APOLLO verification of the durable ATHENA engine authored by HEPHAESTUS",
+      "evidence": [
+        "artifact at cc15781 authored by HEPHAESTUS; assurance children 8d6b9c8d (THEMIS) and 660a21d6 (APOLLO)",
+        "THEMIS APPROVE_WITH_NOTES at cc15781faec68043cf54056b86aaa95990e425df; 259/259 tests; 1 new LOW evidence-header SHA binding",
+        "/tmp/athena-assurance-cc15781/THEMIS-REVIEW-cc15781.md",
+        "APOLLO VERIFIED at cc15781faec68043cf54056b86aaa95990e425df; AC1-AC9 PASS; 259/259 tests"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "next_action": "address review findings: APPROVE_WITH_NOTES",
+      "objective_alignment": "",
+      "origin": "ATH-AC-80",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [
+        {
+          "artifact_author_skill": "hephaestus-engineering",
+          "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+          "attestation": "ledger-only",
+          "evidence": [
+            "THEMIS APPROVE_WITH_NOTES at cc15781faec68043cf54056b86aaa95990e425df; 259/259 tests; 1 new LOW evidence-header SHA binding",
+            "/tmp/athena-assurance-cc15781/THEMIS-REVIEW-cc15781.md"
+          ],
+          "execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+          "independence_basis": "distinct-delegated-ledger-row",
+          "process_independence_verified": false,
+          "recorded_at": "2026-12-10T05:17:04.533670+00:00",
+          "reviewed_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+          "reviewer_execution_id": "8d6b9c8d-b4fe-4ba5-81f7-4ba91e65dc9a",
+          "reviewer_skill": "themis-independent-pr-review",
+          "verdict": "APPROVE_WITH_NOTES"
+        }
+      ],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-83",
+      "updated_at": "2026-12-10T05:17:26.881098+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "Remediation report carries Artifact SHA header; fresh THEMIS review at new head is PASS/APPROVED"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": null,
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 0,
+      "author_skill": null,
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T05:18:33.060275+00:00",
+      "dependencies": [],
+      "description": "Remediate THEMIS LOW finding from cc15781: the remediation evidence report must carry an explicit Artifact SHA header; then obtain a fresh THEMIS review at the new SHA",
+      "evidence": [],
+      "last_execution_id": null,
+      "next_action": "edit evidence report header, commit, push, dispatch fresh THEMIS review",
+      "objective_alignment": "",
+      "origin": "ZEUS-20261210T0517Z-fbd4c1",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "READY",
+      "task_id": "ATH-AC-84",
+      "updated_at": "2026-12-10T05:18:33.060954+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T04:48:10.946678+00:00"
+  "updated_at": "2026-12-10T05:18:36.258069+00:00"
 }

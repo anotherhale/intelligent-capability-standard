@@ -1246,8 +1246,84 @@
       "result_status": "SUCCEEDED",
       "skill": "apollo-verification",
       "task_id": "ATH-AC-76"
+    },
+    {
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "child_execution_id": "8d6b9c8d-b4fe-4ba5-81f7-4ba91e65dc9a",
+      "deadline": "2026-12-10T05:35:00Z",
+      "delegated_at": "2026-12-10T05:14:57.585069+00:00",
+      "deliverable_refs": [
+        "/tmp/athena-assurance-cc15781/THEMIS-REVIEW-cc15781.md"
+      ],
+      "evidence": [
+        "THEMIS APPROVE_WITH_NOTES at cc15781faec68043cf54056b86aaa95990e425df; 259/259 tests; 1 new LOW (evidence header SHA binding)"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of PR #81 head cc15781faec68043cf54056b86aaa95990e425df, re-checking AC1-AC9 and the three LOW findings from 3979984",
+      "parent_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-81"
+    },
+    {
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "child_execution_id": "660a21d6-6d9a-4303-bd3b-a39059577a34",
+      "deadline": "2026-12-10T05:35:00Z",
+      "delegated_at": "2026-12-10T05:14:57.660583+00:00",
+      "deliverable_refs": [
+        "/tmp/athena-assurance-cc15781/APOLLO-VERIFY-cc15781.md"
+      ],
+      "evidence": [
+        "APOLLO VERIFIED at cc15781faec68043cf54056b86aaa95990e425df; AC1-AC9 PASS; 259/259 tests"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent verification of PR #81 head cc15781faec68043cf54056b86aaa95990e425df against AC1-AC9 and the three LOW remediations",
+      "parent_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-82"
+    },
+    {
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "child_execution_id": "8d6b9c8d-b4fe-4ba5-81f7-4ba91e65dc9a",
+      "deadline": "2026-12-10T05:35:00Z",
+      "delegated_at": "2026-12-10T05:16:57.424004+00:00",
+      "deliverable_refs": [
+        "/tmp/athena-assurance-cc15781/THEMIS-REVIEW-cc15781.md"
+      ],
+      "evidence": [
+        "THEMIS APPROVE_WITH_NOTES at cc15781faec68043cf54056b86aaa95990e425df; 259/259 tests; 1 new LOW evidence-header SHA binding"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent adversarial review of PR #81 head cc15781, re-checking AC1-AC9 and the three LOW findings from 3979984",
+      "parent_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "result_status": "SUCCEEDED",
+      "skill": "themis-independent-pr-review",
+      "task_id": "ATH-AC-83"
+    },
+    {
+      "artifact_sha": "cc15781faec68043cf54056b86aaa95990e425df",
+      "child_execution_id": "660a21d6-6d9a-4303-bd3b-a39059577a34",
+      "deadline": "2026-12-10T05:35:00Z",
+      "delegated_at": "2026-12-10T05:17:22.384768+00:00",
+      "deliverable_refs": [
+        "/tmp/athena-assurance-cc15781/APOLLO-VERIFY-cc15781.md"
+      ],
+      "evidence": [
+        "APOLLO VERIFIED at cc15781faec68043cf54056b86aaa95990e425df; AC1-AC9 PASS; 259/259 tests"
+      ],
+      "incorporated": false,
+      "notes": null,
+      "objective": "Independent verification of PR #81 head cc15781 against AC1-AC9 and the three LOW remediations",
+      "parent_execution_id": "ATHENA-ICS-20261210T0514Z-6fd630",
+      "result_status": "SUCCEEDED",
+      "skill": "apollo-verification",
+      "task_id": "ATH-AC-83"
     }
   ],
   "schema": "athena.delegation-ledger.v1",
-  "updated_at": "2026-12-10T04:11:19.979056+00:00"
+  "updated_at": "2026-12-10T05:17:26.878543+00:00"
 }
