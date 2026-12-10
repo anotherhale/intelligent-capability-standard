@@ -424,6 +424,22 @@ def cmd_reconcile(args) -> int:
     return 0
 
 
+def cmd_state_export(args) -> int:
+    from .state_export import export_state
+
+    config = _config(args)
+    _print(export_state(config, message=args.message))
+    return 0
+
+
+def cmd_state_recover(args) -> int:
+    from .state_export import recover_state
+
+    config = _config(args)
+    _print(recover_state(config, overwrite=args.overwrite))
+    return 0
+
+
 def cmd_experiment(args) -> int:
     from .experiments.interruption_recovery import run_experiment
     from .store import atomic_write_text
@@ -725,6 +741,15 @@ def build_parser() -> argparse.ArgumentParser:
     reconcile = sub.add_parser("reconcile", help="reconcile GitHub and owner decisions")
     reconcile.add_argument("--pr", type=int, default=81)
     reconcile.set_defaults(func=cmd_reconcile)
+
+    state = sub.add_parser("state", help="export or recover durable state")
+    state_sub = state.add_subparsers(dest="state_command", required=True)
+    export = state_sub.add_parser("export", help="commit state to the state branch")
+    export.add_argument("--message", default=None)
+    export.set_defaults(func=cmd_state_export)
+    restore = state_sub.add_parser("recover", help="restore state from the state branch")
+    restore.add_argument("--overwrite", action="store_true")
+    restore.set_defaults(func=cmd_state_recover)
 
     experiment = sub.add_parser("experiment", help="run the interruption/recovery experiment")
     experiment.add_argument("--out", default=None)

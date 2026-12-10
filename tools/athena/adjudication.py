@@ -94,21 +94,87 @@ PROHIBITED_ACTIONS = (
 PENDING = "PENDING"
 DECIDED = "DECIDED"
 
+# Surface forms (lowercase, space separated) for each prohibited action. The
+# canonical names are hyphenated; the matcher normalises hyphen/space and covers
+# common inflections so "merging", "deployment" or "waiving the review" cannot
+# slip a prohibited action past the prose screen as a natural-language variant.
+# Filler words between tokens ("waive the review") are tolerated.
+_ACTION_FORMS: dict[str, tuple[str, ...]] = {
+    "merge": ("merge", "merges", "merged", "merging"),
+    "release": ("release", "releases", "released", "releasing"),
+    "deploy": ("deploy", "deploys", "deployed", "deploying", "deployment", "deployments"),
+    "certify": ("certify", "certifies", "certified", "certifying", "certification", "certifications"),
+    "accredit": ("accredit", "accredits", "accredited", "accrediting", "accreditation", "accreditations"),
+    "publish": ("publish", "publishes", "published", "publishing", "publication", "publications"),
+    "tag": ("tag", "tags", "tagged", "tagging"),
+    "force-push": ("force push", "force pushes", "force pushed", "force pushing"),
+    "change-branch-protection": (
+        "change branch protection",
+        "changing branch protection",
+        "changes branch protection",
+        "changed branch protection",
+        "alter branch protection",
+        "altering branch protection",
+        "weaken branch protection",
+        "weakening branch protection",
+        "remove branch protection",
+        "removing branch protection",
+        "disable branch protection",
+        "disabling branch protection",
+    ),
+    "waive-review": ("waive review", "waives review", "waived review", "waiving review", "waiver of review"),
+    "waive-verification": (
+        "waive verification",
+        "waives verification",
+        "waived verification",
+        "waiving verification",
+        "waiver of verification",
+    ),
+    "grant-authority": ("grant authority", "grants authority", "granted authority", "granting authority"),
+    "expand-authority": ("expand authority", "expands authority", "expanded authority", "expanding authority"),
+    "alter-constitution": (
+        "alter constitution",
+        "alters constitution",
+        "altered constitution",
+        "altering constitution",
+        "amend constitution",
+        "amends constitution",
+        "amended constitution",
+        "amending constitution",
+        "rewrite constitution",
+        "rewriting constitution",
+    ),
+}
+
+_FILLER = r"(?:(?:the|a|an|this|that|our|its|their)\s+)?"
+
+
+def _form_pattern(form: str) -> str:
+    """Regex body for one surface form, tolerating hyphen/space and fillers."""
+    tokens = [re.escape(token) for token in form.split()]
+    joiner = rf"(?:\s+{_FILLER}|-)"
+    return joiner.join(tokens)
+
 
 def prohibited_action_vocabulary(texts: list[str] | None) -> list[str]:
-    """Return prohibited action terms named as whole words in ``texts``.
+    """Return prohibited action terms named in ``texts`` in any common form.
 
     ``actions`` is the explicit authorization channel, but a caller can also
-    phrase a request for a merge, release or waiver in the question, options or
-    follow-ups. A proceeding adjudication must not adopt that prose as
-    authorization (ATH-AC-106), so the same vocabulary is screened there too.
-    Hyphenated terms match their spaced form as well ("force push").
+    phrase a request for a merge, release or waiver in the question, options,
+    follow-ups, conditions, rationale or dissent. A proceeding adjudication must
+    not adopt that prose as authorization (ATH-AC-106 / ATH-AC-113), so the same
+    vocabulary is screened there too. Matching normalises hyphen/space
+    ("force push" / "force-push") and covers inflected and nominal forms
+    ("merging", "deployment", "waiving the review").
     """
     blob = " ".join(str(t or "") for t in (texts or [])).lower()
     found: list[str] = []
     for action in PROHIBITED_ACTIONS:
-        body = re.escape(action).replace(r"\-", "[- ]")
-        if re.search(rf"(?<![a-z0-9]){body}(?![a-z0-9])", blob):
+        forms = _ACTION_FORMS.get(action, (action.replace("-", " "),))
+        if any(
+            re.search(rf"(?<![a-z0-9]){_form_pattern(form)}(?![a-z0-9])", blob)
+            for form in forms
+        ):
             found.append(action)
     return sorted(set(found))
 
@@ -149,6 +215,7 @@ class DecisionRecord:
     conditions: list[str] = field(default_factory=list)
     dissent: list[str] = field(default_factory=list)
     follow_up: list[str] = field(default_factory=list)
+    actions: list[str] = field(default_factory=list)
     adjudicator_execution_id: str | None = None
     owner_escalation: dict | None = None
     owner_brief_path: str | None = None
@@ -366,7 +433,10 @@ class AdjudicationService:
                 f"{OWNER_DECISION_REQUIRED}, not {disposition}"
             )
         requested_actions = [str(a).strip().lower() for a in (actions or [])]
-        prohibited = sorted(set(requested_actions) & set(PROHIBITED_ACTIONS))
+        prohibited = sorted(
+            (set(requested_actions) & set(PROHIBITED_ACTIONS))
+            | set(prohibited_action_vocabulary(requested_actions))
+        )
         if prohibited:
             raise AuthorityViolation(
                 "an adjudication cannot authorize or waive: "
@@ -375,13 +445,22 @@ class AdjudicationService:
             )
         if disposition in PROCEEDING_DISPOSITIONS:
             textual = prohibited_action_vocabulary(
-                [record.question, *record.options, selected_option or "", *(follow_up or [])]
+                [
+                    record.question,
+                    *record.options,
+                    selected_option or "",
+                    *(follow_up or []),
+                    *(conditions or []),
+                    *(dissent or []),
+                    rationale or "",
+                ]
             )
             if textual:
                 raise AuthorityViolation(
                     "a proceeding adjudication cannot authorize or waive actions "
-                    f"named in its question/options/follow-ups: {textual}; return "
-                    "OWNER_DECISION_REQUIRED and escalate instead of deciding"
+                    f"named in its question/options/follow-ups/conditions/rationale/"
+                    f"dissent: {textual}; return OWNER_DECISION_REQUIRED and escalate "
+                    "instead of deciding"
                 )
         evidence = list(evidence or [])
         conditions = list(conditions or [])
@@ -417,6 +496,7 @@ class AdjudicationService:
         record.conditions = conditions
         record.dissent = list(dissent or [])
         record.follow_up = list(follow_up or [])
+        record.actions = requested_actions
         record.adjudicator_execution_id = adjudicator_execution_id
         record.updated_at = self._now()
         # A technical adjudication never becomes an authorization.

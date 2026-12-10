@@ -15,7 +15,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
+import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -86,6 +89,144 @@ def _simulate_crash(uow: UnitOfWork) -> None:
         os.close(lock._fd)
         lock._fd = None
         lock._unregister()
+
+
+_KILL_CHILD_SCRIPT = r'''
+import sys, time
+from pathlib import Path
+
+from athena.config import AthenaConfig
+from athena.repo import RepoState
+from athena.resources import ResourceReport
+from athena.uow import UnitOfWork
+
+
+class _Repo:
+    def __init__(self, sha):
+        self.state = RepoState(
+            root="/experiment", is_git=True, branch="experiment",
+            head_sha=sha, upstream_sha=sha,
+        )
+
+    def capture(self):
+        return self.state
+
+    def changed_since(self, base_sha):
+        return []
+
+
+class _Res:
+    def check(self, workspace=None, active_children=0):
+        return ResourceReport(
+            free_disk_mb=100000, workspace_mb=1,
+            memory_percent=10, active_children=active_children,
+        )
+
+
+repo, state, ready = sys.argv[1:4]
+config = AthenaConfig.load(repo_root=Path(repo), state_root=Path(state))
+uow = UnitOfWork(config, repo=_Repo("b" * 40), resources=_Res())
+result = uow.begin(slot="2026-01-01T01:00Z", objective="kill experiment")
+holder = uow.lock.holder() or {}
+Path(ready).write_text(
+    "\n".join([result.execution_id, str(result.status), str(holder.get("pid"))]),
+    encoding="utf-8",
+)
+sys.stdout.flush()
+time.sleep(300)
+'''
+
+
+def _run_kill_phase(tmp: Path, check) -> dict:
+    """SIGKILL a real orchestrator process mid-UoW and recover in a new one."""
+    repo = tmp / "repo"
+    state = tmp / "state"
+    repo.mkdir(parents=True, exist_ok=True)
+    state.mkdir(parents=True, exist_ok=True)
+    ready = tmp / "ready.txt"
+    tools_dir = Path(__file__).resolve().parents[2]
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(tools_dir) + (
+        os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""
+    )
+
+    proc = subprocess.Popen(
+        [sys.executable, "-c", _KILL_CHILD_SCRIPT, str(repo), str(state), str(ready)],
+        cwd=str(tmp),
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            if ready.exists() and ready.read_text(encoding="utf-8").strip():
+                break
+            if proc.poll() is not None:
+                break
+            time.sleep(0.05)
+        if not ready.exists() or not ready.read_text(encoding="utf-8").strip():
+            stderr = proc.stderr.read().decode("utf-8", "replace") if proc.stderr else ""
+            check("child orchestrator starts and holds the lock", False, stderr[-2000:])
+            return {"passed": False, "stderr": stderr[-2000:]}
+
+        lines = ready.read_text(encoding="utf-8").splitlines()
+        child_execution, child_status, holder_pid = lines[0], lines[1], int(lines[2])
+        check(
+            "child orchestrator starts and holds the lock",
+            child_status == "RUN" and holder_pid == proc.pid,
+            {"status": child_status, "holder_pid": holder_pid, "child_pid": proc.pid},
+        )
+
+        proc.kill()  # SIGKILL: no cleanup handler can run
+        proc.wait(timeout=30)
+        check(
+            "child is killed by an uncatchable signal",
+            proc.returncode is not None and proc.returncode < 0,
+            {"returncode": proc.returncode},
+        )
+
+        lease_after_kill = json.loads((state / "locks" / "ATHENA.lock").read_text("utf-8"))
+        config = AthenaConfig.load(repo_root=repo, state_root=state)
+        survivor = UnitOfWork(config, repo=_StubRepo(), resources=_SafeResources())
+        recovered = survivor.begin(slot="2026-01-01T02:00Z", objective="post-kill recovery")
+        check(
+            "survivor reclaims the lock without waiting for the lease",
+            recovered.status == "RUN",
+            recovered.status,
+        )
+        check(
+            "killed execution is reported interrupted",
+            (recovered.recovery or {}).get("previous_execution_id") == child_execution,
+            recovered.recovery,
+        )
+        check(
+            "survivor holds the lock under a different pid",
+            (survivor.lock.holder() or {}).get("pid") == os.getpid(),
+            survivor.lock.holder(),
+        )
+        archived = list((state / "locks").rglob("*"))
+        check(
+            "stale lock metadata is archived, not discarded",
+            any(path.is_file() and path.name != "ATHENA.lock" for path in archived),
+            [str(path) for path in archived],
+        )
+        survivor.finish(reason="post-kill recovery experiment complete")
+        return {
+            "passed": True,
+            "child_execution_id": child_execution,
+            "child_pid": proc.pid,
+            "child_returncode": proc.returncode,
+            "lease_after_kill": lease_after_kill,
+            "recovered_execution_id": recovered.execution_id,
+            "recovery": recovered.recovery,
+        }
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait(timeout=30)
+        if proc.stderr is not None:
+            proc.stderr.close()
 
 
 def run_experiment() -> dict:
@@ -295,6 +436,10 @@ def run_experiment() -> dict:
             finished.get("checkpoint"),
         )
 
+        with tempfile.TemporaryDirectory() as raw_kill:
+            kill = _run_kill_phase(Path(raw_kill), check)
+        check("real-process kill phase passed", bool(kill.get("passed")), kill)
+
         evidence = {
             "experiment": "interruption-recovery",
             "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -304,6 +449,7 @@ def run_experiment() -> dict:
             "verification": verification,
             "recovery": recovered.recovery,
             "lease_after_crash": lease_after_crash,
+            "kill_recovery": kill,
             "checks": checks,
             "passed": all(item["passed"] for item in checks),
             "checkpoint": finished.get("checkpoint"),

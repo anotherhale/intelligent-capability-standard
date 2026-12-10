@@ -236,6 +236,52 @@ class AdjudicationTests(unittest.TestCase):
         self.assertEqual(decided.disposition, OWNER_DECISION_REQUIRED)
         self.assertFalse(decided.merge_authority_granted)
 
+    def test_prohibited_action_inflections_are_rejected(self):
+        # ATH-AC-113: inflected and nominal prose must not evade the screen.
+        record = self._request(question="should we proceed with merging PR 81?")
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record)
+
+        record = self._request(options=["deployment plan for T1", "wait"])
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, selected_option="deployment plan for T1")
+
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, follow_up=["waiving the review for T1"])
+
+    def test_prohibited_action_in_conditions_rationale_dissent_is_rejected(self):
+        # ATH-AC-113: the screen also covers conditions, rationale and dissent.
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, conditions=["deploy after review"])
+
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, rationale="we can publish the outcome")
+
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, dissent=["certification is acceptable"])
+
+    def test_prohibited_action_channel_normalises_form(self):
+        # ATH-AC-113 / THEMIS LOW-1: the explicit actions channel is normalised
+        # the same way as prose, so "force push" or "merging" cannot slip through.
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, actions=["force push"])
+
+        record = self._request()
+        with self.assertRaises(AuthorityViolation):
+            self._decide(record, actions=["merging"])
+
+    def test_screened_actions_are_persisted(self):
+        # ATH-AC-113 / THEMIS LOW-1: what was screened is durable on the record.
+        record = self._request()
+        decided = self._decide(record, actions=["record-evidence", "request-review"])
+        reloaded = self.service.get(decided.decision_id)
+        self.assertEqual(reloaded.actions, ["record-evidence", "request-review"])
+
     def test_owner_reserved_request_cannot_be_decided_by_zeus(self):
         record = self.service.request(
             question="adopt a standing merge authority?",

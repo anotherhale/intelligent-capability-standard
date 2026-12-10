@@ -1,4 +1,5 @@
 import json
+import multiprocessing
 import os
 import tempfile
 import unittest
@@ -315,6 +316,93 @@ class LockTests(unittest.TestCase):
             with self.assertRaises(LockError):
                 lock.force_release(reason="cleanup")
             self.assertEqual(lock.holder()["status"], "HELD")
+
+
+def _concurrent_acquire(
+    path_str: str,
+    execution_id: str,
+    results_path: str,
+    barrier,
+    attempts,
+    all_done,
+    hold: bool,
+    expected: int,
+) -> None:
+    """Child process: race for the lock and record the outcome."""
+    barrier.wait()
+    lock = ExecutionLock(
+        Path(path_str),
+        hostname="host-a",
+        lease_seconds=30,
+        stale_grace_seconds=60,
+    )
+    result = lock.acquire(execution_id, "slot")
+    line = f"{execution_id}\t{int(result.acquired)}\t{result.reason}\n"
+    fd = os.open(results_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        os.write(fd, line.encode("utf-8"))
+    finally:
+        os.close(fd)
+    with attempts.get_lock():
+        attempts.value += 1
+        if attempts.value >= expected:
+            all_done.set()
+    if result.acquired and hold:
+        all_done.wait(20)
+        lock.release()
+
+
+class LockConcurrencyTests(unittest.TestCase):
+    """Real multi-process contention: exactly one orchestrator may hold the lock."""
+
+    def test_only_one_of_many_processes_acquires(self):
+        n = 6
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "locks" / "ATHENA.lock"
+            path.parent.mkdir(parents=True)
+            results = Path(tmp) / "results.tsv"
+            ctx = multiprocessing.get_context("spawn")
+            barrier = ctx.Barrier(n)
+            attempts = ctx.Value("i", 0)
+            all_done = ctx.Event()
+            procs = [
+                ctx.Process(
+                    target=_concurrent_acquire,
+                    args=(
+                        str(path),
+                        f"ATHENA-ICS-RACE-{index}",
+                        str(results),
+                        barrier,
+                        attempts,
+                        all_done,
+                        True,
+                        n,
+                    ),
+                )
+                for index in range(n)
+            ]
+            for proc in procs:
+                proc.start()
+            for proc in procs:
+                proc.join(60)
+                self.assertFalse(proc.is_alive())
+                self.assertEqual(proc.exitcode, 0)
+
+            rows = [
+                line.split("\t")
+                for line in results.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+            self.assertEqual(len(rows), n)
+            winners = [row for row in rows if row[1] == "1"]
+            self.assertEqual(len(winners), 1, rows)
+            for row in rows:
+                if row[1] == "0":
+                    self.assertIn(row[2], {"active", "active_remote"}, rows)
+
+            # The winner released on exit, so the lock is free for the next run.
+            final = ExecutionLock(path, hostname="host-a")
+            self.assertTrue(final.acquire("ATHENA-ICS-AFTER", "slot").acquired)
 
 
 if __name__ == "__main__":

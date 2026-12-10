@@ -71,6 +71,7 @@ class AthenaConfig:
     protected_paths: tuple[str, ...] = DEFAULT_PROTECTED_PATHS
     required_skills: tuple[str, ...] = PANTHEON_SKILLS
     adjudication_skills: tuple[str, ...] = (ADJUDICATION_SKILL,)
+    state_branch: str = "athena/state"
 
     def __post_init__(self) -> None:
         self.repo_root = Path(self.repo_root).resolve()
@@ -111,6 +112,8 @@ class AthenaConfig:
             raise ConfigError("max_memory_percent must be between 1 and 100")
         if not self.required_skills:
             raise ConfigError("required_skills must not be empty")
+        if not self.state_branch.strip():
+            raise ConfigError("state_branch must not be empty")
         if not self.adjudication_skills:
             raise ConfigError("adjudication_skills must not be empty")
         overlap = set(self.required_skills) & set(self.adjudication_skills)

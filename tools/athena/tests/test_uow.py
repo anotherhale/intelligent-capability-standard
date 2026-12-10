@@ -662,6 +662,54 @@ class UnitOfWorkTests(unittest.TestCase):
         uow.record_verification("T1", verifier_execution_id="ver-2", **verify_kwargs)
         uow.finish()
 
+    def test_reviewer_cannot_reuse_nonsucceeded_implementer_child(self):
+        """ATH-AC-112: identity independence holds for non-SUCCEEDED implementer rows.
+
+        THEMIS MEDIUM-1: filtering implementer delegations to SUCCEEDED let a
+        PENDING/FAILED/TIMED_OUT implementer child be re-cited as the reviewer.
+        A childless implementer row (from ``uow.delegate``) is present throughout,
+        proving it does not disable the identity check.
+        """
+        sha = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        seed_tasks(
+            self.store,
+            make_task("T1", status=st.READY, assigned_skill="hephaestus-engineering"),
+        )
+        uow = make_uow(self.config, self.clock, repo=StubRepo(head_sha=sha))
+        uow.begin()
+        uow.adopt_task("T1")
+        uow.delegate(contract(self.clock))
+        uow.record_delegation_result("T1", st.RESULT_SUCCEEDED, artifact_sha=sha)
+        for child, status in (
+            ("impl-pending", st.RESULT_PENDING),
+            ("impl-failed", st.RESULT_FAILED),
+            ("impl-timedout", st.RESULT_TIMED_OUT),
+        ):
+            self.store.delegations.add(
+                st.Delegation(
+                    parent_execution_id=uow.execution_id,
+                    task_id="T1",
+                    skill="hephaestus-engineering",
+                    delegated_at="2026-01-01T00:00:00+00:00",
+                    deadline="2026-01-01T01:00:00+00:00",
+                    child_execution_id=child,
+                    result_status=status,
+                )
+            )
+        review_kwargs = dict(
+            artifact_sha=sha,
+            reviewed_sha=sha,
+            reviewer_skill=REVIEW,
+            verdict="PASS",
+            evidence=["THEMIS: pass"],
+        )
+        for child in ("impl-pending", "impl-failed", "impl-timedout"):
+            with self.subTest(child=child):
+                seed_succeeded_delegation(self.store, uow.execution_id, "T1", REVIEW, child)
+                with self.assertRaises(StateError):
+                    uow.record_review("T1", reviewer_execution_id=child, **review_kwargs)
+        uow.finish()
+
     def _seed_delegation(self, parent, task_id, skill, child, evidence=None):
         self.store.delegations.add(
             st.Delegation(

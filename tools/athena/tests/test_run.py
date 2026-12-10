@@ -15,6 +15,18 @@ from athena.tests import StubRepo, make_config, make_task, seed_tasks
 from athena.uow import UnitOfWork
 
 
+def install_pantheon_skills(config):
+    """Write a minimal SKILL.md for every required skill into the config root."""
+    skills_root = Path(config.repo_root) / ".agents" / "skills"
+    for name in PANTHEON_SKILLS:
+        skill_dir = skills_root / name
+        skill_dir.mkdir(parents=True, exist_ok=True)
+        (skill_dir / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {name} test skill\n---\n\n# {name}\n",
+            encoding="utf-8",
+        )
+
+
 class _FakeReconciler:
     def reconcile(self, pr_number=81):
         return {
@@ -91,6 +103,7 @@ class RunTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.config = make_config(Path(self.tmp.name))
+        install_pantheon_skills(self.config)
         self.store = StateStore(self.config)
         self.clock = FakeClock()
 
@@ -127,6 +140,23 @@ class RunTests(unittest.TestCase):
         probe = controller.dispatch_probe(deadline)
         self.assertEqual({item["skill"] for item in probe}, set(PANTHEON_SKILLS))
         self.assertTrue(all(item["dispatchable"] for item in probe))
+
+    def test_dispatch_probe_reports_deleted_skill_non_dispatchable(self):
+        """ATH-AC-115: a skill whose SKILL.md is gone cannot be dispatched."""
+        controller = self._controller()
+        deadline = (self.clock.now() + timedelta(minutes=10)).isoformat()
+        removed = PANTHEON_SKILLS[0]
+        (Path(self.config.repo_root) / ".agents" / "skills" / removed / "SKILL.md").unlink()
+        probe = {item["skill"]: item for item in controller.dispatch_probe(deadline)}
+        self.assertFalse(probe[removed]["dispatchable"])
+        self.assertIn("skill SKILL.md missing on disk", probe[removed]["problems"])
+        self.assertTrue(
+            all(
+                item["dispatchable"]
+                for name, item in probe.items()
+                if name != removed
+            )
+        )
 
     def test_dispatch_contract_binds_artifact_sha(self):
         controller = self._controller()
@@ -329,6 +359,19 @@ class RunTests(unittest.TestCase):
             evidence["verification"]["verifier_execution_id"],
             evidence["recovered_execution_id"],
         )
+
+    def test_interruption_recovery_kills_a_real_process(self):
+        """ATH-AC-118: SIGKILL a live orchestrator instead of simulating the crash."""
+        evidence = run_experiment()
+        self.assertTrue(evidence["passed"], evidence["checks"])
+        kill = evidence["kill_recovery"]
+        self.assertTrue(kill["passed"])
+        self.assertLess(kill["child_returncode"], 0, kill["child_returncode"])
+        self.assertEqual(
+            kill["recovery"]["previous_execution_id"], kill["child_execution_id"]
+        )
+        self.assertNotEqual(kill["child_execution_id"], kill["recovered_execution_id"])
+        self.assertEqual(kill["lease_after_kill"]["pid"], kill["child_pid"])
 
 
     def test_failure_still_checkpoints_and_releases_lock(self):

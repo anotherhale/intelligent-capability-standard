@@ -17,7 +17,27 @@ from pathlib import Path
 from .repo import RepoInspector
 
 _OD_ROW = re.compile(r"^\|\s*(OD-\d+)\s*\|(.*)\|\s*$")
+_OD_SECTION = re.compile(r"^##\s+(OD-\d+)\s*[—–-]\s*(.+?)\s*$")
+_OD_BULLET = re.compile(r"^\s*[-*]\s*\*{0,2}([A-Za-z][A-Za-z ]*?)\*{0,2}\s*:\s*(.*)$")
 _RESOLVED_PREFIXES = ("DECIDED", "ADOPTED", "CLOSED", "REJECTED", "WITHDRAWN")
+
+
+def _clean_markdown(value: str) -> str:
+    return value.replace("**", "").strip()
+
+
+def _section_fields(lines: list[str]) -> dict[str, str]:
+    """Extract ``- **Key:** value`` bullets from a decision section body."""
+    fields: dict[str, str] = {}
+    for line in lines:
+        match = _OD_BULLET.match(line)
+        if not match:
+            continue
+        key = match.group(1).strip().lower()
+        if key in fields:
+            continue
+        fields[key] = _clean_markdown(match.group(2))
+    return fields
 
 
 @dataclass
@@ -47,21 +67,66 @@ def parse_owner_decisions(path: str | Path) -> list[OwnerDecision]:
     register = Path(path)
     if not register.is_file():
         return []
+    lines = register.read_text(encoding="utf-8").splitlines()
     decisions: list[OwnerDecision] = []
-    for line in register.read_text(encoding="utf-8").splitlines():
+    seen: set[str] = set()
+    for line in lines:
         match = _OD_ROW.match(line.strip())
         if not match:
             continue
         cells = [cell.strip() for cell in match.group(2).split("|")]
         if len(cells) < 4:
             continue
+        decision_id = match.group(1)
+        if decision_id in seen:
+            continue
+        seen.add(decision_id)
         decisions.append(
             OwnerDecision(
-                decision_id=match.group(1),
+                decision_id=decision_id,
                 area=cells[0],
                 issue=cells[1],
                 status=cells[2],
                 blocks=cells[3],
+            )
+        )
+    decisions.extend(_parse_section_decisions(lines, seen))
+    return decisions
+
+
+def _parse_section_decisions(
+    lines: list[str], seen: set[str]
+) -> list[OwnerDecision]:
+    """Parse decisions recorded only as ``## OD-NN — Title`` sections (e.g. OD-11)."""
+    sections: list[tuple[str, str, list[str]]] = []
+    current: tuple[str, str, list[str]] | None = None
+    for line in lines:
+        heading = _OD_SECTION.match(line)
+        if heading:
+            current = (heading.group(1), heading.group(2).strip(), [])
+            sections.append(current)
+            continue
+        if line.startswith("## "):
+            current = None
+            continue
+        if current is not None:
+            current[2].append(line)
+    decisions: list[OwnerDecision] = []
+    for decision_id, title, body in sections:
+        if decision_id in seen:
+            continue
+        fields = _section_fields(body)
+        status = fields.get("status")
+        if not status:
+            continue
+        seen.add(decision_id)
+        decisions.append(
+            OwnerDecision(
+                decision_id=decision_id,
+                area=title,
+                issue=fields.get("issue", ""),
+                status=status,
+                blocks=fields.get("blocks", ""),
             )
         )
     return decisions

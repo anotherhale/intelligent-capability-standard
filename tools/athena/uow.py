@@ -256,14 +256,21 @@ class UnitOfWork:
         child_execution_id: str | None,
         author_skill: str | None,
     ) -> None:
-        """ATH-AC-105: the reviewing child must not be the artifact author child.
+        """ATH-AC-105 / ATH-AC-112: the assurer child must not be the author child.
 
         Independence is enforced on skill names and ledger traceability, but the
         same child execution could be reused as both implementer and reviewer.
-        This asserts the identity-level invariant directly: the cited child is
-        not a SUCCEEDED delegation that produced this task's artifact. A task
-        whose implementer was the orchestrator (no child id) has no author child
-        to collide with; the recording-execution check already covers that case.
+        This asserts the identity-level invariant directly. The implementer-child
+        set is built from every delegation for this task and author skill,
+        regardless of result status, so a PENDING/FAILED/TIMED_OUT implementer row
+        cannot launder a self-review.
+
+        A delegation row that carries no child id contributes no identity to
+        compare, so it cannot by itself collide with the cited child. The engine
+        records implementer child ids when a child is spawned; when none was
+        recorded the ledger simply does not name the author child. That residual
+        is bounded by the ledger self-attestation limit documented on
+        ``_require_independent_delegated_execution``.
         """
         if not author_skill or not child_execution_id:
             return
@@ -272,7 +279,6 @@ class UnitOfWork:
             for d in self.store.delegations.load()
             if d.task_id == task_id
             and d.skill == author_skill
-            and d.result_status == st.RESULT_SUCCEEDED
             and d.child_execution_id
         }
         if child_execution_id in implementer_children:

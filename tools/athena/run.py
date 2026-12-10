@@ -14,6 +14,7 @@ from .delegation import DelegationContract
 from .errors import AthenaError, ConfigError, DeadlineExceeded
 from .observability import Observability
 from .reconcile import Reconciler
+from .skills import SkillRegistry
 from .uow import RUN, UnitOfWork
 from .watchdog import Watchdog
 
@@ -36,13 +37,17 @@ class RunController:
         self.watchdog = watchdog or Watchdog(self.clock, config.harness_budget_seconds)
 
     def dispatch_probe(self, parent_deadline: str) -> list[dict]:
-        """Probe dispatch-contract readiness for every required skill.
+        """Probe dispatch readiness for every required skill.
 
-        Each contract must validate against the roster and the parent deadline.
+        A contract that validates against the roster is necessary but not
+        sufficient: a skill whose ``SKILL.md`` was deleted, emptied or lost its
+        description cannot actually be dispatched. The probe therefore also
+        checks on-disk readiness through the skill registry (ATH-AC-115).
         This proves readiness to dispatch, not invocation of the skill, and it
         persists nothing.
         """
         roster = set(self.config.required_skills)
+        registry = SkillRegistry.discover(self.config.repo_root / ".agents" / "skills")
         results: list[dict] = []
         for skill in self.config.required_skills:
             contract = DelegationContract(
@@ -61,6 +66,14 @@ class RunController:
             problems = contract.missing()
             if skill not in roster:
                 problems.append("skill not in roster")
+            installed = registry.skills.get(skill)
+            if installed is None:
+                problems.append("skill SKILL.md missing on disk")
+            else:
+                if not installed.description:
+                    problems.append("skill has no description")
+                if installed.bytes == 0:
+                    problems.append("skill is empty")
             results.append(
                 {"skill": skill, "dispatchable": not problems, "problems": problems}
             )
