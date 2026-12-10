@@ -7,23 +7,23 @@ Durable handoff for the next scheduled invocation. The JSON ledgers under
 
 | Field | Value |
 |---|---|
-| Execution ID | `ATHENA-ICS-20261210T1005Z-325f0f` |
+| Execution ID | `ATHENA-ICS-20261210T1011Z-0544fe` |
 | Status | FINISHED |
-| Start | 2026-12-10T10:05:23.948748+00:00 |
-| Deadline | 2026-12-10T10:30:23.948748+00:00 |
-| Objective | ATH-AC-85 state-machine review gate; PR #81 close-out |
+| Start | 2026-12-10T10:11:21.224256+00:00 |
+| Deadline | 2026-12-10T10:36:21.224256+00:00 |
+| Objective | Reconcile post-325f0f; attempt independent child review dispatch for ATH-AC-85/97 at b0dd4d8; record blocker if no independent execution channel exists |
 | Current task | `none` |
 | Task status | none |
 | Branch | `feat/athena-persistent-orchestration` |
-| Start SHA | `d49e003e930fef0831e71ada9629ebe415a31c9c` |
-| End SHA | `4e09c2fc7d9a8688477757568854a08b9c26c5c1` |
-| Finish reason | ATH-AC-85 gate implemented, tests green, evidence recorded; ATH-AC-97 runtime-state tracking fixed; both AWAITING_REVIEW |
+| Start SHA | `4e09c2fc7d9a8688477757568854a08b9c26c5c1` |
+| End SHA | `17e736edec57a36000aa29fb23dcbe755a8d508f` |
+| Finish reason | reconciled post-325f0f; independent review dispatch impossible (no Agent Canvas backend); fixed red suite at head caused by an evidence record violating the SHA convention |
 
 ## Repository
 
 - Root: `/Users/andrewhale/.openhands/agent-canvas/workspaces/automation-runs/fe327c8a-0071-4a0b-a34c-e62e2422121a/intelligent-capability-standard`
 - Branch: `feat/athena-persistent-orchestration`
-- HEAD: `4e09c2fc7d9a8688477757568854a08b9c26c5c1`
+- HEAD: `17e736edec57a36000aa29fb23dcbe755a8d508f`
 - Working tree dirty: False
 
 ## Delegations this UoW
@@ -33,11 +33,10 @@ None.
 ## Evidence recorded
 
 
-- PYTHONPATH=tools python3 -m unittest discover -s tools/athena/tests -t tools at b0dd4d8: Ran 296 tests, OK
-- athena authority-check: ok=true
-- athena observe at UoW start: health UNKNOWN, 0 blockers, 0 severe events, no stagnation
-- git ls-files .athena at b0dd4d8: 0 entries (was 276)
-- origin/feat/athena-persistent-orchestration = 4e09c2fc7d9a8688477757568854a08b9c26c5c1
+- suite at 4e09c2f: Ran 296 tests, FAILED (failures=1) - evidence record missing 'Artifact SHA (remediated/reviewed)' header
+- suite at 17e736e: Ran 296 tests, OK (exit 0)
+- suite at b0dd4d8 in detached worktree /tmp/wt-b0dd4d8: Ran 296 tests, OK
+- curl localhost:8001/api/conversations/search exited 7, http_code 000 - no child execution channel
 
 ## Unfinished work
 
@@ -82,7 +81,10 @@ None.
   - next: ATH-AC-90 cycle 6 at dc953bd refreshes assurance; ATH-AC-87/88 completion follows the gate results.
 - `ATH-AC-88` [PARTIALLY_COMPLETE] P1 — Dispatch assurance cycle 4: independent THEMIS review and APOLLO verification bound to e6199f9, then commit both reports plus the ATH-AC-87 evidence record in-tree. Environment note: no Agent Canvas backend was reachable from this run (localhost:8001 answered 000), so no child execution could be spawned; a run with a reachable backend must perform the dispatch. ATHENA must not self-review or self-verify.
   - remaining: THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA
-  - next: ATH-AC-90 cycle 6 at dc953bd refreshes assurance; ATH-AC-87/88 completion follows the gate results.
+  - next: run assurance dispatch from a run with a reachable Agent Canvas backend; gate ATH-AC-85/97 review at b0dd4d8
+- `ATH-AC-98` [AWAITING_REVIEW] P1 — PR #81 was red at 4e09c2f: docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md used the label 'Artifact SHA (implementation under review)' and reused b0dd4d8 as the evidence base, so test_evidence_convention.py failed and the suite reported 1 failure at head
+  - remaining: suite green at head; record carries 'Artifact SHA (remediated/reviewed)' and a distinct 'Evidence base commit'
+  - next: independent THEMIS review and APOLLO verification at 17e736edec57a36000aa29fb23dcbe755a8d508f
 - `ATH-AC-28` [BLOCKED] P2 — Unattended integration remains disabled (no standing merge authority, OD-10 OPEN)
   - next: Reconciled origin/main: OD-10 is DECIDED (Option B / D-023) and OD-11 / D-024 grants a bounded standing Class A/B integration delegation, but Class C is explicitly excluded. PR #81 (authority/delegation-enforcement scope) is provisionally Class C/mixed and requires independent THEMIS classification + exact-SHA review and APOLLO verification. Unattended integration therefore remains disabled; do not merge. ATHENA holds no merge authority.
   - blocker: {'detail': 'origin/main records OD-10 Option B (D-023) and OD-11 (D-024) bounded Class A/B delegation; Class C is excluded and PR #81 is Class C/mixed pending independent classification, so unattended integration stays disabled', 'id': 'OD-10/OD-11', 'state': 'DECIDED_ON_MAIN_BUT_CLASS_C_EXCLUDED', 'type': 'owner_decision'}
@@ -102,14 +104,14 @@ None.
   - next: Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.
   - blocker: {'attempts': 2, 'reason': 'Bounded verification run recorded a dispatch contract only; no child conversation was spawned. ATH-AC-43 remains gated by ATH-AC-45 (owner+THEMIS independence rule); not retried.', 'since': '2026-12-09T16:03:29.537460+00:00'}
 - `ATH-AC-85` [AWAITING_REVIEW] P3 — Harden the task state machine so a non-passing review verdict cannot leave a task in AWAITING_REVIEW: assert on every transition into AWAITING_VERIFICATION or COMPLETE that a passing review bound to the task artifact_sha exists, and cover it with a test.
-  - next: independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c by a distinct child execution
+  - next: dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend
 - `ATH-AC-97` [AWAITING_REVIEW] P3 — PR #81 tracked 276 .athena/ runtime-state files although .gitignore ignores .athena/ and test_no_athena_state_file_is_tracked requires none; remove tracked state from the branch and keep durable state on athena/state
-  - next: independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c
+  - next: dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend
 
 ## Resource state
 
 ```json
-{'free_disk_mb': 7457, 'workspace_mb': 3, 'memory_percent': 78, 'active_children': 0, 'warnings': [], 'blockers': []}
+{'free_disk_mb': 7450, 'workspace_mb': 3, 'memory_percent': 79, 'active_children': 0, 'warnings': [], 'blockers': []}
 ```
 
 ## Next recommended action

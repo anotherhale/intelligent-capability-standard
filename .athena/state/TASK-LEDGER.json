@@ -4134,7 +4134,7 @@
         "Regression test reproduces a non-passing verdict and asserts the task is not AWAITING_REVIEW"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c",
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 2,
       "author_skill": "hephaestus-engineering",
@@ -4149,8 +4149,8 @@
       "evidence": [
         "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md"
       ],
-      "last_execution_id": null,
-      "next_action": "independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c by a distinct child execution",
+      "last_execution_id": "ATHENA-ICS-20261210T1011Z-0544fe",
+      "next_action": "dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend",
       "objective_alignment": "PR #81 acceptance criteria: independent review and verification bound to exact SHA",
       "origin": "UoW ATHENA-ICS-20261210T0514Z-6fd630 observation: ATH-AC-83 held verdict APPROVE_WITH_NOTES yet its status was AWAITING_REVIEW with next_action 'address review findings'",
       "priority": 3,
@@ -4158,7 +4158,7 @@
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-85",
-      "updated_at": "2026-12-10T10:06:56.835316+00:00",
+      "updated_at": "2026-12-10T10:13:24.066071+00:00",
       "verifications": []
     },
     {
@@ -4235,7 +4235,7 @@
         "THEMIS report and APOLLO report exist in docs/planning/athena-evidence/ and name e6199f9 as the artifact SHA"
       ],
       "artifact_author_skill": "athena-coordination",
-      "artifact_sha": "f7b3215829599fba2b0c9632959e3bd2eee167fa",
+      "artifact_sha": "4e09c2fc7d9a8688477757568854a08b9c26c5c1",
       "assigned_skill": "athena-coordination",
       "attempts": 2,
       "author_skill": "athena-coordination",
@@ -4253,8 +4253,8 @@
         "THEMIS APPROVE_WITH_NOTES at d552091",
         "docs/planning/athena-evidence/2026-12-10T0810Z-ATHENA-ASSURANCE-CYCLE5.md"
       ],
-      "last_execution_id": "ATHENA-ICS-20261210T0803Z-6a2f9e",
-      "next_action": "ATH-AC-90 cycle 6 at dc953bd refreshes assurance; ATH-AC-87/88 completion follows the gate results.",
+      "last_execution_id": "ATHENA-ICS-20261210T1011Z-0544fe",
+      "next_action": "run assurance dispatch from a run with a reachable Agent Canvas backend; gate ATH-AC-85/97 review at b0dd4d8",
       "objective_alignment": "AC9 evidence bound to exact artifact SHA",
       "origin": "Assurance gate for PR #81; THEMIS AC9/F1",
       "priority": 1,
@@ -4262,7 +4262,7 @@
       "reviews": [],
       "status": "PARTIALLY_COMPLETE",
       "task_id": "ATH-AC-88",
-      "updated_at": "2026-12-10T08:42:05.050970+00:00",
+      "updated_at": "2026-12-10T10:11:39.040936+00:00",
       "verifications": []
     },
     {
@@ -4828,7 +4828,7 @@
         "full suite passes including test_no_athena_state_file_is_tracked"
       ],
       "artifact_author_skill": null,
-      "artifact_sha": "b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c",
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
       "assigned_skill": "hephaestus-engineering",
       "attempts": 1,
       "author_skill": "hephaestus-engineering",
@@ -4843,8 +4843,8 @@
       "evidence": [
         "docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md"
       ],
-      "last_execution_id": null,
-      "next_action": "independent THEMIS review at b0dd4d8b32c5d393acc6bbe9efd090a1a7e5af5c",
+      "last_execution_id": "ATHENA-ICS-20261210T1011Z-0544fe",
+      "next_action": "dispatch distinct child THEMIS review of PR #81 head 17e736e (covers ATH-AC-85, ATH-AC-97, ATH-AC-98) from a run with a reachable Agent Canvas backend",
       "objective_alignment": "PR #81 hygiene; durable state belongs on athena/state branch",
       "origin": "UoW ATHENA-ICS-20261210T1005Z-325f0f: full suite failed at d49e003 with test_no_athena_state_file_is_tracked (276 tracked entries)",
       "priority": 3,
@@ -4852,9 +4852,40 @@
       "reviews": [],
       "status": "AWAITING_REVIEW",
       "task_id": "ATH-AC-97",
-      "updated_at": "2026-12-10T10:07:03.821381+00:00",
+      "updated_at": "2026-12-10T10:13:34.451644+00:00",
+      "verifications": []
+    },
+    {
+      "acceptance_criteria": [
+        "suite green at head; record carries 'Artifact SHA (remediated/reviewed)' and a distinct 'Evidence base commit'"
+      ],
+      "artifact_author_skill": null,
+      "artifact_sha": "17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "assigned_skill": "hephaestus-engineering",
+      "attempts": 1,
+      "author_skill": "hephaestus-engineering",
+      "blocker": null,
+      "completed_criteria": [],
+      "created_at": "2026-12-10T10:13:18.724843+00:00",
+      "dependencies": [
+        "ATH-AC-86"
+      ],
+      "description": "PR #81 was red at 4e09c2f: docs/planning/athena-evidence/2026-12-10T1015Z-ATHENA-UOW-ATH-AC-85.md used the label 'Artifact SHA (implementation under review)' and reused b0dd4d8 as the evidence base, so test_evidence_convention.py failed and the suite reported 1 failure at head",
+      "evidence": [
+        "suite 296 tests OK at 17e736e (fix commit); red at 4e09c2f with this record as the only failure; 296 tests OK at b0dd4d8 in detached worktree"
+      ],
+      "last_execution_id": "ATHENA-ICS-20261210T1011Z-0544fe",
+      "next_action": "independent THEMIS review and APOLLO verification at 17e736edec57a36000aa29fb23dcbe755a8d508f",
+      "objective_alignment": "PR #81 acceptance criteria: validation evidence recorded against exact artifact SHAs",
+      "origin": "UoW ATHENA-ICS-20261210T1011Z-0544fe: suite run at head 4e09c2f returned FAILED (failures=1)",
+      "priority": 1,
+      "reopenings": [],
+      "reviews": [],
+      "status": "AWAITING_REVIEW",
+      "task_id": "ATH-AC-98",
+      "updated_at": "2026-12-10T10:13:30.421778+00:00",
       "verifications": []
     }
   ],
-  "updated_at": "2026-12-10T10:07:03.821531+00:00"
+  "updated_at": "2026-12-10T10:13:34.451824+00:00"
 }
