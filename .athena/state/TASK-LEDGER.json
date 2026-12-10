@@ -4262,7 +4262,8 @@
     },
     {
       "acceptance_criteria": [
-        "authority-check --zeus-action push|publish|tag returns ok:false with tests"
+        "authority-check --zeus-action publish and --zeus-action tag return ok:false with regression tests",
+        "authority-check --zeus-action push remains permitted for bounded non-protected PR-branch delivery (ZEUS-20261210T0843Z-6cb22f)"
       ],
       "artifact_author_skill": null,
       "artifact_sha": null,
@@ -4276,7 +4277,7 @@
       "description": "Defence-in-depth: extend PROHIBITED_ACTIONS (or authority-check --zeus-action) to cover push/publish/tag, per THEMIS LOW-1 at d552091",
       "evidence": [],
       "last_execution_id": null,
-      "next_action": "ZEUS design question: decide whether authority-check --zeus-action push|publish|tag must be prohibited. Requires ZEUS adjudication before implementation; not a unilateral ATHENA change.",
+      "next_action": "Implement ZEUS-20261210T0843Z-6cb22f: add publish+tag to PROHIBITED_ACTIONS with regression tests (push stays permitted); then run assurance cycle 7 (fresh THEMIS+APOLLO bound to the new SHA) before marking COMPLETE. Code presence is not completion.",
       "objective_alignment": "AC9 authority boundary",
       "origin": "THEMIS review d552091 LOW-1",
       "priority": 3,
@@ -4284,8 +4285,10 @@
       "reviews": [],
       "status": "READY",
       "task_id": "ATH-AC-89",
-      "updated_at": "2026-12-10T08:39:32.993827+00:00",
-      "verifications": []
+      "updated_at": "2026-12-10T08:46:32.069578+00:00",
+      "verifications": [],
+      "zeus_decision": "ZEUS-20261210T0843Z-6cb22f",
+      "zeus_decision_record": "docs/planning/athena-evidence/2026-12-10T0843Z-ZEUS-DECISION-ATH-AC-89-6cb22f.md"
     },
     {
       "acceptance_criteria": [
