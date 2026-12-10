@@ -4,10 +4,13 @@ PR: #81 (draft/open), branch feat/athena-persistent-orchestration
 Subject: ATH-AC-84 — remediation of the LOW finding from the independent THEMIS review of `cc15781`
 Author: ATHENA (orchestrator). This is an implementation report, not a review and not a verification.
 Authority: no merge, release, certification or deployment authority is created or implied. OD-10 remains OPEN — NOT ADOPTED.
-Artifact SHA (evidence produced against): cc15781faec68043cf54056b86aaa95990e425df
+Artifact SHA (remediated/reviewed): cc15781faec68043cf54056b86aaa95990e425df
+Evidence base commit: 4f3cfe9c13371ad5aab3ee776080b5e76e2f0f67
 Evidence base note: the checks below ran on the working tree that carries this record's own
-changes, on top of `cc15781`. The record therefore names its parent artifact, and a fresh
-review and verification must bind to the commit that contains this file.
+changes, which became `4f3cfe9`. The earlier single-field header named `cc15781` for both
+facts, so an auditor running the suite at `cc15781` would find 259 tests, not the 263 claimed
+here; the two fields now state each fact separately. A fresh review and verification must
+bind to the commit that contains this file.
 Source review: docs/planning/athena-evidence/2026-12-10T0510Z-THEMIS-REVIEW-3979984.md (prior round)
 Source verdict at this SHA: THEMIS APPROVE_WITH_NOTES; APOLLO VERIFIED (delegated children 8d6b9c8d, 660a21d6; operational copies under `.athena/reports/assurance-cc15781/` on `athena/state`)
 

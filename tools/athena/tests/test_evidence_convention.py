@@ -1,26 +1,65 @@
 """Enforces the evidence-record convention documented in ATHENA-ORCHESTRATION.md.
 
-Decision: ZEUS-20261210T0308Z-ccb2b2. Remediation: ATH-AC-84.
+Decision: ZEUS-20261210T0308Z-ccb2b2. Remediations: ATH-AC-84, ATH-AC-86.
 
-ATHENA-authored evidence records produced from the convention's adoption onward must
-bind themselves to the exact artifact SHA their evidence was produced against, so an
-auditor reading one record alone can locate the artifact it describes. Review and
-verification records are excluded: their verdicts belong to independent children and
-must not be edited to satisfy a formatting rule.
+Every ATHENA-authored evidence record must bind itself to two distinct commits:
+
+- ``Artifact SHA (remediated/reviewed)``: the artifact the record is about.
+- ``Evidence base commit``: the commit whose tree the record's tests and probes
+  actually ran on.
+
+Keeping the two separate is what makes a record honest when it is committed
+together with, or after, the artifact it describes. A single field cannot state
+both facts, and an auditor who trusts it can run the suite at the wrong commit.
+
+Review and verification records are excluded: their verdicts belong to independent
+children and must not be edited to satisfy a formatting rule.
 """
 
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
-EVIDENCE_DIR = (
-    Path(__file__).resolve().parents[3] / "docs" / "planning" / "athena-evidence"
-)
+REPO_ROOT = Path(__file__).resolve().parents[3]
+EVIDENCE_DIR = REPO_ROOT / "docs" / "planning" / "athena-evidence"
 CONVENTION_START = "2026-12-10T0445Z"
-HEADER_RE = re.compile(
-    r"^Artifact SHA \(evidence produced against\): ([0-9a-f]{40})$", re.MULTILINE
+
+ARTIFACT_RE = re.compile(
+    r"^Artifact SHA \(remediated/reviewed\): ([0-9a-f]{40})$", re.MULTILINE
 )
+EVIDENCE_RE = re.compile(r"^Evidence base commit: ([0-9a-f]{40})$", re.MULTILINE)
 NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{4}Z)-ATHENA-")
+
+
+def commit_exists(sha):
+    """True when ``sha`` names a commit present in this repository."""
+    result = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "cat-file", "-e", f"{sha}^{{commit}}"],
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
+def check_record(text, sha_is_commit=commit_exists):
+    """Return the problems with one record's SHA headers (empty when valid)."""
+    problems = []
+    artifacts = ARTIFACT_RE.findall(text)
+    evidence = EVIDENCE_RE.findall(text)
+    if len(artifacts) != 1:
+        problems.append(
+            "expected exactly one 'Artifact SHA (remediated/reviewed)' header, "
+            f"found {len(artifacts)}"
+        )
+    if len(evidence) != 1:
+        problems.append(
+            f"expected exactly one 'Evidence base commit' header, found {len(evidence)}"
+        )
+    if len(evidence) == 1 and not sha_is_commit(evidence[0]):
+        problems.append(
+            f"evidence base commit {evidence[0]} is not a commit in this repository"
+        )
+    return problems
 
 
 class AthenaEvidenceHeaderTests(unittest.TestCase):
@@ -39,24 +78,44 @@ class AthenaEvidenceHeaderTests(unittest.TestCase):
             "expected at least one ATHENA evidence record under the convention",
         )
 
-    def test_athena_records_carry_artifact_sha_header(self):
+    def test_records_carry_both_headers_and_a_real_evidence_base(self):
         for path in self._covered_records():
             with self.subTest(record=path.name):
-                self.assertRegex(
-                    path.read_text(encoding="utf-8"),
-                    HEADER_RE,
-                    f"{path.name} lacks an 'Artifact SHA (evidence produced against)' header",
-                )
+                problems = check_record(path.read_text(encoding="utf-8"))
+                self.assertEqual(problems, [], f"{path.name}: {problems}")
 
-    def test_header_carries_exactly_one_full_lowercase_sha(self):
-        for path in self._covered_records():
-            with self.subTest(record=path.name):
-                values = HEADER_RE.findall(path.read_text(encoding="utf-8"))
-                self.assertEqual(
-                    len(values), 1, f"{path.name} must carry exactly one header"
-                )
-                self.assertEqual(len(values[0]), 40)
-                self.assertEqual(values[0], values[0].lower())
+    # Negative controls run the same check on synthetic text, so a broken check
+    # cannot pass vacuously.
+    def test_check_rejects_missing_artifact_header(self):
+        text = "Evidence base commit: " + "a" * 40 + "\n"
+        problems = check_record(text, lambda _: True)
+        self.assertTrue(any("Artifact SHA" in p for p in problems), problems)
+
+    def test_check_rejects_missing_evidence_header(self):
+        text = "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
+        problems = check_record(text, lambda _: True)
+        self.assertTrue(any("Evidence base commit" in p for p in problems), problems)
+
+    def test_check_rejects_unknown_evidence_base_commit(self):
+        text = (
+            "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
+            "Evidence base commit: " + "b" * 40 + "\n"
+        )
+        problems = check_record(text, lambda _: False)
+        self.assertTrue(any("not a commit" in p for p in problems), problems)
+
+    def test_check_rejects_duplicate_artifact_headers(self):
+        line = "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
+        text = line + line + "Evidence base commit: " + "b" * 40 + "\n"
+        problems = check_record(text, lambda _: True)
+        self.assertTrue(any("Artifact SHA" in p for p in problems), problems)
+
+    def test_check_accepts_a_valid_record(self):
+        text = (
+            "Artifact SHA (remediated/reviewed): " + "a" * 40 + "\n"
+            "Evidence base commit: " + "b" * 40 + "\n"
+        )
+        self.assertEqual(check_record(text, lambda _: True), [])
 
 
 if __name__ == "__main__":

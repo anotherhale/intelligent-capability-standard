@@ -137,18 +137,22 @@ Assurance and remediation records committed under `docs/planning/athena-evidence
 convention (`ZEUS-20261210T0308Z-ccb2b2`):
 
 - The file name contains the reviewed 40-character SHA, and the body restates it.
-- Every record carries an explicit header line:
-  `Artifact SHA (evidence produced against): <40-character SHA>`.
-  It names the artifact the evidence was produced against, which is the commit the tests and
-  probes actually ran at — not necessarily the commit that adds the record, because a report
-  is always committed after the artifact it describes.
+- Every ATHENA-authored record carries two explicit header lines:
+  - `Artifact SHA (remediated/reviewed): <40-character SHA>` — the artifact the record is about.
+  - `Evidence base commit: <40-character SHA>` — the commit whose tree the record's tests and
+    probes actually ran on.
+  The two facts are kept separate because a record may be committed together with, or after,
+  the artifact it describes; one field cannot honestly state both, and an auditor who trusts
+  a single field can run the suite at the wrong commit. The evidence base must be a commit
+  present in the repository history.
 - A record that supersedes another keeps the original claim visible in an errata block rather
   than rewriting it.
 - A changed SHA invalidates the evidence bound to the previous SHA; the record states that a
   fresh review and verification are required at the new head.
 
-`tools/athena/tests/test_evidence_convention.py` mechanically enforces the header on the
-records it covers, so the convention is checked rather than merely documented.
+`tools/athena/tests/test_evidence_convention.py` mechanically enforces both headers on the
+records it covers and verifies with `git cat-file -e` that the evidence base is a real
+commit, so the convention is checked rather than merely documented.
 
 ## Authority boundaries
 
